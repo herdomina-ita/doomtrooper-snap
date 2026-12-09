@@ -139,7 +139,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .zc .stats div{max-width:none}
 .zx{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;background:#000a;color:#fff;font-size:22px;display:grid;place-items:center;z-index:2}
 .zbtns{display:flex;flex-wrap:wrap;gap:8px}
-.drag-ghost{position:fixed;z-index:30;pointer-events:none;transform:translate(-50%,-60%) rotate(-4deg) scale(1.05);opacity:.92}
+.card.drag-ghost{position:fixed!important;z-index:30;pointer-events:none;margin:0!important;transform:translate(-50%,-60%) rotate(-4deg) scale(1.08)!important;opacity:.95;transition:none!important;box-shadow:0 18px 40px #000c}
+.card.dragsrc{opacity:.25}
 .hov{outline:3px solid #fff!important;outline-offset:2px}
 .hand .card{touch-action:pan-x;user-select:none;-webkit-user-select:none}
 .detail{margin:12px 0 8px;min-height:84px;background:var(--pan);border:1px solid var(--line);border-left:6px solid var(--fc,var(--line));border-radius:8px;padding:10px 14px;display:grid;gap:2px}
@@ -201,7 +202,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 
 <script>
 {
-const VER={n:'1.19'};
+const VER={n:'1.20'};
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const FAC={bau:{n:'Bauhaus',c:'#4a7fd4'},cap:{n:'Capitol',c:'#d67a32'},imp:{n:'Imperial',c:'#a8804a'},mis:{n:'Mishima',c:'#c8374a'},cyb:{n:'Cybertronic',c:'#93acbf'},fra:{n:'Fratellanza',c:'#dcc274'},leg:{n:'Legione Oscura',c:'#86b434'},car:{n:'Cartello',c:'#b0a28c'},gen:{n:'Generale',c:'#a39882'}};
@@ -890,7 +891,7 @@ function render(){
       <div class="pw o"><span class="${L.revealed&&locWin(i)===1?'win':''}">${b}${a===b&&locWin(i)===1?' ★':''}</span></div>
       ${L.revealed?`<b>${L.def.n}</b><i>${L.def.t}${L.def.tac?(L.def.t?' ':'')+TAC[L.def.tac]:''}</i>`:`<b>?</b><i>Si rivela al turno ${i+1}</i>`}
       <div class="pw m"><span class="${L.revealed&&locWin(i)===0?'win':''}">${a}${a===b&&locWin(i)===0?' ★':''}</span></div></div>${slots(i,0)}</div>`}).join('');
-  const hand=S.hands[0].filter(c=>!S.staged.some(p=>p.c===c)).map(c=>cardHTML(c.def,{cls:(c.def.c>en||(c.def.sup&&!targets(c,0).length)?'no ':'')+(S.sel===c.uid?'sel':''),extra:`data-hand="${c.uid}"`})).join('')||'<span class="meta" style="color:var(--mut)">Mano vuota.</span>';
+  const hand=S.hands[0].filter(c=>!S.staged.some(p=>p.c===c)).map(c=>cardHTML(c.def,{cls:(S.dragUid===c.uid?'dragsrc ':'')+(c.def.c>en||(c.def.sup&&!targets(c,0).length)?'no ':'')+(S.sel===c.uid?'sel':''),extra:`data-hand="${c.uid}"`})).join('')||'<span class="meta" style="color:var(--mut)">Mano vuota.</span>';
   $('#app').innerHTML=`<div class="gm">
   <div class="who who-m"><span class="av">${emb(DEF[(S.myDeck||[])[0]]?DEF[S.myDeck[0]].f:'gen')}</span><div><b>Tu</b><small>${(DECKS.find(d=>d.id===S.deckId)||{n:'Il tuo mazzo'}).n}</small></div></div>
   <div class="who who-o"><div><b>Avversario</b><small>${S.aiName||''}</small></div><span class="av">${emb(DEF[(S.aiDeck||[])[0]]?DEF[S.aiDeck[0]].f:'gen')}</span></div>
@@ -1096,11 +1097,11 @@ let drag=null,lastTap={uid:0,t:0},tapTimer=null;
 $('#app').addEventListener('pointerdown',e=>{const h=e.target.closest('[data-hand]');if(!h||!S||S.busy||S.over||e.button>0)return;drag={uid:+h.dataset.hand,x:e.clientX,y:e.clientY,on:false,src:h,id:e.pointerId}});
 window.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
   if(!drag.on){if(Math.hypot(dx,dy)<10)return;if(Math.abs(dx)>Math.abs(dy)*1.3&&e.pointerType==='touch'){drag=null;return}
-    const c=S.hands[0].find(x=>x.uid===drag.uid);if(!c){drag=null;return}drag.on=true;drag.c=c;const g=drag.src.cloneNode(true);g.classList.add('drag-ghost');g.style.width=drag.src.offsetWidth+'px';document.body.appendChild(g);drag.g=g;S.sel=c.uid;S.zoom=null;render()}
+    const c=S.hands[0].find(x=>x.uid===drag.uid);if(!c){drag=null;return}drag.on=true;drag.c=c;S.dragUid=c.uid;const g=drag.src.cloneNode(true);g.classList.add('drag-ghost');g.style.width=drag.src.offsetWidth+'px';document.body.appendChild(g);drag.g=g;S.sel=c.uid;S.zoom=null;render()}
   e.preventDefault();drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';
   document.querySelectorAll('.hov').forEach(x=>x.classList.remove('hov'));const el=document.elementFromPoint(e.clientX,e.clientY);if(el){const t=el.closest('.loc.can,.mini.can');if(t)t.classList.add('hov')}},{passive:false});
 function endDrag(e){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;
-  if(d.on){d.g.remove();document.querySelectorAll('.hov').forEach(x=>x.classList.remove('hov'));if(!dropAt(d.c,e.clientX,e.clientY)){S.sel=null;S.msg='Rilascia la carta su una fortificazione o un guerriero illuminato.';render()}return}
+  if(d.on){d.g.remove();S.dragUid=null;document.querySelectorAll('.hov').forEach(x=>x.classList.remove('hov'));if(!dropAt(d.c,e.clientX,e.clientY)){S.sel=null;S.msg='Rilascia la carta su una fortificazione o un guerriero illuminato.';render()}return}
   if(e.type==='pointercancel')return;
   const now=Date.now();const c=S.hands[0].find(x=>x.uid===d.uid);if(!c)return;
   if(lastTap.uid===d.uid&&now-lastTap.t<320){clearTimeout(tapTimer);lastTap={uid:0,t:0};S.zoom=null;arm(c);return}
