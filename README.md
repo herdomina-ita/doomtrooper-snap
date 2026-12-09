@@ -22,13 +22,13 @@ Progetto amatoriale e non ufficiale. Le caratteristiche delle carte vengono da [
 
 Le illustrazioni originali **non sono incluse** nel repository. Puoi caricare le tue dalla schermata *Immagini carte*:
 
-- puoi caricare più immagini insieme o un unico file ZIP;
+- puoi caricare più immagini insieme o un unico archivio ZIP o RAR;
 - ogni file deve avere il nome della carta, ad esempio `max-steiner.jpg` o `Max Steiner.png`;
-- puoi anche incollare il link Dropbox a un file ZIP con **Importa da link**: il link resta memorizzato e su un altro dispositivo basta premere *Aggiorna dal link* (funziona dalla versione su GitHub Pages; i link di Google Drive non sono supportati);
+- puoi anche incollare il link Dropbox a un file ZIP o RAR con **Importa da link**: il link resta memorizzato e su un altro dispositivo basta premere *Aggiorna dal link* (funziona dalla versione su GitHub Pages; i link di Google Drive non sono supportati);
 - le immagini restano salvate solo nel browser da cui le carichi (IndexedDB).
 
 ## Avvio
 
 Il gioco è un unico file, `index.html`. Puoi aprirlo direttamente nel browser oppure pubblicarlo con GitHub Pages: *Settings → Pages → Deploy from a branch → main / (root)*.
 
-Servono due risorse esterne: i font Google, e JSZip da cdnjs, che viene scaricato solo quando importi uno ZIP.
+Servono due risorse esterne: i font Google, e JSZip da cdnjs, che viene scaricato solo quando importi uno ZIP. Per i RAR il gioco usa `unrar.js` (node-unrar-js, licenza MIT), incluso nel repository e caricato solo quando serve.
