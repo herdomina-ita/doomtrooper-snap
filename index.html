@@ -141,6 +141,25 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .zbtns{display:flex;flex-wrap:wrap;gap:8px}
 .card.drag-ghost{position:fixed!important;z-index:30;pointer-events:none;margin:0!important;transform:translate(-50%,-60%) rotate(-4deg) scale(1.08)!important;opacity:.95;transition:none!important;box-shadow:0 18px 40px #000c}
 .card.dragsrc{opacity:.25}
+.mini.enter{animation:slam .6s cubic-bezier(.25,.8,.35,1.15) both;z-index:5}
+@keyframes slam{0%{opacity:0;transform:perspective(500px) translateY(-70px) rotateX(38deg) rotateY(-22deg) scale(1.9);filter:brightness(1.8)}
+ 35%{opacity:1;transform:perspective(500px) translateY(-34px) rotateX(18deg) rotateY(14deg) scale(1.45)}
+ 55%{transform:perspective(500px) translateY(4px) rotateX(-6deg) rotateY(-4deg) scale(.92);filter:brightness(1.4)}
+ 72%{transform:perspective(500px) translateY(-3px) rotateX(3deg) scale(1.04)}100%{transform:none;filter:none}}
+.board.quake{animation:quake .28s .02s}
+@keyframes quake{0%,100%{transform:none}25%{transform:translate(-3px,2px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,1px)}}
+.shock{position:fixed;z-index:39;pointer-events:none;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid #fff8;animation:shock .6s ease-out forwards}
+.shock.fire,.shock.ember{border-color:#ff9a2e}.shock.spark{border-color:#8fd8ff}.shock.dark{border-color:#9be04a}.shock.dust{border-color:#c9b48a}
+@keyframes shock{to{transform:scale(7,2.6);opacity:0}}
+.pt{position:fixed;z-index:39;pointer-events:none;border-radius:50%;margin:-4px 0 0 -4px;animation:pt .7s ease-out forwards}
+.pt.dust{background:radial-gradient(#cdbb94,#8b7a58 70%,transparent);filter:blur(1px);opacity:.85}
+.pt.fire{background:radial-gradient(#fff6b0,#ffb02e 45%,#e0400f 75%,transparent);filter:blur(.5px)}
+.pt.ember{background:radial-gradient(#ffe7a0,#ff6a1a 60%,transparent);box-shadow:0 0 8px #ff6a1a}
+.pt.spark{background:#dff6ff;box-shadow:0 0 6px #6fd0ff,0 0 12px #2a9dff}
+.pt.dark{background:radial-gradient(#d6ff9a,#6fae22 55%,#3b1a5a 85%,transparent);filter:blur(.6px)}
+@keyframes pt{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.bolts{position:fixed;z-index:39;pointer-events:none;fill:none;stroke:#bfeaff;stroke-width:2.5;filter:drop-shadow(0 0 4px #3fb6ff) drop-shadow(0 0 8px #3fb6ff);animation:flick .6s steps(6) forwards}
+@keyframes flick{0%,30%,60%{opacity:1}15%,45%{opacity:.2}100%{opacity:0}}
 .fxg{position:fixed;z-index:40;pointer-events:none;margin:0;box-shadow:0 14px 30px #000c;border-radius:8px}
 .fxt{position:fixed;z-index:41;pointer-events:none;transform:translate(-50%,-50%);font:900 30px 'Big Shoulders Display',sans-serif;color:#ff5a4a;text-shadow:0 2px 0 #000,0 0 10px #000;animation:fxup 1.05s ease-out forwards;white-space:nowrap}
 .fxt.imm{color:#9fd6ff;font-size:24px}.fxt.kill{color:#ffcf4a;font-size:26px}.fxt.self{color:#ff9d8f}
@@ -209,7 +228,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 
 <script>
 {
-const VER={n:'1.21'};
+const VER={n:'1.22'};
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const FAC={bau:{n:'Bauhaus',c:'#4a7fd4'},cap:{n:'Capitol',c:'#d67a32'},imp:{n:'Imperial',c:'#a8804a'},mis:{n:'Mishima',c:'#c8374a'},cyb:{n:'Cybertronic',c:'#93acbf'},fra:{n:'Fratellanza',c:'#dcc274'},leg:{n:'Legione Oscura',c:'#86b434'},car:{n:'Cartello',c:'#b0a28c'},gen:{n:'Generale',c:'#a39882'}};
@@ -722,6 +741,18 @@ function pow(c){let p=c.def.p+c.mod;if(c.loc==null||!S)return p;const L=S.locs[c
 const locPow=(i,o)=>S.locs[i].cards[o].reduce((a,c)=>a+pow(c),0);
 function imDS(t){return t.def.imDS||(t.x&&t.x.ds)||allIn().some(s=>s.def.grant&&s.def.grant(s,t))}
 function immune(t,src){if(t.owner===src.owner)return false;if(t.loc!=null&&S.locs[t.loc].def.fort&&!S.locs[t.loc].nul)return true;if(t.noImm)return false;if(t.def.imAll||t.x.all)return true;if(src.def.f==='leg'&&imDS(t))return true;if(src.def.f==='fra'&&(t.def.imArt||t.x.art))return true;return false}
+const BURST=['dust','fire','spark','dark','ember'];
+function burst(uid){if(RM.matches)return;const el=document.querySelector(`.mini[data-insp="${uid}"]`);if(!el)return;const type=BURST[Math.floor(Math.random()*BURST.length)];
+  setTimeout(()=>{const r=el.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height*.8;const board=document.querySelector('.board');if(board){board.classList.remove('quake');void board.offsetWidth;board.classList.add('quake')}
+    const ring=document.createElement('div');ring.className='shock '+type;ring.style.left=cx+'px';ring.style.top=cy+'px';document.body.appendChild(ring);setTimeout(()=>ring.remove(),700);
+    if(type==='spark'){const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','bolts');const W=r.width*2.6,H=r.height*1.8;sv.setAttribute('width',W);sv.setAttribute('height',H);sv.style.left=(cx-W/2)+'px';sv.style.top=(r.top+r.height/2-H/2)+'px';
+      let html='';for(let k=0;k<6;k++){let x=W/2,y=H/2,pts=[`${x},${y}`];const ang=Math.random()*Math.PI*2;for(let j=0;j<6;j++){x+=Math.cos(ang)*W/14+(Math.random()-.5)*18;y+=Math.sin(ang)*H/14+(Math.random()-.5)*18;pts.push(`${x|0},${y|0}`)}html+=`<polyline points="${pts.join(' ')}"/>`}
+      sv.innerHTML=html;document.body.appendChild(sv);setTimeout(()=>sv.remove(),650)}
+    const N=type==='spark'?14:22;
+    for(let i=0;i<N;i++){const d=document.createElement('i');d.className='pt '+type;const ang=type==='fire'||type==='ember'?(-Math.PI/2+(Math.random()-.5)*1.6):type==='dust'?(Math.random()<.5?Math.PI:0)+(Math.random()-.5)*.7:Math.random()*Math.PI*2;
+      const dist=(type==='dust'?50:40)+Math.random()*(type==='spark'?70:55);const sz=type==='spark'?3+Math.random()*3:type==='dust'?8+Math.random()*12:5+Math.random()*9;
+      d.style.left=(cx+(Math.random()-.5)*r.width*.8)+'px';d.style.top=cy+'px';d.style.width=d.style.height=sz+'px';d.style.setProperty('--dx',(Math.cos(ang)*dist)+'px');d.style.setProperty('--dy',(Math.sin(ang)*dist-(type==='dust'?6:0))+'px');d.style.animationDuration=(450+Math.random()*450)+'ms';d.style.animationDelay=(Math.random()*80)+'ms';document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}
+  },330)}
 let FXQ=[];const RM=matchMedia('(prefers-reduced-motion: reduce)');
 function fx(src,t,txt,kind){if(!S||!t||src===t)return;const sv=src.vis||src.uid;const a=document.querySelector(`.mini[data-insp="${sv}"]`),b=document.querySelector(`.mini[data-insp="${t.uid}"]`);if(!b)return;FXQ.push({a,ar:a&&a.getBoundingClientRect(),b,br:b.getBoundingClientRect(),txt,kind,ally:src.owner===t.owner})}
 function popText(r,txt,kind){const d=document.createElement('div');d.className='fxt '+(kind||'');d.textContent=txt;d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height/2)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}
@@ -867,8 +898,9 @@ async function endTurn(){
       render();await sleep(650);continue}
     if(L.cards[p.o].length>=capOf(L)){if(S.hands[p.o].length<7)S.hands[p.o].push(p.c);continue}
     p.c.loc=p.li;L.cards[p.o].push(p.c);flash=new Set([p.c.uid]);S.msg=`${p.o?'Avversario':'Tu'}: ${p.c.def.n}`;
-    if(p.c.def.rev){render();await sleep(320);FXQ=[];p.c.def.rev(p.c);await playFX();render();await sleep(380)}
-    else{render();await sleep(650)}
+    S.enterUid=p.c.uid;render();S.enterUid=null;burst(p.c.uid);
+    if(p.c.def.rev){await sleep(620);FXQ=[];p.c.def.rev(p.c);await playFX();render();await sleep(380)}
+    else{await sleep(800)}
   }
   S.staged=[];flash=new Set();S.busy=false;
   if(S.turn>=6)return finish(null);
@@ -891,7 +923,7 @@ function retreat(){if(S.busy||S.over)return;finish(1,true)}
 /* ---------- rendering ---------- */
 const chip=f=>`<span class="chip" style="background:${FAC[f].c}">${FAC[f].n}</span>`;
 function cardHTML(d,{cls='',act='',cur=null,extra=''}={}){const pc=cur==null?d.p:cur,a=artUrl(d.id);return `<button class="card ${cls} ${a?'hasart':''} ${d.sup?'supc':''}" style="--fc:${FAC[d.f].c}" ${act} ${extra}>${a?`<span class="art" style="background-image:url(${a})"></span>`:''}${d.loc?'':`<span class="c">${d.c}</span>`}<span class="e">${emb(d.f)}</span><span class="nm">${d.n}</span><span class="fx">${d.t}</span>${d.sup?`<span class="kd">${KIND[d.k]}</span>`:`<span class="p">${pc}</span>`}</button>`}
-function miniHTML(c,wait){const p=wait?c.def.p:pow(c),cls=p>c.def.p?'up':p<c.def.p?'dn':'';const a=artUrl(c.def.id);return `<div class="mini ${wait?'wait':''} ${a?'hasart':''} ${flash.has(c.uid)?'pop':''} ${S.insp===c.uid?'sel':''} ${S._tg&&S._tg.has(c.uid)?'can':''}" style="--fc:${FAC[c.def.f].c}${a?`;background-image:url(${a})`:''}" data-insp="${c.uid}" tabindex="0" role="button" aria-label="${c.def.n}, potere ${p}">${emb(c.def.f)}<span class="n">${c.def.n}</span><span class="p ${cls}">${p}</span>${(c.att&&c.att.length)||S.staged.some(q=>q.tgt===c.uid)?`<span class="at">⚙${(c.att||[]).length}${S.staged.some(q=>q.tgt===c.uid)?'+':''}</span>`:''}</div>`}
+function miniHTML(c,wait){const p=wait?c.def.p:pow(c),cls=p>c.def.p?'up':p<c.def.p?'dn':'';const a=artUrl(c.def.id);return `<div class="mini ${wait?'wait':''} ${a?'hasart':''} ${S&&S.enterUid===c.uid?'enter':flash.has(c.uid)?'pop':''} ${S.insp===c.uid?'sel':''} ${S._tg&&S._tg.has(c.uid)?'can':''}" style="--fc:${FAC[c.def.f].c}${a?`;background-image:url(${a})`:''}" data-insp="${c.uid}" tabindex="0" role="button" aria-label="${c.def.n}, potere ${p}">${emb(c.def.f)}<span class="n">${c.def.n}</span><span class="p ${cls}">${p}</span>${(c.att&&c.att.length)||S.staged.some(q=>q.tgt===c.uid)?`<span class="at">⚙${(c.att||[]).length}${S.staged.some(q=>q.tgt===c.uid)?'+':''}</span>`:''}</div>`}
 function slots(i,o){const L=S.locs[i];const list=L.cards[o].map(c=>miniHTML(c,false));if(o===0)S.staged.filter(p=>p.li===i&&!p.c.def.sup).forEach(p=>list.push(miniHTML(p.c,true)));const cap=capOf(L);while(list.length<4)list.push(list.length<cap?'<div class="mini empty"></div>':'<div class="mini empty" style="opacity:.25"></div>');const arr=o===1?[list[2],list[3],list[0],list[1]]:list;return `<div class="slots ${o?'opp':'me'}">${arr.join('')}</div>`}
 function findCard(uid){for(const L of S.locs)for(const s of L.cards)for(const c of s)if(c.uid===uid)return c;for(const c of S.hands[0])if(c.uid===uid)return c;for(const p of S.staged)if(p.c.uid===uid)return p.c;return null}
 function detailHTML(){
