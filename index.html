@@ -37,6 +37,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .cubes{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px}
 .cube{width:18px;height:18px;transform:rotate(45deg);background:linear-gradient(135deg,#8fd0ff,#2f6fb0);border:1px solid #bfe6ff;display:inline-block;border-radius:3px}
 .decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin:14px 0}
+.deckw{display:grid;gap:8px;align-content:start}.deckw.on .deck{border-color:var(--brass)}.seedeck{width:100%}
 .deck{text-align:left;padding:14px;border-radius:10px;background:var(--pan);border:2px solid var(--line);display:grid;gap:6px;min-height:118px}
 .deck[aria-pressed=true]{border-color:var(--brass);box-shadow:0 0 0 3px #d2a74a33}
 .deck h3{font-size:24px}
@@ -144,7 +145,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 
 <script>
 {
-const VER={n:'1.13'};
+const VER={n:'1.14'};
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const FAC={bau:{n:'Bauhaus',c:'#4a7fd4'},cap:{n:'Capitol',c:'#d67a32'},imp:{n:'Imperial',c:'#a8804a'},mis:{n:'Mishima',c:'#c8374a'},cyb:{n:'Cybertronic',c:'#93acbf'},fra:{n:'Fratellanza',c:'#dcc274'},leg:{n:'Legione Oscura',c:'#86b434'},car:{n:'Cartello',c:'#b0a28c'},gen:{n:'Generale',c:'#a39882'}};
@@ -853,7 +854,18 @@ let view='menu',bf='all',bk='all';
 const KF=[['all','Tutti i tipi'],['war','Guerrieri'],['eq','Equipaggiamenti'],['art','Arte'],['ds','Simmetria Oscura'],['sp','Speciali'],['mi','Missioni'],['fo','Fortificazioni']];
 const kOK=d=>bk==='all'||(bk==='war'?!d.sup:d.k===bk);
 const kfHTML=()=>`<div class="filters">${KF.map(([k,n])=>`<button data-bk="${k}" aria-pressed="${bk===k}">${n}</button>`).join('')}</div>`;
-function deckCard(d){const fs=[...new Set(d.c.map(id=>DEF[id].f))];return `<button class="deck" data-deck="${d.id}" aria-pressed="${pick===d.id}"><h3>${d.n}</h3><div class="chips">${fs.map(chip).join('')}</div><small>${d.d}</small></button>`}
+function deckCard(d){const fs=[...new Set(d.c.map(id=>DEF[id].f))];const on=pick===d.id;return `<div class="deckw ${on?'on':''}"><button class="deck" data-deck="${d.id}" aria-pressed="${on}"><h3>${d.n}</h3><div class="chips">${fs.map(chip).join('')}</div><small>${d.d}</small></button>${on?`<button class="btn brass seedeck" data-act="viewdeck">Vedi le carte del mazzo</button>`:''}</div>`}
+let dvSel=null;
+function deckView(){
+  view='deck';const dk=pick==='custom'?{id:'custom',n:'Il tuo mazzo',c:custom}:DECKS.find(x=>x.id===pick);
+  const cards=dk.c.map(id=>DEF[id]).sort((a,b)=>a.c-b.c||a.n.localeCompare(b.n));
+  const nW=cards.filter(d=>!d.sup).length,curve=[1,2,3,4,5,6].map(k=>cards.filter(d=>d.c===k).length);
+  const d=dvSel?DEF[dvSel]:null;
+  $('#app').innerHTML=`<div class="gtop"><div class="row" style="justify-content:space-between"><h2 style="font-size:30px">${dk.n}</h2><div class="row"><button class="btn pri" data-act="play">Combatti</button><button class="btn" data-act="${pick==='custom'?'build':'copydeck'}">${pick==='custom'?'Modifica':'Copia e modifica'}</button><button class="btn" data-act="menu">Menu</button></div></div>
+  <div style="color:var(--mut);font-size:15px">${cards.length} carte · ${nW} guerrieri, ${cards.length-nW} supporti · curva: ${curve.map((n,i)=>`${i+1}⚡×${n}`).join(' · ')}</div></div>
+  <div class="detail" id="dvd" style="--fc:${d?FAC[d.f].c:'var(--line)'}">${d?`${statsHTML(d,artUrl(d.id))}<h3>${d.n}</h3><span class="meta">${d.sup?KIND[d.k]+' · ':''}${FAC[d.f].n} · costo ${d.c}${d.sup?'':` · potere ${d.p}`}</span><p>${d.t}</p>${linkHTML(d)}`:'<span class="meta">Tocca una carta per leggerla.</span>'}</div>
+  <div class="pool">${cards.map(x=>cardHTML(x,{cls:dvSel===x.id?'sel':'',extra:`data-dv="${x.id}"`})).join('')}</div>`;
+}
 function menu(){
   view='menu';S=null;
   const cd=custom.length===12?{id:'custom',n:'Il tuo mazzo',d:custom.map(id=>DEF[id].n).slice(0,5).join(', ')+'…',c:custom}:null;
@@ -951,17 +963,20 @@ $('#app').addEventListener('change',e=>{const t=e.target;if(t.id==='imp'&&t.file
 /* ---------- eventi ---------- */
 let retTimer;
 $('#app').addEventListener('click',e=>{
-  if(e.target.closest('a,label,input'))return;const t=e.target.closest('[data-act],[data-hand],[data-loc],[data-insp],[data-deck],[data-pool],[data-bf],[data-bk],[data-gf],[data-gimg],[data-unst]');if(!t)return;
+  if(e.target.closest('a,label,input'))return;const t=e.target.closest('[data-act],[data-hand],[data-loc],[data-insp],[data-deck],[data-pool],[data-bf],[data-bk],[data-gf],[data-gimg],[data-unst],[data-dv]');if(!t)return;
   const a=t.dataset;
   if(a.deck){pick=a.deck;store.set('scelta',pick);menu();return}
   if(a.bf){bf=a.bf;builder();return}
+  if(a.dv){dvSel=a.dv;const y=scrollY;deckView();scrollTo(0,y);const g=$('#dvd');if(g&&(g.getBoundingClientRect().top<0||g.getBoundingClientRect().bottom>innerHeight))g.scrollIntoView({block:'start'});return}
   if(a.gf){bf=a.gf;gallery();return}
   if(a.bk){bk=a.bk;view==='imgs'?gallery():builder();return}
   if(a.gimg){gSel=a.gimg;impMsg='';const y=scrollY;gallery();scrollTo(0,y);const g=$('#gd');if(g&&g.getBoundingClientRect().top<0||g&&g.getBoundingClientRect().bottom>innerHeight)g.scrollIntoView({block:'start'});return}
   if(a.pool){const id=a.pool;if(custom.includes(id))custom=custom.filter(x=>x!==id);else if(custom.length<12)custom.push(id);store.set('mazzo',custom);const y=scrollY;builder();scrollTo(0,y);const d=DEF[id];$('#bd').style.setProperty('--fc',FAC[d.f].c);$('#bd').innerHTML=d.sup?`${statsHTML(d,artUrl(d.id))}<h3>${d.n}</h3><span class="meta">${KIND[d.k]} · ${FAC[d.f].n} · costo ${d.c}</span><p>${d.t}</p>${linkHTML(d)}`:`${statsHTML(d,artUrl(d.id))}<h3>${d.n}</h3><span class="meta">${FAC[d.f].n} · costo ${d.c} · potere ${d.p}</span><p>${d.t}</p>${linkHTML(d)}`;return}
   switch(a.act){
     case 'play':{const others=DECKS.filter(d=>d.id!==pick);const ai=rnd(others);view='game';newGame(deckOf(pick),ai.c.slice());S.aiName=ai.n;S.msg=`Il tuo avversario gioca: ${ai.n}`;render();return}
-    case 'build':bf='all';bk='all';builder();return;
+    case 'build':bf='all';bk='all';builder();scrollTo(0,0);return;
+    case 'viewdeck':dvSel=null;deckView();scrollTo(0,0);return;
+    case 'copydeck':{const dk=DECKS.find(x=>x.id===pick);if(dk){custom=dk.c.slice();store.set('mazzo',custom);pick='custom';store.set('scelta',pick);bf='all';bk='all';builder();scrollTo(0,0)}return}
     case 'gallery':gSel=null;impMsg='';bf='all';bk='all';gallery();scrollTo(0,0);return;
     case 'delimg':if(gSel){delete IMG[gSel];delete IMGC[gSel];idb.del(gSel);const y=scrollY;gallery();scrollTo(0,y)}return;
     case 'clearimg':if(S0.clrArm){S0.clrArm=false;IMG={};IMGC={};idb.clear();gSel=null;gallery()}else{S0.clrArm=true;gallery();setTimeout(()=>{S0.clrArm=false;if(view==='imgs')gallery()},3000)}return;
