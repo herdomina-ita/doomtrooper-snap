@@ -95,6 +95,11 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .card.no{filter:grayscale(.8) brightness(.6)}
 .card .c{position:absolute;left:-3px;top:-3px;width:30px;height:30px;border-radius:50%;background:radial-gradient(#5fb3ff,#1d4f86);border:2px solid #cfe9ff;display:grid;place-items:center;font:900 18px "Big Shoulders Display";color:#fff}
 .card .p{position:absolute;right:-3px;bottom:-3px;width:32px;height:32px;border-radius:7px;background:#e9dfc6;color:#1a1408;display:grid;place-items:center;font:900 20px "Big Shoulders Display";border:2px solid #1a1408}
+.card .kd{position:absolute;right:4px;bottom:4px;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;background:#e9dfc6;color:#1a1408}
+.card.supc{border-style:dashed}
+.mini .at{position:absolute;left:2px;bottom:1px;font-size:11px;font-weight:700;color:#fff;background:#000a;border-radius:4px;padding:0 4px}
+.mini.can{outline:3px solid var(--brass);outline-offset:1px;box-shadow:0 0 14px #d2a74a99}
+.pend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pend button{min-height:36px;padding:2px 10px;border-radius:6px;border:1px dashed var(--brass);color:var(--brass);font-size:14px}
 .card .e{position:absolute;right:6px;top:4px;width:22px;height:22px;color:#000a}
 .card .nm{font-weight:700;font-size:14px;line-height:1.05;color:#fff}
 .card .fx{font-size:12px;color:#cfc6b2;line-height:1.15;padding-right:26px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}
@@ -130,10 +135,10 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 
 <script>
 {
-const VER={n:'1.7'};
+const VER={n:'1.8'};
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const FAC={bau:{n:'Bauhaus',c:'#4a7fd4'},cap:{n:'Capitol',c:'#d67a32'},imp:{n:'Imperial',c:'#a8804a'},mis:{n:'Mishima',c:'#c8374a'},cyb:{n:'Cybertronic',c:'#93acbf'},fra:{n:'Fratellanza',c:'#dcc274'},leg:{n:'Legione Oscura',c:'#86b434'},car:{n:'Cartello',c:'#b0a28c'}};
+const FAC={bau:{n:'Bauhaus',c:'#4a7fd4'},cap:{n:'Capitol',c:'#d67a32'},imp:{n:'Imperial',c:'#a8804a'},mis:{n:'Mishima',c:'#c8374a'},cyb:{n:'Cybertronic',c:'#93acbf'},fra:{n:'Fratellanza',c:'#dcc274'},leg:{n:'Legione Oscura',c:'#86b434'},car:{n:'Cartello',c:'#b0a28c'},gen:{n:'Generale',c:'#a39882'}};
 const EMB={
 bau:'<circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4" stroke="currentColor" stroke-width="3"/>',
 cap:'<path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 9.2l7.1-.6z" fill="currentColor"/>',
@@ -142,9 +147,13 @@ mis:'<circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1v4M12 19v4
 cyb:'<path d="M12 2l9 5v10l-9 5-9-5V7z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 7l4.5 2.5v5L12 17l-4.5-2.5v-5z" fill="currentColor"/>',
 fra:'<path d="M10 2h4v6h6v4h-6v10h-4V12H4V8h6z" fill="currentColor"/>',
 leg:'<path d="M2 12Q12 1 22 12 12 23 2 12z" fill="currentColor"/><path d="M12 6.5q2.2 5.5 0 11-2.2-5.5 0-11z" fill="#000"/>',
-car:'<path d="M12 2l10 10-10 10L2 12z" fill="currentColor"/>'};
+car:'<path d="M12 2l10 10-10 10L2 12z" fill="currentColor"/>',gen:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.5"/>'};
 const emb=f=>`<svg viewBox="0 0 24 24" aria-hidden="true">${EMB[f]}</svg>`;
 const CORP=['bau','cap','imp','mis','cyb'];
+const isF=(c,f)=>!!(c&&c.def&&(c.def.f===f||(c.as&&c.as.has(f))));
+const APOF={necro:'alg',razide:'alg',centurion:'alg',ezoghoul:'alg',fury:'alg',nepalg:'alg',pretorian:'alg',undead:'alg',alakhai:'alg',child:'ili',templar:'ili',nepili:'ili',legsemai:'sem',callisto:'sem',nepsem:'sem',curator:'dem',blessedleg:'dem',cairath:'dem',nepdem:'dem',screaming:'mua',zenith:'mua',nepmua:'mua'};
+const apo=c=>APOF[c.def.id]||'';
+const isHer=c=>['billy','heretic'].includes(c.def.id)||(!!c.as&&c.as.has('leg')&&c.def.f!=='leg');
 
 /* ---------- helpers usati dalle abilità ---------- */
 let S=null;
@@ -158,21 +167,21 @@ const FS='Primo colpo: alla rivelazione, +2 se qui non ci sono carte nemiche.';
 const fs=c=>{if(!foes(c).length){c.mod+=2;say(`${c.def.n}: primo colpo (+2)`)}};
 const slay=n=>c=>{const t=best(foes(c).filter(x=>pow(x)<=n&&!immune(x,c)));if(t){kill(c,t);return true}return false};
 const self=(cond,n)=>(s,x)=>x===s&&cond(s)?n:0;
-const legHere=s=>foes(s).some(y=>y.def.f==='leg');
+const legHere=s=>foes(s).some(y=>isF(y,'leg'));
 const IDS='Immune alla Simmetria Oscura.';
 
 /* ---------- carte: dati da doomtrooperdb.com (set base), convertiti ---------- */
 const D=[
 // Bauhaus
-{id:'max',n:'Max Steiner',f:'bau',st:[4,7,9,8],c:5,p:7,imDS:1,t:IDS+' Continuo: le tue altre carte Bauhaus hanno +1 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.def.f==='bau'?1:0,grant:(s,x)=>x.owner===s.owner&&x.def.f==='bau'},
-{id:'valerie',n:'Valerie Duval',f:'bau',st:[8,4,8,8],c:5,p:7,needFoe:1,t:'Continuo: le tue Etoiles Mortant hanno +3. Alla rivelazione: −3 alla carta Legione Oscura nemica più forte qui.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='etoiles'?3:0,rev:c=>{const t=best(foes(c).filter(x=>x.def.f==='leg'));if(t)hurt(c,t,3)}},
+{id:'max',n:'Max Steiner',f:'bau',st:[4,7,9,8],c:5,p:7,imDS:1,t:IDS+' Continuo: le tue altre carte Bauhaus hanno +1 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x!==s&&x.owner===s.owner&&isF(x,'bau')?1:0,grant:(s,x)=>x.owner===s.owner&&isF(x,'bau')},
+{id:'valerie',n:'Valerie Duval',f:'bau',st:[8,4,8,8],c:5,p:7,needFoe:1,t:'Continuo: le tue Etoiles Mortant hanno +3. Alla rivelazione: −3 alla carta Legione Oscura nemica più forte qui.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='etoiles'?3:0,rev:c=>{const t=best(foes(c).filter(x=>isF(x,'leg')));if(t)hurt(c,t,3)}},
 {id:'blitzer',n:'Bauhaus Blitzer',f:'bau',st:[3,3,3,3],c:1,p:1,needFoe:1,t:'Alla rivelazione: −2 alla carta nemica più forte qui.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,2)}},
 {id:'dragoon',n:'Dragoon',f:'bau',st:[1,3,5,3],c:1,p:2,t:'Nessuna abilità.'},
 {id:'etoiles',n:'Etoiles Mortant',f:'bau',st:[4,2,6,4],c:2,p:2,t:'Continuo: +3 se qui c’è una carta Legione Oscura nemica.',aura:self(legHere,3)},
 {id:'hussar',n:'Hussar',f:'bau',st:[2,2,3,2],c:1,p:2,t:'Nessuna abilità.'},
 {id:'ranger',n:'Venusian Ranger',f:'bau',st:[4,3,4,4],c:2,p:3,imDS:1,t:IDS},
 // Capitol
-{id:'hunter',n:'Mitch Hunter',f:'cap',st:[4,7,7,7],c:4,p:5,imDS:1,t:IDS+' Continuo: le tue altre carte Capitol qui hanno +1 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&x.def.f==='cap'?1:0,grant:(s,x)=>x.owner===s.owner&&x.loc===s.loc&&x.def.f==='cap'},
+{id:'hunter',n:'Mitch Hunter',f:'cap',st:[4,7,7,7],c:4,p:5,imDS:1,t:IDS+' Continuo: le tue altre carte Capitol qui hanno +1 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'cap')?1:0,grant:(s,x)=>x.owner===s.owner&&x.loc===s.loc&&isF(x,'cap')},
 {id:'lane',n:'Lane Chung',f:'cap',st:[3,6,4,4],c:2,p:2,t:'Continuo: +4 se hai Pam Afton in gioco.',aura:self(s=>inPlay(s.owner).some(y=>y.def.id==='pam'),4)},
 {id:'pam',n:'Pam Afton',f:'cap',st:[2,5,4,4],c:2,p:3,t:'Alla rivelazione: se Lane Chung è nel tuo mazzo, mettilo in mano.',rev:c=>tutor(c.owner,'lane')},
 {id:'bob',n:'Big Bob Watts',f:'cap',st:[5,8,7,7],c:4,p:6,imDS:1,t:IDS+' Continuo: i tuoi Free Marine e Infantry hanno +2.',aura:(s,x)=>x.owner===s.owner&&['marine','infantry'].includes(x.def.id)?2:0},
@@ -180,15 +189,15 @@ const D=[
 {id:'infantry',n:'Infantry',f:'cap',st:[2,3,2,2],c:1,p:1,rev:fs,fsx:1,t:FS},
 {id:'banshee',n:'Martian Banshee',f:'cap',st:[1,5,3,3],c:1,p:1,rev:fs,fsx:1,t:FS},
 {id:'sealion',n:'Sea Lion',f:'cap',st:[3,4,4,4],c:2,p:2,needFoe:1,rev:slay(2),t:'Sterminatore: alla rivelazione, distruggi una carta nemica qui con potere 2 o meno.'},
-{id:'sunset',n:'Sunset Striker',f:'cap',st:[3,3,3,3],c:1,p:1,t:'Continuo: +2 per ogni altra tua carta Capitol qui.',aura:(s,x)=>x===s?2*mates(s).filter(y=>y.def.f==='cap').length:0},
+{id:'sunset',n:'Sunset Striker',f:'cap',st:[3,3,3,3],c:1,p:1,t:'Continuo: +2 per ogni altra tua carta Capitol qui.',aura:(s,x)=>x===s?2*mates(s).filter(y=>isF(y,'cap')).length:0},
 // Imperial
 {id:'gallagher',n:'Sean Gallagher',f:'imp',st:[10,3,8,8],c:5,p:7,imDS:1,t:IDS+' Continuo: i tuoi Clansman hanno +2; lui ha +3 se qui c’è una carta Legione Oscura nemica.',aura:(s,x)=>(x.owner===s.owner&&x.def.id==='clansman'?2:0)+(x===s&&legHere(s)?3:0)},
 {id:'beret',n:'Blood Beret',f:'imp',st:[4,4,3,4],c:2,p:3,imDS:1,t:IDS},
 {id:'clansman',n:'Clansman',f:'imp',st:[4,2,3,3],c:1,p:2,t:'Continuo: +2 se qui c’è una carta Legione Oscura nemica.',aura:self(legHere,2)},
-{id:'lion',n:'Golden Lion',f:'imp',st:[3,3,3,3],c:1,p:1,t:'Continuo: +1 per ogni altra tua carta Imperial qui.',aura:(s,x)=>x===s?mates(s).filter(y=>y.def.f==='imp').length:0},
+{id:'lion',n:'Golden Lion',f:'imp',st:[3,3,3,3],c:1,p:1,t:'Continuo: +1 per ogni altra tua carta Imperial qui.',aura:(s,x)=>x===s?mates(s).filter(y=>isF(y,'imp')).length:0},
 {id:'rams',n:'Rams Air Cavalry',f:'imp',st:['–',4,6,5],c:3,p:4,t:'Aviotrasportata: alla rivelazione, −1 alla carta nemica più forte in ognuna delle altre location.',rev:c=>S.locs.forEach((L,i)=>{if(i!==c.loc){const t=best(L.cards[1-c.owner]);if(t)hurt(c,t,1)}})},
 {id:'trevor',n:'Airman Trevor Bartholomew',f:'imp',st:['–',6,8,7],c:4,p:5,needFoe:1,t:'Continuo: le tue Rams Air Cavalry hanno +3. Alla rivelazione: −1 alla carta nemica più forte qui.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='rams'?3:0,rev:c=>{const t=best(foes(c));if(t)hurt(c,t,1)}},
-{id:'rogue',n:'Rogue',f:'imp',st:[5,3,4,4],c:2,p:2,t:'Continuo: +2 se è la tua unica carta Imperial qui.',aura:self(s=>!mates(s).some(y=>y.def.f==='imp'),2)},
+{id:'rogue',n:'Rogue',f:'imp',st:[5,3,4,4],c:2,p:2,t:'Continuo: +2 se è la tua unica carta Imperial qui.',aura:self(s=>!mates(s).some(y=>isF(y,'imp')),2)},
 {id:'trencher',n:'Trencher',f:'imp',st:[3,2,2,3],c:1,p:1,t:'Continuo: +3 se è la tua unica carta qui (si è scavato una buca).',aura:self(s=>!mates(s).length,3)},
 {id:'wolfbane',n:'Wolfbane Light Cavalry',f:'imp',st:[5,4,4,5],c:3,p:3,needFoe:1,t:'Alla rivelazione: −1 a tutte le carte nemiche qui.',rev:c=>foes(c).slice().forEach(t=>hurt(c,t,1))},
 {id:'youngguard',n:'Young Guard',f:'imp',st:[2,4,3,3],c:1,p:2,t:'Nessuna abilità.'},
@@ -197,7 +206,7 @@ const D=[
 {id:'hatamoto',n:'Hatamoto',f:'mis',st:[4,4,4,4],c:2,p:3,t:'Nessuna abilità.'},
 {id:'samurai',n:'Samurai',f:'mis',st:[3,3,3,3],c:1,p:1,rev:fs,fsx:1,t:FS},
 {id:'suicide',n:'Suicide Warhead',f:'mis',st:[10,0,0,3],c:3,p:0,imDS:1,needFoe:1,t:IDS+' Kamikaze: alla rivelazione, distrugge la carta nemica più forte qui con potere 7 o meno, poi si distrugge.',rev:c=>{slay(7)(c);kill(c,c)}},
-{id:'yojimbo',n:'Yojimbo',f:'mis',st:[7,5,7,7],c:4,p:5,t:'Continuo: le tue altre carte Mishima qui hanno +1; i tuoi Hatamoto ovunque hanno +2.',aura:(s,x)=>x!==s&&x.owner===s.owner?((x.loc===s.loc&&x.def.f==='mis'?1:0)+(x.def.id==='hatamoto'?2:0)):0},
+{id:'yojimbo',n:'Yojimbo',f:'mis',st:[7,5,7,7],c:4,p:5,t:'Continuo: le tue altre carte Mishima qui hanno +1; i tuoi Hatamoto ovunque hanno +2.',aura:(s,x)=>x!==s&&x.owner===s.owner?((x.loc===s.loc&&isF(x,'mis')?1:0)+(x.def.id==='hatamoto'?2:0)):0},
 {id:'warhead',n:'Combat Warhead',f:'mis',st:[4,4,3,4],c:2,p:3,imDS:1,t:IDS},
 // Cybertronic
 {id:'chasseur',n:'Chasseur',f:'cyb',st:[4,3,4,4],c:2,p:3,imDS:1,t:IDS},
@@ -206,37 +215,37 @@ const D=[
 {id:'machinator',n:'Machinator',f:'cyb',st:[3,3,3,3],c:1,p:2,imDS:1,t:IDS},
 {id:'twitcher',n:'Twitcher',f:'cyb',st:[2,2,2,2],c:1,p:2,t:'Nessuna abilità.'},
 {id:'mp',n:'Cybercurity MP',f:'cyb',st:[3,3,4,3],c:1,p:1,imDS:1,t:IDS+' Alla rivelazione: +1 a un’altra tua carta qui.',rev:c=>{const t=rnd(mates(c));if(t)boost(t,1)}},
-{id:'fayklaus',n:'Fay & Klaus',f:'cyb',st:[3,3,3,5],c:3,p:3,imDS:1,t:IDS+' Continuo: +3 se hai un’altra carta Cybertronic qui.',aura:self(s=>mates(s).some(y=>y.def.f==='cyb'),3)},
+{id:'fayklaus',n:'Fay & Klaus',f:'cyb',st:[3,3,3,5],c:3,p:3,imDS:1,t:IDS+' Continuo: +3 se hai un’altra carta Cybertronic qui.',aura:self(s=>mates(s).some(y=>isF(y,'cyb')),3)},
 // Fratellanza
 {id:'archangel',n:'Archangel',f:'fra',st:[3,3,3,3],c:1,p:1,t:'Alla rivelazione: +2 a un’altra tua carta qui.',rev:c=>{const t=rnd(mates(c));if(t)boost(t,2)}},
 {id:'nikodemus',n:'Archinquisitor Nikodemus',f:'fra',st:[8,8,8,9],c:6,p:8,imDS:1,t:IDS+' Continuo: le tue altre carte qui hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc?1:0},
-{id:'laura',n:'Blessed Vestal Laura',f:'fra',st:[4,4,4,5],c:3,p:3,t:'Continuo: le tue Valkyrie hanno +3; le tue altre carte della Fratellanza qui sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='valkyrie'?3:0,grant:(s,x)=>x.owner===s.owner&&x.loc===s.loc&&x.def.f==='fra'},
-{id:'dominic',n:'Cardinal Dominic',f:'fra',st:[10,7,10,10],c:6,p:9,imDS:1,needFoe:1,t:IDS+' Alla rivelazione: distrugge la carta Legione Oscura nemica più forte qui.',rev:c=>{const t=best(foes(c).filter(x=>x.def.f==='leg'&&!immune(x,c)));if(t)kill(c,t)}},
+{id:'laura',n:'Blessed Vestal Laura',f:'fra',st:[4,4,4,5],c:3,p:3,t:'Continuo: le tue Valkyrie hanno +3; le tue altre carte della Fratellanza qui sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='valkyrie'?3:0,grant:(s,x)=>x.owner===s.owner&&x.loc===s.loc&&isF(x,'fra')},
+{id:'dominic',n:'Cardinal Dominic',f:'fra',st:[10,7,10,10],c:6,p:9,imDS:1,needFoe:1,t:IDS+' Alla rivelazione: distrugge la carta Legione Oscura nemica più forte qui.',rev:c=>{const t=best(foes(c).filter(x=>isF(x,'leg')&&!immune(x,c)));if(t)kill(c,t)}},
 {id:'crenshaw',n:'Crenshaw the Mortificator',f:'fra',st:[3,7,8,7],c:4,p:4,needFoe:1,t:'Continuo: i tuoi Mortificator hanno +2. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='mortificator'?2:0,rev:slay(3)},
-{id:'inquisitor',n:'Inquisitor',f:'fra',st:[4,4,4,4],c:2,p:2,needFoe:1,t:'Esorcismo: alla rivelazione, −3 alla carta Legione Oscura nemica più forte qui.',rev:c=>{const t=best(foes(c).filter(x=>x.def.f==='leg'));if(t)hurt(c,t,3)}},
-{id:'majoris',n:'Inquisitor Majoris',f:'fra',st:[7,7,7,8],c:5,p:6,needFoe:1,t:'Alla rivelazione: −2 a ogni carta Legione Oscura nemica qui.',rev:c=>foes(c).filter(x=>x.def.f==='leg').forEach(t=>hurt(c,t,2))},
-{id:'keeper',n:'Keeper of the Art',f:'fra',st:[3,3,5,4],c:2,p:2,t:'Continuo: le tue altre carte della Fratellanza qui hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&x.def.f==='fra'?1:0},
+{id:'inquisitor',n:'Inquisitor',f:'fra',st:[4,4,4,4],c:2,p:2,needFoe:1,t:'Esorcismo: alla rivelazione, −3 alla carta Legione Oscura nemica più forte qui.',rev:c=>{const t=best(foes(c).filter(x=>isF(x,'leg')));if(t)hurt(c,t,3)}},
+{id:'majoris',n:'Inquisitor Majoris',f:'fra',st:[7,7,7,8],c:5,p:6,needFoe:1,t:'Alla rivelazione: −2 a ogni carta Legione Oscura nemica qui.',rev:c=>foes(c).filter(x=>isF(x,'leg')).forEach(t=>hurt(c,t,2))},
+{id:'keeper',n:'Keeper of the Art',f:'fra',st:[3,3,5,4],c:2,p:2,t:'Continuo: le tue altre carte della Fratellanza qui hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'fra')?1:0},
 {id:'mortificator',n:'Mortificator',f:'fra',st:[3,3,3,3],c:1,p:1,needFoe:1,rev:slay(2),t:'Alla rivelazione: distruggi una carta nemica qui con potere 2 o meno.'},
 {id:'mystic',n:'Mystic',f:'fra',st:[4,4,4,5],c:3,p:3,t:'Alla rivelazione: +1 a tutte le tue altre carte qui.',rev:c=>mates(c).forEach(t=>boost(t,1))},
 {id:'revisor',n:'Revisor',f:'fra',st:[3,3,3,3],c:1,p:1,needFoe:1,t:'Manipolazione: alla rivelazione, sposta la carta nemica più forte di qui in un’altra location.',rev:c=>{const t=best(foes(c).filter(x=>!immune(x,c)));if(t)move(c,t)}},
 {id:'sacred',n:'Sacred Warrior',f:'fra',st:[3,3,3,3],c:1,p:1,t:'Alla rivelazione: +1 a tutte le tue altre carte qui.',rev:c=>mates(c).forEach(t=>boost(t,1))},
 {id:'valkyrie',n:'Valkyrie',f:'fra',st:[3,3,3,3],c:1,p:1,t:'Premonizione: alla rivelazione, pesca una carta.',rev:c=>draw(c.owner)},
 // Legione Oscura
-{id:'alakhai',n:'Alakhai the Cunning',f:'leg',st:[9,9,12,12],c:6,p:8,imArt:1,t:'Immune all’Arte. Continuo: le tue altre carte Legione Oscura hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.def.f==='leg'?1:0},
+{id:'alakhai',n:'Alakhai the Cunning',f:'leg',st:[9,9,12,12],c:6,p:8,imArt:1,t:'Immune all’Arte. Continuo: le tue altre carte Legione Oscura hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&isF(x,'leg')?1:0},
 {id:'necro',n:'Necromutant',f:'leg',st:[4,4,4,4],c:2,p:3,t:'Nessuna abilità. Seguace di Algeroth.'},
 {id:'razide',n:'Razide',f:'leg',st:[9,2,7,7],c:4,p:6,t:'Nessuna abilità. Seguace di Algeroth.'},
 {id:'billy',n:'Billy',f:'leg',st:[4,4,4,5],c:3,p:3,needFoe:1,t:'Eretico: alla rivelazione, −2 a una carta nemica casuale qui.',rev:c=>{const t=rnd(foes(c));if(t)hurt(c,t,2)}},
 {id:'blessedleg',n:'Blessed Legionnaire',f:'leg',st:[2,2,1,3],c:1,p:1,needFoe:1,rev:slay(2),t:'Alla rivelazione: distruggi una carta nemica qui con potere 2 o meno.'},
 {id:'cairath',n:'Cairath',f:'leg',st:[8,2,6,6],c:4,p:4,needFoe:1,rev:slay(4),t:'Alla rivelazione: distruggi una carta nemica qui con potere 4 o meno.'},
 {id:'callisto',n:'Callistonian Intruder',f:'leg',st:[4,4,6,6],c:4,p:5,regen:1,t:'Rigenerazione: quando viene distrutta, torna nella tua mano.'},
-{id:'centurion',n:'Centurion',f:'leg',st:[4,4,4,5],c:3,p:3,t:'Continuo: le tue altre carte Legione Oscura qui hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&x.def.f==='leg'?1:0},
+{id:'centurion',n:'Centurion',f:'leg',st:[4,4,4,5],c:3,p:3,t:'Continuo: le tue altre carte Legione Oscura qui hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'leg')?1:0},
 {id:'child',n:'Child of Ilian',f:'leg',st:[1,3,2,2],c:1,p:2,t:'Nessuna abilità. Seguace di Ilian.'},
 {id:'curator',n:'Curator',f:'leg',st:[3,4,3,4],c:2,p:3,t:'Nessuna abilità. Seguace di Demnogonis.'},
 {id:'ezoghoul',n:'Ezoghoul',f:'leg',st:[5,8,7,8],c:5,p:7,t:'Nessuna abilità. Seguace di Algeroth.'},
 {id:'heretic',n:'Heretic',f:'leg',st:[2,2,2,3],c:1,p:1,needFoe:1,t:'Alla rivelazione: −1 a una carta nemica casuale qui.',rev:c=>{const t=rnd(foes(c));if(t)hurt(c,t,1)}},
 {id:'fury',n:'Immaculate Fury',f:'leg',st:[5,12,7,8],c:5,p:8,t:'Nessuna abilità. Seguace di Algeroth.'},
 {id:'legsemai',n:'Legionnaire of Semai',f:'leg',st:[1,2,3,2],c:1,p:2,t:'Nessuna abilità. Seguace di Semai.'},
-{id:'nepalg',n:'Nepharite of Algeroth',f:'leg',st:[11,5,6,8],c:5,p:6,imArt:1,t:'Immune all’Arte. Continuo: le tue altre carte Legione Oscura qui hanno +2.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&x.def.f==='leg'?2:0},
+{id:'nepalg',n:'Nepharite of Algeroth',f:'leg',st:[11,5,6,8],c:5,p:6,imArt:1,t:'Immune all’Arte. Continuo: le tue altre carte Legione Oscura qui hanno +2.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'leg')?2:0},
 {id:'nepdem',n:'Nepharite of Demnogonis',f:'leg',st:[4,5,2,5],c:3,p:2,imArt:1,regen:1,needFoe:1,t:'Immune all’Arte. Rigenerazione. Alla rivelazione: −1 a tutte le carte nemiche qui.',rev:c=>foes(c).slice().forEach(t=>hurt(c,t,1))},
 {id:'nepili',n:'Nepharite of Ilian',f:'leg',st:[8,5,4,7],c:4,p:4,imArt:1,needFoe:1,rev:slay(4),t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 4 o meno.'},
 {id:'nepmua',n:'Nepharite of Muawijhe',f:'leg',st:[6,8,3,7],c:4,p:4,imArt:1,needFoe:1,t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno; se ci riesci, aggiungi uno Screaming Legionnaire alla tua mano.',rev:c=>{if(slay(3)(c))give(c.owner,'screaming')}},
@@ -246,9 +255,319 @@ const D=[
 {id:'templar',n:'Templar',f:'leg',st:[4,7,5,6],c:4,p:6,t:'Nessuna abilità. Seguace di Ilian.'},
 {id:'undead',n:'Undead Legionnaire',f:'leg',st:[3,1,2,2],c:1,p:2,t:'Nessuna abilità. Seguace di Algeroth.'},
 {id:'zenith',n:'Zenithian Soulslayer',f:'leg',st:[7,2,6,6],c:4,p:6,t:'Nessuna abilità. Seguace di Muawijhe.'},
+{id:'murdoch',n:'Edward S. Murdoch',f:'imp',st:[7,4,7,7],c:4,p:5,imDS:1,t:IDS+' Continuo: i tuoi Golden Lion hanno +2 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='lion'?2:0,grant:(s,x)=>x.owner===s.owner&&x.def.id==='lion'},
+{id:'mcbride',n:'Sgt. McBride',f:'imp',st:[5,5,4,5],c:3,p:4,t:'Continuo: i tuoi Blood Beret hanno +2.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='beret'?2:0},
+{id:'ex-bauhaus-freelancer',n:'Ex-Bauhaus Freelancer',f:'bau',st:[2,2,4,1],c:1,p:2,free:1,t:'Freelancer. Continuo: +1 se hai un’altra carta Bauhaus qui.',aura:self(s=>mates(s).some(y=>isF(y,'bau')),1)},
+{id:'ex-capitol-freelancer',n:'Ex-Capitol Freelancer',f:'cap',st:[2,4,2,1],c:1,p:2,free:1,t:'Freelancer. Continuo: +1 se hai un’altra carta Capitol qui.',aura:self(s=>mates(s).some(y=>isF(y,'cap')),1)},
+{id:'ex-cybertronic-freelancer',n:'Ex-Cybertronic Freelancer',f:'cyb',st:[2,2,4,1],c:1,p:2,free:1,t:'Freelancer. Continuo: +1 se hai un’altra carta Cybertronic qui.',aura:self(s=>mates(s).some(y=>isF(y,'cyb')),1)},
+{id:'ex-imperial-freelancer',n:'Ex-Imperial Freelancer',f:'imp',st:[4,2,2,1],c:1,p:2,free:1,t:'Freelancer. Continuo: +1 se hai un’altra carta Imperial qui.',aura:self(s=>mates(s).some(y=>isF(y,'imp')),1)},
+{id:'ex-mishima-freelancer',n:'Ex-Mishima Freelancer',f:'mis',st:[3,3,3,1],c:1,p:2,free:1,t:'Freelancer. Continuo: +1 se hai un’altra carta Mishima qui.',aura:self(s=>mates(s).some(y=>isF(y,'mis')),1)},
 // Cartello
 {id:'nick',n:'Agent Nick Michaels',f:'car',st:[4,4,4,4],c:2,p:2,t:'Alla rivelazione: pesca una carta.',rev:c=>draw(c.owner)}
 ];
+/* ---------- carte di supporto del set base (equipaggiamenti, Arte, Simmetria Oscura, speciali, missioni, fortificazioni) ---------- */
+const SUPRAW=`ac-40-justifier|eq|fra|1|p:2
+ah-uh-19-grapeshot-guardian|eq|cap|3|p:4
+bacteria-grenade|eq|leg|1|deb:2
+bauhaus-great-infurior|eq|bau|3|p:4
+bayonet|eq|gen|1|p:1
+blessed-armor|eq|fra|1|p:1,imDS|dt
+cap-7000p|eq|cyb|3|p:4
+capitol-sword-of-honor|eq|cap|1|p:1,fs:1
+clansman-claymore|eq|imp|1|p:1,pIf:clansman:2
+combat-armor|eq|gen|1|p:1
+composite-armor|eq|gen|1|p:2
+curator-sword|eq|leg|2|p:1,pIf:curator:2,kill:2
+cybernetic-power-arm|eq|gen|1|p:2
+cybernetic-retinas|eq|gen|1|p:2
+deathlockdrum|eq|gen|1|p:1,deb:1
+demolition-kit|eq|gen|1|deb:2
+first-aid-kit|eq|gen|1|cleanse,p:1
+fukimura-no-12-kamikaze|eq|mis|3|p:4
+gehenna-puker|eq|gen|1|p:2
+grenade-launcher|eq|gen|1|p:1
+hmg-mk-xixb-charger|eq|imp|1|p:2
+imperial-doomlord|eq|imp|3|p:4
+imperial-southpaw|eq|imp|1|p:2
+kratach|eq|leg|1|p:1
+landa-plasma-carbine|eq|gen|1|p:1
+mortis-sword|eq|fra|1|p:2
+nimrod-autocannon|eq|cap|2|p:1,debA:1
+personal-anti-personnel-mines|eq|gen|2|kill:5,p:-2
+portable-force-shield|eq|gen|1|p:2
+psycho-scanner|eq|gen|1|imAll
+punisher-blade|eq|cyb|1|p:1
+punisher-handgun|eq|gen|1|p:1
+purple-shark|eq|cap|2|p:3
+radar-scanner|eq|gen|2|p:1,imAll
+reverberating-sharpener|eq|gen|1|p:1
+scalper|eq|mis|1|p:1,deb:1
+scythe-of-semai|eq|leg|3|p:3,kill:3
+sherman-74-model-13-bolter|eq|cap|1|p:2
+shrieketh|eq|leg|2|p:1,kill:2,giveK:heretic
+smg-mk-iii-interceptor|eq|imp|1|p:1
+smoke-bomb|eq|gen|1|imAll
+t-32-wolfclaw-jbt|eq|bau|3|p:5
+telescopic-sight|eq|gen|1|p:1
+ticker|eq|cyb|2|p:3,imAll
+vassht|eq|leg|1|p:2
+violator-sword|eq|bau|1|p:2
+command|art|fra|2|deb:3
+discern-truth|art|fra|1|draw:1
+elemental-ball|art|fra|1|p:2
+elemental-bolt|art|fra|1|p:2
+elemental-wall|art|fra|1|p:2
+empathy|art|fra|1|draw:1,p:1
+exorcise-dark-influences|art|fra|1|imDS,p:1
+exorcise-disease|art|fra|1|imDS,debApo:dem:2
+exorcise-evil-thoughts|art|fra|1|imDS,debApo:mua:2
+exorcise-infection|art|fra|1|imDS,debApo:ili:2
+exorcise-poison|art|fra|1|imDS,debApo:sem:2
+exorcise-self|art|fra|1|imDS,p:1
+exorcise-wound|art|fra|1|imDS,debApo:alg:2
+exorcism|art|fra|2|debLeg:2
+explosion|art|fra|2|p:4
+fly|art|fra|2|p:1,imAll
+gaze|art|fra|2|tutor
+greater-domination|art|fra|2|oppDis:2
+greater-hypnosis|art|fra|2|move
+greater-telepathy|art|fra|2|move,p:1
+improve-self|art|fra|3|dbl
+invulnerability|art|fra|2|imAll,regen
+item-vision|art|fra|1|draw:1
+lesser-domination|art|fra|1|oppDis:1
+lesser-hypnosis|art|fra|1|move
+lesser-telepathy|art|fra|1|p:2
+levitation|art|fra|1|p:1,fs:2
+mind-wall|art|fra|1|imDS
+phantasm|art|fra|1|imAll
+premonition|art|fra|1|regen,p:1
+presence|art|fra|1|pLeg:3
+proficiency|art|fra|1|energy:1
+resist-elements|art|fra|1|p:2
+shield|art|fra|1|p:2
+speed|art|fra|1|fs:3
+strike|art|fra|1|p:2
+suggestion|art|fra|1|deb:2
+telepathic-message|art|fra|2|debA:1
+teleportation|art|fra|2|buffHere:1
+true-path|art|fra|2|draw:2
+animate-dead|ds|leg|2|raise
+blindness|ds|leg|1|deb:2
+confuse|ds|leg|1|p:1,deb:1
+control-mind|ds|leg|2|move
+dark-fire|ds|leg|1|p:1,fs:2
+decay|ds|leg|2|strip
+deform|ds|leg|1|debA:1
+dimensional-hole|ds|leg|2|kill:3
+dimensional-warp|ds|leg|2|kill:3
+disrupt-power|ds|leg|1|imDS,imArt
+distort|ds|leg|2|strip,deb:1
+flow-of-acid|ds|leg|3|debEvery:1
+hand-of-death|ds|leg|1|p:2
+illusion|ds|leg|1|imAll
+indigestion|ds|leg|1|debA:1
+infection|ds|leg|2|kill:3
+insane-dance|ds|leg|1|deb:2
+invoke-frenzy|ds|leg|1|cleanse,p:2
+invoke-pain|ds|leg|2|deb:3
+mind-melt|ds|leg|1|p:2
+necrovisual-link|ds|leg|1|draw:1
+portal-of-dark-healing|ds|leg|1|regen,p:1
+portal-of-undeath|ds|leg|3|kill:3,giveK:undead
+possess|ds|leg|3|kill:3,giveK:heretic
+resist-pain|ds|leg|1|p:1
+send-dreams|ds|leg|2|move
+shroud|ds|leg|2|shieldHere
+sleep|ds|leg|2|deb:3
+terror|ds|leg|1|debA:1
+time-death|ds|leg|1|fs:3
+time-rot|ds|leg|1|deb:2
+true-gate|ds|leg|2|buffHere:1
+wind-of-insanity|ds|leg|3|debEvery:1
+ambush|sp|gen|1|fs:3
+automatic-fire|sp|gen|1|p:2
+bamboozled|sp|gen|1|energy:2
+blind-fury|sp|gen|2|p:3
+blood-lust|sp|gen|2|p:2,deb:1
+bogged-down|sp|gen|2|oppE:2
+born-with-a-silver-spoon|sp|gen|1|cube:1|dt
+botched-orders|sp|gen|1|clearMis
+changeling-empathy|sp|fra|1|as:fra,p:1|dt
+chasm|sp|gen|2|debA:1
+chosen|sp|leg|1|p:1,imArt|leg
+corporate-shenanigans|sp|gen|1|oppE:1
+corrupt-shield|sp|leg|1|imArt,p:1|leg
+cowardice|sp|gen|3|debA:2
+dark-visitation|sp|leg|2|foe,as:leg,p:-2
+demoted|sp|gen|1|foe,p:-2
+desperate-measures|sp|gen|1|clearMis
+discovered|sp|gen|1|foe,unimm,p:-1
+divine-inspiration|sp|gen|2|tutor
+doomed|sp|gen|2|oppE:2
+dull-blade|sp|gen|1|foe,p:-2
+dutiful-service|sp|mis|1|as:mis,p:1|dt
+earthquake|sp|gen|2|nullLoc
+efficiency-training|sp|gen|2|buffHere:1
+elemental-empathy|sp|fra|1|as:fra,p:1|dt
+essence-of-clarity|sp|fra|2|debApoAll:mua:3|fra
+essence-of-integrity|sp|fra|2|debApoAll:sem:3|fra
+essence-of-morality|sp|fra|2|debApoAll:dem:3|fra
+essence-of-purity|sp|fra|2|debApoAll:ili:3|fra
+essence-of-rectitude|sp|fra|2|debApoAll:her:3|fra
+essence-of-virtue|sp|fra|2|debApoAll:alg:3|fra
+evasion-training|sp|gen|1|p:2
+evasive-action|sp|gen|1|p:1
+exorcism-empathy|sp|fra|1|as:fra,p:1|dt
+expedite-request|sp|gen|2|tutor
+fallen-from-favor|sp|leg|1|foe,strip
+file-transfer|sp|gen|1|clearMis,p:1
+forced-march|sp|gen|1|oppE:1
+fortune-of-war|sp|gen|1|draw:2
+framed|sp|gen|2|cube:1,deb:1
+gale-force-winds|sp|gen|2|killAir
+gift-of-fate|sp|gen|1|raise
+heavy-fog|sp|gen|2|shieldHere
+hidden-in-the-shadows|sp|gen|2|p:1,imAll
+honorary-baptism|sp|fra|1|as:fra,p:1|dt
+influence|sp|gen|1|oppE:1
+initiative|sp|gen|1|p:1,draw:1
+inspired|sp|gen|1|energy:2
+insubordination|sp|cap|1|foe,p:-2
+joy-of-victory|sp|gen|1|cleanse,energy:1
+kinetic-empathy|sp|fra|1|as:fra,p:1|dt
+knighthood|sp|imp|1|as:imp,p:1|dt
+lost-paperwork|sp|gen|2|cube:1
+lucky-shot|sp|gen|1|p:2
+malfunction|sp|gen|1|foe,strip
+manifest-destiny|sp|gen|3|draw:3
+manipulative-empathy|sp|fra|1|as:fra,p:1|dt
+martial-training|sp|gen|1|p:2
+mental-constitution|sp|gen|1|imDS,p:1|dt
+mentalism-empathy|sp|fra|1|as:fra,p:1|dt
+miscommunication|sp|gen|1|foe,strip,p:-1
+mystical-training|sp|fra|2|p:3|fra
+narrow-escape|sp|gen|1|regen
+negative-karma|sp|gen|2|oppE:2
+noted-efficiency|sp|cyb|1|as:cyb,p:1|dt
+out-of-ammo|sp|gen|1|foe,p:-2
+portents-of-victory|sp|gen|1|energy:2
+positive-karma|sp|gen|2|energy:3
+powerful-blow|sp|gen|1|p:2
+premonition-empathy|sp|gen|1|as:fra,p:1|dt
+reinforcements|sp|gen|3|buffHere:2
+reinstatement|sp|gen|1|p:1,pIf:free:3
+repentance|sp|fra|2|killHer
+reputation|sp|gen|1|p:2
+retraining|sp|gen|1|energy:1,draw:1
+retreat|sp|gen|1|bounce
+reversal-of-fortune|sp|gen|2|energy:2,oppE:1
+ruthless-efficiency|sp|gen|2|energy:3
+sabotage|sp|gen|2|debA:2
+secret-headquarters|sp|gen|2|shieldHere
+secret-mission|sp|gen|1|mission:2
+sharpshooter|sp|gen|1|p:2
+special-commendation|sp|cap|1|as:cap,p:1|dt
+spoke-in-the-cog|sp|bau|1|as:bau,p:1|dt
+spy-in-the-ranks|sp|gen|2|clearMis,cube:1
+stigmata|sp|leg|1|p:1,pIf:her:2|leg
+strategic-restructuring|sp|gen|1|bounce
+strength-of-will|sp|gen|1|imDSAll
+surprise-attack|sp|gen|1|fs:3
+surprise-invasion|sp|gen|2|nullLoc
+sworn-vengeance|sp|mis|2|deb:3|mis
+tactical-advantage|sp|gen|1|p:1,deb:1
+tainted|sp|leg|1|foe,as:leg,p:-1
+tainted-conjurer|sp|leg|1|as:fra,p:2|leg
+take-aim|sp|gen|1|p:1,fs:1
+take-cover|sp|gen|1|p:1,imAll
+twist-of-fate|sp|gen|1|coin
+undercover-agents|sp|gen|1|clearMis
+assassination|mi|gen|2|kill:3,mission:1
+clan-infighting|mi|imp|2|killFac:imp,mission:1|imp
+dark-kohort|mi|leg|2|mission:2|leg
+destroy-kohort|mi|gen|2|kill:2,mission:1|dt
+destroy-squad|mi|leg|2|kill:2,mission:1|leg
+establish-defensive-perimeter|mi|gen|1|p:1,mission:1
+exonerated-ronin|mi|mis|2|killFac:mis,mission:1|mis
+fifteen-minutes-of-fame|mi|gen|1|p:2,mission:1
+flush-out-the-coward|mi|gen|2|kill:2,mission:1
+fury-of-the-clansmen|mi|imp|2|killFac:leg,mission:1|imp
+infiltration|mi|gen|2|nullLoc,mission:1
+inspire-the-masses|mi|fra|3|buffHere:1,shieldHere,mission:1|fra
+internal-affairs-crackdown|mi|cap|2|killFac:cap,mission:1|cap
+nepharite-hunt|mi|gen|3|killNeph,mission:2|dt
+portal-of-the-great-conqueror|mi|leg|2|killFac:fra,mission:1|leg
+prove-your-valor|mi|gen|2|p:1,mission:2
+recalled|mi|cyb|2|killFac:cyb,mission:1|cyb
+siege-of-the-citadel|mi|gen|2|nullLoc,mission:1
+snub-the-cardinal|mi|leg|2|debFac:fra:3,mission:1|leg
+suicide-mission|mi|gen|2|p:3,mission:1
+traitor-discovered|mi|bau|2|killFac:bau,mission:1|bau
+well-rounded-squad|mi|gen|2|mission:2|dt
+whispers-of-heresy|mi|leg|2|killFac:fra,mission:1|leg
+foxhole|fo|gen|1|p:1,imAll
+installation|fo|gen|2|shieldHere
+spiked-barricade|fo|gen|1|p:1,imDS`;
+const NAMEFIX={'ac-40-justifier':'AC-40 "Justifier"','ah-uh-19-grapeshot-guardian':'AH/UH-19 Grapeshot Guardian','cap-7000p':'CAP 7000P','fukimura-no-12-kamikaze':'Fukimura No. 12 "Kamikaze"','hmg-mk-xixb-charger':'HMG Mk. XIXb "Charger"','landa-plasma-carbine':'L&A Plasma Carbine','sherman-74-model-13-bolter':'Sherman .74 Model 13 "Bolter"','smg-mk-iii-interceptor':'SMG Mk. III "Interceptor"','t-32-wolfclaw-jbt':'T-32 "Wolfclaw" JBT','bamboozled':'Bamboozled!','chasm':'Chasm!','framed':'Framed!','malfunction':'Malfunction!','narrow-escape':'Narrow Escape!','reinforcements':'Reinforcements!','retreat':'Retreat!','sabotage':'Sabotage!','surprise-invasion':'Surprise Invasion!','tainted':'Tainted!','the-hq':'The HQ','secret-hq':'Secret HQ'};
+const KIND={eq:'Equipaggiamento',art:'Arte',ds:'Simmetria Oscura',sp:'Speciale',mi:'Missione',fo:'Fortificazione'};
+const APO={alg:'Algeroth',ili:'Ilian',sem:'Semai',dem:'Demnogonis',mua:'Muawijhe',her:'gli Eretici'};
+const SMALL=new Set(['of','the','in','a','to','with','from','for','on','and']);const slugName=s=>NAMEFIX[s]||s.split('-').map((w,i)=>i&&SMALL.has(w)?w:w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+function fxText(tok,foe){const [k,a,b]=tok.split(':');const n=+a;const nm=id=>(D.find(d=>d.id===id)||{n:id}).n;
+ switch(k){
+  case 'p':return foe?`−${-n} alla carta nemica`:(n>0?`+${n} potere`:`${n} potere al guerriero`);
+  case 'deb':return `−${n} alla carta nemica più forte qui`;
+  case 'debA':return `−${n} a tutte le carte nemiche qui`;
+  case 'kill':return `distrugge una carta nemica qui con potere ${n} o meno`;
+  case 'giveK':return `se ci riesce, ${nm(a)} va nella tua mano`;
+  case 'imDS':return 'Immune alla Simmetria Oscura';
+  case 'imArt':return 'Immune all’Arte';
+  case 'imAll':return 'immune alle abilità nemiche';
+  case 'regen':return 'Rigenerazione: se distrutto torna in mano';
+  case 'draw':return n>1?`peschi ${n} carte`:'peschi una carta';
+  case 'energy':return `+${n} energia il prossimo turno`;
+  case 'oppE':return `l’avversario ha −${n} energia il prossimo turno`;
+  case 'oppDis':return n>1?`l’avversario scarta ${n} carte a caso`:'l’avversario scarta una carta a caso';
+  case 'tutor':return 'metti in mano la carta più costosa del tuo mazzo';
+  case 'raise':return 'riprendi in mano l’ultima tua carta distrutta';
+  case 'move':return 'sposta la carta nemica più forte di qui in un’altra location';
+  case 'buffHere':return `+${n} a tutte le tue carte qui`;
+  case 'shieldHere':return 'le tue carte qui diventano immuni alle abilità nemiche';
+  case 'imDSAll':return 'tutte le tue carte in gioco diventano Immuni alla Simmetria Oscura';
+  case 'debLeg':return `−${n} a ogni carta Legione Oscura nemica qui`;
+  case 'debApo':return `−${b} ai seguaci nemici di ${APO[a]} qui`;
+  case 'debApoAll':return a==='her'?`−${b} a tutti gli Eretici nemici in gioco`:`−${b} a tutti i seguaci nemici di ${APO[a]} in gioco`;
+  case 'killHer':return 'distrugge tutti gli Eretici nemici in gioco';
+  case 'killAir':return 'distrugge le unità aeree nemiche in gioco';
+  case 'killFac':return `distrugge la carta ${FAC[a].n} nemica più forte qui con potere 6 o meno`;
+  case 'killNeph':return 'distrugge il Nepharite nemico più forte qui';
+  case 'debFac':return `−${b} alla carta ${FAC[a].n} nemica più forte qui`;
+  case 'debEvery':return `−${n} a tutte le carte nemiche in gioco`;
+  case 'fs':return `+${n} se qui non ci sono carte nemiche`;
+  case 'pIf':return a==='free'?`+${b} se è un Freelancer`:a==='her'?`+${b} se è un Eretico`:`+${b} se è ${nm(a)}`;
+  case 'pLeg':return `+${n} se qui c’è una carta Legione Oscura nemica`;
+  case 'cleanse':return 'annulla i malus del guerriero';
+  case 'strip':return 'toglie tutti i bonus alla carta nemica';
+  case 'unimm':return 'la carta nemica perde le immunità';
+  case 'nullLoc':return 'annulla l’effetto di questa location';
+  case 'as':return foe?`la carta nemica conta anche come ${FAC[a].n}`:`il guerriero conta anche come ${FAC[a].n}`;
+  case 'dbl':return 'raddoppia il potere base del guerriero (massimo +5)';
+  case 'bounce':return 'il guerriero torna nella tua mano';
+  case 'coin':return 'testa: +3 energia il prossimo turno; croce: −2 al guerriero';
+  case 'clearMis':return 'annulla tutte le missioni avversarie';
+  case 'mission':return `Missione: se a fine partita vinci questa location, +${n} ${n>1?'cubi':'cubo'}`;
+  case 'cube':return `se vinci la partita, +${n} ${n>1?'cubi':'cubo'}`;
+  case 'foe':return '';
+ }return tok}
+const RTXT={dt:'solo su un Doomtrooper',leg:'solo su un guerriero della Legione Oscura',fra:'solo su un guerriero della Fratellanza',bau:'solo su un guerriero Bauhaus',cap:'solo su un guerriero Capitol',imp:'solo su un guerriero Imperial',mis:'solo su un guerriero Mishima',cyb:'solo su un guerriero Cybertronic'};
+for(const line of SUPRAW.split('\n')){const [id,k,f,c,fx,r0]=line.split('|');const toks=fx.split(',');const foe=toks.includes('foe');
+  const r=r0||(k==='art'?'art':k==='ds'?'leg':(f!=='gen'&&!foe&&k!=='sp'&&k!=='mi'?f:''));
+  const parts=toks.filter(t=>t!=='foe').map(t=>fxText(t,foe)).filter(Boolean);
+  const head=foe?'Si gioca su una carta nemica.':`Si gioca su un tuo guerriero${r==='art'?' (Arte: serve un guerriero della Fratellanza nella stessa location)':r?' ('+RTXT[r]+')':''}.`;
+  let txt=parts.join('; ');txt=txt.charAt(0).toUpperCase()+txt.slice(1)+'.';
+  D.push({id,n:slugName(id),f,k,c:+c,p:0,fx:toks.filter(t=>t!=='foe'),foe,r,t:head+' '+txt,sup:1});
+}
+
 const DEF=Object.fromEntries(D.map(d=>[d.id,d]));
 let IMG={};
 const idb={db:null,
@@ -266,27 +585,36 @@ const artUrl=id=>IMG[id]&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/
 
 const LOCS=[
 {id:'luna',n:'Luna City',t:'Nessun effetto. La capitale dell’umanità resiste.'},
-{id:'cattedrale',n:'La Cattedrale',t:'Le carte della Fratellanza qui hanno +2.',bonus:c=>c.def.f==='fra'?2:0},
-{id:'cittadella',n:'Cittadella Oscura',t:'Le carte della Legione Oscura qui hanno +2.',bonus:c=>c.def.f==='leg'?2:0},
 {id:'venere',n:'Giungle di Venere',t:'Le carte da 1 energia qui hanno +2.',bonus:c=>c.def.c===1?2:0},
-{id:'marte',n:'San Dorado, Marte',t:'Le carte delle Corporazioni qui hanno +1.',bonus:c=>CORP.includes(c.def.f)?1:0},
-{id:'longshore',n:'Longshore, Mercurio',t:'Al massimo 2 carte per giocatore.',cap:2},
 {id:'asteroidi',n:'Cintura degli Asteroidi',t:'Solo carte da 3 energia o meno.',canPlay:c=>c.def.c<=3},
 {id:'nero',n:'Nero, Plutone',t:'Le carte qui hanno −1 potere.',bonus:()=>-1},
-{id:'heimburg',n:'Fortezza di Heimburg',t:'Le carte qui sono immuni alle abilità avversarie.',fort:1},
 {id:'archivi',n:'Archivi della Fratellanza',t:'Quando si rivela, ogni giocatore pesca una carta.',onReveal:()=>{draw(0);draw(1)}},
 {id:'nessuno',n:'Terra di Nessuno',t:'Dopo il turno 4 non si gioca più qui.',canPlay:(c,t)=>t<=4},
-{id:'portale',n:'Portale Oscuro',t:'Legione Oscura qui +1, tutte le altre carte −1.',bonus:c=>c.def.f==='leg'?1:-1}
+{id:'portale',n:'Portale Oscuro',t:'Legione Oscura qui +1, tutte le altre carte −1.',bonus:c=>isF(c,'leg')?1:-1},
+{id:'heimburg',n:'Heimburg',t:'Fortificazione Bauhaus: le carte Bauhaus qui hanno +2.',bonus:c=>isF(c,'bau')?2:0},
+{id:'san-dorado',n:'San Dorado',t:'Fortificazione Capitol: le carte Capitol qui hanno +2.',bonus:c=>isF(c,'cap')?2:0},
+{id:'fukido',n:'Fukido',t:'Fortificazione Imperial: le carte Imperial qui hanno +2.',bonus:c=>isF(c,'imp')?2:0},
+{id:'longshore',n:'Longshore',t:'Fortificazione Mishima: le carte Mishima qui hanno +2.',bonus:c=>isF(c,'mis')?2:0},
+{id:'the-hq',n:'The HQ',t:'Fortificazione Cybertronic: le carte Cybertronic qui hanno +2.',bonus:c=>isF(c,'cyb')?2:0},
+{id:'the-cathedral',n:'The Cathedral',t:'Fortificazione della Fratellanza: le sue carte qui hanno +2.',bonus:c=>isF(c,'fra')?2:0},
+{id:'secret-hq',n:'Secret HQ',t:'Fortificazione: tutte le carte qui hanno +1.',bonus:()=>1},
+{id:'citadel-of-algeroth',n:'Citadel of Algeroth',t:'I seguaci di Algeroth qui hanno +2.',bonus:c=>apo(c)==='alg'?2:0},
+{id:'citadel-of-ilian',n:'Citadel of Ilian',t:'I seguaci di Ilian qui hanno +2.',bonus:c=>apo(c)==='ili'?2:0},
+{id:'citadel-of-semai',n:'Citadel of Semai',t:'I seguaci di Semai qui hanno +2.',bonus:c=>apo(c)==='sem'?2:0},
+{id:'citadel-of-demnogonis',n:'Citadel of Demnogonis',t:'I seguaci di Demnogonis qui hanno +2.',bonus:c=>apo(c)==='dem'?2:0},
+{id:'citadel-of-muawijhe',n:'Citadel of Muawijhe',t:'I seguaci di Muawijhe qui hanno +2.',bonus:c=>apo(c)==='mua'?2:0}
 ];
 
+
 const DECKS=[
-{id:'vm',n:'Venere e Marte',d:'Bauhaus e Capitol: fanteria, cecchini e i due eroi Max Steiner e Mitch Hunter.',c:['hussar','infantry','banshee','sunset','blitzer','ranger','etoiles','pam','lane','marine','hunter','max']},
-{id:'cs',n:'Clan e Samurai',d:'Imperial e Mishima: guerrieri da mischia, kamikaze e leader che potenziano le truppe.',c:['samurai','clansman','lion','youngguard','trencher','beret','rogue','hatamoto','suicide','tatsu','yojimbo','gallagher']},
-{id:'fr',n:'La Fratellanza',d:'L’Arte: potenziamenti, esorcismi contro la Legione e il Cardinale Dominic.',c:['mortificator','archangel','sacred','valkyrie','revisor','keeper','inquisitor','mystic','laura','crenshaw','majoris','dominic']},
-{id:'la',n:'Legione di Algeroth',d:'Forza bruta: Necromutant, Razide, Immaculate Fury e Alakhai al comando.',c:['undead','heretic','child','necro','curator','centurion','billy','razide','pretorian','ezoghoul','fury','alakhai']},
-{id:'ap',n:'Gli Apostoli Oscuri',d:'Simmetria Oscura: Nephariti che uccidono, corrompono e rigenerano.',c:['blessedleg','screaming','legsemai','nepdem','cairath','callisto','templar','nepili','nepmua','nepsem','zenith','nepalg']},
-{id:'ca',n:'Il Cartello',d:'Cybertronic, cavalleria aerea Imperial e Nikodemus: carte immuni e solide.',c:['twitcher','machinator','mp','chasseur','chemiman','nick','cuirassier','fayklaus','wolfbane','rams','trevor','nikodemus']}
+{id:'vm',n:'Venere e Marte',d:'Bauhaus e Capitol: fanteria, cecchini, Max Steiner e Mitch Hunter, con le armi d’ordinanza.',c:['hussar','infantry','banshee','sunset','ranger','etoiles','pam','lane','hunter','max','violator-sword','sherman-74-model-13-bolter']},
+{id:'cs',n:'Clan e Samurai',d:'Imperial e Mishima: mischia, kamikaze e leader, con claymore e scalper.',c:['samurai','clansman','lion','beret','rogue','hatamoto','suicide','tatsu','yojimbo','gallagher','clansman-claymore','scalper']},
+{id:'fr',n:'La Fratellanza',d:'L’Arte: potenziamenti, esorcismi e il Cardinale Dominic.',c:['mortificator','archangel','valkyrie','keeper','inquisitor','mystic','laura','crenshaw','majoris','dominic','elemental-bolt','exorcise-dark-influences']},
+{id:'la',n:'Legione di Algeroth',d:'Forza bruta e doni oscuri: Necromutant, Razide, Immaculate Fury e Alakhai.',c:['undead','heretic','child','necro','centurion','razide','pretorian','ezoghoul','fury','alakhai','dark-fire','dimensional-warp']},
+{id:'ap',n:'Gli Apostoli Oscuri',d:'Simmetria Oscura: Nephariti che uccidono, corrompono e rigenerano.',c:['blessedleg','screaming','nepdem','cairath','callisto','templar','nepili','nepmua','nepsem','nepalg','insane-dance','infection']},
+{id:'ca',n:'Il Cartello',d:'Cybertronic, cavalleria aerea Imperial e Nikodemus: carte immuni e solide.',c:['twitcher','machinator','chasseur','chemiman','cuirassier','fayklaus','wolfbane','rams','trevor','nikodemus','ticker','cybernetic-power-arm']}
 ];
+
 
 /* ---------- storage ---------- */
 const store={get(k,d){try{const v=localStorage.getItem('dtsnap.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('dtsnap.'+k,JSON.stringify(v))}catch(e){}}};
@@ -295,15 +623,16 @@ let pick=store.get('scelta','vm');
 
 /* ---------- motore ---------- */
 let U=0;
-const mk=(id,o)=>({uid:++U,def:DEF[id],owner:o,mod:0,loc:null});
+const mk=(id,o)=>({uid:++U,def:DEF[id],owner:o,mod:0,loc:null,x:{},as:new Set(),att:[]});
+const reset=c=>{c.mod=0;c.x={};c.as=new Set();c.att=[];c.noImm=0;c.loc=null};
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function pow(c){let p=c.def.p+c.mod;if(c.loc==null||!S)return p;const L=S.locs[c.loc];if(L.def.bonus)p+=L.def.bonus(c);for(const s of allIn())if(s.def.aura)p+=s.def.aura(s,c)||0;return p}
+function pow(c){let p=c.def.p+c.mod;if(c.loc==null||!S)return p;const L=S.locs[c.loc];if(L.def.bonus&&!L.nul)p+=L.def.bonus(c);for(const s of allIn())if(s.def.aura)p+=s.def.aura(s,c)||0;return p}
 const locPow=(i,o)=>S.locs[i].cards[o].reduce((a,c)=>a+pow(c),0);
-function imDS(t){return t.def.imDS||allIn().some(s=>s.def.grant&&s.def.grant(s,t))}
-function immune(t,src){if(t.owner===src.owner)return false;if(t.loc!=null&&S.locs[t.loc].def.fort)return true;if(t.def.imAll)return true;if(src.def.f==='leg'&&imDS(t))return true;if(src.def.f==='fra'&&t.def.imArt)return true;return false}
+function imDS(t){return t.def.imDS||(t.x&&t.x.ds)||allIn().some(s=>s.def.grant&&s.def.grant(s,t))}
+function immune(t,src){if(t.owner===src.owner)return false;if(t.loc!=null&&S.locs[t.loc].def.fort&&!S.locs[t.loc].nul)return true;if(t.noImm)return false;if(t.def.imAll||t.x.all)return true;if(src.def.f==='leg'&&imDS(t))return true;if(src.def.f==='fra'&&(t.def.imArt||t.x.art))return true;return false}
 function hurt(src,t,n){if(immune(t,src)){say(`${t.def.n} è immune a ${src.def.n}`);return}t.mod-=n;flash.add(t.uid);say(`${src.def.n}: −${n} a ${t.def.n}`)}
 function boost(t,n){t.mod+=n;flash.add(t.uid)}
-function kill(src,t){if(src!==t&&immune(t,src)){say(`${t.def.n} è immune a ${src.def.n}`);return false}const L=S.locs[t.loc];L.cards[t.owner]=L.cards[t.owner].filter(x=>x!==t);t.loc=null;if(t.def.regen&&S.hands[t.owner].length<7){t.mod=0;S.hands[t.owner].push(t);say(`${t.def.n} si rigenera e torna in mano`)}else say(src===t?`${t.def.n} si distrugge`:`${src.def.n} distrugge ${t.def.n}`);return true}
+function kill(src,t){if(src!==t&&immune(t,src)){say(`${t.def.n} è immune a ${src.def.n}`);return false}const L=S.locs[t.loc];L.cards[t.owner]=L.cards[t.owner].filter(x=>x!==t);t.loc=null;if((t.def.regen||t.x.regen)&&S.hands[t.owner].length<7){reset(t);S.hands[t.owner].push(t);say(`${t.def.n} si rigenera e torna in mano`)}else{S.grave[t.owner].push(t);say(src===t?`${t.def.n} si distrugge`:`${src.def.n} distrugge ${t.def.n}`)}return true}
 function move(src,t){const opts=S.locs.map((L,i)=>i).filter(i=>i!==t.loc&&S.locs[i].revealed&&S.locs[i].cards[t.owner].length<(S.locs[i].def.cap||4));const to=rnd(opts);if(to==null)return;const L=S.locs[t.loc];L.cards[t.owner]=L.cards[t.owner].filter(x=>x!==t);t.loc=to;S.locs[to].cards[t.owner].push(t);say(`${src.def.n} sposta ${t.def.n} a ${S.locs[to].def.n}`)}
 function draw(o){if(S.hands[o].length<7&&S.decks[o].length)S.hands[o].push(S.decks[o].pop())}
 function tutor(o,id){const i=S.decks[o].findIndex(c=>c.def.id===id);if(i>=0&&S.hands[o].length<7){S.hands[o].push(S.decks[o].splice(i,1)[0]);say(`${DEF[id].n} arriva in mano`)}}
@@ -311,19 +640,68 @@ function give(o,id){if(S.hands[o].length<7){S.hands[o].push(mk(id,o));say(`${DEF
 let flash=new Set();
 function say(m){S.msg=m}
 const capOf=L=>L.def.cap||4;
-function canStage(c,i,o,staged){const L=S.locs[i];if(!L.revealed)return false;if(L.def.canPlay&&!L.def.canPlay(c,S.turn))return false;const n=L.cards[o].length+staged.filter(p=>p.li===i).length;return n<capOf(L)}
+function canStage(c,i,o,staged){if(c.def.sup)return false;const L=S.locs[i];if(!L.revealed)return false;if(L.def.canPlay&&!L.nul&&!L.def.canPlay(c,S.turn))return false;const n=L.cards[o].length+staged.filter(p=>p.li===i&&!p.c.def.sup).length;return n<capOf(L)}
 const spent=st=>st.reduce((a,p)=>a+p.c.def.c,0);
 const wins=o=>S.locs.filter((L,i)=>locPow(i,o)>locPow(i,1-o)).length;
 
+/* ---------- carte di supporto ---------- */
+function reqOK(d,t){const r=d.r;if(!r)return true;if(r==='dt')return !isF(t,'leg');if(r==='art')return isF(t,'fra')||mates(t).some(y=>isF(y,'fra'));return isF(t,r)}
+function targets(c,o){const d=c.def;if(d.foe)return inPlay(1-o);return inPlay(o).filter(t=>reqOK(d,t))}
+function applySup(card,t){
+  const d=card.def,o=card.owner;const src={def:{f:d.k==='ds'?'leg':d.k==='art'?'fra':d.f,n:d.n},owner:o,loc:t.loc,uid:card.uid};
+  let lastKill=false;
+  for(const tok of d.fx){const [k,a,b]=tok.split(':');const n=+a;if(t.loc==null&&!['draw','energy','oppE','oppDis','tutor','raise','cube','clearMis','imDSAll'].includes(k))continue;
+    switch(k){
+      case 'p':if(d.foe)hurt(src,t,-n);else if(n>=0)boost(t,n);else t.mod+=n;break;
+      case 'deb':{const e=best(foes(src));if(e)hurt(src,e,n);break}
+      case 'debA':foes(src).slice().forEach(e=>hurt(src,e,n));break;
+      case 'kill':lastKill=slay(n)(src);break;
+      case 'giveK':if(lastKill)give(o,a);break;
+      case 'imDS':t.x.ds=1;break;case 'imArt':t.x.art=1;break;case 'imAll':t.x.all=1;break;case 'regen':t.x.regen=1;break;
+      case 'draw':for(let i=0;i<n;i++)draw(o);break;
+      case 'energy':S.eb[o]+=n;break;case 'oppE':S.eb[1-o]-=n;break;
+      case 'oppDis':for(let i=0;i<n;i++){const h=S.hands[1-o];if(h.length)h.splice(Math.floor(Math.random()*h.length),1)}break;
+      case 'tutor':{const dk=S.decks[o];if(dk.length&&S.hands[o].length<7){let bi=0;dk.forEach((x,i)=>{if(x.def.c>dk[bi].def.c)bi=i});S.hands[o].push(dk.splice(bi,1)[0])}break}
+      case 'raise':{const g=S.grave[o].pop();if(g&&S.hands[o].length<7){reset(g);S.hands[o].push(g);say(`${g.def.n} torna in mano`)}break}
+      case 'move':{const e=best(foes(src).filter(x=>!immune(x,src)));if(e)move(src,e);break}
+      case 'buffHere':S.locs[t.loc].cards[o].forEach(x=>boost(x,n));break;
+      case 'shieldHere':S.locs[t.loc].cards[o].forEach(x=>x.x.all=1);break;
+      case 'imDSAll':inPlay(o).forEach(x=>x.x.ds=1);break;
+      case 'debLeg':foes(src).filter(x=>isF(x,'leg')).forEach(e=>hurt(src,e,n));break;
+      case 'debApo':foes(src).filter(x=>a==='her'?isHer(x):apo(x)===a).forEach(e=>hurt(src,e,+b));break;
+      case 'debApoAll':inPlay(1-o).filter(x=>a==='her'?isHer(x):apo(x)===a).forEach(e=>hurt(src,e,+b));break;
+      case 'killHer':inPlay(1-o).filter(isHer).forEach(e=>kill(src,e));break;
+      case 'killAir':inPlay(1-o).filter(x=>['rams','trevor'].includes(x.def.id)).forEach(e=>kill(src,e));break;
+      case 'killFac':{const e=best(foes(src).filter(x=>isF(x,a)&&pow(x)<=6&&!immune(x,src)));if(e)kill(src,e);break}
+      case 'killNeph':{const e=best(foes(src).filter(x=>/^nep|^alakhai/.test(x.def.id)&&!immune(x,src)));if(e)kill(src,e);break}
+      case 'debFac':{const e=best(foes(src).filter(x=>isF(x,a)));if(e)hurt(src,e,+b);break}
+      case 'debEvery':inPlay(1-o).forEach(e=>hurt(src,e,n));break;
+      case 'fs':if(!foes(src).length)boost(t,n);break;
+      case 'pIf':if(a==='free'?t.def.free:a==='her'?isHer(t):t.def.id===a)boost(t,+b);break;
+      case 'pLeg':if(foes(src).some(x=>isF(x,'leg')))boost(t,n);break;
+      case 'cleanse':t.mod=Math.max(0,t.mod);break;
+      case 'strip':if(!immune(t,src)){t.mod=Math.min(0,t.mod);t.x={};t.att=[]}break;
+      case 'unimm':t.noImm=1;break;
+      case 'nullLoc':S.locs[t.loc].nul=1;say(`${S.locs[t.loc].def.n}: effetto annullato`);break;
+      case 'as':if(!d.foe||!immune(t,src))t.as.add(a);break;
+      case 'dbl':boost(t,Math.min(5,t.def.p));break;
+      case 'bounce':{const L=S.locs[t.loc];L.cards[t.owner]=L.cards[t.owner].filter(x=>x!==t);reset(t);if(S.hands[t.owner].length<7)S.hands[t.owner].push(t);say(`${t.def.n} torna in mano`);break}
+      case 'coin':if(Math.random()<.5){S.eb[o]+=3;say('Testa: +3 energia il prossimo turno')}else{t.mod-=2;say('Croce: −2 al guerriero')}break;
+      case 'clearMis':S.mis=S.mis.filter(m=>m.o===o);break;
+      case 'mission':S.mis.push({o,uid:t.uid,li:t.loc,n,name:d.n});break;
+      case 'cube':S.cube[o]+=n;break;
+    }}
+  if(t.loc!=null)t.att.push(d.n);
+}
 function deckOf(id){if(id==='custom')return custom.slice();return DECKS.find(d=>d.id===id).c.slice()}
 function newGame(myDeck,aiDeck){
   const lo=shuf(LOCS.slice()).slice(0,3);
-  S={turn:0,locs:lo.map(d=>({def:d,revealed:false,cards:[[],[]]})),hands:[[],[]],decks:[shuf(myDeck.map(id=>mk(id,0))),shuf(aiDeck.map(id=>mk(id,1)))],staged:[],stake:1,snapP:false,snapA:false,sel:null,insp:null,busy:false,msg:'',over:null,myDeck,aiDeck,aiName:''};
+  S={turn:0,locs:lo.map(d=>({def:d,revealed:false,cards:[[],[]]})),hands:[[],[]],decks:[shuf(myDeck.map(id=>mk(id,0))),shuf(aiDeck.map(id=>mk(id,1)))],staged:[],stake:1,eb:[0,0],en:[0,0],grave:[[],[]],mis:[],cube:[0,0],snapP:false,snapA:false,sel:null,insp:null,busy:false,msg:'',over:null,myDeck,aiDeck,aiName:''};
   for(let k=0;k<3;k++){draw(0);draw(1)}
   nextTurn();
 }
 function nextTurn(){
-  S.turn++;S.staged=[];S.sel=null;
+  S.turn++;S.staged=[];S.sel=null;S.en=[0,1].map(o=>Math.max(0,S.turn+S.eb[o]));S.eb=[0,0];
   if(S.turn<=3){const L=S.locs[S.turn-1];L.revealed=true;S.msg=`Rivelata: ${L.def.n}`;if(L.def.onReveal)L.def.onReveal()}
   draw(0);draw(1);
   if(S.turn===6){S.stake=Math.min(8,S.stake*2);S.msg='Ultimo turno: la posta raddoppia!'}
@@ -331,10 +709,10 @@ function nextTurn(){
   render();
 }
 function aiPlan(){
-  let e=S.turn;const plan=[];
+  let e=S.en[1];const plan=[];
   const hand=S.hands[1].slice().sort((a,b)=>b.def.c-a.def.c||b.def.p-a.def.p);
   for(const c of hand){
-    if(c.def.c>e)continue;let bi=null,bs=-1e9;
+    if(c.def.sup||c.def.c>e)continue;let bi=null,bs=-1e9;
     S.locs.forEach((L,i)=>{
       if(!canStage(c,i,1,plan))return;
       const my=locPow(i,1)+plan.filter(p=>p.li===i).reduce((a,p)=>a+p.c.def.p,0),op=locPow(i,0),d=my-op;
@@ -347,7 +725,19 @@ function aiPlan(){
     });
     if(bi!=null){plan.push({c,li:bi});e-=c.def.c}
   }
+  const sups=S.hands[1].filter(c=>c.def.sup&&!plan.some(p=>p.c===c)).sort((a,b)=>b.def.c-a.def.c);
+  for(const c of sups){
+    if(c.def.c>e)continue;const ts=targets(c,1);if(!ts.length)continue;const d=c.def;
+    const needFoe=d.fx.some(t=>/^(deb|kill|move|debA|debLeg|debApo|killFac|killNeph|debFac)/.test(t));
+    let bt=null,bs=-1e9;
+    for(const t of ts){const i=t.loc,diff=locPow(i,1)-locPow(i,0);let s=0;
+      if(d.foe)s=pow(t)+(diff<0&&diff>-8?4:0);
+      else{s=(diff<0&&diff>-8?6:diff<4?4:1);if(needFoe)s+=S.locs[i].cards[0].length?3:-6;if(d.fx.some(x=>x.startsWith('mission')))s+=diff>0?4:-2;s+=pow(t)*.2}
+      s+=Math.random()*2;if(s>bs){bs=s;bt=t}}
+    if(bt&&bs>0){plan.push({c,li:bt.loc,tgt:bt.uid});e-=d.c}
+  }
   return plan;
+
 }
 async function endTurn(){
   if(S.busy||S.over)return;S.busy=true;S.sel=null;
@@ -362,6 +752,10 @@ async function endTurn(){
   for(const p of order){
     const L=S.locs[p.li];
     if(p.o===0)S.staged=S.staged.filter(x=>x.c!==p.c);
+    if(p.c.def.sup){const t=allIn().find(x=>x.uid===p.tgt);
+      if(!t||(!p.c.def.foe&&t.owner!==p.o)||(p.c.def.foe&&t.owner===p.o)){S.msg=`${p.o?'Avversario':'Tu'}: ${p.c.def.n} non ha più un bersaglio`}
+      else{flash=new Set([t.uid]);S.msg=`${p.o?'Avversario':'Tu'}: ${p.c.def.n} su ${t.def.n}`;applySup(p.c,t)}
+      render();await sleep(650);continue}
     if(L.cards[p.o].length>=capOf(L)){if(S.hands[p.o].length<7)S.hands[p.o].push(p.c);continue}
     p.c.loc=p.li;L.cards[p.o].push(p.c);flash=new Set([p.c.uid]);S.msg=`${p.o?'Avversario':'Tu'}: ${p.c.def.n}`;
     if(p.c.def.rev)p.c.def.rev(p.c);
@@ -376,7 +770,9 @@ function finish(forced,retreat){
   let res;
   if(forced!=null)res=forced;
   else{const a=wins(0),b=wins(1);if(a!==b)res=a>b?0:1;else{const ta=S.locs.reduce((s,L,i)=>s+locPow(i,0),0),tb=S.locs.reduce((s,L,i)=>s+locPow(i,1),0);res=ta>tb?0:tb>ta?1:-1}}
-  const gain=res===0?S.stake:res===1?-S.stake:0;
+  const bonus=[0,0];if(!retreat){for(const m of S.mis){const t=allIn().find(x=>x.uid===m.uid);const li=t?t.loc:m.li;if(locPow(li,m.o)>locPow(li,1-m.o))bonus[m.o]+=m.n}if(res===0)bonus[0]+=S.cube[0];if(res===1)bonus[1]+=S.cube[1]}
+  S.bonus=bonus;
+  const gain=(res===0?S.stake:res===1?-S.stake:0)+bonus[0]-bonus[1];
   cubes+=gain;store.set('cubi',cubes);
   if(res===0)record.v++;else if(res===1)record.s++;store.set('record',record);
   S.over={res,gain,retreat};render();
@@ -385,33 +781,37 @@ function retreat(){if(S.busy||S.over)return;finish(1,true)}
 
 /* ---------- rendering ---------- */
 const chip=f=>`<span class="chip" style="background:${FAC[f].c}">${FAC[f].n}</span>`;
-function cardHTML(d,{cls='',act='',cur=null,extra=''}={}){const pc=cur==null?d.p:cur,a=artUrl(d.id);return `<button class="card ${cls} ${a?'hasart':''}" style="--fc:${FAC[d.f].c}" ${act} ${extra}>${a?`<span class="art" style="background-image:url(${a})"></span>`:''}<span class="c">${d.c}</span><span class="e">${emb(d.f)}</span><span class="nm">${d.n}</span><span class="fx">${d.t}</span><span class="p">${pc}</span></button>`}
-function miniHTML(c,wait){const p=wait?c.def.p:pow(c),cls=p>c.def.p?'up':p<c.def.p?'dn':'';const a=artUrl(c.def.id);return `<div class="mini ${wait?'wait':''} ${a?'hasart':''} ${flash.has(c.uid)?'pop':''} ${S.insp===c.uid?'sel':''}" style="--fc:${FAC[c.def.f].c}${a?`;background-image:url(${a})`:''}" data-insp="${c.uid}" tabindex="0" role="button" aria-label="${c.def.n}, potere ${p}">${emb(c.def.f)}<span class="n">${c.def.n}</span><span class="p ${cls}">${p}</span></div>`}
-function slots(i,o){const L=S.locs[i];const list=L.cards[o].map(c=>miniHTML(c,false));if(o===0)S.staged.filter(p=>p.li===i).forEach(p=>list.push(miniHTML(p.c,true)));const cap=capOf(L);while(list.length<4)list.push(list.length<cap?'<div class="mini empty"></div>':'<div class="mini empty" style="opacity:.25"></div>');const arr=o===1?[list[2],list[3],list[0],list[1]]:list;return `<div class="slots ${o?'opp':'me'}">${arr.join('')}</div>`}
+function cardHTML(d,{cls='',act='',cur=null,extra=''}={}){const pc=cur==null?d.p:cur,a=artUrl(d.id);return `<button class="card ${cls} ${a?'hasart':''} ${d.sup?'supc':''}" style="--fc:${FAC[d.f].c}" ${act} ${extra}>${a?`<span class="art" style="background-image:url(${a})"></span>`:''}<span class="c">${d.c}</span><span class="e">${emb(d.f)}</span><span class="nm">${d.n}</span><span class="fx">${d.t}</span>${d.sup?`<span class="kd">${KIND[d.k]}</span>`:`<span class="p">${pc}</span>`}</button>`}
+function miniHTML(c,wait){const p=wait?c.def.p:pow(c),cls=p>c.def.p?'up':p<c.def.p?'dn':'';const a=artUrl(c.def.id);return `<div class="mini ${wait?'wait':''} ${a?'hasart':''} ${flash.has(c.uid)?'pop':''} ${S.insp===c.uid?'sel':''} ${S._tg&&S._tg.has(c.uid)?'can':''}" style="--fc:${FAC[c.def.f].c}${a?`;background-image:url(${a})`:''}" data-insp="${c.uid}" tabindex="0" role="button" aria-label="${c.def.n}, potere ${p}">${emb(c.def.f)}<span class="n">${c.def.n}</span><span class="p ${cls}">${p}</span>${(c.att&&c.att.length)||S.staged.some(q=>q.tgt===c.uid)?`<span class="at">⚙${(c.att||[]).length}${S.staged.some(q=>q.tgt===c.uid)?'+':''}</span>`:''}</div>`}
+function slots(i,o){const L=S.locs[i];const list=L.cards[o].map(c=>miniHTML(c,false));if(o===0)S.staged.filter(p=>p.li===i&&!p.c.def.sup).forEach(p=>list.push(miniHTML(p.c,true)));const cap=capOf(L);while(list.length<4)list.push(list.length<cap?'<div class="mini empty"></div>':'<div class="mini empty" style="opacity:.25"></div>');const arr=o===1?[list[2],list[3],list[0],list[1]]:list;return `<div class="slots ${o?'opp':'me'}">${arr.join('')}</div>`}
 function findCard(uid){for(const L of S.locs)for(const s of L.cards)for(const c of s)if(c.uid===uid)return c;for(const c of S.hands[0])if(c.uid===uid)return c;for(const p of S.staged)if(p.c.uid===uid)return p.c;return null}
 function detailHTML(){
   let c=S.insp!=null?findCard(S.insp):null;
   if(S.inspLoc!=null&&!c){const L=S.locs[S.inspLoc];return `<div class="detail"><h3>${L.revealed?L.def.n:'Location nascosta'}</h3><p>${L.revealed?L.def.t:`Si rivela al turno ${S.inspLoc+1}.`}</p></div>`}
   if(!c)return `<div class="detail"><span class="meta">Tocca una carta per leggerla, poi tocca una location illuminata per schierarla. Tocca una location per leggerne l’effetto.</span><p>${S.msg||''}</p></div>`;
-  const d=c.def,st=d.st,p=c.loc!=null?pow(c):d.p;
-  return `<div class="detail" style="--fc:${FAC[d.f].c}">${artUrl(d.id)?`<span class="thumb" style="background-image:url(${artUrl(d.id)})"></span>`:''}<h3>${d.n}</h3><span class="meta">${FAC[d.f].n} · costo ${d.c} · potere ${p}${p!==d.p?` (base ${d.p})`:''} · Doomtrooper C ${st[0]} · T ${st[1]} · A ${st[2]} · V ${st[3]}${c.owner===1?' · avversario':''}</span><p>${d.t}</p>${linkHTML(d)}</div>`;
+  const d=c.def;
+  if(d.sup)return `<div class="detail" style="--fc:${FAC[d.f].c}">${artUrl(d.id)?`<span class="thumb" style="background-image:url(${artUrl(d.id)})"></span>`:''}<h3>${d.n}</h3><span class="meta">${KIND[d.k]} · ${FAC[d.f].n} · costo ${d.c}</span><p>${d.t}</p>${linkHTML(d)}</div>`;
+  const st=d.st,p=c.loc!=null?pow(c):d.p;const extra=[...(c.as?[...c.as].map(f=>'conta come '+FAC[f].n):[]),...(c.x&&c.x.all?['immune alle abilità nemiche']:[]),...(c.x&&c.x.ds?['Immune alla Simmetria Oscura']:[]),...(c.x&&c.x.art?['Immune all’Arte']:[]),...(c.x&&c.x.regen?['Rigenerazione']:[])];
+  return `<div class="detail" style="--fc:${FAC[d.f].c}">${artUrl(d.id)?`<span class="thumb" style="background-image:url(${artUrl(d.id)})"></span>`:''}<h3>${d.n}</h3><span class="meta">${FAC[d.f].n} · costo ${d.c} · potere ${p}${p!==d.p?` (base ${d.p})`:''} · Doomtrooper C ${st[0]} · T ${st[1]} · A ${st[2]} · V ${st[3]}${c.owner===1?' · avversario':''}</span><p>${d.t}</p>${c.att&&c.att.length?`<p><b>Supporti:</b> ${c.att.join(', ')}</p>`:''}${extra.length?`<p><b>Stato:</b> ${extra.join(', ')}</p>`:''}${linkHTML(d)}</div>`;
 }
 function render(){
   if(!S)return;
-  const used=spent(S.staged),en=S.turn-used,sel=S.sel!=null?S.hands[0].find(c=>c.uid===S.sel):null;
+  const used=spent(S.staged),en=S.en[0]-used,sel=S.sel!=null?S.hands[0].find(c=>c.uid===S.sel):null;
+  S._tg=sel&&sel.def.sup&&sel.def.c<=en&&!S.busy?new Set(targets(sel,0).map(t=>t.uid)):null;
   const fronts=S.locs.map((L,i)=>{
     const a=locPow(i,0),b=locPow(i,1),can=sel&&!S.busy&&sel.def.c<=en&&canStage(sel,i,0,S.staged);
     return `<div class="front">${slots(i,1)}<div class="loc ${L.revealed?'':'hid'} ${can?'can':''}" data-loc="${i}" tabindex="0" role="button" aria-label="${L.revealed?L.def.n:'Location nascosta'}">
       <div class="pw o"><span class="${L.revealed&&b>a?'win':''}">${b}</span></div>
       ${L.revealed?`<b>${L.def.n}</b><i>${L.def.t}</i>`:`<b>?</b><i>Si rivela al turno ${i+1}</i>`}
       <div class="pw m"><span class="${L.revealed&&a>b?'win':''}">${a}</span></div></div>${slots(i,0)}</div>`}).join('');
-  const hand=S.hands[0].filter(c=>!S.staged.some(p=>p.c===c)).map(c=>cardHTML(c.def,{cls:(c.def.c>en?'no ':'')+(S.sel===c.uid?'sel':''),extra:`data-hand="${c.uid}"`})).join('')||'<span class="meta" style="color:var(--mut)">Mano vuota.</span>';
+  const hand=S.hands[0].filter(c=>!S.staged.some(p=>p.c===c)).map(c=>cardHTML(c.def,{cls:(c.def.c>en||(c.def.sup&&!targets(c,0).length)?'no ':'')+(S.sel===c.uid?'sel':''),extra:`data-hand="${c.uid}"`})).join('')||'<span class="meta" style="color:var(--mut)">Mano vuota.</span>';
   $('#app').innerHTML=`<div class="gm">
   <div class="top"><div class="turn">Turno ${S.turn}<span>/6</span></div>
     <div class="stake"><span class="cube"></span> Posta ${S.stake} ${S.snapP?'· hai fatto Snap':''}</div>
     <div class="row"><button class="btn brass" data-act="snap" ${S.snapP||S.turn>=6||S.busy?'disabled':''}>Snap!</button><button class="btn" data-act="ret" ${S.busy?'disabled':''}>${S.retArm?'Conferma ritirata':'Ritirati'}</button></div>
     <div class="msg" aria-live="polite">${S.msg||''}</div></div>
   <div class="board">${fronts}</div>
+  ${S.staged.some(p=>p.c.def.sup)?`<div class="pend">${S.staged.filter(p=>p.c.def.sup).map(p=>{const t=allIn().find(x=>x.uid===p.tgt);return `<button data-unst="${p.c.uid}">${p.c.def.n} → ${t?t.def.n:'?'} ✕</button>`}).join('')}</div>`:''}
   ${detailHTML()}
   <div class="hand">${hand}</div>
   <div class="acts"><div class="energy"><b>${en}</b> energia · mazzo ${S.decks[0].length}</div>
@@ -419,10 +819,13 @@ function render(){
   </div>${S.over?overHTML():''}`;
 }
 function overHTML(){const o=S.over;const t=o.res===0?'Vittoria':o.res===1?'Sconfitta':'Pareggio';const why=o.retreat?(o.res===0?'L’avversario si è ritirato.':'Ti sei ritirato.'):`Location vinte: tu ${wins(0)}, avversario ${wins(1)}.`;
-return `<div class="over"><div><h2>${t}</h2><p>${why}</p><p class="cubes"><span class="cube"></span> ${o.gain>=0?'+':''}${o.gain} cubi · totale ${cubes}</p><div class="row" style="justify-content:center"><button class="btn pri" data-act="again">Rivincita</button><button class="btn" data-act="menu">Menu</button><button class="btn" data-act="look">Guarda il tavolo</button></div></div></div>`}
+return `<div class="over"><div><h2>${t}</h2><p>${why}</p>${S.bonus&&(S.bonus[0]||S.bonus[1])?`<p>Missioni e bonus: tu +${S.bonus[0]}, avversario +${S.bonus[1]}</p>`:''}<p class="cubes"><span class="cube"></span> ${o.gain>=0?'+':''}${o.gain} cubi · totale ${cubes}</p><div class="row" style="justify-content:center"><button class="btn pri" data-act="again">Rivincita</button><button class="btn" data-act="menu">Menu</button><button class="btn" data-act="look">Guarda il tavolo</button></div></div></div>`}
 
 /* ---------- menu e deck builder ---------- */
-let view='menu',bf='all';
+let view='menu',bf='all',bk='all';
+const KF=[['all','Tutti i tipi'],['war','Guerrieri'],['eq','Equipaggiamenti'],['art','Arte'],['ds','Simmetria Oscura'],['sp','Speciali'],['mi','Missioni'],['fo','Fortificazioni']];
+const kOK=d=>bk==='all'||(bk==='war'?!d.sup:d.k===bk);
+const kfHTML=()=>`<div class="filters">${KF.map(([k,n])=>`<button data-bk="${k}" aria-pressed="${bk===k}">${n}</button>`).join('')}</div>`;
 function deckCard(d){const fs=[...new Set(d.c.map(id=>DEF[id].f))];return `<button class="deck" data-deck="${d.id}" aria-pressed="${pick===d.id}"><h3>${d.n}</h3><div class="chips">${fs.map(chip).join('')}</div><small>${d.d}</small></button>`}
 function menu(){
   view='menu';S=null;
@@ -440,17 +843,18 @@ function menu(){
   <li>Vince chi ha più potere in 2 location su 3 (in parità conta il potere totale).</li>
   <li>Snap raddoppia i cubi in palio; all’ultimo turno raddoppiano comunque. Ritirarsi costa la posta attuale.</li>
   <li>Immune alla Simmetria Oscura: le abilità della Legione non la colpiscono. Immune all’Arte: quelle della Fratellanza non la colpiscono.</li>
+  <li>Equipaggiamenti, Arte, Simmetria Oscura, speciali e missioni si giocano su un guerriero già schierato: tocca la carta in mano, poi il guerriero illuminato. Le missioni danno cubi extra se a fine partita vinci quella location.</li>
   <li>Conversione: costo dal Valore della carta originale, potere da Combattimento, Tiro e Armatura; le abilità sono riadattate.</li></ul></details>
-  <p class="note">Carte e caratteristiche: guerrieri del set base, da <a href="https://doomtrooperdb.com/en/sets/doomtrooper">doomtrooperdb.com</a>. Progetto amatoriale, non ufficiale.</p>`;
+  <p class="note">Carte e caratteristiche: tutte le ${D.length+LOCS.filter(l=>l.n===l.n&&/^(heimburg|san-dorado|fukido|longshore|the-hq|the-cathedral|secret-hq|citadel)/.test(l.id)).length} carte del set base, da <a href="https://doomtrooperdb.com/en/sets/doomtrooper">doomtrooperdb.com</a>. Progetto amatoriale, non ufficiale.</p>`;
 }
 function builder(){
   view='build';
   const facs=['all',...Object.keys(FAC)];
-  const pool=D.filter(d=>bf==='all'||d.f===bf).sort((a,b)=>a.c-b.c||a.n.localeCompare(b.n));
+  const pool=D.filter(d=>(bf==='all'||d.f===bf)&&kOK(d)).sort((a,b)=>a.c-b.c||a.n.localeCompare(b.n));
   const curve=[1,2,3,4,5,6].map(k=>custom.filter(id=>DEF[id].c===k).length);
   $('#app').innerHTML=`<div class="sticky"><div class="row" style="justify-content:space-between"><h2 style="font-size:30px">Il tuo mazzo: ${custom.length}/12</h2><div class="row"><button class="btn" data-act="clear" ${custom.length?'':'disabled'}>Svuota</button><button class="btn pri" data-act="save">${custom.length===12?'Salva e torna':'Torna al menu'}</button></div></div>
   <div style="color:var(--mut);font-size:15px">Curva: ${curve.map((n,i)=>`${i+1}⚡×${n}`).join(' · ')}${custom.length&&custom.length<12?' · servono 12 carte per giocarlo':''}</div>
-  <div class="filters">${facs.map(f=>`<button data-bf="${f}" aria-pressed="${bf===f}">${f==='all'?'Tutte':FAC[f].n}</button>`).join('')}</div></div>
+  <div class="filters">${facs.map(f=>`<button data-bf="${f}" aria-pressed="${bf===f}">${f==='all'?'Tutte':FAC[f].n}</button>`).join('')}</div>${kfHTML()}</div>
   <div class="detail" id="bd"><span class="meta">Tocca una carta per aggiungerla o toglierla. Una copia per carta.</span></div>
   <div class="pool">${pool.map(d=>cardHTML(d,{cls:custom.includes(d.id)?'in':'',extra:`data-pool="${d.id}"`})).join('')}</div>`;
 }
@@ -460,11 +864,11 @@ function galDetail(){if(!gSel)return `<span class="meta">Tocca una carta per sce
  return `${a?`<span class="thumb" style="background-image:url(${a})"></span>`:''}<h3>${d.n}</h3><span class="meta">${FAC[d.f].n} · ${a?'immagine caricata':'nessuna immagine'}</span><div class="dbtns"><label class="btn brass filebtn">${a?'Cambia immagine':'Scegli immagine'}<input type="file" accept="image/*" id="one"></label>${a?'<button class="btn" data-act="delimg">Togli immagine</button>':''}${linkHTML(d)}</div>`}
 function gallery(){
   view='imgs';const n=Object.keys(IMG).length;
-  const pool=D.filter(d=>bf==='all'||d.f===bf).sort((a,b)=>a.f.localeCompare(b.f)||a.c-b.c);
+  const pool=D.filter(d=>(bf==='all'||d.f===bf)&&kOK(d)).sort((a,b)=>a.f.localeCompare(b.f)||a.c-b.c);
   $('#app').innerHTML=`<div class="sticky"><div class="row" style="justify-content:space-between"><h2 style="font-size:30px">Immagini carte: ${n}/${D.length}</h2><div class="row"><label class="btn pri filebtn">Importa immagini, ZIP o RAR<input type="file" accept="image/*,.zip,.rar,application/zip,application/x-rar-compressed,application/vnd.rar" multiple id="imp"></label><button class="btn" data-act="clearimg" ${n?'':'disabled'}>${S0.clrArm?'Conferma: togli tutte':'Togli tutte'}</button><button class="btn" data-act="menu">Menu</button></div></div>
   <div style="color:var(--mut);font-size:15px">Puoi caricare i file dal dispositivo o incollare il link Dropbox a un file ZIP o RAR (il link resta memorizzato). Chiama i file con il nome della carta, ad esempio <b>max-steiner.jpg</b> o <b>Max Steiner.png</b>, e caricali tutti insieme, oppure carica un unico file ZIP o RAR che li contiene: il gioco li abbina da solo. Le immagini restano salvate solo in questo browser, su questo dispositivo.</div>
   <form class="urlrow" id="urlf"><input type="url" id="zipurl" placeholder="Link Dropbox al file ZIP o RAR" value="${zipUrl.replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';')}" aria-label="Link al file ZIP"><button class="btn brass" type="submit">${zipUrl?'Aggiorna dal link':'Importa da link'}</button></form>
-  <div class="filters">${['all',...Object.keys(FAC)].map(f=>`<button data-gf="${f}" aria-pressed="${bf===f}">${f==='all'?'Tutte':FAC[f].n}</button>`).join('')}</div></div>
+  <div class="filters">${['all',...Object.keys(FAC)].map(f=>`<button data-gf="${f}" aria-pressed="${bf===f}">${f==='all'?'Tutte':FAC[f].n}</button>`).join('')}</div>${kfHTML()}</div>
   <div class="detail" id="gd" style="--fc:${gSel?FAC[DEF[gSel].f].c:'var(--line)'}">${galDetail()}</div>
   <div class="pool">${pool.map(d=>cardHTML(d,{cls:(gSel===d.id?'sel ':'')+(artUrl(d.id)?'':'no'),extra:`data-gimg="${d.id}"`})).join('')}</div>`;
 }
@@ -507,17 +911,18 @@ $('#app').addEventListener('change',e=>{const t=e.target;if(t.id==='imp'&&t.file
 /* ---------- eventi ---------- */
 let retTimer;
 $('#app').addEventListener('click',e=>{
-  if(e.target.closest('a,label,input'))return;const t=e.target.closest('[data-act],[data-hand],[data-loc],[data-insp],[data-deck],[data-pool],[data-bf],[data-gf],[data-gimg]');if(!t)return;
+  if(e.target.closest('a,label,input'))return;const t=e.target.closest('[data-act],[data-hand],[data-loc],[data-insp],[data-deck],[data-pool],[data-bf],[data-bk],[data-gf],[data-gimg],[data-unst]');if(!t)return;
   const a=t.dataset;
   if(a.deck){pick=a.deck;store.set('scelta',pick);menu();return}
   if(a.bf){bf=a.bf;builder();return}
   if(a.gf){bf=a.gf;gallery();return}
+  if(a.bk){bk=a.bk;view==='imgs'?gallery():builder();return}
   if(a.gimg){gSel=a.gimg;impMsg='';const y=scrollY;gallery();scrollTo(0,y);return}
-  if(a.pool){const id=a.pool;if(custom.includes(id))custom=custom.filter(x=>x!==id);else if(custom.length<12)custom.push(id);store.set('mazzo',custom);const y=scrollY;builder();scrollTo(0,y);const d=DEF[id];$('#bd').style.setProperty('--fc',FAC[d.f].c);$('#bd').innerHTML=`<h3>${d.n}</h3><span class="meta">${FAC[d.f].n} · costo ${d.c} · potere ${d.p} · Doomtrooper C ${d.st[0]} · T ${d.st[1]} · A ${d.st[2]} · V ${d.st[3]}</span><p>${d.t}</p>${linkHTML(d)}`;return}
+  if(a.pool){const id=a.pool;if(custom.includes(id))custom=custom.filter(x=>x!==id);else if(custom.length<12)custom.push(id);store.set('mazzo',custom);const y=scrollY;builder();scrollTo(0,y);const d=DEF[id];$('#bd').style.setProperty('--fc',FAC[d.f].c);$('#bd').innerHTML=d.sup?`<h3>${d.n}</h3><span class="meta">${KIND[d.k]} · ${FAC[d.f].n} · costo ${d.c}</span><p>${d.t}</p>${linkHTML(d)}`:`<h3>${d.n}</h3><span class="meta">${FAC[d.f].n} · costo ${d.c} · potere ${d.p} · Doomtrooper C ${d.st[0]} · T ${d.st[1]} · A ${d.st[2]} · V ${d.st[3]}</span><p>${d.t}</p>${linkHTML(d)}`;return}
   switch(a.act){
     case 'play':{const others=DECKS.filter(d=>d.id!==pick);const ai=rnd(others);view='game';newGame(deckOf(pick),ai.c.slice());S.aiName=ai.n;S.msg=`Il tuo avversario gioca: ${ai.n}`;render();return}
-    case 'build':builder();return;
-    case 'gallery':gSel=null;impMsg='';bf='all';gallery();return;
+    case 'build':bf='all';bk='all';builder();return;
+    case 'gallery':gSel=null;impMsg='';bf='all';bk='all';gallery();return;
     case 'delimg':if(gSel){delete IMG[gSel];idb.del(gSel);const y=scrollY;gallery();scrollTo(0,y)}return;
     case 'clearimg':if(S0.clrArm){S0.clrArm=false;IMG={};idb.clear();gSel=null;gallery()}else{S0.clrArm=true;gallery();setTimeout(()=>{S0.clrArm=false;if(view==='imgs')gallery()},3000)}return;
     case 'clear':custom=[];store.set('mazzo',custom);builder();return;
@@ -532,11 +937,14 @@ $('#app').addEventListener('click',e=>{
   }
   if(!S||S.busy)return;
   if(a.hand){const uid=+a.hand;S.sel=S.sel===uid?null:uid;S.insp=uid;S.inspLoc=null;render();return}
+  if(a.unst){S.staged=S.staged.filter(p=>p.c.uid!==+a.unst);render();return}
+  if(a.insp&&S._tg&&S._tg.has(+a.insp)){const c=S.hands[0].find(x=>x.uid===S.sel);const t=allIn().find(x=>x.uid===+a.insp);if(c&&t){S.staged.push({c,li:t.loc,tgt:t.uid});S.sel=null;S.insp=t.uid;S.msg=`${c.def.n} su ${t.def.n}: si rivela a fine turno`;render();return}}
   if(a.insp){const uid=+a.insp;const st=S.staged.find(p=>p.c.uid===uid);if(st){S.staged=S.staged.filter(p=>p!==st);S.insp=uid;render();return}S.insp=uid;S.inspLoc=null;render();return}
-  if(a.loc!=null){const i=+a.loc;const c=S.sel!=null?S.hands[0].find(x=>x.uid===S.sel):null;const en=S.turn-spent(S.staged);
+  if(a.loc!=null){const i=+a.loc;const c=S.sel!=null?S.hands[0].find(x=>x.uid===S.sel):null;const en=S.en[0]-spent(S.staged);
     if(c&&c.def.c<=en&&canStage(c,i,0,S.staged)){S.staged.push({c,li:i});S.sel=null;S.insp=c.uid;render();return}
     S.insp=null;S.inspLoc=i;render();}
 });
+window.DT={D,LOCS,DECKS,get S(){return S}};
 $('#app').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
 menu();
 try{if('serviceWorker' in navigator&&window.top===window&&/github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
