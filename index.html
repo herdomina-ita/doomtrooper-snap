@@ -131,16 +131,18 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .cprev{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line)}.cprev img{display:block;width:100%}
 .cbox{position:absolute;border:2px solid var(--brass);box-shadow:0 0 0 9999px #000a;pointer-events:none}
 .csl{display:grid;gap:8px}.crl{display:grid;gap:2px;font-weight:600}.crl input[type=range]{width:100%;min-height:32px;accent-color:#d2a74a}.crl.chk{display:flex;gap:8px;align-items:center;min-height:40px}.crl.chk input{width:22px;height:22px;accent-color:#d2a74a}
-@media(max-width:600px){.crop .cropwrap{grid-template-columns:minmax(0,130px) minmax(0,1fr)}}
+@media(max-width:600px){.crop .cropwrap{grid-template-columns:minmax(0,1fr)}.cprev{max-width:170px;margin:0 auto}.csl{grid-template-columns:1fr 1fr;gap:6px 14px}.csl p{grid-column:1/-1}}
 .urlrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.urlrow input{flex:1 1 260px;min-height:44px;font:16px inherit;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:#0006;color:var(--ink)}
 .filebtn{position:relative;overflow:hidden}.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
 @media(max-width:600px){.card .art{height:76px}.card.hasart{padding-top:80px}}
+.gtop{padding:8px 0;border-bottom:1px solid var(--line)}
+@media(max-width:900px){.sticky{position:static!important}.filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.filters button{flex:none}}
 .sticky{position:sticky;top:0;z-index:3;background:#13120fee;padding:8px 0;border-bottom:1px solid var(--line)}
 </style>
 
 <script>
 {
-const VER={n:'1.9'};
+const VER={n:'1.10'};
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const FAC={bau:{n:'Bauhaus',c:'#4a7fd4'},cap:{n:'Capitol',c:'#d67a32'},imp:{n:'Imperial',c:'#a8804a'},mis:{n:'Mishima',c:'#c8374a'},cyb:{n:'Cybertronic',c:'#93acbf'},fra:{n:'Fratellanza',c:'#dcc274'},leg:{n:'Legione Oscura',c:'#86b434'},car:{n:'Cartello',c:'#b0a28c'},gen:{n:'Generale',c:'#a39882'}};
@@ -873,20 +875,20 @@ function galDetail(){if(!gSel)return `<span class="meta">Tocca una carta per sce
  return `${a?`<span class="thumb" style="background-image:url(${a})"></span>`:''}<h3>${d.n}</h3><span class="meta">${FAC[d.f].n} · ${a?'immagine caricata':'nessuna immagine'}</span><div class="dbtns"><label class="btn brass filebtn">${a?'Cambia immagine':'Scegli immagine'}<input type="file" accept="image/*" id="one"></label>${a?'<button class="btn" data-act="delimg">Togli immagine</button>':''}${linkHTML(d)}</div>`}
 const poolG=pool=>pool.map(d=>cardHTML(d,{cls:(gSel===d.id?'sel ':'')+(artUrl(d.id)?'':'no'),extra:`data-gimg="${d.id}"`})).join('');
 function cropHTML(){const sid=(gSel&&IMG[gSel])?gSel:Object.keys(IMG)[0];const full=sid?artUrl0(sid):null;const sl=(k,n,mx)=>`<label class="crl">${n} <span id="cv-${k}">${CROP[k]}%</span><input type="range" min="0" max="${mx}" step="1" value="${CROP[k]}" data-crop="${k}"></label>`;
- return `<details class="rules crop" ${Object.keys(IMG).length?'open':''}><summary>Ritaglio: mostra solo l’illustrazione</summary>
+ return `<details class="rules crop" ${Object.keys(IMG).length&&!CROP.saved?'open':''}><summary>Ritaglio: mostra solo l’illustrazione</summary>
  <label class="crl chk"><input type="checkbox" id="cropon" ${CROP.on?'checked':''}> Usa il ritaglio (nasconde il testo originale stampato sulla carta)</label>
  <div class="cropwrap">${full?`<div class="cprev"><img src="${full}" alt="Anteprima carta intera"><span class="cbox" id="cbox" style="left:${CROP.l}%;top:${CROP.t}%;width:${Math.min(CROP.w,100-CROP.l)}%;height:${Math.min(CROP.h,100-CROP.t)}%"></span></div>`:'<p class="meta">Carica almeno un’immagine per vedere l’anteprima.</p>'}
  <div class="csl">${sl('t','Dall’alto',90)}${sl('h','Altezza',100)}${sl('l','Da sinistra',90)}${sl('w','Larghezza',100)}<p class="meta">Il riquadro dorato è la parte che si vede sulle carte. Vale per tutte le immagini. L’originale resta salvato: puoi cambiare il ritaglio quando vuoi.</p></div></div></details>`}
 let cropT;
-function cropChanged(){store.set('crop',CROP);clearTimeout(cropT);cropT=setTimeout(async()=>{await cropAll();const g=$('#gpool');if(g){const pool=D.filter(d=>(bf==='all'||d.f===bf)&&kOK(d)).sort((a,b)=>a.f.localeCompare(b.f)||a.c-b.c);g.innerHTML=poolG(pool)}},350)}
+function cropChanged(){CROP.saved=1;store.set('crop',CROP);clearTimeout(cropT);cropT=setTimeout(async()=>{await cropAll();const g=$('#gpool');if(g){const pool=D.filter(d=>(bf==='all'||d.f===bf)&&kOK(d)).sort((a,b)=>a.f.localeCompare(b.f)||a.c-b.c);g.innerHTML=poolG(pool)}},350)}
 $('#app').addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.crop;if(!k)return;CROP[k]=+e.target.value;const v=$('#cv-'+k);if(v)v.textContent=CROP[k]+'%';const b=$('#cbox');if(b){b.style.left=CROP.l+'%';b.style.top=CROP.t+'%';b.style.width=Math.min(CROP.w,100-CROP.l)+'%';b.style.height=Math.min(CROP.h,100-CROP.t)+'%'}cropChanged()});
 $('#app').addEventListener('change',e=>{if(e.target.id==='cropon'){CROP.on=e.target.checked?1:0;cropChanged()}});
 function gallery(){
   view='imgs';const n=Object.keys(IMG).length;
   const pool=D.filter(d=>(bf==='all'||d.f===bf)&&kOK(d)).sort((a,b)=>a.f.localeCompare(b.f)||a.c-b.c);
-  $('#app').innerHTML=`<div class="sticky"><div class="row" style="justify-content:space-between"><h2 style="font-size:30px">Immagini carte: ${n}/${D.length}</h2><div class="row"><label class="btn pri filebtn">Importa immagini, ZIP o RAR<input type="file" accept="image/*,.zip,.rar,application/zip,application/x-rar-compressed,application/vnd.rar" multiple id="imp"></label><button class="btn" data-act="clearimg" ${n?'':'disabled'}>${S0.clrArm?'Conferma: togli tutte':'Togli tutte'}</button><button class="btn" data-act="menu">Menu</button></div></div>
-  <div style="color:var(--mut);font-size:15px">Puoi caricare i file dal dispositivo o incollare il link Dropbox a un file ZIP o RAR (il link resta memorizzato). Chiama i file con il nome della carta, ad esempio <b>max-steiner.jpg</b> o <b>Max Steiner.png</b>, e caricali tutti insieme, oppure carica un unico file ZIP o RAR che li contiene: il gioco li abbina da solo. Le immagini restano salvate solo in questo browser, su questo dispositivo.</div>
-  <form class="urlrow" id="urlf"><input type="url" id="zipurl" placeholder="Link Dropbox al file ZIP o RAR" value="${zipUrl.replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';')}" aria-label="Link al file ZIP"><button class="btn brass" type="submit">${zipUrl?'Aggiorna dal link':'Importa da link'}</button></form>
+  $('#app').innerHTML=`<div class="gtop"><div class="row" style="justify-content:space-between"><h2 style="font-size:30px">Immagini carte: ${n}/${D.length}</h2><div class="row"><label class="btn pri filebtn">Importa immagini, ZIP o RAR<input type="file" accept="image/*,.zip,.rar,application/zip,application/x-rar-compressed,application/vnd.rar" multiple id="imp"></label><button class="btn" data-act="clearimg" ${n?'':'disabled'}>${S0.clrArm?'Conferma: togli tutte':'Togli tutte'}</button><button class="btn" data-act="menu">Menu</button></div></div>
+  <details class="rules" ${n?'':'open'}><summary>${n?'Aggiorna o aggiungi immagini':'Come caricare le immagini'}</summary><div style="color:var(--mut);font-size:15px">Puoi caricare i file dal dispositivo o incollare il link Dropbox a un file ZIP o RAR (il link resta memorizzato). Chiama i file con il nome della carta, ad esempio <b>max-steiner.jpg</b> o <b>Max Steiner.png</b>, e caricali tutti insieme, oppure carica un unico file ZIP o RAR che li contiene: il gioco li abbina da solo. Le immagini restano salvate solo in questo browser, su questo dispositivo.</div>
+  <form class="urlrow" id="urlf"><input type="url" id="zipurl" placeholder="Link Dropbox al file ZIP o RAR" value="${zipUrl.replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';')}" aria-label="Link al file ZIP"><button class="btn brass" type="submit">${zipUrl?'Aggiorna dal link':'Importa da link'}</button></form></details>
   <div class="filters">${['all',...Object.keys(FAC)].map(f=>`<button data-gf="${f}" aria-pressed="${bf===f}">${f==='all'?'Tutte':FAC[f].n}</button>`).join('')}</div>${kfHTML()}</div>
   ${cropHTML()}
   <div class="detail" id="gd" style="--fc:${gSel?FAC[DEF[gSel].f].c:'var(--line)'}">${galDetail()}</div>
@@ -942,7 +944,7 @@ $('#app').addEventListener('click',e=>{
   switch(a.act){
     case 'play':{const others=DECKS.filter(d=>d.id!==pick);const ai=rnd(others);view='game';newGame(deckOf(pick),ai.c.slice());S.aiName=ai.n;S.msg=`Il tuo avversario gioca: ${ai.n}`;render();return}
     case 'build':bf='all';bk='all';builder();return;
-    case 'gallery':gSel=null;impMsg='';bf='all';bk='all';gallery();return;
+    case 'gallery':gSel=null;impMsg='';bf='all';bk='all';gallery();scrollTo(0,0);return;
     case 'delimg':if(gSel){delete IMG[gSel];delete IMGC[gSel];idb.del(gSel);const y=scrollY;gallery();scrollTo(0,y)}return;
     case 'clearimg':if(S0.clrArm){S0.clrArm=false;IMG={};IMGC={};idb.clear();gSel=null;gallery()}else{S0.clrArm=true;gallery();setTimeout(()=>{S0.clrArm=false;if(view==='imgs')gallery()},3000)}return;
     case 'clear':custom=[];store.set('mazzo',custom);builder();return;
