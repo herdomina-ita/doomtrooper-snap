@@ -9,6 +9,7 @@ Progetto amatoriale e non ufficiale. Le caratteristiche delle carte vengono da [
 - La partita dura 6 turni e si gioca contro il computer su 3 location, con mazzi da 12 carte.
 - Al turno N hai N energia. Le location si rivelano ai turni 1, 2 e 3.
 - Le carte dei due giocatori si rivelano insieme. Vince chi ha più potere in 2 location su 3.
+- Le caratteristiche originali contano: nelle location da **mischia** i guerrieri hanno +1 ogni 4 punti di Combattimento, in quelle da **scontro a fuoco** +1 ogni 4 punti di Tiro; l'**Armatura** riduce i malus nemici (−1 ogni 6 punti) e da 9 in su evita la distruzione; il **Valore** decide le location in parità e aumenta il premio delle missioni.
 - **Snap** raddoppia i cubi in palio; all'ultimo turno la posta raddoppia comunque. Ritirarsi costa la posta attuale.
 
 ## Contenuto

@@ -144,7 +144,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 
 <script>
 {
-const VER={n:'1.12'};
+const VER={n:'1.13'};
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const FAC={bau:{n:'Bauhaus',c:'#4a7fd4'},cap:{n:'Capitol',c:'#d67a32'},imp:{n:'Imperial',c:'#a8804a'},mis:{n:'Mishima',c:'#c8374a'},cyb:{n:'Cybertronic',c:'#93acbf'},fra:{n:'Fratellanza',c:'#dcc274'},leg:{n:'Legione Oscura',c:'#86b434'},car:{n:'Cartello',c:'#b0a28c'},gen:{n:'Generale',c:'#a39882'}};
@@ -171,10 +171,13 @@ const inPlay=o=>S.locs.flatMap(L=>L.cards[o]);
 const foes=c=>c.loc==null?[]:S.locs[c.loc].cards[1-c.owner];
 const mates=c=>c.loc==null?[]:S.locs[c.loc].cards[c.owner].filter(x=>x!==c);
 const best=l=>l.reduce((a,b)=>!a||pow(b)>pow(a)?b:a,null);
+const sv=v=>typeof v==='number'?v:0;
+const stF=c=>c.def.st?sv(c.def.st[0])+(c.wF||0):0, stS=c=>c.def.st?sv(c.def.st[1])+(c.wS||0):0, stA=c=>c.def.st?sv(c.def.st[2])+(c.wA||0):0, stV=c=>c.def.st?Math.max(0,sv(c.def.st[3])+(c.wV||0)):0;
+const armRed=c=>Math.floor(stA(c)/6);
 const rnd=l=>l.length?l[Math.floor(Math.random()*l.length)]:null;
 const FS='Primo colpo: alla rivelazione, +2 se qui non ci sono carte nemiche.';
 const fs=c=>{if(!foes(c).length){c.mod+=2;say(`${c.def.n}: primo colpo (+2)`)}};
-const slay=n=>c=>{const t=best(foes(c).filter(x=>pow(x)<=n&&!immune(x,c)));if(t){kill(c,t);return true}return false};
+const slay=n=>c=>{const t=best(foes(c).filter(x=>pow(x)<=n&&!immune(x,c)));if(t)return kill(c,t);return false};
 const self=(cond,n)=>(s,x)=>x===s&&cond(s)?n:0;
 const legHere=s=>foes(s).some(y=>isF(y,'leg'));
 const IDS='Immune alla Simmetria Oscura.';
@@ -519,6 +522,12 @@ foxhole|fo|gen|1|p:1,imAll
 installation|fo|gen|2|shieldHere
 spiked-barricade|fo|gen|1|p:1,imDS`;
 const NAMEFIX={'ac-40-justifier':'AC-40 "Justifier"','ah-uh-19-grapeshot-guardian':'AH/UH-19 Grapeshot Guardian','cap-7000p':'CAP 7000P','fukimura-no-12-kamikaze':'Fukimura No. 12 "Kamikaze"','hmg-mk-xixb-charger':'HMG Mk. XIXb "Charger"','landa-plasma-carbine':'L&A Plasma Carbine','sherman-74-model-13-bolter':'Sherman .74 Model 13 "Bolter"','smg-mk-iii-interceptor':'SMG Mk. III "Interceptor"','t-32-wolfclaw-jbt':'T-32 "Wolfclaw" JBT','bamboozled':'Bamboozled!','chasm':'Chasm!','framed':'Framed!','malfunction':'Malfunction!','narrow-escape':'Narrow Escape!','reinforcements':'Reinforcements!','retreat':'Retreat!','sabotage':'Sabotage!','surprise-invasion':'Surprise Invasion!','tainted':'Tainted!','the-hq':'The HQ','secret-hq':'Secret HQ'};
+const WTAG={'capitol-sword-of-honor':'F1','clansman-claymore':'F1','curator-sword':'F2','cybernetic-power-arm':'F6','mortis-sword':'F1','punisher-blade':'F1','reverberating-sharpener':'F1','scalper':'F1','vassht':'F2','violator-sword':'F2','bayonet':'F1','elemental-ball':'F2','dark-fire':'F1','powerful-blow':'F2','martial-training':'F2',
+'deathlockdrum':'S3','gehenna-puker':'S6','grenade-launcher':'S3','hmg-mk-xixb-charger':'S5','imperial-southpaw':'S4','kratach':'S3','landa-plasma-carbine':'S3','nimrod-autocannon':'S3','shrieketh':'S1','smg-mk-iii-interceptor':'S2','telescopic-sight':'S1','elemental-bolt':'S2','strike':'S2','lucky-shot':'S2','sharpshooter':'S2',
+'ac-40-justifier':'F3S3','punisher-handgun':'F1S1','scythe-of-semai':'F4S4','sherman-74-model-13-bolter':'F2S2','hand-of-death':'F2S2','mind-melt':'F2S2','take-aim':'F1S1','cybernetic-retinas':'F3S3','explosion':'F5S5','levitation':'F1S1A1','ticker':'F2S2A2',
+'combat-armor':'A1','composite-armor':'A4','portable-force-shield':'A6','elemental-wall':'A2','resist-elements':'A2','shield':'A2','resist-pain':'A1','evasion-training':'A2','evasive-action':'A2','hidden-in-the-shadows':'A3','take-cover':'A3','foxhole':'A2','installation':'A3','spiked-barricade':'A1','presence':'A2','invoke-frenzy':'A2','exorcise-disease':'A1','exorcise-evil-thoughts':'A1','exorcise-infection':'A1','exorcise-poison':'A1','exorcise-wound':'A1',
+'reputation':'V3','born-with-a-silver-spoon':'V2','demoted':'V-2'};
+const tagTxt=t=>{const m=[...t.matchAll(/([FSAV])(-?\d+)/g)].map(([,k,n])=>`${+n>0?'+':''}${n} ${{F:'Combattimento',S:'Tiro',A:'Armatura',V:'Valore'}[k]}`);return m.join(', ')};
 const KIND={eq:'Equipaggiamento',art:'Arte',ds:'Simmetria Oscura',sp:'Speciale',mi:'Missione',fo:'Fortificazione'};
 const APO={alg:'Algeroth',ili:'Ilian',sem:'Semai',dem:'Demnogonis',mua:'Muawijhe',her:'gli Eretici'};
 const SMALL=new Set(['of','the','in','a','to','with','from','for','on','and']);const slugName=s=>NAMEFIX[s]||s.split('-').map((w,i)=>i&&SMALL.has(w)?w:w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
@@ -564,7 +573,7 @@ function fxText(tok,foe){const [k,a,b]=tok.split(':');const n=+a;const nm=id=>(D
   case 'bounce':return 'il guerriero torna nella tua mano';
   case 'coin':return 'testa: +3 energia il prossimo turno; croce: −2 al guerriero';
   case 'clearMis':return 'annulla tutte le missioni avversarie';
-  case 'mission':return `Missione: se a fine partita vinci questa location, +${n} ${n>1?'cubi':'cubo'}`;
+  case 'mission':return `Missione: se a fine partita vinci questa location, +${n} ${n>1?'cubi':'cubo'} (+1 se il guerriero ha Valore 7 o più)`;
   case 'cube':return `se vinci la partita, +${n} ${n>1?'cubi':'cubo'}`;
   case 'foe':return '';
  }return tok}
@@ -574,7 +583,8 @@ for(const line of SUPRAW.split('\n')){const [id,k,f,c,fx,r0]=line.split('|');con
   const parts=toks.filter(t=>t!=='foe').map(t=>fxText(t,foe)).filter(Boolean);
   const head=foe?'Si gioca su una carta nemica.':`Si gioca su un tuo guerriero${r==='art'?' (Arte: serve un guerriero della Fratellanza nella stessa location)':r?' ('+RTXT[r]+')':''}.`;
   let txt=parts.join('; ');txt=txt.charAt(0).toUpperCase()+txt.slice(1)+'.';
-  D.push({id,n:slugName(id),f,k,c:+c,p:0,fx:toks.filter(t=>t!=='foe'),foe,r,t:head+' '+txt,sup:1});
+  const wt=WTAG[id]||'';if(wt)txt+=` (${tagTxt(wt)})`;
+  D.push({id,n:slugName(id),f,k,c:+c,p:0,fx:toks.filter(t=>t!=='foe'),foe,r,wt,t:head+' '+txt,sup:1});
 }
 
 const DEF=Object.fromEntries(D.map(d=>[d.id,d]));
@@ -585,7 +595,7 @@ const idb={db:null,
  all(){return new Promise(r=>{try{if(!this.db)return r({});const out={};const c=this.db.transaction('img').objectStore('img').openCursor();c.onsuccess=()=>{const k=c.result;if(k){out[k.key]=k.value;k.continue()}else r(out)};c.onerror=()=>r(out)}catch(e){r({})}})},
  put(k,v){return this.tx('readwrite',s=>s.put(v,k))},del(k){return this.tx('readwrite',s=>s.delete(k))},clear(){return this.tx('readwrite',s=>s.clear())}};
 const dtUrl=d=>'https://doomtrooperdb.com/en/cards/'+d.n.toLowerCase().replace(/&/g,'%26').replace(/\s+/g,'-');
-const statsHTML=(d,a)=>{const th=a?`<span class="thumb" style="background-image:url(${a})"></span>`:'';if(d.sup)return th?`<div class="dhead">${th}</div>`:'';const L=[['Combattimento',d.st[0]],['Tiro',d.st[1]],['Armatura',d.st[2]],['Valore',d.st[3]]];return `<div class="dhead">${th}<div class="stats">${L.map(([n,v])=>`<div><span>${n}</span><b>${v}</b></div>`).join('')}<div class="sm">Caratteristiche della carta Doomtrooper originale</div></div></div>`};
+const statsHTML=(d,a,c)=>{const th=a?`<span class="thumb" style="background-image:url(${a})"></span>`:'';if(d.sup)return th?`<div class="dhead">${th}</div>`:'';const bx=(base,w)=>w?`${base} <small>(${w>0?'+':''}${w})</small>`:base;const L=[['Combattimento',bx(d.st[0],c&&c.wF)],['Tiro',bx(d.st[1],c&&c.wS)],['Armatura',bx(d.st[2],c&&c.wA)],['Valore',bx(d.st[3],c&&c.wV)]];return `<div class="dhead">${th}<div class="stats">${L.map(([n,v])=>`<div><span>${n}</span><b>${v}</b></div>`).join('')}<div class="sm">Combattimento e Tiro danno bonus nelle location da mischia o da tiro; l’Armatura riduce i malus (−1 ogni 6 punti) e da 9 in su evita la distruzione; il Valore decide le parità.</div></div></div>`};
 const linkHTML=d=>`<a class="olink" href="${dtUrl(d)}" target="_blank" rel="noopener">↗ Vedi la carta originale</a>`;
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 const byLen=D.slice().sort((a,b)=>norm(b.n).length-norm(a.n).length);
@@ -597,14 +607,15 @@ async function cropAll(){IMGC={};for(const id of Object.keys(IMG))await cropOne(
 const artUrl0=id=>IMG[id]&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(IMG[id])?IMG[id]:null;
 const artUrl=id=>{const u=artUrl0(id);if(!u)return null;if(CROP.on&&IMGC[id]&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(IMGC[id]))return IMGC[id];return u};
 
+const TAC={F:'Mischia: +1 ogni 4 punti di Combattimento.',S:'Scontro a fuoco: +1 ogni 4 punti di Tiro.'};
 const LOCS=[
-{id:'luna',n:'Luna City',t:'Nessun effetto. La capitale dell’umanità resiste.'},
-{id:'venere',n:'Giungle di Venere',t:'Le carte da 1 energia qui hanno +2.',bonus:c=>c.def.c===1?2:0},
-{id:'asteroidi',n:'Cintura degli Asteroidi',t:'Solo carte da 3 energia o meno.',canPlay:c=>c.def.c<=3},
-{id:'nero',n:'Nero, Plutone',t:'Le carte qui hanno −1 potere.',bonus:()=>-1},
+{id:'luna',n:'Luna City',t:'',tac:'F'},
+{id:'venere',n:'Giungle di Venere',t:'Le carte da 1 energia qui hanno +2.',bonus:c=>c.def.c===1?2:0,tac:'F'},
+{id:'asteroidi',n:'Cintura degli Asteroidi',t:'Solo carte da 3 energia o meno.',canPlay:c=>c.def.c<=3,tac:'S'},
+{id:'nero',n:'Nero, Plutone',t:'Le carte qui hanno −1 potere.',bonus:()=>-1,tac:'S'},
 {id:'archivi',n:'Archivi della Fratellanza',t:'Quando si rivela, ogni giocatore pesca una carta.',onReveal:()=>{draw(0);draw(1)}},
-{id:'nessuno',n:'Terra di Nessuno',t:'Dopo il turno 4 non si gioca più qui.',canPlay:(c,t)=>t<=4},
-{id:'portale',n:'Portale Oscuro',t:'Legione Oscura qui +1, tutte le altre carte −1.',bonus:c=>isF(c,'leg')?1:-1},
+{id:'nessuno',n:'Terra di Nessuno',t:'Dopo il turno 4 non si gioca più qui.',canPlay:(c,t)=>t<=4,tac:'S'},
+{id:'portale',n:'Portale Oscuro',t:'Legione Oscura qui +1, tutte le altre carte −1.',bonus:c=>isF(c,'leg')?1:-1,tac:'F'},
 {id:'heimburg',n:'Heimburg',t:'Fortificazione Bauhaus: le carte Bauhaus qui hanno +2.',bonus:c=>isF(c,'bau')?2:0},
 {id:'san-dorado',n:'San Dorado',t:'Fortificazione Capitol: le carte Capitol qui hanno +2.',bonus:c=>isF(c,'cap')?2:0},
 {id:'fukido',n:'Fukido',t:'Fortificazione Imperial: le carte Imperial qui hanno +2.',bonus:c=>isF(c,'imp')?2:0},
@@ -638,15 +649,15 @@ let pick=store.get('scelta','vm');
 /* ---------- motore ---------- */
 let U=0;
 const mk=(id,o)=>({uid:++U,def:DEF[id],owner:o,mod:0,loc:null,x:{},as:new Set(),att:[]});
-const reset=c=>{c.mod=0;c.x={};c.as=new Set();c.att=[];c.noImm=0;c.loc=null};
+const reset=c=>{c.mod=0;c.x={};c.as=new Set();c.att=[];c.noImm=0;c.loc=null;c.wF=c.wS=c.wA=c.wV=0};
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function pow(c){let p=c.def.p+c.mod;if(c.loc==null||!S)return p;const L=S.locs[c.loc];if(L.def.bonus&&!L.nul)p+=L.def.bonus(c);for(const s of allIn())if(s.def.aura)p+=s.def.aura(s,c)||0;return p}
+function pow(c){let p=c.def.p+c.mod;if(c.loc==null||!S)return p;const L=S.locs[c.loc];if(L.def.bonus&&!L.nul)p+=L.def.bonus(c);if(L.def.tac&&!L.nul&&c.def.st)p+=Math.floor((L.def.tac==='F'?stF(c):stS(c))/4);for(const s of allIn())if(s.def.aura)p+=s.def.aura(s,c)||0;return p}
 const locPow=(i,o)=>S.locs[i].cards[o].reduce((a,c)=>a+pow(c),0);
 function imDS(t){return t.def.imDS||(t.x&&t.x.ds)||allIn().some(s=>s.def.grant&&s.def.grant(s,t))}
 function immune(t,src){if(t.owner===src.owner)return false;if(t.loc!=null&&S.locs[t.loc].def.fort&&!S.locs[t.loc].nul)return true;if(t.noImm)return false;if(t.def.imAll||t.x.all)return true;if(src.def.f==='leg'&&imDS(t))return true;if(src.def.f==='fra'&&(t.def.imArt||t.x.art))return true;return false}
-function hurt(src,t,n){if(immune(t,src)){say(`${t.def.n} è immune a ${src.def.n}`);return}t.mod-=n;flash.add(t.uid);say(`${src.def.n}: −${n} a ${t.def.n}`)}
+function hurt(src,t,n){if(immune(t,src)){say(`${t.def.n} è immune a ${src.def.n}`);return}const r=src.owner!==t.owner?Math.min(armRed(t),n):0;n-=r;if(n<=0){say(`${t.def.n}: l’Armatura assorbe il colpo`);return}t.mod-=n;flash.add(t.uid);say(`${src.def.n}: −${n} a ${t.def.n}${r?` (Armatura −${r})`:''}`)}
 function boost(t,n){t.mod+=n;flash.add(t.uid)}
-function kill(src,t){if(src!==t&&immune(t,src)){say(`${t.def.n} è immune a ${src.def.n}`);return false}const L=S.locs[t.loc];L.cards[t.owner]=L.cards[t.owner].filter(x=>x!==t);t.loc=null;if((t.def.regen||t.x.regen)&&S.hands[t.owner].length<7){reset(t);S.hands[t.owner].push(t);say(`${t.def.n} si rigenera e torna in mano`)}else{S.grave[t.owner].push(t);say(src===t?`${t.def.n} si distrugge`:`${src.def.n} distrugge ${t.def.n}`)}return true}
+function kill(src,t){if(src!==t&&immune(t,src)){say(`${t.def.n} è immune a ${src.def.n}`);return false}if(src!==t&&src.owner!==t.owner&&stA(t)>=9){t.mod-=2;flash.add(t.uid);say(`${t.def.n}: l’Armatura regge (−2 invece di essere distrutto)`);return false}const L=S.locs[t.loc];L.cards[t.owner]=L.cards[t.owner].filter(x=>x!==t);t.loc=null;if((t.def.regen||t.x.regen)&&S.hands[t.owner].length<7){reset(t);S.hands[t.owner].push(t);say(`${t.def.n} si rigenera e torna in mano`)}else{S.grave[t.owner].push(t);say(src===t?`${t.def.n} si distrugge`:`${src.def.n} distrugge ${t.def.n}`)}return true}
 function move(src,t){const opts=S.locs.map((L,i)=>i).filter(i=>i!==t.loc&&S.locs[i].revealed&&S.locs[i].cards[t.owner].length<(S.locs[i].def.cap||4));const to=rnd(opts);if(to==null)return;const L=S.locs[t.loc];L.cards[t.owner]=L.cards[t.owner].filter(x=>x!==t);t.loc=to;S.locs[to].cards[t.owner].push(t);say(`${src.def.n} sposta ${t.def.n} a ${S.locs[to].def.n}`)}
 function draw(o){if(S.hands[o].length<7&&S.decks[o].length)S.hands[o].push(S.decks[o].pop())}
 function tutor(o,id){const i=S.decks[o].findIndex(c=>c.def.id===id);if(i>=0&&S.hands[o].length<7){S.hands[o].push(S.decks[o].splice(i,1)[0]);say(`${DEF[id].n} arriva in mano`)}}
@@ -656,7 +667,9 @@ function say(m){S.msg=m}
 const capOf=L=>L.def.cap||4;
 function canStage(c,i,o,staged){if(c.def.sup)return false;const L=S.locs[i];if(!L.revealed)return false;if(L.def.canPlay&&!L.nul&&!L.def.canPlay(c,S.turn))return false;const n=L.cards[o].length+staged.filter(p=>p.li===i&&!p.c.def.sup).length;return n<capOf(L)}
 const spent=st=>st.reduce((a,p)=>a+p.c.def.c,0);
-const wins=o=>S.locs.filter((L,i)=>locPow(i,o)>locPow(i,1-o)).length;
+const locVal=(i,o)=>S.locs[i].cards[o].reduce((a,c)=>a+stV(c),0);
+function locWin(i){const a=locPow(i,0),b=locPow(i,1);if(a!==b)return a>b?0:1;if(!S.locs[i].cards[0].length&&!S.locs[i].cards[1].length)return -1;const va=locVal(i,0),vb=locVal(i,1);return va>vb?0:vb>va?1:-1}
+const wins=o=>S.locs.filter((L,i)=>locWin(i)===o).length;
 
 /* ---------- carte di supporto ---------- */
 function reqOK(d,t){const r=d.r;if(!r)return true;if(r==='dt')return !isF(t,'leg');if(r==='art')return isF(t,'fra')||mates(t).some(y=>isF(y,'fra'));return isF(t,r)}
@@ -694,7 +707,7 @@ function applySup(card,t){
       case 'pIf':if(a==='free'?t.def.free:a==='her'?isHer(t):t.def.id===a)boost(t,+b);break;
       case 'pLeg':if(foes(src).some(x=>isF(x,'leg')))boost(t,n);break;
       case 'cleanse':t.mod=Math.max(0,t.mod);break;
-      case 'strip':if(!immune(t,src)){t.mod=Math.min(0,t.mod);t.x={};t.att=[]}break;
+      case 'strip':if(!immune(t,src)){t.mod=Math.min(0,t.mod);t.x={};t.att=[];t.wF=Math.min(0,t.wF||0);t.wS=Math.min(0,t.wS||0);t.wA=Math.min(0,t.wA||0)}break;
       case 'unimm':t.noImm=1;break;
       case 'nullLoc':S.locs[t.loc].nul=1;say(`${S.locs[t.loc].def.n}: effetto annullato`);break;
       case 'as':if(!d.foe||!immune(t,src))t.as.add(a);break;
@@ -705,7 +718,7 @@ function applySup(card,t){
       case 'mission':S.mis.push({o,uid:t.uid,li:t.loc,n,name:d.n});break;
       case 'cube':S.cube[o]+=n;break;
     }}
-  if(t.loc!=null)t.att.push(d.n);
+  if(t.loc!=null){t.att.push(d.n);if(d.wt)for(const [,k,v] of d.wt.matchAll(/([FSAV])(-?\d+)/g))t['w'+k]=(t['w'+k]||0)+(+v)}
 }
 function deckOf(id){if(id==='custom')return custom.slice();return DECKS.find(d=>d.id===id).c.slice()}
 function newGame(myDeck,aiDeck){
@@ -784,7 +797,7 @@ function finish(forced,retreat){
   let res;
   if(forced!=null)res=forced;
   else{const a=wins(0),b=wins(1);if(a!==b)res=a>b?0:1;else{const ta=S.locs.reduce((s,L,i)=>s+locPow(i,0),0),tb=S.locs.reduce((s,L,i)=>s+locPow(i,1),0);res=ta>tb?0:tb>ta?1:-1}}
-  const bonus=[0,0];if(!retreat){for(const m of S.mis){const t=allIn().find(x=>x.uid===m.uid);const li=t?t.loc:m.li;if(locPow(li,m.o)>locPow(li,1-m.o))bonus[m.o]+=m.n}if(res===0)bonus[0]+=S.cube[0];if(res===1)bonus[1]+=S.cube[1]}
+  const bonus=[0,0];if(!retreat){for(const m of S.mis){const t=allIn().find(x=>x.uid===m.uid);const li=t?t.loc:m.li;if(locWin(li)===m.o)bonus[m.o]+=m.n+(t&&stV(t)>=7?1:0)}if(res===0)bonus[0]+=S.cube[0];if(res===1)bonus[1]+=S.cube[1]}
   S.bonus=bonus;
   const gain=(res===0?S.stake:res===1?-S.stake:0)+bonus[0]-bonus[1];
   cubes+=gain;store.set('cubi',cubes);
@@ -806,7 +819,7 @@ function detailHTML(){
   const d=c.def;
   if(d.sup)return `<div class="detail" style="--fc:${FAC[d.f].c}">${statsHTML(d,artUrl(d.id))}<h3>${d.n}</h3><span class="meta">${KIND[d.k]} · ${FAC[d.f].n} · costo ${d.c}</span><p>${d.t}</p>${linkHTML(d)}</div>`;
   const st=d.st,p=c.loc!=null?pow(c):d.p;const extra=[...(c.as?[...c.as].map(f=>'conta come '+FAC[f].n):[]),...(c.x&&c.x.all?['immune alle abilità nemiche']:[]),...(c.x&&c.x.ds?['Immune alla Simmetria Oscura']:[]),...(c.x&&c.x.art?['Immune all’Arte']:[]),...(c.x&&c.x.regen?['Rigenerazione']:[])];
-  return `<div class="detail" style="--fc:${FAC[d.f].c}">${statsHTML(d,artUrl(d.id))}<h3>${d.n}</h3><span class="meta">${FAC[d.f].n} · costo ${d.c} · potere ${p}${p!==d.p?` (base ${d.p})`:''}${c.owner===1?' · avversario':''}</span><p>${d.t}</p>${c.att&&c.att.length?`<p><b>Supporti:</b> ${c.att.join(', ')}</p>`:''}${extra.length?`<p><b>Stato:</b> ${extra.join(', ')}</p>`:''}${linkHTML(d)}</div>`;
+  return `<div class="detail" style="--fc:${FAC[d.f].c}">${statsHTML(d,artUrl(d.id),c)}<h3>${d.n}</h3><span class="meta">${FAC[d.f].n} · costo ${d.c} · potere ${p}${p!==d.p?` (base ${d.p})`:''}${c.owner===1?' · avversario':''}</span><p>${d.t}</p>${c.att&&c.att.length?`<p><b>Supporti:</b> ${c.att.join(', ')}</p>`:''}${extra.length?`<p><b>Stato:</b> ${extra.join(', ')}</p>`:''}${linkHTML(d)}</div>`;
 }
 function render(){
   if(!S)return;
@@ -815,9 +828,9 @@ function render(){
   const fronts=S.locs.map((L,i)=>{
     const a=locPow(i,0),b=locPow(i,1),can=sel&&!S.busy&&sel.def.c<=en&&canStage(sel,i,0,S.staged);
     return `<div class="front">${slots(i,1)}<div class="loc ${L.revealed?'':'hid'} ${can?'can':''}" data-loc="${i}" tabindex="0" role="button" aria-label="${L.revealed?L.def.n:'Location nascosta'}">
-      <div class="pw o"><span class="${L.revealed&&b>a?'win':''}">${b}</span></div>
-      ${L.revealed?`<b>${L.def.n}</b><i>${L.def.t}</i>`:`<b>?</b><i>Si rivela al turno ${i+1}</i>`}
-      <div class="pw m"><span class="${L.revealed&&a>b?'win':''}">${a}</span></div></div>${slots(i,0)}</div>`}).join('');
+      <div class="pw o"><span class="${L.revealed&&locWin(i)===1?'win':''}">${b}${a===b&&locWin(i)===1?' ★':''}</span></div>
+      ${L.revealed?`<b>${L.def.n}</b><i>${L.def.t}${L.def.tac?(L.def.t?' ':'')+TAC[L.def.tac]:''}</i>`:`<b>?</b><i>Si rivela al turno ${i+1}</i>`}
+      <div class="pw m"><span class="${L.revealed&&locWin(i)===0?'win':''}">${a}${a===b&&locWin(i)===0?' ★':''}</span></div></div>${slots(i,0)}</div>`}).join('');
   const hand=S.hands[0].filter(c=>!S.staged.some(p=>p.c===c)).map(c=>cardHTML(c.def,{cls:(c.def.c>en||(c.def.sup&&!targets(c,0).length)?'no ':'')+(S.sel===c.uid?'sel':''),extra:`data-hand="${c.uid}"`})).join('')||'<span class="meta" style="color:var(--mut)">Mano vuota.</span>';
   $('#app').innerHTML=`<div class="gm">
   <div class="top"><div class="turn">Turno ${S.turn}<span>/6</span></div>
@@ -854,7 +867,9 @@ function menu(){
   <li>Ogni partita dura 6 turni. Al turno N hai N energia. Le location si rivelano ai turni 1, 2 e 3.</li>
   <li>Tocca una carta in mano, poi una location illuminata. Puoi annullare finché non premi “Fine turno”. Massimo 4 carte per lato in ogni location.</li>
   <li>Le carte si rivelano insieme: prima chi sta vincendo più location. Gli effetti “Alla rivelazione” scattano in quel momento, i “Continuo” valgono sempre.</li>
-  <li>Vince chi ha più potere in 2 location su 3 (in parità conta il potere totale).</li>
+  <li>Vince chi ha più potere in 2 location su 3. Se in una location il potere è pari, la vince chi ha più Valore totale lì (segnata con ★). Se anche le location vinte sono pari, conta il potere totale.</li>
+  <li>Location da <b>mischia</b>: +1 ogni 4 punti di Combattimento. Location da <b>scontro a fuoco</b>: +1 ogni 4 punti di Tiro. Le armi aumentano Combattimento o Tiro.</li>
+  <li><b>Armatura</b>: ogni malus nemico è ridotto di 1 ogni 6 punti di Armatura; con 9 o più un effetto nemico che distrugge infligge solo −2.</li>
   <li>Snap raddoppia i cubi in palio; all’ultimo turno raddoppiano comunque. Ritirarsi costa la posta attuale.</li>
   <li>Immune alla Simmetria Oscura: le abilità della Legione non la colpiscono. Immune all’Arte: quelle della Fratellanza non la colpiscono.</li>
   <li>Equipaggiamenti, Arte, Simmetria Oscura, speciali e missioni si giocano su un guerriero già schierato: tocca la carta in mano, poi il guerriero illuminato. Le missioni danno cubi extra se a fine partita vinci quella location.</li>
