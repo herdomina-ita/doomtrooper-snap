@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Doomtrooper Snap</title>
-<meta name="claude:search" content="Gioco di carte in stile Marvel Snap con i guerrieri del CCG Doomtrooper (Mutant Chronicles). Si gioca contro il computer su tre location per sei turni, con mazzi da 12 carte, energia crescente, rivelazione simultanea e cubi da raddoppiare con lo Snap. Include mazzi pronti per fazione e un costruttore di mazzi. Grafica scura dieselpunk con cornici colorate per fazione.">
+<meta name="claude:search" content="Gioco di carte in stile Marvel Snap con i guerrieri del CCG Doomtrooper (Mutant Chronicles). Si gioca contro il computer su tre fortificazioni per sei turni, con mazzi da 12 carte, energia crescente, rivelazione simultanea e cubi da raddoppiare con lo Snap. Include mazzi pronti per fazione e un costruttore di mazzi. Grafica scura dieselpunk con cornici colorate per fazione.">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#13120f"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -71,6 +71,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .loc{position:relative;border-radius:10px;padding:8px 8px 34px;min-height:122px;background:linear-gradient(160deg,#3a3326,#1d1a14);border:1px solid #5a4f39;box-shadow:inset 0 1px 0 #6b5d42,0 4px 12px #0008;text-align:center;cursor:pointer;display:flex;flex-direction:column;gap:4px;justify-content:flex-start}
 .loc.hid{background:repeating-linear-gradient(135deg,#1e1c17 0 8px,#24211b 8px 16px);color:var(--mut)}
 .loc.can{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass),0 0 18px #d2a74a66}
+.loc.locart{background-size:cover;background-position:center}.loc.locart b,.loc.locart i{text-shadow:0 1px 3px #000,0 0 6px #000}
 .loc b{font-family:"Big Shoulders Display";font-size:clamp(15px,2.2vw,20px);line-height:1.05}
 .loc i{font-style:normal;font-size:13px;line-height:1.2;color:#d8cfb8}
 .pw{position:absolute;left:0;right:0;display:flex;justify-content:center}
@@ -147,7 +148,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 
 <script>
 {
-const VER={n:'1.16'};
+const VER={n:'1.17'};
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const FAC={bau:{n:'Bauhaus',c:'#4a7fd4'},cap:{n:'Capitol',c:'#d67a32'},imp:{n:'Imperial',c:'#a8804a'},mis:{n:'Mishima',c:'#c8374a'},cyb:{n:'Cybertronic',c:'#93acbf'},fra:{n:'Fratellanza',c:'#dcc274'},leg:{n:'Legione Oscura',c:'#86b434'},car:{n:'Cartello',c:'#b0a28c'},gen:{n:'Generale',c:'#a39882'}};
@@ -210,7 +211,7 @@ const D=[
 {id:'beret',n:'Blood Beret',f:'imp',st:[4,4,3,4],c:2,p:3,imDS:1,t:IDS},
 {id:'clansman',n:'Clansman',f:'imp',st:[4,2,3,3],c:1,p:2,t:'Continuo: +2 se qui c’è una carta Legione Oscura nemica.',aura:self(legHere,2)},
 {id:'lion',n:'Golden Lion',f:'imp',st:[3,3,3,3],c:1,p:1,t:'Continuo: +1 per ogni altra tua carta Imperial qui.',aura:(s,x)=>x===s?mates(s).filter(y=>isF(y,'imp')).length:0},
-{id:'rams',n:'Rams Air Cavalry',f:'imp',st:['–',4,6,5],c:3,p:4,t:'Aviotrasportata: alla rivelazione, −1 alla carta nemica più forte in ognuna delle altre location.',rev:c=>S.locs.forEach((L,i)=>{if(i!==c.loc){const t=best(L.cards[1-c.owner]);if(t)hurt(c,t,1)}})},
+{id:'rams',n:'Rams Air Cavalry',f:'imp',st:['–',4,6,5],c:3,p:4,t:'Aviotrasportata: alla rivelazione, −1 alla carta nemica più forte in ognuna delle altre fortificazioni.',rev:c=>S.locs.forEach((L,i)=>{if(i!==c.loc){const t=best(L.cards[1-c.owner]);if(t)hurt(c,t,1)}})},
 {id:'trevor',n:'Airman Trevor Bartholomew',f:'imp',st:['–',6,8,7],c:4,p:5,needFoe:1,t:'Continuo: le tue Rams Air Cavalry hanno +3. Alla rivelazione: −1 alla carta nemica più forte qui.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='rams'?3:0,rev:c=>{const t=best(foes(c));if(t)hurt(c,t,1)}},
 {id:'rogue',n:'Rogue',f:'imp',st:[5,3,4,4],c:2,p:2,t:'Continuo: +2 se è la tua unica carta Imperial qui.',aura:self(s=>!mates(s).some(y=>isF(y,'imp')),2)},
 {id:'trencher',n:'Trencher',f:'imp',st:[3,2,2,3],c:1,p:1,t:'Continuo: +3 se è la tua unica carta qui (si è scavato una buca).',aura:self(s=>!mates(s).length,3)},
@@ -242,7 +243,7 @@ const D=[
 {id:'keeper',n:'Keeper of the Art',f:'fra',st:[3,3,5,4],c:2,p:2,t:'Continuo: le tue altre carte della Fratellanza qui hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'fra')?1:0},
 {id:'mortificator',n:'Mortificator',f:'fra',st:[3,3,3,3],c:1,p:1,needFoe:1,rev:slay(2),t:'Alla rivelazione: distruggi una carta nemica qui con potere 2 o meno.'},
 {id:'mystic',n:'Mystic',f:'fra',st:[4,4,4,5],c:3,p:3,t:'Alla rivelazione: +1 a tutte le tue altre carte qui.',rev:c=>mates(c).forEach(t=>boost(t,1))},
-{id:'revisor',n:'Revisor',f:'fra',st:[3,3,3,3],c:1,p:1,needFoe:1,t:'Manipolazione: alla rivelazione, sposta la carta nemica più forte di qui in un’altra location.',rev:c=>{const t=best(foes(c).filter(x=>!immune(x,c)));if(t)move(c,t)}},
+{id:'revisor',n:'Revisor',f:'fra',st:[3,3,3,3],c:1,p:1,needFoe:1,t:'Manipolazione: alla rivelazione, sposta la carta nemica più forte di qui in un’altra fortificazione.',rev:c=>{const t=best(foes(c).filter(x=>!immune(x,c)));if(t)move(c,t)}},
 {id:'sacred',n:'Sacred Warrior',f:'fra',st:[3,3,3,3],c:1,p:1,t:'Alla rivelazione: +1 a tutte le tue altre carte qui.',rev:c=>mates(c).forEach(t=>boost(t,1))},
 {id:'valkyrie',n:'Valkyrie',f:'fra',st:[3,3,3,3],c:1,p:1,t:'Premonizione: alla rivelazione, pesca una carta.',rev:c=>draw(c.owner)},
 // Legione Oscura
@@ -520,10 +521,7 @@ snub-the-cardinal|mi|leg|2|debFac:fra:3,mission:1|leg
 suicide-mission|mi|gen|2|p:3,mission:1
 traitor-discovered|mi|bau|2|killFac:bau,mission:1|bau
 well-rounded-squad|mi|gen|2|mission:2|dt
-whispers-of-heresy|mi|leg|2|killFac:fra,mission:1|leg
-foxhole|fo|gen|1|p:1,imAll
-installation|fo|gen|2|shieldHere
-spiked-barricade|fo|gen|1|p:1,imDS`;
+whispers-of-heresy|mi|leg|2|killFac:fra,mission:1|leg`;
 const NAMEFIX={'ac-40-justifier':'AC-40 "Justifier"','ah-uh-19-grapeshot-guardian':'AH/UH-19 Grapeshot Guardian','cap-7000p':'CAP 7000P','fukimura-no-12-kamikaze':'Fukimura No. 12 "Kamikaze"','hmg-mk-xixb-charger':'HMG Mk. XIXb "Charger"','landa-plasma-carbine':'L&A Plasma Carbine','sherman-74-model-13-bolter':'Sherman .74 Model 13 "Bolter"','smg-mk-iii-interceptor':'SMG Mk. III "Interceptor"','t-32-wolfclaw-jbt':'T-32 "Wolfclaw" JBT','bamboozled':'Bamboozled!','chasm':'Chasm!','framed':'Framed!','malfunction':'Malfunction!','narrow-escape':'Narrow Escape!','reinforcements':'Reinforcements!','retreat':'Retreat!','sabotage':'Sabotage!','surprise-invasion':'Surprise Invasion!','tainted':'Tainted!','the-hq':'The HQ','secret-hq':'Secret HQ'};
 const WTAG={'capitol-sword-of-honor':'F1','clansman-claymore':'F1','curator-sword':'F2','cybernetic-power-arm':'F6','mortis-sword':'F1','punisher-blade':'F1','reverberating-sharpener':'F1','scalper':'F1','vassht':'F2','violator-sword':'F2','bayonet':'F1','elemental-ball':'F2','dark-fire':'F1','powerful-blow':'F2','martial-training':'F2',
 'deathlockdrum':'S3','gehenna-puker':'S6','grenade-launcher':'S3','hmg-mk-xixb-charger':'S5','imperial-southpaw':'S4','kratach':'S3','landa-plasma-carbine':'S3','nimrod-autocannon':'S3','shrieketh':'S1','smg-mk-iii-interceptor':'S2','telescopic-sight':'S1','elemental-bolt':'S2','strike':'S2','lucky-shot':'S2','sharpshooter':'S2',
@@ -551,7 +549,7 @@ function fxText(tok,foe){const [k,a,b]=tok.split(':');const n=+a;const nm=id=>(D
   case 'oppDis':return n>1?`l’avversario scarta ${n} carte a caso`:'l’avversario scarta una carta a caso';
   case 'tutor':return 'metti in mano la carta più costosa del tuo mazzo';
   case 'raise':return 'riprendi in mano l’ultima tua carta distrutta';
-  case 'move':return 'sposta la carta nemica più forte di qui in un’altra location';
+  case 'move':return 'sposta la carta nemica più forte di qui in un’altra fortificazione';
   case 'buffHere':return `+${n} a tutte le tue carte qui`;
   case 'shieldHere':return 'le tue carte qui diventano immuni alle abilità nemiche';
   case 'imDSAll':return 'tutte le tue carte in gioco diventano Immuni alla Simmetria Oscura';
@@ -570,13 +568,13 @@ function fxText(tok,foe){const [k,a,b]=tok.split(':');const n=+a;const nm=id=>(D
   case 'cleanse':return 'annulla i malus del guerriero';
   case 'strip':return 'toglie tutti i bonus alla carta nemica';
   case 'unimm':return 'la carta nemica perde le immunità';
-  case 'nullLoc':return 'annulla l’effetto di questa location';
+  case 'nullLoc':return 'annulla l’effetto di questa fortificazione';
   case 'as':return foe?`la carta nemica conta anche come ${FAC[a].n}`:`il guerriero conta anche come ${FAC[a].n}`;
   case 'dbl':return 'raddoppia il potere base del guerriero (massimo +5)';
   case 'bounce':return 'il guerriero torna nella tua mano';
   case 'coin':return 'testa: +3 energia il prossimo turno; croce: −2 al guerriero';
   case 'clearMis':return 'annulla tutte le missioni avversarie';
-  case 'mission':return `Missione: se a fine partita vinci questa location, +${n} ${n>1?'cubi':'cubo'} (+1 se il guerriero ha Valore 7 o più)`;
+  case 'mission':return `Missione: se a fine partita vinci questa fortificazione, +${n} ${n>1?'cubi':'cubo'} (+1 se il guerriero ha Valore 7 o più)`;
   case 'cube':return `se vinci la partita, +${n} ${n>1?'cubi':'cubo'}`;
   case 'foe':return '';
  }return tok}
@@ -584,7 +582,7 @@ const RTXT={dt:'solo su un Doomtrooper',leg:'solo su un guerriero della Legione 
 for(const line of SUPRAW.split('\n')){const [id,k,f,c,fx,r0]=line.split('|');const toks=fx.split(',');const foe=toks.includes('foe');
   const r=r0||(k==='art'?'art':k==='ds'?'leg':(f!=='gen'&&!foe&&k!=='sp'&&k!=='mi'?f:''));
   const parts=toks.filter(t=>t!=='foe').map(t=>fxText(t,foe)).filter(Boolean);
-  const head=foe?'Si gioca su una carta nemica.':`Si gioca su un tuo guerriero${r==='art'?' (Arte: serve un guerriero della Fratellanza nella stessa location)':r?' ('+RTXT[r]+')':''}.`;
+  const head=foe?'Si gioca su una carta nemica.':`Si gioca su un tuo guerriero${r==='art'?' (Arte: serve un guerriero della Fratellanza nella stessa fortificazione)':r?' ('+RTXT[r]+')':''}.`;
   let txt=parts.join('; ');txt=txt.charAt(0).toUpperCase()+txt.slice(1)+'.';
   const wt=WTAG[id]||'';if(wt)txt+=` (${tagTxt(wt)})`;
   D.push({id,n:slugName(id),f,k,c:+c,p:0,fx:toks.filter(t=>t!=='foe'),foe,r,wt,t:head+' '+txt,sup:1});
@@ -598,11 +596,12 @@ const idb={db:null,
  all(){return new Promise(r=>{try{if(!this.db)return r({});const out={};const c=this.db.transaction('img').objectStore('img').openCursor();c.onsuccess=()=>{const k=c.result;if(k){out[k.key]=k.value;k.continue()}else r(out)};c.onerror=()=>r(out)}catch(e){r({})}})},
  put(k,v){return this.tx('readwrite',s=>s.put(v,k))},del(k){return this.tx('readwrite',s=>s.delete(k))},clear(){return this.tx('readwrite',s=>s.clear())}};
 const dtUrl=d=>'https://doomtrooperdb.com/en/cards/'+d.n.toLowerCase().replace(/&/g,'%26').replace(/\s+/g,'-');
-const statsHTML=(d,a,c)=>{const th=a?`<span class="thumb" style="background-image:url(${a})"></span>`:'';if(d.sup)return th?`<div class="dhead">${th}</div>`:'';const bx=(base,w)=>w?`${base} <small>(${w>0?'+':''}${w})</small>`:base;const L=[['Combattimento',bx(d.st[0],c&&c.wF)],['Tiro',bx(d.st[1],c&&c.wS)],['Armatura',bx(d.st[2],c&&c.wA)],['Valore',bx(d.st[3],c&&c.wV)]];return `<div class="dhead">${th}<div class="stats">${L.map(([n,v])=>`<div><span>${n}</span><b>${v}</b></div>`).join('')}<div class="sm">Combattimento e Tiro danno bonus nelle location da mischia o da tiro; l’Armatura riduce i malus (−1 ogni 6 punti) e da 9 in su evita la distruzione; il Valore decide le parità.</div></div></div>`};
+const statsHTML=(d,a,c)=>{const th=a?`<span class="thumb" style="background-image:url(${a})"></span>`:'';if(d.sup)return th?`<div class="dhead">${th}</div>`:'';const bx=(base,w)=>w?`${base} <small>(${w>0?'+':''}${w})</small>`:base;const L=[['Combattimento',bx(d.st[0],c&&c.wF)],['Tiro',bx(d.st[1],c&&c.wS)],['Armatura',bx(d.st[2],c&&c.wA)],['Valore',bx(d.st[3],c&&c.wV)]];return `<div class="dhead">${th}<div class="stats">${L.map(([n,v])=>`<div><span>${n}</span><b>${v}</b></div>`).join('')}<div class="sm">Combattimento e Tiro danno bonus nelle fortificazioni da mischia o da tiro; l’Armatura riduce i malus (−1 ogni 6 punti) e da 9 in su evita la distruzione; il Valore decide le parità.</div></div></div>`};
 const linkHTML=d=>`<a class="olink" href="${dtUrl(d)}" target="_blank" rel="noopener">↗ Vedi la carta originale</a>`;
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 const byLen=D.slice().sort((a,b)=>norm(b.n).length-norm(a.n).length);
-function matchCard(fname){const n=norm(fname.replace(/\.[^.]+$/,''));if(!n)return null;return D.find(d=>norm(d.n)===n||d.id===n)||byLen.find(d=>n.includes(norm(d.n)))||null}
+function matchCard(fname){const n=norm(fname.replace(/\.[^.]+$/,''));if(!n)return null;const all=allCards();return all.find(d=>norm(d.n)===n||norm(d.id)===n)||all.slice().sort((a,b)=>norm(b.n).length-norm(a.n).length).find(d=>n.includes(norm(d.n)))||null}
+const allCards=()=>D.concat(LOCS.map(L=>DEF[L.id]));
 function shrink(file,mx=360){return new Promise(r=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const k=Math.min(1,mx/im.width);const cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);try{r(cv.toDataURL('image/jpeg',.85))}catch(e){r(null)}};im.onerror=()=>{URL.revokeObjectURL(u);r(null)};im.src=u})}
 let BG={};const okUrl=u=>typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u);
 function applyBg(id){const el=document.getElementById('bgl');if(!el)return;const u=BG[id];if(okUrl(u)){el.style.backgroundImage=`linear-gradient(rgba(19,18,15,.55),rgba(19,18,15,.9)),url(${u})`;el.classList.add('on')}else{el.classList.remove('on')}}
@@ -614,26 +613,23 @@ const artUrl=id=>{const u=artUrl0(id);if(!u)return null;if(CROP.on&&IMGC[id]&&/^
 
 const TAC={F:'Mischia: +1 ogni 4 punti di Combattimento.',S:'Scontro a fuoco: +1 ogni 4 punti di Tiro.'};
 const LOCS=[
-{id:'luna',n:'Luna City',t:'',tac:'F'},
-{id:'venere',n:'Giungle di Venere',t:'Le carte da 1 energia qui hanno +2.',bonus:c=>c.def.c===1?2:0,tac:'F'},
-{id:'asteroidi',n:'Cintura degli Asteroidi',t:'Solo carte da 3 energia o meno.',canPlay:c=>c.def.c<=3,tac:'S'},
-{id:'nero',n:'Nero, Plutone',t:'Le carte qui hanno −1 potere.',bonus:()=>-1,tac:'S'},
-{id:'archivi',n:'Archivi della Fratellanza',t:'Quando si rivela, ogni giocatore pesca una carta.',onReveal:()=>{draw(0);draw(1)}},
-{id:'nessuno',n:'Terra di Nessuno',t:'Dopo il turno 4 non si gioca più qui.',canPlay:(c,t)=>t<=4,tac:'S'},
-{id:'portale',n:'Portale Oscuro',t:'Legione Oscura qui +1, tutte le altre carte −1.',bonus:c=>isF(c,'leg')?1:-1,tac:'F'},
-{id:'heimburg',n:'Heimburg',t:'Fortificazione Bauhaus: le carte Bauhaus qui hanno +2.',bonus:c=>isF(c,'bau')?2:0},
-{id:'san-dorado',n:'San Dorado',t:'Fortificazione Capitol: le carte Capitol qui hanno +2.',bonus:c=>isF(c,'cap')?2:0},
-{id:'fukido',n:'Fukido',t:'Fortificazione Imperial: le carte Imperial qui hanno +2.',bonus:c=>isF(c,'imp')?2:0},
-{id:'longshore',n:'Longshore',t:'Fortificazione Mishima: le carte Mishima qui hanno +2.',bonus:c=>isF(c,'mis')?2:0},
-{id:'the-hq',n:'The HQ',t:'Fortificazione Cybertronic: le carte Cybertronic qui hanno +2.',bonus:c=>isF(c,'cyb')?2:0},
-{id:'the-cathedral',n:'The Cathedral',t:'Fortificazione della Fratellanza: le sue carte qui hanno +2.',bonus:c=>isF(c,'fra')?2:0},
-{id:'secret-hq',n:'Secret HQ',t:'Fortificazione: tutte le carte qui hanno +1.',bonus:()=>1},
-{id:'citadel-of-algeroth',n:'Citadel of Algeroth',t:'I seguaci di Algeroth qui hanno +2.',bonus:c=>apo(c)==='alg'?2:0},
-{id:'citadel-of-ilian',n:'Citadel of Ilian',t:'I seguaci di Ilian qui hanno +2.',bonus:c=>apo(c)==='ili'?2:0},
-{id:'citadel-of-semai',n:'Citadel of Semai',t:'I seguaci di Semai qui hanno +2.',bonus:c=>apo(c)==='sem'?2:0},
-{id:'citadel-of-demnogonis',n:'Citadel of Demnogonis',t:'I seguaci di Demnogonis qui hanno +2.',bonus:c=>apo(c)==='dem'?2:0},
-{id:'citadel-of-muawijhe',n:'Citadel of Muawijhe',t:'I seguaci di Muawijhe qui hanno +2.',bonus:c=>apo(c)==='mua'?2:0}
+{id:'heimburg',n:'Heimburg',f:'bau',t:'Le carte Bauhaus qui hanno +2.',bonus:c=>isF(c,'bau')?2:0,tac:'S'},
+{id:'san-dorado',n:'San Dorado',f:'cap',t:'Le carte Capitol qui hanno +2.',bonus:c=>isF(c,'cap')?2:0,tac:'S'},
+{id:'fukido',n:'Fukido',f:'imp',t:'Le carte Imperial qui hanno +2.',bonus:c=>isF(c,'imp')?2:0,tac:'F'},
+{id:'longshore',n:'Longshore',f:'mis',t:'Le carte Mishima qui hanno +2.',bonus:c=>isF(c,'mis')?2:0,tac:'F'},
+{id:'the-hq',n:'The HQ',f:'cyb',t:'Le carte Cybertronic qui hanno +2.',bonus:c=>isF(c,'cyb')?2:0,tac:'S'},
+{id:'the-cathedral',n:'The Cathedral',f:'fra',t:'Le carte della Fratellanza qui hanno +2.',bonus:c=>isF(c,'fra')?2:0},
+{id:'secret-hq',n:'Secret HQ',f:'gen',t:'Tutte le carte qui hanno +1.',bonus:()=>1},
+{id:'citadel-of-algeroth',n:'Citadel of Algeroth',f:'leg',t:'I seguaci di Algeroth qui hanno +2.',bonus:c=>apo(c)==='alg'?2:0,tac:'F'},
+{id:'citadel-of-ilian',n:'Citadel of Ilian',f:'leg',t:'I seguaci di Ilian qui hanno +2.',bonus:c=>apo(c)==='ili'?2:0,tac:'S'},
+{id:'citadel-of-semai',n:'Citadel of Semai',f:'leg',t:'I seguaci di Semai qui hanno +2.',bonus:c=>apo(c)==='sem'?2:0,tac:'F'},
+{id:'citadel-of-demnogonis',n:'Citadel of Demnogonis',f:'leg',t:'I seguaci di Demnogonis qui hanno +2.',bonus:c=>apo(c)==='dem'?2:0,tac:'S'},
+{id:'citadel-of-muawijhe',n:'Citadel of Muawijhe',f:'leg',t:'I seguaci di Muawijhe qui hanno +2.',bonus:c=>apo(c)==='mua'?2:0,tac:'S'},
+{id:'foxhole',n:'Foxhole',f:'gen',t:'Buca di riparo: ogni malus nemico qui è ridotto di 1.',cover:1,tac:'S'},
+{id:'installation',n:'Installation',f:'gen',t:'Postazione difensiva: le carte qui hanno +2, ma al massimo 2 carte per giocatore.',bonus:()=>2,cap:2},
+{id:'spiked-barricade',n:'Spiked Barricade',f:'gen',t:'Barricata: le carte qui hanno +1; dopo il turno 4 non si gioca più qui.',bonus:()=>1,canPlay:(c,t)=>t<=4,tac:'F'}
 ];
+for(const L of LOCS){DEF[L.id]={id:L.id,n:L.n,f:L.f,k:'fo',c:'',p:0,sup:1,loc:1,t:'Fortificazione (si gioca come campo di battaglia). '+L.t+(L.tac?' '+TAC[L.tac]:'')}}
 
 
 const DECKS=[
@@ -665,7 +661,7 @@ function pow(c){let p=c.def.p+c.mod;if(c.loc==null||!S)return p;const L=S.locs[c
 const locPow=(i,o)=>S.locs[i].cards[o].reduce((a,c)=>a+pow(c),0);
 function imDS(t){return t.def.imDS||(t.x&&t.x.ds)||allIn().some(s=>s.def.grant&&s.def.grant(s,t))}
 function immune(t,src){if(t.owner===src.owner)return false;if(t.loc!=null&&S.locs[t.loc].def.fort&&!S.locs[t.loc].nul)return true;if(t.noImm)return false;if(t.def.imAll||t.x.all)return true;if(src.def.f==='leg'&&imDS(t))return true;if(src.def.f==='fra'&&(t.def.imArt||t.x.art))return true;return false}
-function hurt(src,t,n){if(immune(t,src)){say(`${t.def.n} è immune a ${src.def.n}`);return}const r=src.owner!==t.owner?Math.min(armRed(t),n):0;n-=r;if(n<=0){say(`${t.def.n}: l’Armatura assorbe il colpo`);return}t.mod-=n;flash.add(t.uid);say(`${src.def.n}: −${n} a ${t.def.n}${r?` (Armatura −${r})`:''}`)}
+function hurt(src,t,n){if(immune(t,src)){say(`${t.def.n} è immune a ${src.def.n}`);return}const r=src.owner!==t.owner?Math.min(armRed(t)+(t.loc!=null&&S.locs[t.loc].def.cover&&!S.locs[t.loc].nul?1:0),n):0;n-=r;if(n<=0){say(`${t.def.n}: l’Armatura assorbe il colpo`);return}t.mod-=n;flash.add(t.uid);say(`${src.def.n}: −${n} a ${t.def.n}${r?` (Armatura −${r})`:''}`)}
 function boost(t,n){t.mod+=n;flash.add(t.uid)}
 function kill(src,t){if(src!==t&&immune(t,src)){say(`${t.def.n} è immune a ${src.def.n}`);return false}if(src!==t&&src.owner!==t.owner&&stA(t)>=9){t.mod-=2;flash.add(t.uid);say(`${t.def.n}: l’Armatura regge (−2 invece di essere distrutto)`);return false}const L=S.locs[t.loc];L.cards[t.owner]=L.cards[t.owner].filter(x=>x!==t);t.loc=null;if((t.def.regen||t.x.regen)&&S.hands[t.owner].length<7){reset(t);S.hands[t.owner].push(t);say(`${t.def.n} si rigenera e torna in mano`)}else{S.grave[t.owner].push(t);say(src===t?`${t.def.n} si distrugge`:`${src.def.n} distrugge ${t.def.n}`)}return true}
 function move(src,t){const opts=S.locs.map((L,i)=>i).filter(i=>i!==t.loc&&S.locs[i].revealed&&S.locs[i].cards[t.owner].length<(S.locs[i].def.cap||4));const to=rnd(opts);if(to==null)return;const L=S.locs[t.loc];L.cards[t.owner]=L.cards[t.owner].filter(x=>x!==t);t.loc=to;S.locs[to].cards[t.owner].push(t);say(`${src.def.n} sposta ${t.def.n} a ${S.locs[to].def.n}`)}
@@ -818,14 +814,14 @@ function retreat(){if(S.busy||S.over)return;finish(1,true)}
 
 /* ---------- rendering ---------- */
 const chip=f=>`<span class="chip" style="background:${FAC[f].c}">${FAC[f].n}</span>`;
-function cardHTML(d,{cls='',act='',cur=null,extra=''}={}){const pc=cur==null?d.p:cur,a=artUrl(d.id);return `<button class="card ${cls} ${a?'hasart':''} ${d.sup?'supc':''}" style="--fc:${FAC[d.f].c}" ${act} ${extra}>${a?`<span class="art" style="background-image:url(${a})"></span>`:''}<span class="c">${d.c}</span><span class="e">${emb(d.f)}</span><span class="nm">${d.n}</span><span class="fx">${d.t}</span>${d.sup?`<span class="kd">${KIND[d.k]}</span>`:`<span class="p">${pc}</span>`}</button>`}
+function cardHTML(d,{cls='',act='',cur=null,extra=''}={}){const pc=cur==null?d.p:cur,a=artUrl(d.id);return `<button class="card ${cls} ${a?'hasart':''} ${d.sup?'supc':''}" style="--fc:${FAC[d.f].c}" ${act} ${extra}>${a?`<span class="art" style="background-image:url(${a})"></span>`:''}${d.loc?'':`<span class="c">${d.c}</span>`}<span class="e">${emb(d.f)}</span><span class="nm">${d.n}</span><span class="fx">${d.t}</span>${d.sup?`<span class="kd">${KIND[d.k]}</span>`:`<span class="p">${pc}</span>`}</button>`}
 function miniHTML(c,wait){const p=wait?c.def.p:pow(c),cls=p>c.def.p?'up':p<c.def.p?'dn':'';const a=artUrl(c.def.id);return `<div class="mini ${wait?'wait':''} ${a?'hasart':''} ${flash.has(c.uid)?'pop':''} ${S.insp===c.uid?'sel':''} ${S._tg&&S._tg.has(c.uid)?'can':''}" style="--fc:${FAC[c.def.f].c}${a?`;background-image:url(${a})`:''}" data-insp="${c.uid}" tabindex="0" role="button" aria-label="${c.def.n}, potere ${p}">${emb(c.def.f)}<span class="n">${c.def.n}</span><span class="p ${cls}">${p}</span>${(c.att&&c.att.length)||S.staged.some(q=>q.tgt===c.uid)?`<span class="at">⚙${(c.att||[]).length}${S.staged.some(q=>q.tgt===c.uid)?'+':''}</span>`:''}</div>`}
 function slots(i,o){const L=S.locs[i];const list=L.cards[o].map(c=>miniHTML(c,false));if(o===0)S.staged.filter(p=>p.li===i&&!p.c.def.sup).forEach(p=>list.push(miniHTML(p.c,true)));const cap=capOf(L);while(list.length<4)list.push(list.length<cap?'<div class="mini empty"></div>':'<div class="mini empty" style="opacity:.25"></div>');const arr=o===1?[list[2],list[3],list[0],list[1]]:list;return `<div class="slots ${o?'opp':'me'}">${arr.join('')}</div>`}
 function findCard(uid){for(const L of S.locs)for(const s of L.cards)for(const c of s)if(c.uid===uid)return c;for(const c of S.hands[0])if(c.uid===uid)return c;for(const p of S.staged)if(p.c.uid===uid)return p.c;return null}
 function detailHTML(){
   let c=S.insp!=null?findCard(S.insp):null;
-  if(S.inspLoc!=null&&!c){const L=S.locs[S.inspLoc];return `<div class="detail"><h3>${L.revealed?L.def.n:'Location nascosta'}</h3><p>${L.revealed?L.def.t:`Si rivela al turno ${S.inspLoc+1}.`}</p></div>`}
-  if(!c)return `<div class="detail"><span class="meta">Tocca una carta per leggerla, poi tocca una location illuminata per schierarla. Tocca una location per leggerne l’effetto.</span><p>${S.msg||''}</p></div>`;
+  if(S.inspLoc!=null&&!c){const L=S.locs[S.inspLoc];return `<div class="detail" style="--fc:${L.revealed?FAC[L.def.f].c:'var(--line)'}">${L.revealed?statsHTML(DEF[L.def.id],artUrl(L.def.id)):''}<h3>${L.revealed?L.def.n:'Fortificazione nascosta'}</h3><p>${L.revealed?L.def.t+(L.def.tac?' '+TAC[L.def.tac]:'')+(L.nul?' (effetto annullato)':''):`Si rivela al turno ${S.inspLoc+1}.`}</p>${L.revealed?linkHTML(DEF[L.def.id]):''}</div>`}
+  if(!c)return `<div class="detail"><span class="meta">Tocca una carta per leggerla, poi tocca una fortificazione illuminata per schierarla. Tocca una fortificazione per leggerne l’effetto.</span><p>${S.msg||''}</p></div>`;
   const d=c.def;
   if(d.sup)return `<div class="detail" style="--fc:${FAC[d.f].c}">${statsHTML(d,artUrl(d.id))}<h3>${d.n}</h3><span class="meta">${KIND[d.k]} · ${FAC[d.f].n} · costo ${d.c}</span><p>${d.t}</p>${linkHTML(d)}</div>`;
   const st=d.st,p=c.loc!=null?pow(c):d.p;const extra=[...(c.as?[...c.as].map(f=>'conta come '+FAC[f].n):[]),...(c.x&&c.x.all?['immune alle abilità nemiche']:[]),...(c.x&&c.x.ds?['Immune alla Simmetria Oscura']:[]),...(c.x&&c.x.art?['Immune all’Arte']:[]),...(c.x&&c.x.regen?['Rigenerazione']:[])];
@@ -837,7 +833,7 @@ function render(){
   S._tg=sel&&sel.def.sup&&sel.def.c<=en&&!S.busy?new Set(targets(sel,0).map(t=>t.uid)):null;
   const fronts=S.locs.map((L,i)=>{
     const a=locPow(i,0),b=locPow(i,1),can=sel&&!S.busy&&sel.def.c<=en&&canStage(sel,i,0,S.staged);
-    return `<div class="front">${slots(i,1)}<div class="loc ${L.revealed?'':'hid'} ${can?'can':''}" data-loc="${i}" tabindex="0" role="button" aria-label="${L.revealed?L.def.n:'Location nascosta'}">
+    const la=L.revealed?artUrl(L.def.id):null;return `<div class="front">${slots(i,1)}<div class="loc ${L.revealed?'':'hid'} ${can?'can':''} ${la?'locart':''}" ${la?`style="background-image:linear-gradient(rgba(20,18,14,.35),rgba(20,18,14,.88) 55%),url(${la})"`:''} data-loc="${i}" tabindex="0" role="button" aria-label="${L.revealed?L.def.n:'Fortificazione nascosta'}">
       <div class="pw o"><span class="${L.revealed&&locWin(i)===1?'win':''}">${b}${a===b&&locWin(i)===1?' ★':''}</span></div>
       ${L.revealed?`<b>${L.def.n}</b><i>${L.def.t}${L.def.tac?(L.def.t?' ':'')+TAC[L.def.tac]:''}</i>`:`<b>?</b><i>Si rivela al turno ${i+1}</i>`}
       <div class="pw m"><span class="${L.revealed&&locWin(i)===0?'win':''}">${a}${a===b&&locWin(i)===0?' ★':''}</span></div></div>${slots(i,0)}</div>`}).join('');
@@ -855,7 +851,7 @@ function render(){
     <div class="row"><button class="btn" data-act="undo" ${!S.staged.length||S.busy?'disabled':''}>Annulla mosse</button><button class="btn pri" data-act="end" ${S.busy?'disabled':''}>${S.turn===6?'Fine partita':'Fine turno'}</button></div></div>
   </div>${S.over?overHTML():''}`;
 }
-function overHTML(){const o=S.over;const t=o.res===0?'Vittoria':o.res===1?'Sconfitta':'Pareggio';const why=o.retreat?(o.res===0?'L’avversario si è ritirato.':'Ti sei ritirato.'):`Location vinte: tu ${wins(0)}, avversario ${wins(1)}.`;
+function overHTML(){const o=S.over;const t=o.res===0?'Vittoria':o.res===1?'Sconfitta':'Pareggio';const why=o.retreat?(o.res===0?'L’avversario si è ritirato.':'Ti sei ritirato.'):`Fortificazioni vinte: tu ${wins(0)}, avversario ${wins(1)}.`;
 return `<div class="over"><div><h2>${t}</h2><p>${why}</p>${S.bonus&&(S.bonus[0]||S.bonus[1])?`<p>Missioni e bonus: tu +${S.bonus[0]}, avversario +${S.bonus[1]}</p>`:''}<p class="cubes"><span class="cube"></span> ${o.gain>=0?'+':''}${o.gain} cubi · totale ${cubes}</p><div class="row" style="justify-content:center"><button class="btn pri" data-act="again">Rivincita</button><button class="btn" data-act="menu">Menu</button><button class="btn" data-act="look">Guarda il tavolo</button></div></div></div>`}
 
 /* ---------- menu e deck builder ---------- */
@@ -882,23 +878,24 @@ function menu(){
   view='menu';S=null;
   const cd=custom.length===12?{id:'custom',n:'Il tuo mazzo',d:custom.map(id=>DEF[id].n).slice(0,5).join(', ')+'…',c:custom}:null;
   if(pick==='custom'&&!cd)pick='vm';
-  $('#app').innerHTML=`<section class="hero"><span class="ver">Revisione ${VER.n}</span><h1>Doomtrooper Snap</h1><p>Tre fronti, sei turni, dodici guerrieri. Schiera i Doomtrooper delle Corporazioni o le orde della Legione Oscura e conquista due location su tre.</p>
+  $('#app').innerHTML=`<section class="hero"><span class="ver">Revisione ${VER.n}</span><h1>Doomtrooper Snap</h1><p>Tre fortificazioni, sei turni, dodici carte. Schiera i Doomtrooper delle Corporazioni o le orde della Legione Oscura e conquista due fortificazioni su tre.</p>
   <div class="row"><span class="cubes"><span class="cube"></span> ${cubes} cubi</span><span style="color:var(--mut)">Vittorie ${record.v} · Sconfitte ${record.s}</span></div></section>
   <h2 style="font-size:28px;margin-top:10px">Scegli il tuo mazzo</h2>
   <div class="decks">${DECKS.map(deckCard).join('')}${cd?deckCard(cd):''}</div>
   <div class="row"><button class="btn pri" data-act="play">Combatti</button><button class="btn" data-act="build">${custom.length?'Modifica il tuo mazzo':'Crea un mazzo'}</button><button class="btn" data-act="gallery">Immagini carte (${Object.keys(IMG).length}/${D.length})</button></div>
   <details class="rules"><summary>Come si gioca</summary><ul>
-  <li>Ogni partita dura 6 turni. Al turno N hai N energia. Le location si rivelano ai turni 1, 2 e 3.</li>
-  <li>Tocca una carta in mano, poi una location illuminata. Puoi annullare finché non premi “Fine turno”. Massimo 4 carte per lato in ogni location.</li>
-  <li>Le carte si rivelano insieme: prima chi sta vincendo più location. Gli effetti “Alla rivelazione” scattano in quel momento, i “Continuo” valgono sempre.</li>
-  <li>Vince chi ha più potere in 2 location su 3. Se in una location il potere è pari, la vince chi ha più Valore totale lì (segnata con ★). Se anche le location vinte sono pari, conta il potere totale.</li>
-  <li>Location da <b>mischia</b>: +1 ogni 4 punti di Combattimento. Location da <b>scontro a fuoco</b>: +1 ogni 4 punti di Tiro. Le armi aumentano Combattimento o Tiro.</li>
+  <li>Ogni partita dura 6 turni. Al turno N hai N energia. Le fortificazioni si rivelano ai turni 1, 2 e 3.</li>
+  <li>Tocca una carta in mano, poi una fortificazione illuminata. Puoi annullare finché non premi “Fine turno”. Massimo 4 carte per lato in ogni fortificazione.</li>
+  <li>Le carte si rivelano insieme: prima chi sta vincendo più fortificazioni. Gli effetti “Alla rivelazione” scattano in quel momento, i “Continuo” valgono sempre.</li>
+  <li>Vince chi ha più potere in 2 fortificazioni su 3. Se in una fortificazione il potere è pari, la vince chi ha più Valore totale lì (segnata con ★). Se anche le fortificazioni vinte sono pari, conta il potere totale.</li>
+  <li>Fortificazioni da <b>mischia</b>: +1 ogni 4 punti di Combattimento. Fortificazioni da <b>scontro a fuoco</b>: +1 ogni 4 punti di Tiro. Le armi aumentano Combattimento o Tiro.</li>
   <li><b>Armatura</b>: ogni malus nemico è ridotto di 1 ogni 6 punti di Armatura; con 9 o più un effetto nemico che distrugge infligge solo −2.</li>
   <li>Snap raddoppia i cubi in palio; all’ultimo turno raddoppiano comunque. Ritirarsi costa la posta attuale.</li>
   <li>Immune alla Simmetria Oscura: le abilità della Legione non la colpiscono. Immune all’Arte: quelle della Fratellanza non la colpiscono.</li>
-  <li>Equipaggiamenti, Arte, Simmetria Oscura, speciali e missioni si giocano su un guerriero già schierato: tocca la carta in mano, poi il guerriero illuminato. Le missioni danno cubi extra se a fine partita vinci quella location.</li>
+  <li>Le tre fortificazioni della partita sono estratte a caso tra le 15 del set base: ognuna ha il suo effetto.</li>
+  <li>Equipaggiamenti, Arte, Simmetria Oscura, speciali e missioni si giocano su un guerriero già schierato: tocca la carta in mano, poi il guerriero illuminato. Le missioni danno cubi extra se a fine partita vinci quella fortificazione.</li>
   <li>Conversione: costo dal Valore della carta originale, potere da Combattimento, Tiro e Armatura; le abilità sono riadattate.</li></ul></details>
-  <p class="note">Carte e caratteristiche: tutte le ${D.length+LOCS.filter(l=>l.n===l.n&&/^(heimburg|san-dorado|fukido|longshore|the-hq|the-cathedral|secret-hq|citadel)/.test(l.id)).length} carte del set base, da <a href="https://doomtrooperdb.com/en/sets/doomtrooper">doomtrooperdb.com</a>. Progetto amatoriale, non ufficiale.</p>`;
+  <p class="note">Carte e caratteristiche: tutte le ${D.length+LOCS.length} carte del set base, da <a href="https://doomtrooperdb.com/en/sets/doomtrooper">doomtrooperdb.com</a>. Progetto amatoriale, non ufficiale.</p>`;
 }
 function builder(){
   view='build';
@@ -914,7 +911,7 @@ function builder(){
 
 let gSel=null,impMsg='';
 function galDetail(){if(!gSel)return `<span class="meta">Tocca una carta per scegliere, cambiare o togliere la sua immagine.</span>${impMsg?`<p>${impMsg}</p>`:''}`;const d=DEF[gSel],a=artUrl(d.id);
- return `${statsHTML(d,a)}<h3>${d.n}</h3><span class="meta">${d.sup?KIND[d.k]+' · ':''}${FAC[d.f].n} · costo ${d.c}${d.sup?'':` · potere ${d.p}`} · ${a?'immagine caricata':'nessuna immagine'}</span><p>${d.t}</p><div class="dbtns"><label class="btn brass filebtn">${a?'Cambia immagine':'Scegli immagine'}<input type="file" accept="image/*" id="one"></label>${a?'<button class="btn" data-act="delimg">Togli immagine</button>':''}${linkHTML(d)}</div>`}
+ return `${statsHTML(d,a)}<h3>${d.n}</h3><span class="meta">${d.sup?KIND[d.k]+' · ':''}${FAC[d.f].n}${d.loc?'':` · costo ${d.c}`}${d.sup?'':` · potere ${d.p}`} · ${a?'immagine caricata':'nessuna immagine'}</span><p>${d.t}</p><div class="dbtns"><label class="btn brass filebtn">${a?'Cambia immagine':'Scegli immagine'}<input type="file" accept="image/*" id="one"></label>${a?'<button class="btn" data-act="delimg">Togli immagine</button>':''}${linkHTML(d)}</div>`}
 const poolG=pool=>pool.map(d=>cardHTML(d,{cls:(gSel===d.id?'sel ':'')+(artUrl(d.id)?'':'no'),extra:`data-gimg="${d.id}"`})).join('');
 function cropHTML(){const sid=(gSel&&IMG[gSel])?gSel:Object.keys(IMG)[0];const full=sid?artUrl0(sid):null;const sl=(k,n,mx)=>`<label class="crl">${n} <span id="cv-${k}">${CROP[k]}%</span><input type="range" min="0" max="${mx}" step="1" value="${CROP[k]}" data-crop="${k}"></label>`;
  return `<details class="rules crop" ${Object.keys(IMG).length&&!CROP.saved?'open':''}><summary>Ritaglio: mostra solo l’illustrazione</summary>
@@ -922,13 +919,13 @@ function cropHTML(){const sid=(gSel&&IMG[gSel])?gSel:Object.keys(IMG)[0];const f
  <div class="cropwrap">${full?`<div class="cprev"><img src="${full}" alt="Anteprima carta intera"><span class="cbox" id="cbox" style="left:${CROP.l}%;top:${CROP.t}%;width:${Math.min(CROP.w,100-CROP.l)}%;height:${Math.min(CROP.h,100-CROP.t)}%"></span></div>`:'<p class="meta">Carica almeno un’immagine per vedere l’anteprima.</p>'}
  <div class="csl">${sl('t','Dall’alto',90)}${sl('h','Altezza',100)}${sl('l','Da sinistra',90)}${sl('w','Larghezza',100)}<p class="meta">Il riquadro dorato è la parte che si vede sulle carte. Vale per tutte le immagini. L’originale resta salvato: puoi cambiare il ritaglio quando vuoi.</p></div></div></details>`}
 let cropT;
-function cropChanged(){CROP.saved=1;store.set('crop',CROP);clearTimeout(cropT);cropT=setTimeout(async()=>{await cropAll();const g=$('#gpool');if(g){const pool=D.filter(d=>(bf==='all'||d.f===bf)&&kOK(d)).sort((a,b)=>a.f.localeCompare(b.f)||a.c-b.c);g.innerHTML=poolG(pool)}},350)}
+function cropChanged(){CROP.saved=1;store.set('crop',CROP);clearTimeout(cropT);cropT=setTimeout(async()=>{await cropAll();const g=$('#gpool');if(g){const pool=allCards().filter(d=>(bf==='all'||d.f===bf)&&kOK(d)).sort((a,b)=>a.f.localeCompare(b.f)||(a.c||0)-(b.c||0));g.innerHTML=poolG(pool)}},350)}
 $('#app').addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.crop;if(!k)return;CROP[k]=+e.target.value;const v=$('#cv-'+k);if(v)v.textContent=CROP[k]+'%';const b=$('#cbox');if(b){b.style.left=CROP.l+'%';b.style.top=CROP.t+'%';b.style.width=Math.min(CROP.w,100-CROP.l)+'%';b.style.height=Math.min(CROP.h,100-CROP.t)+'%'}cropChanged()});
 $('#app').addEventListener('change',e=>{if(e.target.id==='cropon'){CROP.on=e.target.checked?1:0;cropChanged()}});
 function gallery(){
   view='imgs';const n=Object.keys(IMG).length;
-  const pool=D.filter(d=>(bf==='all'||d.f===bf)&&kOK(d)).sort((a,b)=>a.f.localeCompare(b.f)||a.c-b.c);
-  $('#app').innerHTML=`<div class="gtop"><div class="row" style="justify-content:space-between"><h2 style="font-size:30px">Immagini carte: ${n}/${D.length}</h2><div class="row"><label class="btn pri filebtn">Importa immagini, ZIP o RAR<input type="file" accept="image/*,.zip,.rar,application/zip,application/x-rar-compressed,application/vnd.rar" multiple id="imp"></label><button class="btn" data-act="clearimg" ${n?'':'disabled'}>${S0.clrArm?'Conferma: togli tutte':'Togli tutte'}</button><button class="btn" data-act="menu">Menu</button></div></div>
+  const pool=allCards().filter(d=>(bf==='all'||d.f===bf)&&kOK(d)).sort((a,b)=>a.f.localeCompare(b.f)||(a.c||0)-(b.c||0));
+  $('#app').innerHTML=`<div class="gtop"><div class="row" style="justify-content:space-between"><h2 style="font-size:30px">Immagini carte: ${Object.keys(IMG).filter(k=>DEF[k]).length}/${allCards().length}</h2><div class="row"><label class="btn pri filebtn">Importa immagini, ZIP o RAR<input type="file" accept="image/*,.zip,.rar,application/zip,application/x-rar-compressed,application/vnd.rar" multiple id="imp"></label><button class="btn" data-act="clearimg" ${n?'':'disabled'}>${S0.clrArm?'Conferma: togli tutte':'Togli tutte'}</button><button class="btn" data-act="menu">Menu</button></div></div>
   <details class="rules" ${n?'':'open'}><summary>${n?'Aggiorna o aggiungi immagini':'Come caricare le immagini'}</summary><div style="color:var(--mut);font-size:15px">Puoi caricare i file dal dispositivo o incollare il link Dropbox a un file ZIP o RAR (il link resta memorizzato). Chiama i file con il nome della carta, ad esempio <b>max-steiner.jpg</b> o <b>Max Steiner.png</b>, e caricali tutti insieme, oppure carica un unico file ZIP o RAR che li contiene: il gioco li abbina da solo. Per gli sfondi dei mazzi chiama il file <b>sfondo-</b> seguito dal nome del mazzo, ad esempio <b>sfondo-capitol.jpg</b> o <b>sfondo-venere-e-marte.jpg</b>. Le immagini restano salvate solo in questo browser, su questo dispositivo.</div>
   <form class="urlrow" id="urlf"><input type="url" id="zipurl" placeholder="Link Dropbox al file ZIP o RAR" value="${zipUrl.replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';')}" aria-label="Link al file ZIP"><button class="btn brass" type="submit">${zipUrl?'Aggiorna dal link':'Importa da link'}</button></form></details>
   <div class="filters">${['all',...Object.keys(FAC)].map(f=>`<button data-gf="${f}" aria-pressed="${bf===f}">${f==='all'?'Tutte':FAC[f].n}</button>`).join('')}</div>${kfHTML()}</div>

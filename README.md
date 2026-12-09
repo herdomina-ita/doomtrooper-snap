@@ -6,10 +6,10 @@ Progetto amatoriale e non ufficiale. Le caratteristiche delle carte vengono da [
 
 ## Come si gioca
 
-- La partita dura 6 turni e si gioca contro il computer su 3 location, con mazzi da 12 carte.
-- Al turno N hai N energia. Le location si rivelano ai turni 1, 2 e 3.
-- Le carte dei due giocatori si rivelano insieme. Vince chi ha più potere in 2 location su 3.
-- Le caratteristiche originali contano: nelle location da **mischia** i guerrieri hanno +1 ogni 4 punti di Combattimento, in quelle da **scontro a fuoco** +1 ogni 4 punti di Tiro; l'**Armatura** riduce i malus nemici (−1 ogni 6 punti) e da 9 in su evita la distruzione; il **Valore** decide le location in parità e aumenta il premio delle missioni.
+- La partita dura 6 turni e si gioca contro il computer su 3 **fortificazioni**, estratte a caso tra le 15 del set base, con mazzi da 12 carte.
+- Al turno N hai N energia. Le fortificazioni si rivelano ai turni 1, 2 e 3.
+- Le carte dei due giocatori si rivelano insieme. Vince chi ha più potere in 2 fortificazioni su 3.
+- Le caratteristiche originali contano: nelle fortificazioni da **mischia** i guerrieri hanno +1 ogni 4 punti di Combattimento, in quelle da **scontro a fuoco** +1 ogni 4 punti di Tiro; l'**Armatura** riduce i malus nemici (−1 ogni 6 punti) e da 9 in su evita la distruzione; il **Valore** decide le fortificazioni in parità e aumenta il premio delle missioni.
 - **Snap** raddoppia i cubi in palio; all'ultimo turno la posta raddoppia comunque. Ritirarsi costa la posta attuale.
 
 ## Contenuto
@@ -17,8 +17,8 @@ Progetto amatoriale e non ufficiale. Le caratteristiche delle carte vengono da [
 Ci sono tutte le **339 carte del set base** Doomtrooper.
 
 - **84 guerrieri**, divisi tra Bauhaus, Capitol, Imperial, Mishima, Cybertronic, Fratellanza, Legione Oscura e Cartello. Costo e potere sono ricavati dalle caratteristiche originali (Combattimento, Tiro, Armatura, Valore), e le abilità sono riadattate allo stile Snap.
-- **243 carte di supporto**: equipaggiamenti, Arte, Simmetria Oscura, carte speciali, missioni e alcune fortificazioni. Si giocano su un guerriero già schierato, tuo o nemico a seconda della carta. Le missioni danno cubi extra se a fine partita vinci quella location.
-- **12 fortificazioni** (Heimburg, San Dorado, Fukido, Longshore, The HQ, The Cathedral, Secret HQ e le cinque Cittadelle) che diventano location, più 7 location dell'ambientazione.
+- **240 carte di supporto**: equipaggiamenti, Arte, Simmetria Oscura, carte speciali e missioni. Si giocano su un guerriero già schierato, tuo o nemico a seconda della carta. Le missioni danno cubi extra se a fine partita vinci quella fortificazione.
+- **15 fortificazioni** (Heimburg, San Dorado, Fukido, Longshore, The HQ, The Cathedral, Secret HQ, le cinque Cittadelle, Foxhole, Installation e Spiked Barricade): sono il campo di battaglia, ognuna con il suo effetto, e mostrano la loro immagine se la carichi.
 - 11 mazzi pronti (tra cui uno per ogni corporazione, la Fratellanza e la Legione Oscura) e un costruttore di mazzi, con filtri per fazione e per tipo di carta.
 
 ## Immagini delle carte
