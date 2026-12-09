@@ -89,6 +89,43 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .mini.pop{animation:pop .45s ease-out}
 @keyframes pop{0%{transform:scale(1.5);filter:brightness(2)}100%{transform:none}}
 .mini.sel,.card.sel{outline:3px solid #fff;outline-offset:1px}
+.who{display:none}
+@media(min-width:900px){
+ body .gm{--mw:clamp(48px,7.2vh,80px);max-width:1280px;display:grid;grid-template-columns:200px minmax(0,1fr) 200px;grid-template-areas:"wm board wo" "top board acts" "pend pend pend" "hand hand hand";grid-template-rows:auto 1fr auto auto;gap:6px 18px;min-height:calc(100vh - 30px);align-items:start}
+ body .gm .who{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:#0009;border:1px solid #ffffff22}
+ body .gm .who b{display:block;font:900 20px 'Big Shoulders Display'}body .gm .who small{color:var(--mut);font-size:14px}
+ body .gm .who .av{width:54px;height:54px;flex:none;display:grid;place-items:center;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:linear-gradient(160deg,#4b5b7a,#1b2233);color:#cfd9ee}body .gm .who .av svg{width:30px;height:30px}
+ body .gm .who-m{grid-area:wm}body .gm .who-o{grid-area:wo;justify-content:flex-end;text-align:right}
+ body .gm .top{grid-area:top;flex-direction:column;align-items:flex-start;padding:0;gap:10px}body .gm .top .row{flex-direction:column;align-items:stretch;width:100%}
+ body .gm .msg{flex-basis:auto;font-size:15px;background:#0009;border-radius:8px;padding:6px 10px;min-height:0}body .gm .msg:empty{display:none}
+ body .gm .board{grid-area:board;max-width:760px;width:100%;margin:0 auto;gap:22px}
+ body .gm .pend{grid-area:pend;justify-content:center}
+ body .gm>.detail{display:none}
+ body .gm .acts{grid-area:acts;flex-direction:column;align-items:stretch;justify-content:center;gap:14px;align-self:center}
+ body .gm .acts .row{flex-direction:column;align-items:stretch}
+ body .gm .energy{flex-direction:column;gap:6px;font-size:14px;color:var(--mut)}
+ body .gm .energy b{width:80px;height:80px;font-size:42px;border-radius:14px;transform:rotate(45deg);background:linear-gradient(135deg,#9fd6ff,#2a64b8 60%,#173d78);border:3px solid #d8efff;color:#fff;box-shadow:0 0 24px #5fb3ff88;margin:14px auto}
+ body .gm .energy b{display:grid;place-items:center}body .gm .energy b span{transform:rotate(-45deg)}
+ body .gm .hand{grid-area:hand;justify-content:center;overflow:visible;padding:14px 0 4px;min-height:0}
+ body .gm .hand .card{width:clamp(100px,14vh,128px);height:clamp(140px,19.5vh,178px);margin-left:-22px;transition:transform .15s,margin .15s}
+ body .gm .hand .card:first-child{margin-left:0}
+ body .gm .hand .card:hover{transform:translateY(-22px) scale(1.08);z-index:5;margin-right:18px}
+ body .gm .hand .card.sel{transform:translateY(-26px);z-index:6}
+ body .gm .slots{min-height:0;gap:6px;grid-template-columns:repeat(2,var(--mw));justify-content:center}
+ body .gm .mini{aspect-ratio:5/7;border-radius:8px;border-width:3px;box-shadow:0 6px 14px #000a}
+ body .gm .mini.empty{opacity:.35}
+ body .gm .mini.hasart{background-position:center top}
+ body .gm .mini .n{top:auto;bottom:2px;left:3px;right:3px;max-height:none;font-size:11px;text-align:center;background:linear-gradient(transparent,#000c);padding-top:8px}
+ body .gm .mini .p{top:-2px;right:-2px;bottom:auto;min-width:28px;height:28px;display:grid;place-items:center;font-size:17px;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:linear-gradient(#f5a623,#c46a0b);color:#fff;text-shadow:0 1px 0 #0008}
+ body .gm .mini .p.up{color:#eaffd5;background:linear-gradient(#5cc26b,#2a7b37)}body .gm .mini .p.dn{color:#ffe3de;background:linear-gradient(#e2564a,#8f1d14)}
+ body .gm .loc{min-height:clamp(120px,19vh,170px);padding:30px 18px 36px;clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%);border:0;box-shadow:none;background:linear-gradient(160deg,#3a4c7a,#1c2342);justify-content:center}
+ body .gm .loc.can{box-shadow:none;background:linear-gradient(160deg,#6b5a2a,#3a2f13)}
+ body .gm .loc b{font-size:22px}body .gm .loc i{font-size:13px}
+ body .gm .front{gap:10px;position:relative}
+ body .gm .pw span{min-width:44px;height:40px;display:inline-grid;place-items:center;font:900 22px 'Big Shoulders Display';clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:linear-gradient(#59607a,#2d3248);border:0;color:#fff}
+ body .gm .pw.o{top:-2px}body .gm .pw.m{bottom:-2px}
+ body .gm .pw span.win,body .gm .pw.o span.win{background:linear-gradient(#ffc24b,#d4730e);color:#2a1500}
+}
 .zoom{position:fixed;inset:0;z-index:20;background:#000c;display:grid;place-items:center;padding:16px;overflow:auto}
 .zc{position:relative;width:min(360px,92vw);border-radius:16px;border:4px solid var(--fc);background:#1a1813;box-shadow:0 20px 60px #000;overflow:hidden;animation:zin .18s ease-out}
 @keyframes zin{from{transform:scale(.85);opacity:0}}
@@ -164,7 +201,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 
 <script>
 {
-const VER={n:'1.18'};
+const VER={n:'1.19'};
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const FAC={bau:{n:'Bauhaus',c:'#4a7fd4'},cap:{n:'Capitol',c:'#d67a32'},imp:{n:'Imperial',c:'#a8804a'},mis:{n:'Mishima',c:'#c8374a'},cyb:{n:'Cybertronic',c:'#93acbf'},fra:{n:'Fratellanza',c:'#dcc274'},leg:{n:'Legione Oscura',c:'#86b434'},car:{n:'Cartello',c:'#b0a28c'},gen:{n:'Generale',c:'#a39882'}};
@@ -855,6 +892,8 @@ function render(){
       <div class="pw m"><span class="${L.revealed&&locWin(i)===0?'win':''}">${a}${a===b&&locWin(i)===0?' ★':''}</span></div></div>${slots(i,0)}</div>`}).join('');
   const hand=S.hands[0].filter(c=>!S.staged.some(p=>p.c===c)).map(c=>cardHTML(c.def,{cls:(c.def.c>en||(c.def.sup&&!targets(c,0).length)?'no ':'')+(S.sel===c.uid?'sel':''),extra:`data-hand="${c.uid}"`})).join('')||'<span class="meta" style="color:var(--mut)">Mano vuota.</span>';
   $('#app').innerHTML=`<div class="gm">
+  <div class="who who-m"><span class="av">${emb(DEF[(S.myDeck||[])[0]]?DEF[S.myDeck[0]].f:'gen')}</span><div><b>Tu</b><small>${(DECKS.find(d=>d.id===S.deckId)||{n:'Il tuo mazzo'}).n}</small></div></div>
+  <div class="who who-o"><div><b>Avversario</b><small>${S.aiName||''}</small></div><span class="av">${emb(DEF[(S.aiDeck||[])[0]]?DEF[S.aiDeck[0]].f:'gen')}</span></div>
   <div class="top"><div class="turn">Turno ${S.turn}<span>/6</span></div>
     <div class="stake"><span class="cube"></span> Posta ${S.stake} ${S.snapP?'· hai fatto Snap':''}</div>
     <div class="row"><button class="btn brass" data-act="snap" ${S.snapP||S.turn>=6||S.busy?'disabled':''}>Snap!</button><button class="btn" data-act="ret" ${S.busy?'disabled':''}>${S.retArm?'Conferma ritirata':'Ritirati'}</button></div>
@@ -863,7 +902,7 @@ function render(){
   ${S.staged.some(p=>p.c.def.sup)?`<div class="pend">${S.staged.filter(p=>p.c.def.sup).map(p=>{const t=allIn().find(x=>x.uid===p.tgt);return `<button data-unst="${p.c.uid}">${p.c.def.n} → ${t?t.def.n:'?'} ✕</button>`}).join('')}</div>`:''}
   ${detailHTML()}
   <div class="hand">${hand}</div>
-  <div class="acts"><div class="energy"><b>${en}</b> energia · mazzo ${S.decks[0].length}</div>
+  <div class="acts"><div class="energy"><b><span>${en}</span></b><span>energia · mazzo ${S.decks[0].length}</span></div>
     <div class="row"><button class="btn" data-act="undo" ${!S.staged.length||S.busy?'disabled':''}>Annulla mosse</button><button class="btn pri" data-act="end" ${S.busy?'disabled':''}>${S.turn===6?'Fine partita':'Fine turno'}</button></div></div>
   </div>${S.over?overHTML():zoomHTML()}`;
 }
