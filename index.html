@@ -230,7 +230,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.23'};
+const VER={n:'1.24'};
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const FAC={bau:{n:'Bauhaus',c:'#4a7fd4'},cap:{n:'Capitol',c:'#d67a32'},imp:{n:'Imperial',c:'#a8804a'},mis:{n:'Mishima',c:'#c8374a'},cyb:{n:'Cybertronic',c:'#93acbf'},fra:{n:'Fratellanza',c:'#dcc274'},leg:{n:'Legione Oscura',c:'#86b434'},car:{n:'Cartello',c:'#b0a28c'},gen:{n:'Generale',c:'#a39882'}};
@@ -684,11 +684,11 @@ const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 const byLen=D.slice().sort((a,b)=>norm(b.n).length-norm(a.n).length);
 function matchCard(fname){const n=norm(fname.replace(/\.[^.]+$/,''));if(!n)return null;const all=allCards();return all.find(d=>norm(d.n)===n||norm(d.id)===n)||all.slice().sort((a,b)=>norm(b.n).length-norm(a.n).length).find(d=>n.includes(norm(d.n)))||null}
 const allCards=()=>D.concat(LOCS.map(L=>DEF[L.id]));
-function shrink(file,mx=360){return new Promise(r=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const k=Math.min(1,mx/im.width);const cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);try{r(cv.toDataURL('image/jpeg',.85))}catch(e){r(null)}};im.onerror=()=>{URL.revokeObjectURL(u);r(null)};im.src=u})}
+function shrink(file,mx=800){return new Promise(r=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const k=Math.min(1,mx/im.width);const cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);{const g=cv.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(im,0,0,cv.width,cv.height);}URL.revokeObjectURL(u);try{r(cv.toDataURL('image/jpeg',.92))}catch(e){r(null)}};im.onerror=()=>{URL.revokeObjectURL(u);r(null)};im.src=u})}
 let BG={};const okUrl=u=>typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u);
 function applyBg(id){const el=document.getElementById('bgl');if(!el)return;const u=BG[id];if(okUrl(u)){el.style.backgroundImage=`linear-gradient(rgba(19,18,15,.55),rgba(19,18,15,.9)),url(${u})`;el.classList.add('on')}else{el.classList.remove('on')}}
 let CROP={on:1,t:12,h:50,l:6,w:88};try{Object.assign(CROP,JSON.parse(localStorage.getItem('dtsnap.crop')||'{}'))}catch(e){}let CROPF={t:21,h:42,l:15,w:70};try{Object.assign(CROPF,JSON.parse(localStorage.getItem('dtsnap.cropf')||'{}'))}catch(e){}let cset='c';const CS=()=>cset==='f'?CROPF:CROP;let IMGC={};
-function cropOne(id){return new Promise(r=>{const src=IMG[id];if(!src)return r();const K=DEF[id]&&DEF[id].loc?CROPF:CROP;const im=new Image();im.onload=()=>{const sx=im.width*K.l/100,sy=im.height*K.t/100,sw=Math.max(8,im.width*Math.min(K.w,100-K.l)/100),sh=Math.max(8,im.height*Math.min(K.h,100-K.t)/100);const cv=document.createElement('canvas');cv.width=Math.round(sw);cv.height=Math.round(sh);cv.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,cv.width,cv.height);try{IMGC[id]=cv.toDataURL('image/jpeg',.88)}catch(e){}r()};im.onerror=()=>r();im.src=src})}
+function cropOne(id){return new Promise(r=>{const src=IMG[id];if(!src)return r();const K=DEF[id]&&DEF[id].loc?CROPF:CROP;const im=new Image();im.onload=()=>{const sx=im.width*K.l/100,sy=im.height*K.t/100,sw=Math.max(8,im.width*Math.min(K.w,100-K.l)/100),sh=Math.max(8,im.height*Math.min(K.h,100-K.t)/100);const cv=document.createElement('canvas');cv.width=Math.round(sw);cv.height=Math.round(sh);{const g=cv.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(im,sx,sy,sw,sh,0,0,cv.width,cv.height)}try{IMGC[id]=cv.toDataURL('image/jpeg',.93)}catch(e){}r()};im.onerror=()=>r();im.src=src})}
 async function cropAll(){IMGC={};for(const id of Object.keys(IMG))await cropOne(id)}
 const artUrl0=id=>IMG[id]&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(IMG[id])?IMG[id]:null;
 const artUrl=id=>{const u=artUrl0(id);if(!u)return null;if(CROP.on&&IMGC[id]&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(IMGC[id]))return IMGC[id];return u};
