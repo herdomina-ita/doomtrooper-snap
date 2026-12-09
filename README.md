@@ -24,6 +24,7 @@ Le illustrazioni originali **non sono incluse** nel repository. Puoi caricare le
 
 - puoi caricare più immagini insieme o un unico file ZIP;
 - ogni file deve avere il nome della carta, ad esempio `max-steiner.jpg` o `Max Steiner.png`;
+- puoi anche incollare il link Dropbox a un file ZIP con **Importa da link**: il link resta memorizzato e su un altro dispositivo basta premere *Aggiorna dal link* (funziona dalla versione su GitHub Pages; i link di Google Drive non sono supportati);
 - le immagini restano salvate solo nel browser da cui le carichi (IndexedDB).
 
 ## Avvio

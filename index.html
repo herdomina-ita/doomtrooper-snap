@@ -120,6 +120,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .thumb{float:right;width:66px;height:92px;border-radius:6px;background:center/cover no-repeat;margin:0 0 6px 12px;border:2px solid var(--fc,var(--line))}
 .olink{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border:1px solid var(--brass);border-radius:6px;color:var(--brass);text-decoration:none;font-weight:600;font-size:15px;width:max-content;margin-top:6px}
 .dbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.urlrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.urlrow input{flex:1 1 260px;min-height:44px;font:16px inherit;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:#0006;color:var(--ink)}
 .filebtn{position:relative;overflow:hidden}.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
 @media(max-width:600px){.card .art{height:76px}.card.hasart{padding-top:80px}}
 .sticky{position:sticky;top:0;z-index:3;background:#13120fee;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -458,12 +459,30 @@ function gallery(){
   view='imgs';const n=Object.keys(IMG).length;
   const pool=D.filter(d=>bf==='all'||d.f===bf).sort((a,b)=>a.f.localeCompare(b.f)||a.c-b.c);
   $('#app').innerHTML=`<div class="sticky"><div class="row" style="justify-content:space-between"><h2 style="font-size:30px">Immagini carte: ${n}/${D.length}</h2><div class="row"><label class="btn pri filebtn">Importa immagini o ZIP<input type="file" accept="image/*,.zip,application/zip" multiple id="imp"></label><button class="btn" data-act="clearimg" ${n?'':'disabled'}>${S0.clrArm?'Conferma: togli tutte':'Togli tutte'}</button><button class="btn" data-act="menu">Menu</button></div></div>
-  <div style="color:var(--mut);font-size:15px">Chiama i file con il nome della carta, ad esempio <b>max-steiner.jpg</b> o <b>Max Steiner.png</b>, e caricali tutti insieme, oppure carica un unico file ZIP che li contiene: il gioco li abbina da solo. Le immagini restano salvate solo in questo browser, su questo dispositivo.</div>
+  <div style="color:var(--mut);font-size:15px">Puoi caricare i file dal dispositivo o incollare il link Dropbox a un file ZIP (il link resta memorizzato). Chiama i file con il nome della carta, ad esempio <b>max-steiner.jpg</b> o <b>Max Steiner.png</b>, e caricali tutti insieme, oppure carica un unico file ZIP che li contiene: il gioco li abbina da solo. Le immagini restano salvate solo in questo browser, su questo dispositivo.</div>
+  <form class="urlrow" id="urlf"><input type="url" id="zipurl" placeholder="Link Dropbox al file ZIP" value="${zipUrl.replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';')}" aria-label="Link al file ZIP"><button class="btn brass" type="submit">${zipUrl?'Aggiorna dal link':'Importa da link'}</button></form>
   <div class="filters">${['all',...Object.keys(FAC)].map(f=>`<button data-gf="${f}" aria-pressed="${bf===f}">${f==='all'?'Tutte':FAC[f].n}</button>`).join('')}</div></div>
   <div class="detail" id="gd" style="--fc:${gSel?FAC[DEF[gSel].f].c:'var(--line)'}">${galDetail()}</div>
   <div class="pool">${pool.map(d=>cardHTML(d,{cls:(gSel===d.id?'sel ':'')+(artUrl(d.id)?'':'no'),extra:`data-gimg="${d.id}"`})).join('')}</div>`;
 }
 const S0={clrArm:false};
+let zipUrl=store.get('zipurl','');
+function directUrl(u){try{const x=new URL(u.trim());if(/(^|\.)dropbox\.com$/.test(x.hostname)){x.hostname='dl.dropboxusercontent.com';x.searchParams.delete('dl');x.searchParams.delete('raw')}return x.toString()}catch(e){return null}}
+async function importUrl(raw){
+  const u=directUrl(raw);const box=$('#gd');
+  if(!u){impMsg='Il link non è valido.';gallery();return}
+  zipUrl=raw.trim();store.set('zipurl',zipUrl);
+  box.innerHTML='<span class="meta">Scaricamento in corso…</span>';
+  let res;
+  try{res=await fetch(u)}catch(e){impMsg='Non riesco a scaricare il file. Questo funziona solo dalla versione del gioco su GitHub Pages, e il servizio deve permettere il download diretto (Google Drive non lo permette).';gallery();return}
+  if(!res.ok){impMsg=`Il server ha risposto con errore ${res.status}. Controlla che il link sia condiviso e punti a un file ZIP.`;gallery();return}
+  const rd=res.body&&res.body.getReader?res.body.getReader():null;let blob;
+  if(rd){const parts=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;box.innerHTML=`<span class="meta">Scaricamento in corso… ${(n/1048576).toFixed(1)} MB</span>`}blob=new Blob(parts)}else blob=await res.blob();
+  const name=(new URL(u).pathname.split('/').pop()||'carte.zip');
+  const f=new File([blob],/\.zip$/i.test(name)?name:name+'.zip',{type:'application/zip'});
+  impMsg='';await importFiles([f],null);
+}
+$('#app').addEventListener('submit',e=>{if(e.target.id==='urlf'){e.preventDefault();const v=$('#zipurl').value;if(v)importUrl(v)}});
 let zipLib=null;
 function loadZip(){if(window.JSZip)return Promise.resolve(window.JSZip);if(zipLib)return zipLib;zipLib=new Promise((r,j)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';sc.onload=()=>r(window.JSZip);sc.onerror=()=>{zipLib=null;j()};document.head.appendChild(sc)});return zipLib}
 const isImgName=n=>/\.(jpe?g|png|webp|gif|bmp)$/i.test(n);
