@@ -125,6 +125,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .card.hasart{background:#1a1813;padding-top:96px}.card.hasart .e{display:none}.card.hasart .fx{-webkit-line-clamp:2}
 .mini.hasart{background:center/cover no-repeat}.mini.hasart svg{display:none}
 .thumb{float:right;width:66px;height:92px;border-radius:6px;background:center/cover no-repeat;margin:0 0 6px 12px;border:2px solid var(--fc,var(--line))}
+.dhead{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}.dhead .thumb{float:none;margin:0;flex:none}
+.stats{display:grid;gap:3px;min-width:0;font-size:15px}.stats div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff14;padding:2px 0;max-width:230px}.stats b{font:900 18px 'Big Shoulders Display',sans-serif;color:var(--brass)}.stats .sm{font-size:13px;color:var(--mut);border:0}
 .olink{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border:1px solid var(--brass);border-radius:6px;color:var(--brass);text-decoration:none;font-weight:600;font-size:15px;width:max-content;margin-top:6px}
 .dbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .crop .cropwrap{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:start;margin-top:10px}
@@ -142,7 +144,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 
 <script>
 {
-const VER={n:'1.11'};
+const VER={n:'1.12'};
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const FAC={bau:{n:'Bauhaus',c:'#4a7fd4'},cap:{n:'Capitol',c:'#d67a32'},imp:{n:'Imperial',c:'#a8804a'},mis:{n:'Mishima',c:'#c8374a'},cyb:{n:'Cybertronic',c:'#93acbf'},fra:{n:'Fratellanza',c:'#dcc274'},leg:{n:'Legione Oscura',c:'#86b434'},car:{n:'Cartello',c:'#b0a28c'},gen:{n:'Generale',c:'#a39882'}};
@@ -583,6 +585,7 @@ const idb={db:null,
  all(){return new Promise(r=>{try{if(!this.db)return r({});const out={};const c=this.db.transaction('img').objectStore('img').openCursor();c.onsuccess=()=>{const k=c.result;if(k){out[k.key]=k.value;k.continue()}else r(out)};c.onerror=()=>r(out)}catch(e){r({})}})},
  put(k,v){return this.tx('readwrite',s=>s.put(v,k))},del(k){return this.tx('readwrite',s=>s.delete(k))},clear(){return this.tx('readwrite',s=>s.clear())}};
 const dtUrl=d=>'https://doomtrooperdb.com/en/cards/'+d.n.toLowerCase().replace(/&/g,'%26').replace(/\s+/g,'-');
+const statsHTML=(d,a)=>{const th=a?`<span class="thumb" style="background-image:url(${a})"></span>`:'';if(d.sup)return th?`<div class="dhead">${th}</div>`:'';const L=[['Combattimento',d.st[0]],['Tiro',d.st[1]],['Armatura',d.st[2]],['Valore',d.st[3]]];return `<div class="dhead">${th}<div class="stats">${L.map(([n,v])=>`<div><span>${n}</span><b>${v}</b></div>`).join('')}<div class="sm">Caratteristiche della carta Doomtrooper originale</div></div></div>`};
 const linkHTML=d=>`<a class="olink" href="${dtUrl(d)}" target="_blank" rel="noopener">↗ Vedi la carta originale</a>`;
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 const byLen=D.slice().sort((a,b)=>norm(b.n).length-norm(a.n).length);
@@ -801,9 +804,9 @@ function detailHTML(){
   if(S.inspLoc!=null&&!c){const L=S.locs[S.inspLoc];return `<div class="detail"><h3>${L.revealed?L.def.n:'Location nascosta'}</h3><p>${L.revealed?L.def.t:`Si rivela al turno ${S.inspLoc+1}.`}</p></div>`}
   if(!c)return `<div class="detail"><span class="meta">Tocca una carta per leggerla, poi tocca una location illuminata per schierarla. Tocca una location per leggerne l’effetto.</span><p>${S.msg||''}</p></div>`;
   const d=c.def;
-  if(d.sup)return `<div class="detail" style="--fc:${FAC[d.f].c}">${artUrl(d.id)?`<span class="thumb" style="background-image:url(${artUrl(d.id)})"></span>`:''}<h3>${d.n}</h3><span class="meta">${KIND[d.k]} · ${FAC[d.f].n} · costo ${d.c}</span><p>${d.t}</p>${linkHTML(d)}</div>`;
+  if(d.sup)return `<div class="detail" style="--fc:${FAC[d.f].c}">${statsHTML(d,artUrl(d.id))}<h3>${d.n}</h3><span class="meta">${KIND[d.k]} · ${FAC[d.f].n} · costo ${d.c}</span><p>${d.t}</p>${linkHTML(d)}</div>`;
   const st=d.st,p=c.loc!=null?pow(c):d.p;const extra=[...(c.as?[...c.as].map(f=>'conta come '+FAC[f].n):[]),...(c.x&&c.x.all?['immune alle abilità nemiche']:[]),...(c.x&&c.x.ds?['Immune alla Simmetria Oscura']:[]),...(c.x&&c.x.art?['Immune all’Arte']:[]),...(c.x&&c.x.regen?['Rigenerazione']:[])];
-  return `<div class="detail" style="--fc:${FAC[d.f].c}">${artUrl(d.id)?`<span class="thumb" style="background-image:url(${artUrl(d.id)})"></span>`:''}<h3>${d.n}</h3><span class="meta">${FAC[d.f].n} · costo ${d.c} · potere ${p}${p!==d.p?` (base ${d.p})`:''} · Doomtrooper C ${st[0]} · T ${st[1]} · A ${st[2]} · V ${st[3]}${c.owner===1?' · avversario':''}</span><p>${d.t}</p>${c.att&&c.att.length?`<p><b>Supporti:</b> ${c.att.join(', ')}</p>`:''}${extra.length?`<p><b>Stato:</b> ${extra.join(', ')}</p>`:''}${linkHTML(d)}</div>`;
+  return `<div class="detail" style="--fc:${FAC[d.f].c}">${statsHTML(d,artUrl(d.id))}<h3>${d.n}</h3><span class="meta">${FAC[d.f].n} · costo ${d.c} · potere ${p}${p!==d.p?` (base ${d.p})`:''}${c.owner===1?' · avversario':''}</span><p>${d.t}</p>${c.att&&c.att.length?`<p><b>Supporti:</b> ${c.att.join(', ')}</p>`:''}${extra.length?`<p><b>Stato:</b> ${extra.join(', ')}</p>`:''}${linkHTML(d)}</div>`;
 }
 function render(){
   if(!S)return;
@@ -872,7 +875,7 @@ function builder(){
 
 let gSel=null,impMsg='';
 function galDetail(){if(!gSel)return `<span class="meta">Tocca una carta per scegliere, cambiare o togliere la sua immagine.</span>${impMsg?`<p>${impMsg}</p>`:''}`;const d=DEF[gSel],a=artUrl(d.id);
- return `${a?`<span class="thumb" style="background-image:url(${a})"></span>`:''}<h3>${d.n}</h3><span class="meta">${d.sup?KIND[d.k]+' · ':''}${FAC[d.f].n} · costo ${d.c}${d.sup?'':` · potere ${d.p} · Doomtrooper C ${d.st[0]} · T ${d.st[1]} · A ${d.st[2]} · V ${d.st[3]}`} · ${a?'immagine caricata':'nessuna immagine'}</span><p>${d.t}</p><div class="dbtns"><label class="btn brass filebtn">${a?'Cambia immagine':'Scegli immagine'}<input type="file" accept="image/*" id="one"></label>${a?'<button class="btn" data-act="delimg">Togli immagine</button>':''}${linkHTML(d)}</div>`}
+ return `${statsHTML(d,a)}<h3>${d.n}</h3><span class="meta">${d.sup?KIND[d.k]+' · ':''}${FAC[d.f].n} · costo ${d.c}${d.sup?'':` · potere ${d.p}`} · ${a?'immagine caricata':'nessuna immagine'}</span><p>${d.t}</p><div class="dbtns"><label class="btn brass filebtn">${a?'Cambia immagine':'Scegli immagine'}<input type="file" accept="image/*" id="one"></label>${a?'<button class="btn" data-act="delimg">Togli immagine</button>':''}${linkHTML(d)}</div>`}
 const poolG=pool=>pool.map(d=>cardHTML(d,{cls:(gSel===d.id?'sel ':'')+(artUrl(d.id)?'':'no'),extra:`data-gimg="${d.id}"`})).join('');
 function cropHTML(){const sid=(gSel&&IMG[gSel])?gSel:Object.keys(IMG)[0];const full=sid?artUrl0(sid):null;const sl=(k,n,mx)=>`<label class="crl">${n} <span id="cv-${k}">${CROP[k]}%</span><input type="range" min="0" max="${mx}" step="1" value="${CROP[k]}" data-crop="${k}"></label>`;
  return `<details class="rules crop" ${Object.keys(IMG).length&&!CROP.saved?'open':''}><summary>Ritaglio: mostra solo l’illustrazione</summary>
@@ -940,7 +943,7 @@ $('#app').addEventListener('click',e=>{
   if(a.gf){bf=a.gf;gallery();return}
   if(a.bk){bk=a.bk;view==='imgs'?gallery():builder();return}
   if(a.gimg){gSel=a.gimg;impMsg='';const y=scrollY;gallery();scrollTo(0,y);const g=$('#gd');if(g&&g.getBoundingClientRect().top<0||g&&g.getBoundingClientRect().bottom>innerHeight)g.scrollIntoView({block:'start'});return}
-  if(a.pool){const id=a.pool;if(custom.includes(id))custom=custom.filter(x=>x!==id);else if(custom.length<12)custom.push(id);store.set('mazzo',custom);const y=scrollY;builder();scrollTo(0,y);const d=DEF[id];$('#bd').style.setProperty('--fc',FAC[d.f].c);$('#bd').innerHTML=d.sup?`<h3>${d.n}</h3><span class="meta">${KIND[d.k]} · ${FAC[d.f].n} · costo ${d.c}</span><p>${d.t}</p>${linkHTML(d)}`:`<h3>${d.n}</h3><span class="meta">${FAC[d.f].n} · costo ${d.c} · potere ${d.p} · Doomtrooper C ${d.st[0]} · T ${d.st[1]} · A ${d.st[2]} · V ${d.st[3]}</span><p>${d.t}</p>${linkHTML(d)}`;return}
+  if(a.pool){const id=a.pool;if(custom.includes(id))custom=custom.filter(x=>x!==id);else if(custom.length<12)custom.push(id);store.set('mazzo',custom);const y=scrollY;builder();scrollTo(0,y);const d=DEF[id];$('#bd').style.setProperty('--fc',FAC[d.f].c);$('#bd').innerHTML=d.sup?`${statsHTML(d,artUrl(d.id))}<h3>${d.n}</h3><span class="meta">${KIND[d.k]} · ${FAC[d.f].n} · costo ${d.c}</span><p>${d.t}</p>${linkHTML(d)}`:`${statsHTML(d,artUrl(d.id))}<h3>${d.n}</h3><span class="meta">${FAC[d.f].n} · costo ${d.c} · potere ${d.p}</span><p>${d.t}</p>${linkHTML(d)}`;return}
   switch(a.act){
     case 'play':{const others=DECKS.filter(d=>d.id!==pick);const ai=rnd(others);view='game';newGame(deckOf(pick),ai.c.slice());S.aiName=ai.n;S.msg=`Il tuo avversario gioca: ${ai.n}`;render();return}
     case 'build':bf='all';bk='all';builder();return;
