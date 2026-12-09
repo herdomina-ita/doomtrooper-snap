@@ -106,8 +106,8 @@ body .gm .loc.locart{justify-content:space-between}
  body .gm .acts{grid-area:acts;flex-direction:column;align-items:stretch;justify-content:center;gap:14px;align-self:center}
  body .gm .acts .row{flex-direction:column;align-items:stretch}
  body .gm .energy{flex-direction:column;gap:6px;font-size:14px;color:var(--mut)}
- body .gm .energy b{width:80px;height:80px;font-size:42px;border-radius:14px;transform:rotate(45deg);background:linear-gradient(135deg,#9fd6ff,#2a64b8 60%,#173d78);border:3px solid #d8efff;color:#fff;box-shadow:0 0 24px #5fb3ff88;margin:14px auto}
- body .gm .energy b{display:grid;place-items:center}body .gm .energy b span{transform:rotate(-45deg)}
+ 
+ 
  body .gm .hand{grid-area:hand;justify-content:center;overflow:visible;padding:14px 0 4px;min-height:0}
  body .gm .hand .card{width:clamp(100px,14vh,128px);height:clamp(140px,19.5vh,178px);margin-left:-22px;transition:transform .15s,margin .15s}
  body .gm .hand .card:first-child{margin-left:0}
@@ -128,6 +128,15 @@ body .gm .loc.locart{justify-content:space-between}
  body .gm .pw.o{top:-2px}body .gm .pw.m{bottom:-2px}
  body .gm .pw span.win,body .gm .pw.o span.win{background:linear-gradient(#ffc24b,#d4730e);color:#2a1500}
 }
+.orb{position:relative;width:62px;height:62px;flex:none}
+.energy .orb b{position:absolute;inset:11px;border-radius:50%;display:grid;place-items:center;font:900 24px/1 'Big Shoulders Display',sans-serif;color:#fff;text-shadow:0 2px 3px #062048;background:radial-gradient(circle at 34% 28%,#f2fbff 0%,#8fd3ff 16%,#2f8de0 52%,#0b3f86 88%,#06244f 100%);box-shadow:0 0 14px #48b2ff,0 0 30px #2a7fd655,inset 0 -6px 12px #0009,inset 0 5px 8px #ffffff55;border:0;width:auto;height:auto}
+.orbbolts{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:orbspin 9s linear infinite}
+.orbbolts polyline{fill:none;stroke:#d6f3ff;stroke-width:2.2;stroke-linejoin:round;filter:drop-shadow(0 0 2px #59c2ff) drop-shadow(0 0 5px #2a9dff);animation:orbflick 1.4s steps(1) infinite}
+.orbbolts .ring{fill:none;stroke:#7fd0ff;stroke-width:1.2;stroke-dasharray:4 6;opacity:.7;filter:drop-shadow(0 0 3px #2a9dff)}
+@keyframes orbspin{to{transform:rotate(360deg)}}
+@keyframes orbflick{0%,100%{opacity:1}18%{opacity:.15}36%{opacity:.9}52%{opacity:.05}70%{opacity:.85}}
+.energy .orb+span{color:var(--mut)}
+@media(min-width:900px){body .gm .orb{width:128px;height:128px;margin:6px auto}body .gm .energy .orb b{inset:24px;font-size:46px}}
 .zoom{position:fixed;inset:0;z-index:20;background:#000c;display:grid;place-items:center;padding:16px;overflow:auto}
 .zc{position:relative;width:min(360px,92vw);border-radius:16px;border:4px solid var(--fc);background:#1a1813;box-shadow:0 20px 60px #000;overflow:hidden;animation:zin .18s ease-out}
 @keyframes zin{from{transform:scale(.85);opacity:0}}
@@ -230,7 +239,8 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.24'};
+const VER={n:'1.25'};
+const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const FAC={bau:{n:'Bauhaus',c:'#4a7fd4'},cap:{n:'Capitol',c:'#d67a32'},imp:{n:'Imperial',c:'#a8804a'},mis:{n:'Mishima',c:'#c8374a'},cyb:{n:'Cybertronic',c:'#93acbf'},fra:{n:'Fratellanza',c:'#dcc274'},leg:{n:'Legione Oscura',c:'#86b434'},car:{n:'Cartello',c:'#b0a28c'},gen:{n:'Generale',c:'#a39882'}};
@@ -959,7 +969,7 @@ function render(){
   ${S.staged.some(p=>p.c.def.sup)?`<div class="pend">${S.staged.filter(p=>p.c.def.sup).map(p=>{const t=allIn().find(x=>x.uid===p.tgt);return `<button data-unst="${p.c.uid}">${p.c.def.n} → ${t?t.def.n:'?'} ✕</button>`}).join('')}</div>`:''}
   ${detailHTML()}
   <div class="hand">${hand}</div>
-  <div class="acts"><div class="energy"><b><span>${en}</span></b><span>energia · mazzo ${S.decks[0].length}</span></div>
+  <div class="acts"><div class="energy"><div class="orb" aria-label="Energia ${en}">${ORB}<b>${en}</b></div><span>energia · mazzo ${S.decks[0].length}</span></div>
     <div class="row"><button class="btn" data-act="undo" ${!S.staged.length||S.busy?'disabled':''}>Annulla mosse</button><button class="btn pri" data-act="end" ${S.busy?'disabled':''}>${S.turn===6?'Fine partita':'Fine turno'}</button></div></div>
   </div>${S.over?overHTML():zoomHTML()}`;
 }
