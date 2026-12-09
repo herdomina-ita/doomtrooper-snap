@@ -48,6 +48,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .note{font-size:13px;color:var(--mut);margin-top:16px}
 .note a{color:var(--brass)}
+.ver{display:inline-flex;gap:8px;align-items:center;padding:4px 12px;border-radius:99px;border:1px solid var(--brass);color:var(--brass);font-weight:600;font-size:15px;width:max-content}
 </style>
 
 <style>
@@ -128,6 +129,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 
 <script>
 {
+const VER={n:'1.5',d:'9 dicembre 2026, 21:25',w:'Numero di revisione nella pagina iniziale.'};
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const FAC={bau:{n:'Bauhaus',c:'#4a7fd4'},cap:{n:'Capitol',c:'#d67a32'},imp:{n:'Imperial',c:'#a8804a'},mis:{n:'Mishima',c:'#c8374a'},cyb:{n:'Cybertronic',c:'#93acbf'},fra:{n:'Fratellanza',c:'#dcc274'},leg:{n:'Legione Oscura',c:'#86b434'},car:{n:'Cartello',c:'#b0a28c'}};
@@ -425,7 +427,7 @@ function menu(){
   view='menu';S=null;
   const cd=custom.length===12?{id:'custom',n:'Il tuo mazzo',d:custom.map(id=>DEF[id].n).slice(0,5).join(', ')+'…',c:custom}:null;
   if(pick==='custom'&&!cd)pick='vm';
-  $('#app').innerHTML=`<section class="hero"><h1>Doomtrooper Snap</h1><p>Tre fronti, sei turni, dodici guerrieri. Schiera i Doomtrooper delle Corporazioni o le orde della Legione Oscura e conquista due location su tre.</p>
+  $('#app').innerHTML=`<section class="hero"><span class="ver">Revisione ${VER.n} · ${VER.d}</span><h1>Doomtrooper Snap</h1><p>Tre fronti, sei turni, dodici guerrieri. Schiera i Doomtrooper delle Corporazioni o le orde della Legione Oscura e conquista due location su tre.</p>
   <div class="row"><span class="cubes"><span class="cube"></span> ${cubes} cubi</span><span style="color:var(--mut)">Vittorie ${record.v} · Sconfitte ${record.s}</span></div></section>
   <h2 style="font-size:28px;margin-top:10px">Scegli il tuo mazzo</h2>
   <div class="decks">${DECKS.map(deckCard).join('')}${cd?deckCard(cd):''}</div>
@@ -438,7 +440,7 @@ function menu(){
   <li>Snap raddoppia i cubi in palio; all’ultimo turno raddoppiano comunque. Ritirarsi costa la posta attuale.</li>
   <li>Immune alla Simmetria Oscura: le abilità della Legione non la colpiscono. Immune all’Arte: quelle della Fratellanza non la colpiscono.</li>
   <li>Conversione: costo dal Valore della carta originale, potere da Combattimento, Tiro e Armatura; le abilità sono riadattate.</li></ul></details>
-  <p class="note">Carte e caratteristiche: guerrieri del set base, da <a href="https://doomtrooperdb.com/en/sets/doomtrooper">doomtrooperdb.com</a>. Progetto amatoriale, non ufficiale.</p>`;
+  <p class="note">Carte e caratteristiche: guerrieri del set base, da <a href="https://doomtrooperdb.com/en/sets/doomtrooper">doomtrooperdb.com</a>. Progetto amatoriale, non ufficiale.<br>Novità della revisione ${VER.n}: ${VER.w}</p>`;
 }
 function builder(){
   view='build';
