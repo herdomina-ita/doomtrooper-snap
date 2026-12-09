@@ -29,6 +29,7 @@ Le illustrazioni originali **non sono incluse** nel repository. Puoi caricare le
 - ogni file deve avere il nome della carta, ad esempio `max-steiner.jpg` o `Max Steiner.png`;
 - puoi anche incollare il link Dropbox a un file ZIP o RAR con **Importa da link**: il link resta memorizzato e su un altro dispositivo basta premere *Aggiorna dal link* (funziona dalla versione su GitHub Pages; i link di Google Drive non sono supportati);
 - con il **Ritaglio** puoi mostrare solo l'illustrazione e nascondere il testo originale stampato sulla carta: i cursori valgono per tutte le immagini e l'originale resta salvato;
+- puoi dare a ogni mazzo uno **sfondo**: dalla schermata del mazzo (*Vedi le carte del mazzo → Scegli sfondo*) oppure includendo nello ZIP/RAR un file chiamato `sfondo-` più il nome del mazzo, ad esempio `sfondo-capitol.jpg`;
 - le immagini restano salvate solo nel browser da cui le carichi (IndexedDB).
 
 ## Installazione come app

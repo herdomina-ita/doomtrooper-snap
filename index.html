@@ -26,7 +26,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .btn:disabled{opacity:.4;cursor:default}
 .wrap{max-width:1100px;margin:0 auto;padding:12px max(3vw,10px) 28px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+#app{position:relative;z-index:1}#bgl{position:fixed;inset:0;z-index:0;pointer-events:none;background:center/cover no-repeat;opacity:0;transition:opacity .4s}#bgl.on{opacity:1}
+</style></head><body><div id="bgl" aria-hidden="true"></div>
 <div id="app" class="wrap"><h1 style="padding:40px 0">Doomtrooper Snap</h1><p>Caricamento…</p></div>
 
 <style>
@@ -37,6 +38,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .cubes{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px}
 .cube{width:18px;height:18px;transform:rotate(45deg);background:linear-gradient(135deg,#8fd0ff,#2f6fb0);border:1px solid #bfe6ff;display:inline-block;border-radius:3px}
 .decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin:14px 0}
+.bgrow{display:flex;gap:14px;align-items:center;margin:12px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#201e19cc}.bgth{flex:none;width:120px;aspect-ratio:16/10;border-radius:6px;background:center/cover;border:1px solid var(--line)}
 .deckw{display:grid;gap:8px;align-content:start}.deckw.on .deck{border-color:var(--brass)}.seedeck{width:100%}
 .deck{text-align:left;padding:14px;border-radius:10px;background:var(--pan);border:2px solid var(--line);display:grid;gap:6px;min-height:118px}
 .deck[aria-pressed=true]{border-color:var(--brass);box-shadow:0 0 0 3px #d2a74a33}
@@ -145,7 +147,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 
 <script>
 {
-const VER={n:'1.15'};
+const VER={n:'1.16'};
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const FAC={bau:{n:'Bauhaus',c:'#4a7fd4'},cap:{n:'Capitol',c:'#d67a32'},imp:{n:'Imperial',c:'#a8804a'},mis:{n:'Mishima',c:'#c8374a'},cyb:{n:'Cybertronic',c:'#93acbf'},fra:{n:'Fratellanza',c:'#dcc274'},leg:{n:'Legione Oscura',c:'#86b434'},car:{n:'Cartello',c:'#b0a28c'},gen:{n:'Generale',c:'#a39882'}};
@@ -601,7 +603,9 @@ const linkHTML=d=>`<a class="olink" href="${dtUrl(d)}" target="_blank" rel="noop
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 const byLen=D.slice().sort((a,b)=>norm(b.n).length-norm(a.n).length);
 function matchCard(fname){const n=norm(fname.replace(/\.[^.]+$/,''));if(!n)return null;return D.find(d=>norm(d.n)===n||d.id===n)||byLen.find(d=>n.includes(norm(d.n)))||null}
-function shrink(file){return new Promise(r=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const k=Math.min(1,360/im.width);const cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);try{r(cv.toDataURL('image/jpeg',.85))}catch(e){r(null)}};im.onerror=()=>{URL.revokeObjectURL(u);r(null)};im.src=u})}
+function shrink(file,mx=360){return new Promise(r=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const k=Math.min(1,mx/im.width);const cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);try{r(cv.toDataURL('image/jpeg',.85))}catch(e){r(null)}};im.onerror=()=>{URL.revokeObjectURL(u);r(null)};im.src=u})}
+let BG={};const okUrl=u=>typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u);
+function applyBg(id){const el=document.getElementById('bgl');if(!el)return;const u=BG[id];if(okUrl(u)){el.style.backgroundImage=`linear-gradient(rgba(19,18,15,.55),rgba(19,18,15,.9)),url(${u})`;el.classList.add('on')}else{el.classList.remove('on')}}
 let CROP={on:1,t:12,h:50,l:6,w:88};try{Object.assign(CROP,JSON.parse(localStorage.getItem('dtsnap.crop')||'{}'))}catch(e){}let IMGC={};
 function cropOne(id){return new Promise(r=>{const src=IMG[id];if(!src)return r();const im=new Image();im.onload=()=>{const sx=im.width*CROP.l/100,sy=im.height*CROP.t/100,sw=Math.max(8,im.width*Math.min(CROP.w,100-CROP.l)/100),sh=Math.max(8,im.height*Math.min(CROP.h,100-CROP.t)/100);const cv=document.createElement('canvas');cv.width=Math.round(sw);cv.height=Math.round(sh);cv.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,cv.width,cv.height);try{IMGC[id]=cv.toDataURL('image/jpeg',.88)}catch(e){}r()};im.onerror=()=>r();im.src=src})}
 async function cropAll(){IMGC={};for(const id of Object.keys(IMG))await cropOne(id)}
@@ -862,16 +866,19 @@ const kfHTML=()=>`<div class="filters">${KF.map(([k,n])=>`<button data-bk="${k}"
 function deckCard(d){const fs=[...new Set(d.c.map(id=>DEF[id].f))];const on=pick===d.id;return `<div class="deckw ${on?'on':''}"><button class="deck" data-deck="${d.id}" aria-pressed="${on}"><h3>${d.n}</h3><div class="chips">${fs.map(chip).join('')}</div><small>${d.d}</small></button>${on?`<button class="btn brass seedeck" data-act="viewdeck">Vedi le carte del mazzo</button>`:''}</div>`}
 let dvSel=null;
 function deckView(){
+  applyBg(pick);
   view='deck';const dk=pick==='custom'?{id:'custom',n:'Il tuo mazzo',c:custom}:DECKS.find(x=>x.id===pick);
   const cards=dk.c.map(id=>DEF[id]).sort((a,b)=>a.c-b.c||a.n.localeCompare(b.n));
   const nW=cards.filter(d=>!d.sup).length,curve=[1,2,3,4,5,6].map(k=>cards.filter(d=>d.c===k).length);
   const d=dvSel?DEF[dvSel]:null;
   $('#app').innerHTML=`<div class="gtop"><div class="row" style="justify-content:space-between"><h2 style="font-size:30px">${dk.n}</h2><div class="row"><button class="btn pri" data-act="play">Combatti</button><button class="btn" data-act="${pick==='custom'?'build':'copydeck'}">${pick==='custom'?'Modifica':'Copia e modifica'}</button><button class="btn" data-act="menu">Menu</button></div></div>
   <div style="color:var(--mut);font-size:15px">${cards.length} carte · ${nW} guerrieri, ${cards.length-nW} supporti · curva: ${curve.map((n,i)=>`${i+1}⚡×${n}`).join(' · ')}</div></div>
+  <div class="bgrow">${okUrl(BG[pick])?`<span class="bgth" style="background-image:url(${BG[pick]})"></span>`:''}<div><b>Sfondo del mazzo</b><div class="meta" style="color:var(--mut);font-size:14px">${okUrl(BG[pick])?'Compare nel menu quando scegli questo mazzo e durante le sue partite.':'Scegli un’immagine dal dispositivo. Resta salvata solo in questo browser.'}</div><div class="dbtns" style="margin-top:6px"><label class="btn brass filebtn">${okUrl(BG[pick])?'Cambia sfondo':'Scegli sfondo'}<input type="file" accept="image/*" id="bgf"></label>${okUrl(BG[pick])?'<button class="btn" data-act="delbg">Togli sfondo</button>':''}</div></div></div>
   <div class="detail" id="dvd" style="--fc:${d?FAC[d.f].c:'var(--line)'}">${d?`${statsHTML(d,artUrl(d.id))}<h3>${d.n}</h3><span class="meta">${d.sup?KIND[d.k]+' · ':''}${FAC[d.f].n} · costo ${d.c}${d.sup?'':` · potere ${d.p}`}</span><p>${d.t}</p>${linkHTML(d)}`:'<span class="meta">Tocca una carta per leggerla.</span>'}</div>
   <div class="pool">${cards.map(x=>cardHTML(x,{cls:dvSel===x.id?'sel':'',extra:`data-dv="${x.id}"`})).join('')}</div>`;
 }
 function menu(){
+  setTimeout(()=>applyBg(pick),0);
   view='menu';S=null;
   const cd=custom.length===12?{id:'custom',n:'Il tuo mazzo',d:custom.map(id=>DEF[id].n).slice(0,5).join(', ')+'…',c:custom}:null;
   if(pick==='custom'&&!cd)pick='vm';
@@ -922,7 +929,7 @@ function gallery(){
   view='imgs';const n=Object.keys(IMG).length;
   const pool=D.filter(d=>(bf==='all'||d.f===bf)&&kOK(d)).sort((a,b)=>a.f.localeCompare(b.f)||a.c-b.c);
   $('#app').innerHTML=`<div class="gtop"><div class="row" style="justify-content:space-between"><h2 style="font-size:30px">Immagini carte: ${n}/${D.length}</h2><div class="row"><label class="btn pri filebtn">Importa immagini, ZIP o RAR<input type="file" accept="image/*,.zip,.rar,application/zip,application/x-rar-compressed,application/vnd.rar" multiple id="imp"></label><button class="btn" data-act="clearimg" ${n?'':'disabled'}>${S0.clrArm?'Conferma: togli tutte':'Togli tutte'}</button><button class="btn" data-act="menu">Menu</button></div></div>
-  <details class="rules" ${n?'':'open'}><summary>${n?'Aggiorna o aggiungi immagini':'Come caricare le immagini'}</summary><div style="color:var(--mut);font-size:15px">Puoi caricare i file dal dispositivo o incollare il link Dropbox a un file ZIP o RAR (il link resta memorizzato). Chiama i file con il nome della carta, ad esempio <b>max-steiner.jpg</b> o <b>Max Steiner.png</b>, e caricali tutti insieme, oppure carica un unico file ZIP o RAR che li contiene: il gioco li abbina da solo. Le immagini restano salvate solo in questo browser, su questo dispositivo.</div>
+  <details class="rules" ${n?'':'open'}><summary>${n?'Aggiorna o aggiungi immagini':'Come caricare le immagini'}</summary><div style="color:var(--mut);font-size:15px">Puoi caricare i file dal dispositivo o incollare il link Dropbox a un file ZIP o RAR (il link resta memorizzato). Chiama i file con il nome della carta, ad esempio <b>max-steiner.jpg</b> o <b>Max Steiner.png</b>, e caricali tutti insieme, oppure carica un unico file ZIP o RAR che li contiene: il gioco li abbina da solo. Per gli sfondi dei mazzi chiama il file <b>sfondo-</b> seguito dal nome del mazzo, ad esempio <b>sfondo-capitol.jpg</b> o <b>sfondo-venere-e-marte.jpg</b>. Le immagini restano salvate solo in questo browser, su questo dispositivo.</div>
   <form class="urlrow" id="urlf"><input type="url" id="zipurl" placeholder="Link Dropbox al file ZIP o RAR" value="${zipUrl.replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';')}" aria-label="Link al file ZIP"><button class="btn brass" type="submit">${zipUrl?'Aggiorna dal link':'Importa da link'}</button></form></details>
   <div class="filters">${['all',...Object.keys(FAC)].map(f=>`<button data-gf="${f}" aria-pressed="${bf===f}">${f==='all'?'Tutte':FAC[f].n}</button>`).join('')}</div>${kfHTML()}</div>
   ${cropHTML()}
@@ -958,12 +965,12 @@ async function expand(files){const out=[];for(const f of files){const sig=await 
   else out.push(f)}return out}
 async function importFiles(files,forId){
   if(!forId)files=await expand(files);
-  let ok=0;const miss=[];
-  for(const f of files){const d=forId?DEF[forId]:matchCard(f.name);if(!d){miss.push(f.name);continue}const url=await shrink(f);if(!url){miss.push(f.name);continue}IMG[d.id]=url;await idb.put(d.id,url);await cropOne(d.id);ok++}
-  impMsg=forId?'':`${impMsg.startsWith('Non')||impMsg.startsWith('Il file')?impMsg+' ':''}Abbinate ${ok} immagini.${miss.length?` Non riconosciute: ${miss.slice(0,12).join(', ')}${miss.length>12?'…':''}`:''}`;
+  let ok=0,okB=0;const miss=[];
+  for(const f of files){if(!forId){const nb=norm(f.name.replace(/\.[^.]+$/,''));if(nb.startsWith('sfondo')){const key=nb.slice(6);const dk=[...DECKS,{id:'custom',n:'Il tuo mazzo'}].find(x=>norm(x.n)===key||norm(x.id)===key||norm(x.n).replace(/^(il|la|gli|le)/,'')===key);if(dk){const u=await shrink(f,1600);if(u){BG[dk.id]=u;await idb.put('bg:'+dk.id,u);okB++;continue}}}}const d=forId?DEF[forId]:matchCard(f.name);if(!d){miss.push(f.name);continue}const url=await shrink(f);if(!url){miss.push(f.name);continue}IMG[d.id]=url;await idb.put(d.id,url);await cropOne(d.id);ok++}
+  impMsg=forId?'':`${impMsg.startsWith('Non')||impMsg.startsWith('Il file')?impMsg+' ':''}Abbinate ${ok} immagini${okB?` e ${okB} sfondi`:''}.${miss.length?` Non riconosciute: ${miss.slice(0,12).join(', ')}${miss.length>12?'…':''}`:''}`;
   const y=scrollY;gallery();scrollTo(0,y);
 }
-$('#app').addEventListener('change',e=>{const t=e.target;if(t.id==='imp'&&t.files.length){impMsg='';$('#gd').innerHTML='<span class="meta">Importazione in corso…</span>';importFiles([...t.files],null)}else if(t.id==='one'&&t.files.length&&gSel)importFiles([t.files[0]],gSel)});
+$('#app').addEventListener('change',async e=>{const t=e.target;if(t.id==='bgf'&&t.files.length){const u=await shrink(t.files[0],1600);if(u){BG[pick]=u;await idb.put('bg:'+pick,u);applyBg(pick);deckView()}return}if(t.id==='imp'&&t.files.length){impMsg='';$('#gd').innerHTML='<span class="meta">Importazione in corso…</span>';importFiles([...t.files],null)}else if(t.id==='one'&&t.files.length&&gSel)importFiles([t.files[0]],gSel)});
 
 /* ---------- eventi ---------- */
 let retTimer;
@@ -978,17 +985,18 @@ $('#app').addEventListener('click',e=>{
   if(a.gimg){gSel=a.gimg;impMsg='';const y=scrollY;gallery();scrollTo(0,y);const g=$('#gd');if(g&&g.getBoundingClientRect().top<0||g&&g.getBoundingClientRect().bottom>innerHeight)g.scrollIntoView({block:'start'});return}
   if(a.pool){const id=a.pool;if(custom.includes(id))custom=custom.filter(x=>x!==id);else if(custom.length<12)custom.push(id);store.set('mazzo',custom);const y=scrollY;builder();scrollTo(0,y);const d=DEF[id];$('#bd').style.setProperty('--fc',FAC[d.f].c);$('#bd').innerHTML=d.sup?`${statsHTML(d,artUrl(d.id))}<h3>${d.n}</h3><span class="meta">${KIND[d.k]} · ${FAC[d.f].n} · costo ${d.c}</span><p>${d.t}</p>${linkHTML(d)}`:`${statsHTML(d,artUrl(d.id))}<h3>${d.n}</h3><span class="meta">${FAC[d.f].n} · costo ${d.c} · potere ${d.p}</span><p>${d.t}</p>${linkHTML(d)}`;return}
   switch(a.act){
-    case 'play':{const others=DECKS.filter(d=>d.id!==pick);const ai=rnd(others);view='game';newGame(deckOf(pick),ai.c.slice());S.aiName=ai.n;S.msg=`Il tuo avversario gioca: ${ai.n}`;render();return}
+    case 'play':{const others=DECKS.filter(d=>d.id!==pick);const ai=rnd(others);view='game';newGame(deckOf(pick),ai.c.slice());S.deckId=pick;applyBg(pick);S.aiName=ai.n;S.msg=`Il tuo avversario gioca: ${ai.n}`;render();return}
     case 'build':bf='all';bk='all';builder();scrollTo(0,0);return;
+    case 'delbg':delete BG[pick];idb.del('bg:'+pick);applyBg(pick);deckView();return;
     case 'viewdeck':dvSel=null;deckView();scrollTo(0,0);return;
     case 'copydeck':{const dk=DECKS.find(x=>x.id===pick);if(dk){custom=dk.c.slice();store.set('mazzo',custom);pick='custom';store.set('scelta',pick);bf='all';bk='all';builder();scrollTo(0,0)}return}
     case 'gallery':gSel=null;impMsg='';bf='all';bk='all';gallery();scrollTo(0,0);return;
     case 'delimg':if(gSel){delete IMG[gSel];delete IMGC[gSel];idb.del(gSel);const y=scrollY;gallery();scrollTo(0,y)}return;
-    case 'clearimg':if(S0.clrArm){S0.clrArm=false;IMG={};IMGC={};idb.clear();gSel=null;gallery()}else{S0.clrArm=true;gallery();setTimeout(()=>{S0.clrArm=false;if(view==='imgs')gallery()},3000)}return;
+    case 'clearimg':if(S0.clrArm){S0.clrArm=false;IMG={};IMGC={};BG={};applyBg(null);idb.clear();gSel=null;gallery()}else{S0.clrArm=true;gallery();setTimeout(()=>{S0.clrArm=false;if(view==='imgs')gallery()},3000)}return;
     case 'clear':custom=[];store.set('mazzo',custom);builder();return;
     case 'save':if(custom.length===12)pick='custom';store.set('scelta',pick);menu();return;
     case 'menu':menu();return;
-    case 'again':{view='game';const an=S.aiName;newGame(S.myDeck,S.aiDeck);S.aiName=an;S.msg=`Rivincita contro: ${an}`;render();return}
+    case 'again':{view='game';const an=S.aiName,di=S.deckId;newGame(S.myDeck,S.aiDeck);S.aiName=an;S.deckId=di;S.msg=`Rivincita contro: ${an}`;render();return}
     case 'look':S.over=null;S.busy=true;S.msg='Partita finita. Torna al menu dal pulsante qui sotto.';render();$('[data-act=end]').outerHTML='<button class="btn pri" data-act="menu">Menu</button>';return;
     case 'end':endTurn();return;
     case 'undo':S.staged=[];S.sel=null;render();return;
@@ -1008,7 +1016,7 @@ window.DT={D,LOCS,DECKS,get S(){return S}};
 $('#app').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
 menu();
 try{if('serviceWorker' in navigator&&window.top===window&&/github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-idb.open().then(()=>idb.all()).then(async o=>{IMG=o||{};await cropAll();if(view==='menu')menu();else if(view==='imgs')gallery()});
+idb.open().then(()=>idb.all()).then(async o=>{o=o||{};IMG={};BG={};for(const k in o){if(k.startsWith('bg:'))BG[k.slice(3)]=o[k];else IMG[k]=o[k]}applyBg(view==='game'&&S?S.deckId:pick);await cropAll();if(view==='menu')menu();else if(view==='imgs')gallery()});
 }
 </script>
 </body></html>
