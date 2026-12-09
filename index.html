@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Doomtrooper Snap</title>
 <meta name="claude:search" content="Gioco di carte in stile Marvel Snap con i guerrieri del CCG Doomtrooper (Mutant Chronicles). Si gioca contro il computer su tre location per sei turni, con mazzi da 12 carte, energia crescente, rivelazione simultanea e cubi da raddoppiare con lo Snap. Include mazzi pronti per fazione e un costruttore di mazzi. Grafica scura dieselpunk con cornici colorate per fazione.">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#13120f"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -129,7 +130,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 
 <script>
 {
-const VER={n:'1.6'};
+const VER={n:'1.7'};
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const FAC={bau:{n:'Bauhaus',c:'#4a7fd4'},cap:{n:'Capitol',c:'#d67a32'},imp:{n:'Imperial',c:'#a8804a'},mis:{n:'Mishima',c:'#c8374a'},cyb:{n:'Cybertronic',c:'#93acbf'},fra:{n:'Fratellanza',c:'#dcc274'},leg:{n:'Legione Oscura',c:'#86b434'},car:{n:'Cartello',c:'#b0a28c'}};
@@ -538,6 +539,7 @@ $('#app').addEventListener('click',e=>{
 });
 $('#app').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
 menu();
+try{if('serviceWorker' in navigator&&window.top===window&&/github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 idb.open().then(()=>idb.all()).then(o=>{IMG=o||{};if(view==='menu')menu()});
 }
 </script>

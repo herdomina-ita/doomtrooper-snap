@@ -27,6 +27,10 @@ Le illustrazioni originali **non sono incluse** nel repository. Puoi caricare le
 - puoi anche incollare il link Dropbox a un file ZIP o RAR con **Importa da link**: il link resta memorizzato e su un altro dispositivo basta premere *Aggiorna dal link* (funziona dalla versione su GitHub Pages; i link di Google Drive non sono supportati);
 - le immagini restano salvate solo nel browser da cui le carichi (IndexedDB).
 
+## Installazione come app
+
+Dalla versione su GitHub Pages, con Chrome o Edge, si può installare come app: usa l'icona *Installa* nella barra degli indirizzi, oppure *Menu → Installa Doomtrooper Snap*. Funziona anche offline e si aggiorna da sola quando sei online.
+
 ## Avvio
 
 Il gioco è un unico file, `index.html`. Puoi aprirlo direttamente nel browser oppure pubblicarlo con GitHub Pages: *Settings → Pages → Deploy from a branch → main / (root)*.
