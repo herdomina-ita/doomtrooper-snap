@@ -127,6 +127,11 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .thumb{float:right;width:66px;height:92px;border-radius:6px;background:center/cover no-repeat;margin:0 0 6px 12px;border:2px solid var(--fc,var(--line))}
 .olink{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border:1px solid var(--brass);border-radius:6px;color:var(--brass);text-decoration:none;font-weight:600;font-size:15px;width:max-content;margin-top:6px}
 .dbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.crop .cropwrap{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:start;margin-top:10px}
+.cprev{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line)}.cprev img{display:block;width:100%}
+.cbox{position:absolute;border:2px solid var(--brass);box-shadow:0 0 0 9999px #000a;pointer-events:none}
+.csl{display:grid;gap:8px}.crl{display:grid;gap:2px;font-weight:600}.crl input[type=range]{width:100%;min-height:32px;accent-color:#d2a74a}.crl.chk{display:flex;gap:8px;align-items:center;min-height:40px}.crl.chk input{width:22px;height:22px;accent-color:#d2a74a}
+@media(max-width:600px){.crop .cropwrap{grid-template-columns:minmax(0,130px) minmax(0,1fr)}}
 .urlrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.urlrow input{flex:1 1 260px;min-height:44px;font:16px inherit;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:#0006;color:var(--ink)}
 .filebtn{position:relative;overflow:hidden}.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
 @media(max-width:600px){.card .art{height:76px}.card.hasart{padding-top:80px}}
@@ -135,7 +140,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 
 <script>
 {
-const VER={n:'1.8'};
+const VER={n:'1.9'};
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const FAC={bau:{n:'Bauhaus',c:'#4a7fd4'},cap:{n:'Capitol',c:'#d67a32'},imp:{n:'Imperial',c:'#a8804a'},mis:{n:'Mishima',c:'#c8374a'},cyb:{n:'Cybertronic',c:'#93acbf'},fra:{n:'Fratellanza',c:'#dcc274'},leg:{n:'Legione Oscura',c:'#86b434'},car:{n:'Cartello',c:'#b0a28c'},gen:{n:'Generale',c:'#a39882'}};
@@ -581,7 +586,11 @@ const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 const byLen=D.slice().sort((a,b)=>norm(b.n).length-norm(a.n).length);
 function matchCard(fname){const n=norm(fname.replace(/\.[^.]+$/,''));if(!n)return null;return D.find(d=>norm(d.n)===n||d.id===n)||byLen.find(d=>n.includes(norm(d.n)))||null}
 function shrink(file){return new Promise(r=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const k=Math.min(1,360/im.width);const cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);try{r(cv.toDataURL('image/jpeg',.85))}catch(e){r(null)}};im.onerror=()=>{URL.revokeObjectURL(u);r(null)};im.src=u})}
-const artUrl=id=>IMG[id]&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(IMG[id])?IMG[id]:null;
+let CROP={on:1,t:12,h:50,l:6,w:88};try{Object.assign(CROP,JSON.parse(localStorage.getItem('dtsnap.crop')||'{}'))}catch(e){}let IMGC={};
+function cropOne(id){return new Promise(r=>{const src=IMG[id];if(!src)return r();const im=new Image();im.onload=()=>{const sx=im.width*CROP.l/100,sy=im.height*CROP.t/100,sw=Math.max(8,im.width*Math.min(CROP.w,100-CROP.l)/100),sh=Math.max(8,im.height*Math.min(CROP.h,100-CROP.t)/100);const cv=document.createElement('canvas');cv.width=Math.round(sw);cv.height=Math.round(sh);cv.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,cv.width,cv.height);try{IMGC[id]=cv.toDataURL('image/jpeg',.88)}catch(e){}r()};im.onerror=()=>r();im.src=src})}
+async function cropAll(){IMGC={};for(const id of Object.keys(IMG))await cropOne(id)}
+const artUrl0=id=>IMG[id]&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(IMG[id])?IMG[id]:null;
+const artUrl=id=>{const u=artUrl0(id);if(!u)return null;if(CROP.on&&IMGC[id]&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(IMGC[id]))return IMGC[id];return u};
 
 const LOCS=[
 {id:'luna',n:'Luna City',t:'Nessun effetto. La capitale dell’umanità resiste.'},
@@ -862,6 +871,16 @@ function builder(){
 let gSel=null,impMsg='';
 function galDetail(){if(!gSel)return `<span class="meta">Tocca una carta per scegliere, cambiare o togliere la sua immagine.</span>${impMsg?`<p>${impMsg}</p>`:''}`;const d=DEF[gSel],a=artUrl(d.id);
  return `${a?`<span class="thumb" style="background-image:url(${a})"></span>`:''}<h3>${d.n}</h3><span class="meta">${FAC[d.f].n} · ${a?'immagine caricata':'nessuna immagine'}</span><div class="dbtns"><label class="btn brass filebtn">${a?'Cambia immagine':'Scegli immagine'}<input type="file" accept="image/*" id="one"></label>${a?'<button class="btn" data-act="delimg">Togli immagine</button>':''}${linkHTML(d)}</div>`}
+const poolG=pool=>pool.map(d=>cardHTML(d,{cls:(gSel===d.id?'sel ':'')+(artUrl(d.id)?'':'no'),extra:`data-gimg="${d.id}"`})).join('');
+function cropHTML(){const sid=(gSel&&IMG[gSel])?gSel:Object.keys(IMG)[0];const full=sid?artUrl0(sid):null;const sl=(k,n,mx)=>`<label class="crl">${n} <span id="cv-${k}">${CROP[k]}%</span><input type="range" min="0" max="${mx}" step="1" value="${CROP[k]}" data-crop="${k}"></label>`;
+ return `<details class="rules crop" ${Object.keys(IMG).length?'open':''}><summary>Ritaglio: mostra solo l’illustrazione</summary>
+ <label class="crl chk"><input type="checkbox" id="cropon" ${CROP.on?'checked':''}> Usa il ritaglio (nasconde il testo originale stampato sulla carta)</label>
+ <div class="cropwrap">${full?`<div class="cprev"><img src="${full}" alt="Anteprima carta intera"><span class="cbox" id="cbox" style="left:${CROP.l}%;top:${CROP.t}%;width:${Math.min(CROP.w,100-CROP.l)}%;height:${Math.min(CROP.h,100-CROP.t)}%"></span></div>`:'<p class="meta">Carica almeno un’immagine per vedere l’anteprima.</p>'}
+ <div class="csl">${sl('t','Dall’alto',90)}${sl('h','Altezza',100)}${sl('l','Da sinistra',90)}${sl('w','Larghezza',100)}<p class="meta">Il riquadro dorato è la parte che si vede sulle carte. Vale per tutte le immagini. L’originale resta salvato: puoi cambiare il ritaglio quando vuoi.</p></div></div></details>`}
+let cropT;
+function cropChanged(){store.set('crop',CROP);clearTimeout(cropT);cropT=setTimeout(async()=>{await cropAll();const g=$('#gpool');if(g){const pool=D.filter(d=>(bf==='all'||d.f===bf)&&kOK(d)).sort((a,b)=>a.f.localeCompare(b.f)||a.c-b.c);g.innerHTML=poolG(pool)}},350)}
+$('#app').addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.crop;if(!k)return;CROP[k]=+e.target.value;const v=$('#cv-'+k);if(v)v.textContent=CROP[k]+'%';const b=$('#cbox');if(b){b.style.left=CROP.l+'%';b.style.top=CROP.t+'%';b.style.width=Math.min(CROP.w,100-CROP.l)+'%';b.style.height=Math.min(CROP.h,100-CROP.t)+'%'}cropChanged()});
+$('#app').addEventListener('change',e=>{if(e.target.id==='cropon'){CROP.on=e.target.checked?1:0;cropChanged()}});
 function gallery(){
   view='imgs';const n=Object.keys(IMG).length;
   const pool=D.filter(d=>(bf==='all'||d.f===bf)&&kOK(d)).sort((a,b)=>a.f.localeCompare(b.f)||a.c-b.c);
@@ -869,8 +888,9 @@ function gallery(){
   <div style="color:var(--mut);font-size:15px">Puoi caricare i file dal dispositivo o incollare il link Dropbox a un file ZIP o RAR (il link resta memorizzato). Chiama i file con il nome della carta, ad esempio <b>max-steiner.jpg</b> o <b>Max Steiner.png</b>, e caricali tutti insieme, oppure carica un unico file ZIP o RAR che li contiene: il gioco li abbina da solo. Le immagini restano salvate solo in questo browser, su questo dispositivo.</div>
   <form class="urlrow" id="urlf"><input type="url" id="zipurl" placeholder="Link Dropbox al file ZIP o RAR" value="${zipUrl.replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';')}" aria-label="Link al file ZIP"><button class="btn brass" type="submit">${zipUrl?'Aggiorna dal link':'Importa da link'}</button></form>
   <div class="filters">${['all',...Object.keys(FAC)].map(f=>`<button data-gf="${f}" aria-pressed="${bf===f}">${f==='all'?'Tutte':FAC[f].n}</button>`).join('')}</div>${kfHTML()}</div>
+  ${cropHTML()}
   <div class="detail" id="gd" style="--fc:${gSel?FAC[DEF[gSel].f].c:'var(--line)'}">${galDetail()}</div>
-  <div class="pool">${pool.map(d=>cardHTML(d,{cls:(gSel===d.id?'sel ':'')+(artUrl(d.id)?'':'no'),extra:`data-gimg="${d.id}"`})).join('')}</div>`;
+  <div class="pool" id="gpool">${poolG(pool)}</div>`;
 }
 const S0={clrArm:false};
 let zipUrl=store.get('zipurl','');
@@ -902,7 +922,7 @@ async function expand(files){const out=[];for(const f of files){const sig=await 
 async function importFiles(files,forId){
   if(!forId)files=await expand(files);
   let ok=0;const miss=[];
-  for(const f of files){const d=forId?DEF[forId]:matchCard(f.name);if(!d){miss.push(f.name);continue}const url=await shrink(f);if(!url){miss.push(f.name);continue}IMG[d.id]=url;await idb.put(d.id,url);ok++}
+  for(const f of files){const d=forId?DEF[forId]:matchCard(f.name);if(!d){miss.push(f.name);continue}const url=await shrink(f);if(!url){miss.push(f.name);continue}IMG[d.id]=url;await idb.put(d.id,url);await cropOne(d.id);ok++}
   impMsg=forId?'':`${impMsg.startsWith('Non')||impMsg.startsWith('Il file')?impMsg+' ':''}Abbinate ${ok} immagini.${miss.length?` Non riconosciute: ${miss.slice(0,12).join(', ')}${miss.length>12?'…':''}`:''}`;
   const y=scrollY;gallery();scrollTo(0,y);
 }
@@ -923,8 +943,8 @@ $('#app').addEventListener('click',e=>{
     case 'play':{const others=DECKS.filter(d=>d.id!==pick);const ai=rnd(others);view='game';newGame(deckOf(pick),ai.c.slice());S.aiName=ai.n;S.msg=`Il tuo avversario gioca: ${ai.n}`;render();return}
     case 'build':bf='all';bk='all';builder();return;
     case 'gallery':gSel=null;impMsg='';bf='all';bk='all';gallery();return;
-    case 'delimg':if(gSel){delete IMG[gSel];idb.del(gSel);const y=scrollY;gallery();scrollTo(0,y)}return;
-    case 'clearimg':if(S0.clrArm){S0.clrArm=false;IMG={};idb.clear();gSel=null;gallery()}else{S0.clrArm=true;gallery();setTimeout(()=>{S0.clrArm=false;if(view==='imgs')gallery()},3000)}return;
+    case 'delimg':if(gSel){delete IMG[gSel];delete IMGC[gSel];idb.del(gSel);const y=scrollY;gallery();scrollTo(0,y)}return;
+    case 'clearimg':if(S0.clrArm){S0.clrArm=false;IMG={};IMGC={};idb.clear();gSel=null;gallery()}else{S0.clrArm=true;gallery();setTimeout(()=>{S0.clrArm=false;if(view==='imgs')gallery()},3000)}return;
     case 'clear':custom=[];store.set('mazzo',custom);builder();return;
     case 'save':if(custom.length===12)pick='custom';store.set('scelta',pick);menu();return;
     case 'menu':menu();return;
@@ -948,7 +968,7 @@ window.DT={D,LOCS,DECKS,get S(){return S}};
 $('#app').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
 menu();
 try{if('serviceWorker' in navigator&&window.top===window&&/github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-idb.open().then(()=>idb.all()).then(o=>{IMG=o||{};if(view==='menu')menu()});
+idb.open().then(()=>idb.all()).then(async o=>{IMG=o||{};await cropAll();if(view==='menu')menu();else if(view==='imgs')gallery()});
 }
 </script>
 </body></html>
