@@ -142,7 +142,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 
 <script>
 {
-const VER={n:'1.10'};
+const VER={n:'1.11'};
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const FAC={bau:{n:'Bauhaus',c:'#4a7fd4'},cap:{n:'Capitol',c:'#d67a32'},imp:{n:'Imperial',c:'#a8804a'},mis:{n:'Mishima',c:'#c8374a'},cyb:{n:'Cybertronic',c:'#93acbf'},fra:{n:'Fratellanza',c:'#dcc274'},leg:{n:'Legione Oscura',c:'#86b434'},car:{n:'Cartello',c:'#b0a28c'},gen:{n:'Generale',c:'#a39882'}};
@@ -872,7 +872,7 @@ function builder(){
 
 let gSel=null,impMsg='';
 function galDetail(){if(!gSel)return `<span class="meta">Tocca una carta per scegliere, cambiare o togliere la sua immagine.</span>${impMsg?`<p>${impMsg}</p>`:''}`;const d=DEF[gSel],a=artUrl(d.id);
- return `${a?`<span class="thumb" style="background-image:url(${a})"></span>`:''}<h3>${d.n}</h3><span class="meta">${FAC[d.f].n} · ${a?'immagine caricata':'nessuna immagine'}</span><div class="dbtns"><label class="btn brass filebtn">${a?'Cambia immagine':'Scegli immagine'}<input type="file" accept="image/*" id="one"></label>${a?'<button class="btn" data-act="delimg">Togli immagine</button>':''}${linkHTML(d)}</div>`}
+ return `${a?`<span class="thumb" style="background-image:url(${a})"></span>`:''}<h3>${d.n}</h3><span class="meta">${d.sup?KIND[d.k]+' · ':''}${FAC[d.f].n} · costo ${d.c}${d.sup?'':` · potere ${d.p} · Doomtrooper C ${d.st[0]} · T ${d.st[1]} · A ${d.st[2]} · V ${d.st[3]}`} · ${a?'immagine caricata':'nessuna immagine'}</span><p>${d.t}</p><div class="dbtns"><label class="btn brass filebtn">${a?'Cambia immagine':'Scegli immagine'}<input type="file" accept="image/*" id="one"></label>${a?'<button class="btn" data-act="delimg">Togli immagine</button>':''}${linkHTML(d)}</div>`}
 const poolG=pool=>pool.map(d=>cardHTML(d,{cls:(gSel===d.id?'sel ':'')+(artUrl(d.id)?'':'no'),extra:`data-gimg="${d.id}"`})).join('');
 function cropHTML(){const sid=(gSel&&IMG[gSel])?gSel:Object.keys(IMG)[0];const full=sid?artUrl0(sid):null;const sl=(k,n,mx)=>`<label class="crl">${n} <span id="cv-${k}">${CROP[k]}%</span><input type="range" min="0" max="${mx}" step="1" value="${CROP[k]}" data-crop="${k}"></label>`;
  return `<details class="rules crop" ${Object.keys(IMG).length&&!CROP.saved?'open':''}><summary>Ritaglio: mostra solo l’illustrazione</summary>
@@ -939,7 +939,7 @@ $('#app').addEventListener('click',e=>{
   if(a.bf){bf=a.bf;builder();return}
   if(a.gf){bf=a.gf;gallery();return}
   if(a.bk){bk=a.bk;view==='imgs'?gallery():builder();return}
-  if(a.gimg){gSel=a.gimg;impMsg='';const y=scrollY;gallery();scrollTo(0,y);return}
+  if(a.gimg){gSel=a.gimg;impMsg='';const y=scrollY;gallery();scrollTo(0,y);const g=$('#gd');if(g&&g.getBoundingClientRect().top<0||g&&g.getBoundingClientRect().bottom>innerHeight)g.scrollIntoView({block:'start'});return}
   if(a.pool){const id=a.pool;if(custom.includes(id))custom=custom.filter(x=>x!==id);else if(custom.length<12)custom.push(id);store.set('mazzo',custom);const y=scrollY;builder();scrollTo(0,y);const d=DEF[id];$('#bd').style.setProperty('--fc',FAC[d.f].c);$('#bd').innerHTML=d.sup?`<h3>${d.n}</h3><span class="meta">${KIND[d.k]} · ${FAC[d.f].n} · costo ${d.c}</span><p>${d.t}</p>${linkHTML(d)}`:`<h3>${d.n}</h3><span class="meta">${FAC[d.f].n} · costo ${d.c} · potere ${d.p} · Doomtrooper C ${d.st[0]} · T ${d.st[1]} · A ${d.st[2]} · V ${d.st[3]}</span><p>${d.t}</p>${linkHTML(d)}`;return}
   switch(a.act){
     case 'play':{const others=DECKS.filter(d=>d.id!==pick);const ai=rnd(others);view='game';newGame(deckOf(pick),ai.c.slice());S.aiName=ai.n;S.msg=`Il tuo avversario gioca: ${ai.n}`;render();return}
