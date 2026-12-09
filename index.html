@@ -89,6 +89,22 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .mini.pop{animation:pop .45s ease-out}
 @keyframes pop{0%{transform:scale(1.5);filter:brightness(2)}100%{transform:none}}
 .mini.sel,.card.sel{outline:3px solid #fff;outline-offset:1px}
+.zoom{position:fixed;inset:0;z-index:20;background:#000c;display:grid;place-items:center;padding:16px;overflow:auto}
+.zc{position:relative;width:min(360px,92vw);border-radius:16px;border:4px solid var(--fc);background:#1a1813;box-shadow:0 20px 60px #000;overflow:hidden;animation:zin .18s ease-out}
+@keyframes zin{from{transform:scale(.85);opacity:0}}
+.zc .zart{height:220px;background:linear-gradient(160deg,var(--fc),#0d0c0a) center/cover no-repeat;display:grid;place-items:center;color:#0008}
+.zc .zart svg{width:90px;height:90px}
+.zc .zc-c{position:absolute;left:10px;top:10px;width:46px;height:46px;border-radius:50%;background:radial-gradient(#5fb3ff,#1d4f86);border:3px solid #cfe9ff;display:grid;place-items:center;font:900 26px 'Big Shoulders Display';color:#fff}
+.zc .zc-p{position:absolute;right:10px;top:174px;min-width:50px;height:50px;padding:0 6px;border-radius:10px;background:#e9dfc6;color:#1a1408;display:grid;place-items:center;font:900 30px 'Big Shoulders Display';border:3px solid #1a1408}
+.zc .zc-p.up{background:#b9f08f}.zc .zc-p.dn{background:#ff9d8f}
+.zc .zb{padding:14px 16px 16px;display:grid;gap:8px}
+.zc h3{font-size:26px}.zc .meta{color:var(--mut);font-size:15px}.zc p{margin:0;font-size:17px;line-height:1.4}
+.zc .stats div{max-width:none}
+.zx{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;background:#000a;color:#fff;font-size:22px;display:grid;place-items:center;z-index:2}
+.zbtns{display:flex;flex-wrap:wrap;gap:8px}
+.drag-ghost{position:fixed;z-index:30;pointer-events:none;transform:translate(-50%,-60%) rotate(-4deg) scale(1.05);opacity:.92}
+.hov{outline:3px solid #fff!important;outline-offset:2px}
+.hand .card{touch-action:pan-x;user-select:none;-webkit-user-select:none}
 .detail{margin:12px 0 8px;min-height:84px;background:var(--pan);border:1px solid var(--line);border-left:6px solid var(--fc,var(--line));border-radius:8px;padding:10px 14px;display:grid;gap:2px}
 .detail h3{font-size:22px}
 .detail .meta{color:var(--mut);font-size:15px}
@@ -148,7 +164,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 
 <script>
 {
-const VER={n:'1.17'};
+const VER={n:'1.18'};
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const FAC={bau:{n:'Bauhaus',c:'#4a7fd4'},cap:{n:'Capitol',c:'#d67a32'},imp:{n:'Imperial',c:'#a8804a'},mis:{n:'Mishima',c:'#c8374a'},cyb:{n:'Cybertronic',c:'#93acbf'},fra:{n:'Fratellanza',c:'#dcc274'},leg:{n:'Legione Oscura',c:'#86b434'},car:{n:'Cartello',c:'#b0a28c'},gen:{n:'Generale',c:'#a39882'}};
@@ -821,7 +837,7 @@ function findCard(uid){for(const L of S.locs)for(const s of L.cards)for(const c 
 function detailHTML(){
   let c=S.insp!=null?findCard(S.insp):null;
   if(S.inspLoc!=null&&!c){const L=S.locs[S.inspLoc];return `<div class="detail" style="--fc:${L.revealed?FAC[L.def.f].c:'var(--line)'}">${L.revealed?statsHTML(DEF[L.def.id],artUrl(L.def.id)):''}<h3>${L.revealed?L.def.n:'Fortificazione nascosta'}</h3><p>${L.revealed?L.def.t+(L.def.tac?' '+TAC[L.def.tac]:'')+(L.nul?' (effetto annullato)':''):`Si rivela al turno ${S.inspLoc+1}.`}</p>${L.revealed?linkHTML(DEF[L.def.id]):''}</div>`}
-  if(!c)return `<div class="detail"><span class="meta">Tocca una carta per leggerla, poi tocca una fortificazione illuminata per schierarla. Tocca una fortificazione per leggerne l’effetto.</span><p>${S.msg||''}</p></div>`;
+  if(!c)return `<div class="detail"><span class="meta">Tocca una carta per ingrandirla. Per giocarla trascinala su una fortificazione (o su un guerriero, per i supporti), oppure fai doppio clic / doppio tocco e poi tocca dove giocarla.</span><p>${S.msg||''}</p></div>`;
   const d=c.def;
   if(d.sup)return `<div class="detail" style="--fc:${FAC[d.f].c}">${statsHTML(d,artUrl(d.id))}<h3>${d.n}</h3><span class="meta">${KIND[d.k]} · ${FAC[d.f].n} · costo ${d.c}</span><p>${d.t}</p>${linkHTML(d)}</div>`;
   const st=d.st,p=c.loc!=null?pow(c):d.p;const extra=[...(c.as?[...c.as].map(f=>'conta come '+FAC[f].n):[]),...(c.x&&c.x.all?['immune alle abilità nemiche']:[]),...(c.x&&c.x.ds?['Immune alla Simmetria Oscura']:[]),...(c.x&&c.x.art?['Immune all’Arte']:[]),...(c.x&&c.x.regen?['Rigenerazione']:[])];
@@ -849,7 +865,26 @@ function render(){
   <div class="hand">${hand}</div>
   <div class="acts"><div class="energy"><b>${en}</b> energia · mazzo ${S.decks[0].length}</div>
     <div class="row"><button class="btn" data-act="undo" ${!S.staged.length||S.busy?'disabled':''}>Annulla mosse</button><button class="btn pri" data-act="end" ${S.busy?'disabled':''}>${S.turn===6?'Fine partita':'Fine turno'}</button></div></div>
-  </div>${S.over?overHTML():''}`;
+  </div>${S.over?overHTML():zoomHTML()}`;
+}
+function zoomHTML(){
+  const z=S.zoom;if(!z)return '';let d,c=null,p=null,extra='',btns='';
+  if(z.loc!=null){const L=S.locs[z.loc];if(!L.revealed){return ''}d=DEF[L.def.id];extra=(L.def.tac?TAC[L.def.tac]:'')+(L.nul?' Effetto annullato.':'')}
+  else{c=findCard(z.uid);if(!c)return '';d=c.def;}
+  const a=artUrl(d.id);
+  if(c&&!d.sup)p=c.loc!=null?pow(c):d.p;
+  const st=c&&c.x?[...(c.as?[...c.as].map(f=>'conta come '+FAC[f].n):[]),...(c.x.all?['immune alle abilità nemiche']:[]),...(c.x.ds?['Immune alla Simmetria Oscura']:[]),...(c.x.art?['Immune all’Arte']:[]),...(c.x.regen?['Rigenerazione']:[])]:[];
+  const inHand=c&&S.hands[0].includes(c)&&!S.staged.some(q=>q.c===c);const staged=c&&S.staged.find(q=>q.c===c);
+  if(inHand&&!S.busy){const en=S.en[0]-spent(S.staged);btns=d.c<=en?`<button class="btn pri" data-act="zplay">Gioca questa carta</button>`:`<span class="meta">Energia insufficiente (${en} disponibile)</span>`}
+  if(staged&&!S.busy)btns=`<button class="btn" data-act="zunst">Annulla questa mossa</button>`;
+  return `<div class="zoom" data-act="zclose"><div class="zc" style="--fc:${FAC[d.f].c}" data-zc="1"><button class="zx" data-act="zclose" aria-label="Chiudi">✕</button>
+   <div class="zart" ${a?`style="background-image:url(${a})"`:''}>${a?'':emb(d.f)}</div>
+   ${d.loc?'':`<span class="zc-c">${d.c}</span>`}${p!=null?`<span class="zc-p ${p>d.p?'up':p<d.p?'dn':''}">${p}</span>`:''}
+   <div class="zb"><h3>${d.n}</h3><span class="meta">${d.sup?KIND[d.k]+' · ':''}${FAC[d.f].n}${d.loc?'':` · costo ${d.c}`}${p!=null?` · potere ${p}${p!==d.p?` (base ${d.p})`:''}`:''}${c&&c.owner===1?' · avversario':''}${staged?' · in attesa di rivelazione':''}</span>
+   <p>${d.t}${extra?' '+extra:''}</p>
+   ${c&&c.att&&c.att.length?`<p><b>Supporti:</b> ${c.att.join(', ')}</p>`:''}${st.length?`<p><b>Stato:</b> ${st.join(', ')}</p>`:''}
+   ${!d.sup?statsHTML(d,null,c):''}
+   <div class="zbtns">${btns}${linkHTML(d)}</div></div></div></div>`;
 }
 function overHTML(){const o=S.over;const t=o.res===0?'Vittoria':o.res===1?'Sconfitta':'Pareggio';const why=o.retreat?(o.res===0?'L’avversario si è ritirato.':'Ti sei ritirato.'):`Fortificazioni vinte: tu ${wins(0)}, avversario ${wins(1)}.`;
 return `<div class="over"><div><h2>${t}</h2><p>${why}</p>${S.bonus&&(S.bonus[0]||S.bonus[1])?`<p>Missioni e bonus: tu +${S.bonus[0]}, avversario +${S.bonus[1]}</p>`:''}<p class="cubes"><span class="cube"></span> ${o.gain>=0?'+':''}${o.gain} cubi · totale ${cubes}</p><div class="row" style="justify-content:center"><button class="btn pri" data-act="again">Rivincita</button><button class="btn" data-act="menu">Menu</button><button class="btn" data-act="look">Guarda il tavolo</button></div></div></div>`}
@@ -885,7 +920,7 @@ function menu(){
   <div class="row"><button class="btn pri" data-act="play">Combatti</button><button class="btn" data-act="build">${custom.length?'Modifica il tuo mazzo':'Crea un mazzo'}</button><button class="btn" data-act="gallery">Immagini carte (${Object.keys(IMG).length}/${D.length})</button></div>
   <details class="rules"><summary>Come si gioca</summary><ul>
   <li>Ogni partita dura 6 turni. Al turno N hai N energia. Le fortificazioni si rivelano ai turni 1, 2 e 3.</li>
-  <li>Tocca una carta in mano, poi una fortificazione illuminata. Puoi annullare finché non premi “Fine turno”. Massimo 4 carte per lato in ogni fortificazione.</li>
+  <li>Tocca una carta per ingrandirla e leggerne gli effetti. Per giocarla trascinala dove vuoi, oppure fai doppio clic (doppio tocco sul telefono) e poi tocca una fortificazione illuminata. Puoi annullare finché non premi “Fine turno”. Massimo 4 carte per lato in ogni fortificazione.</li>
   <li>Le carte si rivelano insieme: prima chi sta vincendo più fortificazioni. Gli effetti “Alla rivelazione” scattano in quel momento, i “Continuo” valgono sempre.</li>
   <li>Vince chi ha più potere in 2 fortificazioni su 3. Se in una fortificazione il potere è pari, la vince chi ha più Valore totale lì (segnata con ★). Se anche le fortificazioni vinte sono pari, conta il potere totale.</li>
   <li>Fortificazioni da <b>mischia</b>: +1 ogni 4 punti di Combattimento. Fortificazioni da <b>scontro a fuoco</b>: +1 ogni 4 punti di Tiro. Le armi aumentano Combattimento o Tiro.</li>
@@ -972,7 +1007,7 @@ $('#app').addEventListener('change',async e=>{const t=e.target;if(t.id==='bgf'&&
 /* ---------- eventi ---------- */
 let retTimer;
 $('#app').addEventListener('click',e=>{
-  if(e.target.closest('a,label,input'))return;const t=e.target.closest('[data-act],[data-hand],[data-loc],[data-insp],[data-deck],[data-pool],[data-bf],[data-bk],[data-gf],[data-gimg],[data-unst],[data-dv]');if(!t)return;
+  if(e.target.closest('a,label,input'))return;const t=e.target.closest('[data-act],[data-hand],[data-loc],[data-insp],[data-deck],[data-pool],[data-bf],[data-bk],[data-gf],[data-gimg],[data-unst],[data-dv],[data-act=zclose]');if(!t)return;
   const a=t.dataset;
   if(a.deck){pick=a.deck;store.set('scelta',pick);menu();return}
   if(a.bf){bf=a.bf;builder();return}
@@ -1000,15 +1035,42 @@ $('#app').addEventListener('click',e=>{
     case 'snap':if(!S.snapP&&S.turn<6){S.snapP=true;S.stake=Math.min(8,S.stake*2);S.msg='SNAP! La posta raddoppia.';render()}return;
     case 'ret':if(S.retArm){clearTimeout(retTimer);S.retArm=false;retreat()}else{S.retArm=true;render();retTimer=setTimeout(()=>{if(S){S.retArm=false;render()}},3000)}return;
   }
+  if(a.act==='zclose'){if(e.target.closest('[data-zc]')&&!e.target.closest('.zx'))return;S.zoom=null;render();return}
+  if(a.act==='zplay'){const c=S.hands[0].find(x=>x.uid===S.zoom.uid);S.zoom=null;if(c)arm(c);return}
+  if(a.act==='zunst'){const u=S.zoom.uid;S.staged=S.staged.filter(q=>q.c.uid!==u);S.zoom=null;render();return}
   if(!S||S.busy)return;
-  if(a.hand){const uid=+a.hand;S.sel=S.sel===uid?null:uid;S.insp=uid;S.inspLoc=null;render();return}
+  if(a.hand){if(e.detail===0){S.zoom={uid:+a.hand};render()}return}
   if(a.unst){S.staged=S.staged.filter(p=>p.c.uid!==+a.unst);render();return}
   if(a.insp&&S._tg&&S._tg.has(+a.insp)){const c=S.hands[0].find(x=>x.uid===S.sel);const t=allIn().find(x=>x.uid===+a.insp);if(c&&t){S.staged.push({c,li:t.loc,tgt:t.uid});S.sel=null;S.insp=t.uid;S.msg=`${c.def.n} su ${t.def.n}: si rivela a fine turno`;render();return}}
-  if(a.insp){const uid=+a.insp;const st=S.staged.find(p=>p.c.uid===uid);if(st){S.staged=S.staged.filter(p=>p!==st);S.insp=uid;render();return}S.insp=uid;S.inspLoc=null;render();return}
+  if(a.insp){const uid=+a.insp;S.insp=uid;S.inspLoc=null;S.zoom={uid};render();return}
   if(a.loc!=null){const i=+a.loc;const c=S.sel!=null?S.hands[0].find(x=>x.uid===S.sel):null;const en=S.en[0]-spent(S.staged);
     if(c&&c.def.c<=en&&canStage(c,i,0,S.staged)){S.staged.push({c,li:i});S.sel=null;S.insp=c.uid;render();return}
-    S.insp=null;S.inspLoc=i;render();}
+    S.insp=null;S.inspLoc=i;if(S.locs[i].revealed)S.zoom={loc:i};render();}
 });
+function destsFor(c){const en=S.en[0]-spent(S.staged);if(c.def.c>en)return [];if(c.def.sup)return targets(c,0).map(t=>({t}));return S.locs.map((L,i)=>i).filter(i=>canStage(c,i,0,S.staged)).map(i=>({li:i}))}
+function stageTo(c,dst){if(dst.t){S.staged.push({c,li:dst.t.loc,tgt:dst.t.uid});S.msg=`${c.def.n} su ${dst.t.def.n}: si rivela a fine turno`}else{S.staged.push({c,li:dst.li});S.msg=`${c.def.n} schierato a ${S.locs[dst.li].def.n}`}S.sel=null;S.insp=c.uid;render()}
+function arm(c){const ds=destsFor(c);if(!ds.length){S.msg=c.def.sup?'Nessun bersaglio valido per questa carta.':'Non puoi giocarla ora (energia o spazio insufficienti).';render();return}if(ds.length===1){stageTo(c,ds[0]);return}S.sel=c.uid;S.insp=c.uid;S.msg=c.def.sup?'Tocca il guerriero illuminato su cui giocarla, oppure trascinala.':'Tocca la fortificazione illuminata dove schierarla, oppure trascinala.';render()}
+function dropAt(c,x,y){const el=document.elementFromPoint(x,y);if(!el)return false;const ds=destsFor(c);
+  if(c.def.sup){const m=el.closest('[data-insp]');if(!m)return false;const d=ds.find(q=>q.t.uid===+m.dataset.insp);if(d){stageTo(c,d);return true}return false}
+  const l=el.closest('[data-loc]')||(el.closest('.front')&&el.closest('.front').querySelector('[data-loc]'));if(!l)return false;const d=ds.find(q=>q.li===+l.dataset.loc);if(d){stageTo(c,d);return true}return false}
+let drag=null,lastTap={uid:0,t:0},tapTimer=null;
+$('#app').addEventListener('pointerdown',e=>{const h=e.target.closest('[data-hand]');if(!h||!S||S.busy||S.over||e.button>0)return;drag={uid:+h.dataset.hand,x:e.clientX,y:e.clientY,on:false,src:h,id:e.pointerId}});
+window.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.on){if(Math.hypot(dx,dy)<10)return;if(Math.abs(dx)>Math.abs(dy)*1.3&&e.pointerType==='touch'){drag=null;return}
+    const c=S.hands[0].find(x=>x.uid===drag.uid);if(!c){drag=null;return}drag.on=true;drag.c=c;const g=drag.src.cloneNode(true);g.classList.add('drag-ghost');g.style.width=drag.src.offsetWidth+'px';document.body.appendChild(g);drag.g=g;S.sel=c.uid;S.zoom=null;render()}
+  e.preventDefault();drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';
+  document.querySelectorAll('.hov').forEach(x=>x.classList.remove('hov'));const el=document.elementFromPoint(e.clientX,e.clientY);if(el){const t=el.closest('.loc.can,.mini.can');if(t)t.classList.add('hov')}},{passive:false});
+function endDrag(e){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;
+  if(d.on){d.g.remove();document.querySelectorAll('.hov').forEach(x=>x.classList.remove('hov'));if(!dropAt(d.c,e.clientX,e.clientY)){S.sel=null;S.msg='Rilascia la carta su una fortificazione o un guerriero illuminato.';render()}return}
+  if(e.type==='pointercancel')return;
+  const now=Date.now();const c=S.hands[0].find(x=>x.uid===d.uid);if(!c)return;
+  if(lastTap.uid===d.uid&&now-lastTap.t<320){clearTimeout(tapTimer);lastTap={uid:0,t:0};S.zoom=null;arm(c);return}
+  lastTap={uid:d.uid,t:now};clearTimeout(tapTimer);
+  if(S.sel===d.uid){S.sel=null;render();return}
+  tapTimer=setTimeout(()=>{if(S&&!S.busy){S.zoom={uid:d.uid};S.insp=d.uid;render()}},330)}
+window.addEventListener('pointerup',endDrag);window.addEventListener('pointercancel',endDrag);
+$('#app').addEventListener('dblclick',e=>{if(e.target.closest('[data-hand]'))e.preventDefault()});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&S&&S.zoom){S.zoom=null;render()}});
 window.DT={D,LOCS,DECKS,get S(){return S}};
 $('#app').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
 menu();
