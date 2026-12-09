@@ -1,0 +1,33 @@
+# Doomtrooper Snap
+
+Gioco di carte nel browser in stile Marvel Snap, con i guerrieri del set base del CCG **Doomtrooper** (Mutant Chronicles).
+
+Progetto amatoriale e non ufficiale. Le caratteristiche delle carte vengono da [doomtrooperdb.com](https://doomtrooperdb.com/en/sets/doomtrooper).
+
+## Come si gioca
+
+- La partita dura 6 turni e si gioca contro il computer su 3 location, con mazzi da 12 carte.
+- Al turno N hai N energia. Le location si rivelano ai turni 1, 2 e 3.
+- Le carte dei due giocatori si rivelano insieme. Vince chi ha più potere in 2 location su 3.
+- **Snap** raddoppia i cubi in palio; all'ultimo turno la posta raddoppia comunque. Ritirarsi costa la posta attuale.
+
+## Contenuto
+
+- 77 guerrieri del set base, divisi tra Bauhaus, Capitol, Imperial, Mishima, Cybertronic, Fratellanza, Legione Oscura e Cartello.
+- Costo e potere sono ricavati dalle caratteristiche originali (Combattimento, Tiro, Armatura, Valore). Le abilità sono riadattate allo stile Snap.
+- 12 location dell'ambientazione.
+- 6 mazzi pronti e un costruttore di mazzi.
+
+## Immagini delle carte
+
+Le illustrazioni originali **non sono incluse** nel repository. Puoi caricare le tue dalla schermata *Immagini carte*:
+
+- puoi caricare più immagini insieme o un unico file ZIP;
+- ogni file deve avere il nome della carta, ad esempio `max-steiner.jpg` o `Max Steiner.png`;
+- le immagini restano salvate solo nel browser da cui le carichi (IndexedDB).
+
+## Avvio
+
+Il gioco è un unico file, `index.html`. Puoi aprirlo direttamente nel browser oppure pubblicarlo con GitHub Pages: *Settings → Pages → Deploy from a branch → main / (root)*.
+
+Servono due risorse esterne: i font Google, e JSZip da cdnjs, che viene scaricato solo quando importi uno ZIP.
