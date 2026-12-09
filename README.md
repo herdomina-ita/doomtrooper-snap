@@ -19,7 +19,7 @@ Ci sono tutte le **339 carte del set base** Doomtrooper.
 - **84 guerrieri**, divisi tra Bauhaus, Capitol, Imperial, Mishima, Cybertronic, Fratellanza, Legione Oscura e Cartello. Costo e potere sono ricavati dalle caratteristiche originali (Combattimento, Tiro, Armatura, Valore), e le abilità sono riadattate allo stile Snap.
 - **243 carte di supporto**: equipaggiamenti, Arte, Simmetria Oscura, carte speciali, missioni e alcune fortificazioni. Si giocano su un guerriero già schierato, tuo o nemico a seconda della carta. Le missioni danno cubi extra se a fine partita vinci quella location.
 - **12 fortificazioni** (Heimburg, San Dorado, Fukido, Longshore, The HQ, The Cathedral, Secret HQ e le cinque Cittadelle) che diventano location, più 7 location dell'ambientazione.
-- 6 mazzi pronti e un costruttore di mazzi, con filtri per fazione e per tipo di carta.
+- 11 mazzi pronti (tra cui uno per ogni corporazione, la Fratellanza e la Legione Oscura) e un costruttore di mazzi, con filtri per fazione e per tipo di carta.
 
 ## Immagini delle carte
 

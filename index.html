@@ -145,7 +145,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 
 <script>
 {
-const VER={n:'1.14'};
+const VER={n:'1.15'};
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const FAC={bau:{n:'Bauhaus',c:'#4a7fd4'},cap:{n:'Capitol',c:'#d67a32'},imp:{n:'Imperial',c:'#a8804a'},mis:{n:'Mishima',c:'#c8374a'},cyb:{n:'Cybertronic',c:'#93acbf'},fra:{n:'Fratellanza',c:'#dcc274'},leg:{n:'Legione Oscura',c:'#86b434'},car:{n:'Cartello',c:'#b0a28c'},gen:{n:'Generale',c:'#a39882'}};
@@ -638,7 +638,12 @@ const DECKS=[
 {id:'fr',n:'La Fratellanza',d:'L’Arte: potenziamenti, esorcismi e il Cardinale Dominic.',c:['mortificator','archangel','valkyrie','keeper','inquisitor','mystic','laura','crenshaw','majoris','dominic','elemental-bolt','exorcise-dark-influences']},
 {id:'la',n:'Legione di Algeroth',d:'Forza bruta e doni oscuri: Necromutant, Razide, Immaculate Fury e Alakhai.',c:['undead','heretic','child','necro','centurion','razide','pretorian','ezoghoul','fury','alakhai','dark-fire','dimensional-warp']},
 {id:'ap',n:'Gli Apostoli Oscuri',d:'Simmetria Oscura: Nephariti che uccidono, corrompono e rigenerano.',c:['blessedleg','screaming','nepdem','cairath','callisto','templar','nepili','nepmua','nepsem','nepalg','insane-dance','infection']},
-{id:'ca',n:'Il Cartello',d:'Cybertronic, cavalleria aerea Imperial e Nikodemus: carte immuni e solide.',c:['twitcher','machinator','chasseur','chemiman','cuirassier','fayklaus','wolfbane','rams','trevor','nikodemus','ticker','cybernetic-power-arm']}
+{id:'ca',n:'Il Cartello',d:'Cybertronic, cavalleria aerea Imperial e Nikodemus: carte immuni e solide.',c:['twitcher','machinator','chasseur','chemiman','cuirassier','fayklaus','wolfbane','rams','trevor','nikodemus','ticker','cybernetic-power-arm']},
+{id:'f-bau',n:'Bauhaus',d:'Solo Bauhaus: Venusian Ranger e Etoiles Mortant guidati da Max Steiner e Valerie Duval, con il carro Wolfclaw.',c:['hussar','dragoon','blitzer','ex-bauhaus-freelancer','ranger','etoiles','valerie','max','violator-sword','composite-armor','bauhaus-great-infurior','t-32-wolfclaw-jbt']},
+{id:'f-cap',n:'Capitol',d:'Solo Capitol: fanteria, Sunset Striker, Free Marine e Big Bob Watts, con il velivolo Purple Shark.',c:['infantry','banshee','sunset','ex-capitol-freelancer','sealion','lane','pam','marine','hunter','bob','sherman-74-model-13-bolter','purple-shark']},
+{id:'f-imp',n:'Imperial',d:'Solo Imperial: Clansman, Golden Lion e Blood Beret con Gallagher, Murdoch e McBride, più la cavalleria aerea.',c:['clansman','lion','rogue','beret','wolfbane','rams','mcbride','trevor','murdoch','gallagher','clansman-claymore','hmg-mk-xixb-charger']},
+{id:'f-mis',n:'Mishima',d:'Solo Mishima: Samurai, Hatamoto e Suicide Warhead con Tatsu e Yojimbo, più l’aereo Kamikaze.',c:['samurai','ex-mishima-freelancer','hatamoto','warhead','suicide','tatsu','yojimbo','scalper','lucky-shot','sworn-vengeance','exonerated-ronin','fukimura-no-12-kamikaze']},
+{id:'f-cyb',n:'Cybertronic',d:'Solo Cybertronic: guerrieri immuni alla Simmetria Oscura, Fay & Klaus, il Ticker e l’aereo CAP 7000P.',c:['twitcher','machinator','mp','ex-cybertronic-freelancer','chasseur','chemiman','cuirassier','fayklaus','punisher-blade','ticker','recalled','cap-7000p']}
 ];
 
 
