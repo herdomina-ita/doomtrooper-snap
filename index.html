@@ -190,6 +190,7 @@ body .gm .loc.locart{justify-content:space-between}
 .mini.fxhit{animation:shake .35s}.mini.fximm{box-shadow:0 0 0 3px #9fd6ff,0 0 18px #9fd6ff}.mini.fxkill{animation:shatter .5s forwards}
 @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-5px) rotate(-3deg)}40%{transform:translateX(5px) rotate(3deg)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
 @keyframes shatter{0%{filter:brightness(2)}100%{transform:scale(.4) rotate(12deg);opacity:0}}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:60;max-width:min(92vw,520px);background:#201e19f2;border:1px solid var(--brass);color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:600;box-shadow:0 10px 30px #000a;transition:transform .25s}#toast.on{transform:translate(-50%,0)}
 .hov{outline:3px solid #fff!important;outline-offset:2px}
 .hand .card{touch-action:pan-x;user-select:none;-webkit-user-select:none}
 .detail{margin:12px 0 8px;min-height:84px;background:var(--pan);border:1px solid var(--line);border-left:6px solid var(--fc,var(--line));border-radius:8px;padding:10px 14px;display:grid;gap:2px}
@@ -251,7 +252,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.29'};
+const VER={n:'1.30'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -781,6 +782,7 @@ function burst(uid){if(RM.matches)return;const el=document.querySelector(`.mini[
       const dist=(type==='dust'?50:40)+Math.random()*(type==='spark'?70:55);const sz=type==='spark'?3+Math.random()*3:type==='dust'?8+Math.random()*12:5+Math.random()*9;
       d.style.left=(cx+(Math.random()-.5)*r.width*.8)+'px';d.style.top=cy+'px';d.style.width=d.style.height=sz+'px';d.style.setProperty('--dx',(Math.cos(ang)*dist)+'px');d.style.setProperty('--dy',(Math.sin(ang)*dist-(type==='dust'?6:0))+'px');d.style.animationDuration=(450+Math.random()*450)+'ms';d.style.animationDelay=(Math.random()*80)+'ms';document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}
   },330)}
+function toast(msg,ms){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}if(!msg){t.classList.remove('on');return}t.textContent=msg;t.classList.add('on');clearTimeout(t._h);if(ms)t._h=setTimeout(()=>t.classList.remove('on'),ms)}
 let FXQ=[];const RM=matchMedia('(prefers-reduced-motion: reduce)');
 function fx(src,t,txt,kind){if(!S||!t||src===t)return;const sv=src.vis||src.uid;const a=document.querySelector(`.mini[data-insp="${sv}"]`),b=document.querySelector(`.mini[data-insp="${t.uid}"]`);if(!b)return;FXQ.push({a,ar:a&&a.getBoundingClientRect(),b,br:b.getBoundingClientRect(),txt,kind,ally:src.owner===t.owner})}
 function popText(r,txt,kind){const d=document.createElement('div');d.className='fxt '+(kind||'');d.textContent=txt;d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height/2)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}
@@ -1092,7 +1094,7 @@ function gallery(){
   view='imgs';const n=Object.keys(IMG).length;
   const pool=allCards().filter(d=>(bf==='all'||d.f===bf)&&kOK(d)).sort((a,b)=>a.f.localeCompare(b.f)||(a.c||0)-(b.c||0));
   $('#app').innerHTML=`<div class="gtop"><div class="row" style="justify-content:space-between"><h2 style="font-size:30px">Immagini carte: ${Object.keys(IMG).filter(k=>DEF[k]).length}/${allCards().length}</h2><div class="row"><label class="btn pri filebtn">Importa immagini, ZIP o RAR<input type="file" accept="image/*,.zip,.rar,application/zip,application/x-rar-compressed,application/vnd.rar" multiple id="imp"></label><button class="btn" data-act="clearimg" ${n?'':'disabled'}>${S0.clrArm?'Conferma: togli tutte':'Togli tutte'}</button><button class="btn" data-act="menu">Menu</button></div></div>
-  <details class="rules" ${n?'':'open'}><summary>${n?'Aggiorna o aggiungi immagini':'Come caricare le immagini'}</summary><div style="color:var(--mut);font-size:15px">Puoi caricare i file dal dispositivo o incollare il link Dropbox a un file ZIP o RAR (il link resta memorizzato). Chiama i file con il nome della carta, ad esempio <b>max-steiner.jpg</b> o <b>Max Steiner.png</b>, e caricali tutti insieme, oppure carica un unico file ZIP o RAR che li contiene: il gioco li abbina da solo. Per gli sfondi del campo di battaglia chiama i file <b>campo-</b> e quello che vuoi. Per gli sfondi dei mazzi chiama il file <b>sfondo-</b> seguito dal nome del mazzo, ad esempio <b>sfondo-capitol.jpg</b> o <b>sfondo-venere-e-marte.jpg</b>. Le immagini restano salvate solo in questo browser, su questo dispositivo.</div>
+  <details class="rules" ${n?'':'open'}><summary>${n?'Aggiorna o aggiungi immagini':'Come caricare le immagini'}</summary><div style="color:var(--mut);font-size:15px">Puoi caricare i file dal dispositivo o incollare il link Dropbox a un file ZIP o RAR (il link resta memorizzato e, se hai fatto l’accesso in Gioca online, viene salvato nel tuo profilo: su un altro dispositivo, appena accedi, le immagini si scaricano da sole). Chiama i file con il nome della carta, ad esempio <b>max-steiner.jpg</b> o <b>Max Steiner.png</b>, e caricali tutti insieme, oppure carica un unico file ZIP o RAR che li contiene: il gioco li abbina da solo. Per gli sfondi del campo di battaglia chiama i file <b>campo-</b> e quello che vuoi. Per gli sfondi dei mazzi chiama il file <b>sfondo-</b> seguito dal nome del mazzo, ad esempio <b>sfondo-capitol.jpg</b> o <b>sfondo-venere-e-marte.jpg</b>. Le immagini restano salvate solo in questo browser, su questo dispositivo.</div>
   <form class="urlrow" id="urlf"><input type="url" id="zipurl" placeholder="Link Dropbox al file ZIP o RAR" value="${zipUrl.replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';')}" aria-label="Link al file ZIP"><button class="btn brass" type="submit">${zipUrl?'Aggiorna dal link':'Importa da link'}</button></form></details>
   <div class="filters">${['all',...Object.keys(FAC)].map(f=>`<button data-gf="${f}" aria-pressed="${bf===f}">${f==='all'?'Tutte':FAC[f].n}</button>`).join('')}</div>${kfHTML()}</div>
   ${cropHTML()}
@@ -1106,19 +1108,20 @@ function gallery(){
 const S0={clrArm:false};
 let zipUrl=store.get('zipurl','');
 function directUrl(u){try{const x=new URL(u.trim());if(/(^|\.)dropbox\.com$/.test(x.hostname)){x.hostname='dl.dropboxusercontent.com';x.searchParams.delete('dl');x.searchParams.delete('raw')}return x.toString()}catch(e){return null}}
-async function importUrl(raw){
-  const u=directUrl(raw);const box=$('#gd');
-  if(!u){impMsg='Il link non è valido.';gallery();return}
+async function importUrl(raw,silent){
+  const u=directUrl(raw);const box=silent?null:$('#gd');const prog=m=>{if(silent)toast(m);else if(box)box.innerHTML=`<span class="meta">${m}</span>`};const fail=m=>{if(silent){toast(m,6000)}else{impMsg=m;gallery()}};
+  if(!u){fail('Il link non è valido.');return}
   zipUrl=raw.trim();store.set('zipurl',zipUrl);
-  box.innerHTML='<span class="meta">Scaricamento in corso…</span>';
+  if(ME&&NET&&NET.savePrefs&&!silent)NET.savePrefs(ME.uid,{zipUrl}).catch(()=>{});
+  prog('Scaricamento delle immagini in corso…');
   let res;
-  try{res=await fetch(u)}catch(e){impMsg='Non riesco a scaricare il file. Questo funziona solo dalla versione del gioco su GitHub Pages, e il servizio deve permettere il download diretto (Google Drive non lo permette).';gallery();return}
-  if(!res.ok){impMsg=`Il server ha risposto con errore ${res.status}. Controlla che il link sia condiviso e punti a un file ZIP.`;gallery();return}
+  try{res=await fetch(u)}catch(e){fail('Non riesco a scaricare il file. Questo funziona solo dalla versione del gioco su GitHub Pages, e il servizio deve permettere il download diretto (Google Drive non lo permette).');return}
+  if(!res.ok){fail(`Il server ha risposto con errore ${res.status}. Controlla che il link sia condiviso e punti a un file ZIP o RAR.`);return}
   const rd=res.body&&res.body.getReader?res.body.getReader():null;let blob;
-  if(rd){const parts=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;box.innerHTML=`<span class="meta">Scaricamento in corso… ${(n/1048576).toFixed(1)} MB</span>`}blob=new Blob(parts)}else blob=await res.blob();
+  if(rd){const parts=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;prog(`Scaricamento delle immagini… ${(n/1048576).toFixed(1)} MB`)}blob=new Blob(parts)}else blob=await res.blob();
   const name=(new URL(u).pathname.split('/').pop()||'carte.zip');
   const isR=/\.rar$/i.test(name)||(await blob.slice(0,4).text())==='Rar!';const f=new File([blob],isR?(/\.rar$/i.test(name)?name:name+'.rar'):(/\.zip$/i.test(name)?name:name+'.zip'));
-  impMsg='';await importFiles([f],null);
+  impMsg='';prog('Abbinamento delle immagini alle carte…');await importFiles([f],null,silent);
 }
 $('#app').addEventListener('submit',async e=>{
   if(e.target.id==='authf'){e.preventDefault();const em=$('#oemail').value.trim(),pw=$('#opw').value,nm=$('#oname')?$('#oname').value.trim():'';OL.msg='Attendi…';onlineView();
@@ -1134,11 +1137,12 @@ const isImgName=n=>/\.(jpe?g|png|webp|gif|bmp)$/i.test(n);
 async function expand(files){const out=[];for(const f of files){const sig=await f.slice(0,4).text().catch(()=>'');if(/\.rar$/i.test(f.name)||sig==='Rar!'){try{out.push(...await unrar(f))}catch(e){impMsg=`Non riesco ad aprire ${f.name}: controlla che non sia protetto da password o diviso in più parti.`}continue}if(/\.zip$/i.test(f.name)||f.type.includes('zip')||sig.startsWith('PK')){let JS;try{JS=await loadZip()}catch(e){impMsg='Non riesco a caricare il lettore ZIP: controlla la connessione.';continue}
   try{const z=await JS.loadAsync(f);for(const e of Object.values(z.files)){const base=e.name.split('/').pop();if(e.dir||!base||base.startsWith('.')||e.name.includes('__MACOSX')||!isImgName(base))continue;const bl=await e.async('blob');out.push(new File([bl],base))}}catch(e){impMsg=`Il file ${f.name} non è uno ZIP valido.`}}
   else out.push(f)}return out}
-async function importFiles(files,forId){
+async function importFiles(files,forId,silent){
   if(!forId)files=await expand(files);
-  let ok=0,okB=0,okF=0;const miss=[];
-  for(const f of files){if(!forId){const nb=norm(f.name.replace(/\.[^.]+$/,''));if(nb.startsWith('campo')){const u=await shrink(f,1600);if(u){BFS[nb]=u;await idb.put('bf:'+nb,u);okF++;continue}}if(nb.startsWith('sfondo')){const key=nb.slice(6);const dk=[...DECKS,{id:'custom',n:'Il tuo mazzo'}].find(x=>norm(x.n)===key||norm(x.id)===key||norm(x.n).replace(/^(il|la|gli|le)/,'')===key);if(dk){const u=await shrink(f,1600);if(u){BG[dk.id]=u;await idb.put('bg:'+dk.id,u);okB++;continue}}}}const d=forId?DEF[forId]:matchCard(f.name);if(!d){miss.push(f.name);continue}const url=await shrink(f);if(!url){miss.push(f.name);continue}IMG[d.id]=url;await idb.put(d.id,url);await cropOne(d.id);ok++}
+  let ok=0,okB=0,okF=0,ix=0;const miss=[];
+  for(const f of files){ix++;if(silent&&ix%10===0)toast(`Abbinamento delle immagini… ${ix}/${files.length}`);if(!forId){const nb=norm(f.name.replace(/\.[^.]+$/,''));if(nb.startsWith('campo')){const u=await shrink(f,1600);if(u){BFS[nb]=u;await idb.put('bf:'+nb,u);okF++;continue}}if(nb.startsWith('sfondo')){const key=nb.slice(6);const dk=[...DECKS,{id:'custom',n:'Il tuo mazzo'}].find(x=>norm(x.n)===key||norm(x.id)===key||norm(x.n).replace(/^(il|la|gli|le)/,'')===key);if(dk){const u=await shrink(f,1600);if(u){BG[dk.id]=u;await idb.put('bg:'+dk.id,u);okB++;continue}}}}const d=forId?DEF[forId]:matchCard(f.name);if(!d){miss.push(f.name);continue}const url=await shrink(f);if(!url){miss.push(f.name);continue}IMG[d.id]=url;await idb.put(d.id,url);await cropOne(d.id);ok++}
   impMsg=forId?'':`${impMsg.startsWith('Non')||impMsg.startsWith('Il file')?impMsg+' ':''}Abbinate ${ok} immagini${okB?`, ${okB} sfondi dei mazzi`:''}${okF?`, ${okF} sfondi del campo di battaglia`:''}.${miss.length?` Non riconosciute: ${miss.slice(0,12).join(', ')}${miss.length>12?'…':''}`:''}`;
+  if(silent){toast(impMsg.replace('Abbinate','Immagini scaricate: abbinate'),7000);if(view==='menu')menu();else if(view==='game'&&S)render();return}
   const y=scrollY;gallery();scrollTo(0,y);
 }
 $('#app').addEventListener('change',async e=>{const t=e.target;if(t.id==='bff'&&t.files.length){let i=0;for(const f of t.files){const u=await shrink(f,1600);if(u){const k='campo'+Date.now()+'_'+(i++);BFS[k]=u;await idb.put('bf:'+k,u)}}const y=scrollY;gallery();const d=$('#bfd');if(d)d.open=true;scrollTo(0,y);return}if(t.id==='bgf'&&t.files.length){const u=await shrink(t.files[0],1600);if(u){BG[pick]=u;await idb.put('bg:'+pick,u);applyBg(pick);deckView()}return}if(t.id==='imp'&&t.files.length){impMsg='';$('#gd').innerHTML='<span class="meta">Importazione in corso…</span>';importFiles([...t.files],null)}else if(t.id==='one'&&t.files.length&&gSel)importFiles([t.files[0]],gSel)});
@@ -1226,7 +1230,7 @@ $('#app').addEventListener('dblclick',e=>{if(e.target.closest('[data-hand]'))e.p
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&S&&S.zoom){S.zoom=null;render()}});
 /* ---------- online (Firebase) ---------- */
 const FBCFG={apiKey:"AIzaSyBTU1TAdgon1I3zh7FXg9JrGY3XmszOAPQ",authDomain:"doomtrooper-snap.firebaseapp.com",projectId:"doomtrooper-snap",storageBucket:"doomtrooper-snap.firebasestorage.app",messagingSenderId:"926949702891",appId:"1:926949702891:web:01864d536184a5d64a52ae"};
-let NET=null,ME=null,OL={mode:'login',msg:'',games:[],wait:null,busy:false,authReady:false};
+let autoSynced=false,NET=null,ME=null,OL={mode:'login',msg:'',games:[],wait:null,busy:false,authReady:false};
 const loadScript=src=>new Promise((r,j)=>{const s=document.createElement('script');s.src=src;s.onload=r;s.onerror=j;document.head.appendChild(s)});
 const escH=v=>String(v==null?'':v).replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';');
 async function netInit(){
@@ -1236,7 +1240,8 @@ async function netInit(){
     await loadScript(b+'firebase-app-compat.js');await loadScript(b+'firebase-auth-compat.js');await loadScript(b+'firebase-firestore-compat.js');
     const fb=window.firebase;fb.initializeApp(FBCFG);const auth=fb.auth(),db=fb.firestore(),FV=fb.firestore.FieldValue;
     NET={
-      onUser(cb){return auth.onAuthStateChanged(async u=>{if(!u)return cb(null);let p={};try{const d=await db.collection('users').doc(u.uid).get();p=d.exists?d.data():{}}catch(e){}cb({uid:u.uid,name:p.name||u.displayName||(u.email||'').split('@')[0],cubes:p.cubes||0,wins:p.wins||0,losses:p.losses||0})})},
+      onUser(cb){return auth.onAuthStateChanged(async u=>{if(!u)return cb(null);let p={};try{const d=await db.collection('users').doc(u.uid).get();p=d.exists?d.data():{}}catch(e){}cb({uid:u.uid,name:p.name||u.displayName||(u.email||'').split('@')[0],cubes:p.cubes||0,wins:p.wins||0,losses:p.losses||0,zipUrl:p.zipUrl||''})})},
+      savePrefs:(uid,data)=>db.collection('users').doc(uid).set(data,{merge:true}),
       async register(email,pw,name){const c=await auth.createUserWithEmailAndPassword(email,pw);await c.user.updateProfile({displayName:name});await db.collection('users').doc(c.user.uid).set({name,cubes:0,wins:0,losses:0,created:Date.now()},{merge:true});return c.user},
       login:(e,p)=>auth.signInWithEmailAndPassword(e,p),logout:()=>auth.signOut(),reset:e=>auth.sendPasswordResetEmail(e),
       async create(g){const r=await db.collection('games').add(g);return r.id},
@@ -1247,7 +1252,7 @@ async function netInit(){
       remove:id=>db.collection('games').doc(id).delete(),
       stats:(uid,res,gain)=>db.collection('users').doc(uid).set({cubes:FV.increment(gain),wins:FV.increment(res===0?1:0),losses:FV.increment(res===1?1:0)},{merge:true})
     }}
-  NET.onUser(u=>{ME=u;OL.authReady=true;if(view==='online')onlineView()});
+  NET.onUser(async u=>{ME=u;OL.authReady=true;if(u){store.set('olseen',1);await imgReady;if(!autoSynced&&u.zipUrl&&Object.keys(IMG).length===0){autoSynced=true;importUrl(u.zipUrl,true)}else if(u&&!u.zipUrl&&zipUrl&&NET.savePrefs){NET.savePrefs(u.uid,{zipUrl}).catch(()=>{})}}if(view==='online')onlineView()});
   return NET}
 const errIt=e=>{const c=(e&&e.code)||'';return c.includes('email-already')?'Questa email è già registrata: usa Accedi.':c.includes('invalid-email')?'Email non valida.':c.includes('weak-password')?'La password deve avere almeno 6 caratteri.':c.includes('wrong-password')||c.includes('invalid-credential')||c.includes('user-not-found')?'Email o password non corrette.':c.includes('unauthorized-domain')?'Dominio non autorizzato in Firebase (aggiungi herdomina-ita.github.io).':c.includes('permission')?'Permesso negato: controlla le regole di Firestore.':c.includes('too-many')?'Troppi tentativi, riprova tra poco.':'Errore: '+((e&&e.message)||'connessione non riuscita')};
 const deckName=id=>id==='custom'?'Mazzo personale':(DECKS.find(d=>d.id===id)||{n:id}).n;
@@ -1301,11 +1306,12 @@ function onGame(g){
   if(mine&&theirs&&!S.online.done[t]&&!S.over){S.online.done[t]=true;S.busy=false;endTurn(theirs)}
 }
 
+if(store.get('olseen',0))setTimeout(()=>{netInit().catch(()=>{})},800);
 window.DT={D,LOCS,DECKS,get S(){return S},get ME(){return ME}};
 $('#app').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
 menu();
 try{if('serviceWorker' in navigator&&window.top===window&&/github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-idb.open().then(()=>idb.all()).then(async o=>{o=o||{};IMG={};BG={};for(const k in o){if(k.startsWith('bg:'))BG[k.slice(3)]=o[k];else if(k.startsWith('bf:'))BFS[k.slice(3)]=o[k];else IMG[k]=o[k]}applyBg(view==='game'&&S?S.deckId:pick,view==='game'&&S?S.bf:null);await cropAll();if(view==='menu')menu();else if(view==='imgs')gallery()});
+const imgReady=idb.open().then(()=>idb.all()).then(async o=>{o=o||{};IMG={};BG={};for(const k in o){if(k.startsWith('bg:'))BG[k.slice(3)]=o[k];else if(k.startsWith('bf:'))BFS[k.slice(3)]=o[k];else IMG[k]=o[k]}applyBg(view==='game'&&S?S.deckId:pick,view==='game'&&S?S.bf:null);await cropAll();if(view==='menu')menu();else if(view==='imgs')gallery()});
 }
 </script>
 </body></html>
