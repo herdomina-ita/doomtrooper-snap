@@ -357,7 +357,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.46'};
+const VER={n:'1.47'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -1250,30 +1250,6 @@ function askDeck(from,dsh){
   mm._h=a=>{if(a==='si'){const k=Date.now().toString(36);got[k]={n,c:dsh.c.slice()};saveGot();mtab='pers';store.set('mtab',mtab);toast(`Mazzo “${n}” salvato tra i tuoi mazzi.`,4000);imodal('');if(view==='room')roomView()}else if(a==='no')imodal('')};
 }
 function imodal(html){let m=document.getElementById('imodal');if(!m){m=document.createElement('div');m.id='imodal';document.body.appendChild(m);m.addEventListener('click',ev=>{const b=ev.target.closest('[data-im]');if(b&&m._h)m._h(b.dataset.im)});m.addEventListener('change',ev=>{if(m._chg)m._chg(ev)});m.addEventListener('submit',ev=>{ev.preventDefault();if(m._sub)m._sub(ev)})}m._chg=m._sub=null;m.innerHTML=html?`<div class="ibox" role="dialog" aria-modal="true">${html}</div>`:'';m.classList.toggle('on',!!html);return m}
-function progRun(start,url){
-  const m=imodal(`<h3>Caricamento immagini</h3><div class="ibar ind"><i></i></div><div class="ipct">Avvio…</div>`);m._h=a=>{if(a==='ok')imodal('')};
-  const bar=()=>m.querySelector('.ibar'),txt=()=>m.querySelector('.ipct');
-  PROG={step(t,f){const b=bar();if(!b)return;if(f==null){b.classList.add('ind')}else{b.classList.remove('ind');b.firstChild.style.width=Math.round(f*100)+'%';t+=` (${Math.round(f*100)}%)`}txt().textContent=t},
-    done(t,n){PROG=null;imodal(`<h3>${n?'Immagini caricate':'Nessuna immagine abbinata'}</h3><div class="ibar"><i style="width:100%"></i></div><p class="ipct">${escH(t)}</p><div class="row"><button class="btn brass" data-im="ok">OK</button></div>`);if(n&&url&&ME&&NET&&NET.savePrefs)NET.savePrefs(ME.uid,{zipUrl:url}).catch(()=>{})},
-    fail(t){PROG=null;imodal(`<h3>Caricamento non riuscito</h3><p class="ipct">${escH(t)}</p><div class="row"><button class="btn brass" data-im="retry">Riprova</button><button class="btn" data-im="ok">Chiudi</button></div>`);const mm=document.getElementById('imodal');mm._h=a=>{if(a==='retry')firstImgAsk(true,true);else imodal('')}}};
-  Promise.resolve().then(start).catch(e=>{if(PROG)PROG.fail('Errore durante il caricamento: '+(e&&e.message||e))});
-}
-function firstImgAsk(force,skipQ){
-  if(!ME||PROG)return;const key='askimg.'+ME.uid;
-  if(!force&&(store.get(key,0)||Object.keys(IMG).length||zipUrl))return;
-  if(document.querySelector('.splash')||document.getElementById('tut')||(document.getElementById('imodal')||{classList:{contains:()=>0}}).classList.contains('on')){setTimeout(()=>firstImgAsk(force,skipQ),1200);return}
-  store.set(key,1);
-  const step2=()=>{const mm=imodal(`<h3>Da dove le carico?</h3><p>Incolla il link Dropbox del tuo archivio, oppure scegli un file ZIP o RAR da questo dispositivo.</p>
-    <form id="imurlf" class="olform" style="text-align:left"><label>Link Dropbox<input id="imurl" type="url" placeholder="https://www.dropbox.com/…" autocomplete="off"></label><div class="row"><button class="btn brass" type="submit">Scarica dal link</button></div></form>
-    <div class="row" style="margin-top:10px"><label class="btn filebtn">Scegli file ZIP o RAR<input type="file" id="imfile" accept=".zip,.rar,application/zip,application/x-rar-compressed,image/*" multiple></label><button class="btn" data-im="no">Annulla</button></div>`);
-    mm._h=a=>{if(a==='no')imodal('')};
-    mm._sub=()=>{const v=(mm.querySelector('#imurl').value||'').trim();if(!v){mm.querySelector('#imurl').focus();return}progRun(()=>importUrl(v,true),v)};
-    mm._chg=ev=>{const f=[...(ev.target.files||[])];if(!f.length)return;progRun(()=>importFiles(f,null,true))};
-    setTimeout(()=>{const i=mm.querySelector('#imurl');if(i)i.focus()},50)};
-  if(skipQ)return step2();
-  const m=imodal(`<h3>Immagini delle carte</h3><p>Vuoi caricare le immagini delle carte?</p><p class="meta" style="font-size:14px;color:var(--mut)">Le immagini non sono incluse nel gioco: puoi caricarle dal tuo link Dropbox o da un file ZIP/RAR. Potrai farlo anche dopo da “Immagini carte”.</p><div class="row"><button class="btn brass" data-im="si">Sì</button><button class="btn" data-im="no">No</button></div>`);
-  m._h=a=>{if(a==='si')step2();else if(a==='no')imodal('')};
-}
 function askImages(from,url,after){
   if(!url||ASKED===url||PROG)return;ASKED=url;
   const m=imodal(`<h3>Immagini delle carte</h3><p><b>${escH(from||'L’avversario')}</b> ti ha inviato le sue immagini.<br>Vuoi caricare le immagini?</p><div class="row"><button class="btn brass" data-im="si">Sì</button><button class="btn" data-im="no">No</button></div>`);
@@ -1305,7 +1281,7 @@ async function importUrl(raw,silent){
 }
 $('#app').addEventListener('submit',async e=>{
   if(e.target.id==='authf'){e.preventDefault();const em=$('#oemail').value.trim(),pw=$('#opw').value,nm=$('#oname')?$('#oname').value.trim():'';OL.msg='Attendi…';authView();
-    try{if(OL.mode==='register'){if(!nm){OL.msg='Scegli un nome giocatore.';return authView()}OL.justReg=true;await NET.register(em,pw,nm);if(ME){ME.name=nm;if(view==='menu')menu()}}else await NET.login(em,pw);OL.msg='';if(view==='online')olRefresh()}catch(err){OL.msg=errIt(err);authView()}return}
+    try{if(OL.mode==='register'){if(!nm){OL.msg='Scegli un nome giocatore.';return authView()}await NET.register(em,pw,nm);if(ME){ME.name=nm;if(view==='menu')menu()}}else await NET.login(em,pw);OL.msg='';if(view==='online')olRefresh()}catch(err){OL.msg=errIt(err);authView()}return}
   if(e.target.id==='renf'){e.preventDefault();const v=cleanN($('#renin').value);const id=pick;if(v){if(id.startsWith('m:')&&mine[id.slice(2)]){mine[id.slice(2)].n=v;saveMine()}else if(id.startsWith('g:')&&got[id.slice(2)]){got[id.slice(2)].n=v;saveGot()}}S0.ren=false;deckView();return}
   if(e.target.id==='rchatf'){e.preventDefault();const R=OL.room,i=$('#rchatin');const x=(i&&i.value||'').trim().slice(0,200);if(!R||!x)return;i.value='';const k='chat.m'+Date.now().toString(36)+'_'+R.role;NET.update(R.id,{[k]:{r:R.role,x,t:Date.now()}}).catch(err=>{toast(errIt(err),5000);if(i&&!i.value)i.value=x});return}
   if(e.target.id==='codef'){e.preventDefault();const c=($('#ocode').value||'').trim().toUpperCase();if(!c)return;try{const g=await NET.findCode(c);if(!g){OL.msg='Nessuna partita aperta con questo codice.';return onlineView()}if(g.host===ME.uid){OL.msg='È la tua partita: aspetta un avversario.';return onlineView()}olJoin(g)}catch(err){OL.msg=errIt(err);onlineView()}return}
@@ -1475,7 +1451,7 @@ async function netInit(){
     if(Array.isArray(u.hidden)){hidden=u.hidden.filter(id=>DECKS.some(d=>d.id===id));store.set('nascosti',hidden)}else if(other){hidden=[];store.set('nascosti',hidden)}else if(hidden.length)NET.savePrefs(u.uid,{hidden}).catch(()=>{})
     if(u.got&&typeof u.got==='object'){got={};for(const [k,v] of Object.entries(u.got))if(v&&validDeck(v.c))got[k]={n:cleanN(v.n),c:v.c.slice()};store.set('ricevuti',got)}
     else if(own&&own!==u.uid){got={};store.set('ricevuti',got)}
-    if(!deckObj(pick)){pick=firstOk();store.set('scelta',pick)}if(view==='menu'||view==='login')menu();await imgReady;if(!autoSynced&&u.zipUrl&&Object.keys(IMG).length===0){autoSynced=true;importUrl(u.zipUrl,true)}else if(u&&!u.zipUrl&&zipUrl&&NET.savePrefs){NET.savePrefs(u.uid,{zipUrl}).catch(()=>{})}else if(!u.zipUrl&&!zipUrl&&!Object.keys(IMG).length)setTimeout(()=>firstImgAsk(OL.justReg),900);OL.justReg=false}if(view==='online')onlineView();else if(view==='login'){if(u)menu();else loginView()}});
+    if(!deckObj(pick)){pick=firstOk();store.set('scelta',pick)}if(view==='menu'||view==='login')menu();await imgReady;if(!autoSynced&&u.zipUrl&&Object.keys(IMG).length===0){autoSynced=true;importUrl(u.zipUrl,true)}else if(u&&!u.zipUrl&&zipUrl&&NET.savePrefs){NET.savePrefs(u.uid,{zipUrl}).catch(()=>{})}}if(view==='online')onlineView();else if(view==='login'){if(u)menu();else loginView()}});
   return NET}
 const errIt=e=>{const c=(e&&e.code)||'';return c.includes('email-already')?'Questa email è già registrata: usa Accedi.':c.includes('invalid-email')?'Email non valida.':c.includes('weak-password')?'La password deve avere almeno 6 caratteri.':c.includes('wrong-password')||c.includes('invalid-credential')||c.includes('user-not-found')?'Email o password non corrette.':c.includes('unauthorized-domain')?'Dominio non autorizzato in Firebase (aggiungi herdomina-ita.github.io).':c.includes('permission')?'Permesso negato: controlla le regole di Firestore.':c.includes('too-many')?'Troppi tentativi, riprova tra poco.':'Errore: '+((e&&e.message)||'connessione non riuscita')};
 const deckName=id=>(deckObj(id)||{n:'Mazzo'}).n;
