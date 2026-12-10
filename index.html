@@ -80,6 +80,63 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .splash.on .sp-hint{opacity:.8;animation:sphint 2.2s ease-in-out 4.2s infinite}
 @keyframes sphint{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.splash .sp-img,.splash h1 .l{transition-duration:.01s!important;transform:none!important}}
+#tut{position:fixed;inset:0;z-index:150;background:radial-gradient(ellipse at 50% 30%,#24221c,#08080a 75%);display:flex;flex-direction:column;color:var(--ink)}
+#tut .tu-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #c8a24a44}
+#tut .tu-head b{font:900 clamp(20px,3.4vw,30px) 'Big Shoulders Display';color:var(--brass);letter-spacing:.04em;text-transform:uppercase}
+#tut .tu-head span{color:var(--mut);font-size:14px}
+#tut .tu-stage{flex:1;min-height:0;display:grid;place-items:center;padding:10px;overflow:hidden;position:relative}
+#tut .tu-cap{padding:14px 18px 6px;max-width:820px;margin:0 auto;text-align:center;min-height:96px}
+#tut .tu-cap h3{margin:0 0 6px;font:900 clamp(22px,3.6vw,32px) 'Big Shoulders Display';text-transform:uppercase;letter-spacing:.03em}
+#tut .tu-cap p{margin:0;font-size:clamp(15px,2.2vw,18px);line-height:1.4;animation:tuFade .8s ease both .2s}
+#tut .tu-ctl{display:flex;justify-content:center;align-items:center;gap:10px;padding:10px 12px 16px;flex-wrap:wrap}
+#tut .tu-ctl .btn{min-width:52px}
+#tut .tu-prog{display:flex;gap:6px;justify-content:center;padding:0 12px 6px}
+#tut .tu-prog i{width:28px;height:5px;border-radius:3px;background:#ffffff22;overflow:hidden;position:relative}
+#tut .tu-prog i.done{background:var(--brass)}
+#tut .tu-prog i.cur::after{content:'';position:absolute;inset:0;background:var(--brass);transform-origin:left;animation:tuBar var(--dur) linear both}
+#tut.paused *{animation-play-state:paused!important}
+#tut .card{width:84px;height:116px;padding:24px 4px 4px;font-size:10px;pointer-events:none}
+#tut .card .fx{display:none}
+.tu-board{display:grid;grid-template-columns:repeat(3,minmax(0,170px));gap:clamp(6px,2vw,18px);width:min(600px,100%)}
+.tu-col{display:grid;gap:6px;justify-items:center}
+.tu-slots{display:flex;gap:5px;min-height:52px}
+.tu-sp{width:46px;height:46px;border:1px dashed #ffffff26;border-radius:6px}
+.tu-mini{width:46px;height:46px;border-radius:6px;border:2px solid var(--fc);background:linear-gradient(160deg,var(--fc),#15130f 70%);position:relative;display:grid;place-items:center;font:900 17px 'Big Shoulders Display';color:#fff;text-shadow:0 1px 2px #000}
+.tu-mini small{position:absolute;left:2px;right:2px;bottom:1px;font:600 8px 'Barlow Condensed';text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tu-loc{width:100%;min-height:96px;border-radius:12px;background:linear-gradient(180deg,#2b3a5a,#1c2540);border:2px solid #5b6f9a;display:grid;place-items:center;text-align:center;padding:8px 6px;position:relative}
+.tu-loc b{font:900 clamp(14px,2.4vw,19px) 'Big Shoulders Display'}.tu-loc em{font-style:normal;font-size:11px;color:#cfd8ee}
+.tu-loc.hid b{font-size:30px;color:#9fb0d6}
+.tu-pw{position:absolute;left:50%;transform:translateX(-50%);width:30px;height:26px;border-radius:7px;background:#3d4560;border:1px solid #8b97b8;display:grid;place-items:center;font:900 15px 'Big Shoulders Display'}
+.tu-pw.o{top:-13px}.tu-pw.m{bottom:-13px}.tu-pw.win{background:#c8a24a;color:#1b1408;border-color:#ffe39a;box-shadow:0 0 10px #e9c25a}
+.tu-hand{display:flex;gap:6px;justify-content:center;margin-top:16px}
+.tu-orb{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe8ff,#2b8ad8 45%,#0b3566);box-shadow:0 0 22px #4fb6ff,inset 0 -6px 12px #0006;display:grid;place-items:center;font:900 32px 'Big Shoulders Display';color:#fff}
+.tu-row{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}
+.tu-big{font:900 clamp(44px,9vw,92px) 'Big Shoulders Display';color:var(--brass);text-shadow:0 0 22px #e9b84a66}
+.tu-stamp{font:900 clamp(40px,8vw,84px) 'Big Shoulders Display';color:#d8321e;border:5px solid #d8321e;padding:0 18px;border-radius:10px;transform:rotate(-8deg);text-shadow:0 0 14px #d8321e88}
+.tu-stats{display:grid;gap:6px;min-width:220px}
+.tu-stats div{display:grid;grid-template-columns:30px 1fr 34px;gap:8px;align-items:center;background:#1c1a15;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.tu-stats b{font:900 20px 'Big Shoulders Display';color:var(--brass)}.tu-stats span{font-size:15px}.tu-stats i{font-style:normal;font:900 20px 'Big Shoulders Display';text-align:right}
+.tu-tag{display:inline-block;white-space:nowrap;padding:3px 10px;border-radius:99px;background:#c8a24a;color:#1b1408;font-weight:700;font-size:13px}
+.a-in{animation:tuIn .7s cubic-bezier(.2,.7,.2,1) both}
+.a-pop{animation:tuPop .55s cubic-bezier(.2,1.6,.4,1) both}
+.a-slam{animation:tuSlam .6s cubic-bezier(.3,1.4,.5,1) both}
+.a-up{animation:tuUp 1s ease both}
+.a-glow{animation:tuGlow 1.2s ease-in-out both 2}
+.a-flip{animation:tuFlip .8s ease both}
+.a-hide{animation:tuHide .5s ease both}
+.a-blink{animation:tuBlink 1s ease-in-out both 3}
+@keyframes tuIn{from{opacity:0;transform:translateY(16px)}}
+@keyframes tuFade{from{opacity:0}}
+@keyframes tuPop{from{opacity:0;transform:scale(.3)}}
+@keyframes tuSlam{0%{opacity:0;transform:translateY(-60px) scale(1.6) rotate(-8deg)}70%{opacity:1;transform:scale(.92)}100%{transform:none}}
+@keyframes tuUp{0%{transform:none;opacity:1}100%{transform:translateY(-140px) scale(.5);opacity:0}}
+@keyframes tuGlow{50%{box-shadow:0 0 0 3px #e9c25a,0 0 26px #e9c25a}}
+@keyframes tuFlip{0%{transform:rotateY(90deg);opacity:.2}100%{transform:none}}
+@keyframes tuHide{to{opacity:0;transform:scale(.6)}}
+@keyframes tuBlink{50%{opacity:.25}}
+@keyframes tuBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:600px){#tut .card{width:62px;height:86px;padding:18px 3px 3px}.tu-sp,.tu-mini{width:36px;height:36px}.tu-loc{min-height:80px}.tu-orb{width:52px;height:52px;font-size:26px}}
+.watchdot{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}.watchdot i{width:11px;height:11px;border-radius:50%;background:#d8321e;box-shadow:0 0 6px #d8321e}.watchdot.on i{background:#3fd36b;box-shadow:0 0 8px #3fd36b}
 .mtabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}.mtabs button{min-height:48px;padding:6px 18px;border-radius:99px;border:2px solid var(--line);background:var(--pan);color:var(--ink);font:inherit;font-weight:700;font-size:17px;cursor:pointer}.mtabs button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#1b1408}.mtabs small{font-weight:600;opacity:.75;margin-left:4px}
 .star{color:#f2c94c;text-shadow:0 0 8px #f2c94c88;font-size:.9em;flex:none}
 .renf{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.renf input,#bname{min-height:44px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:#0006;color:var(--ink);font-family:inherit;font-weight:700;font-size:22px;max-width:100%;width:320px}
@@ -295,7 +352,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.40'};
+const VER={n:'1.41'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -1003,7 +1060,7 @@ async function endTurn(remote){
   nextTurn();
 }
 function finish(forced,retreat){
-  if(S.online&&S.online.spec){const a=wins(0),b=wins(1);let res=a>b?0:b>a?1:-1;if(res===-1){const ta=S.locs.reduce((s,L,i)=>s+locPow(i,0),0),tb=S.locs.reduce((s,L,i)=>s+locPow(i,1),0);res=ta>tb?0:tb>ta?1:-1}S.fast=false;S.over={res,spec:true};if(S.online.unsub)S.online.unsub();render();return}
+  if(S.online&&S.online.spec){const a=wins(0),b=wins(1);let res=a>b?0:b>a?1:-1;if(res===-1){const ta=S.locs.reduce((s,L,i)=>s+locPow(i,0),0),tb=S.locs.reduce((s,L,i)=>s+locPow(i,1),0);res=ta>tb?0:tb>ta?1:-1}S.fast=false;S.over={res,spec:true};if(S.online.unsub)S.online.unsub();specStop();render();return}
   let res;
   if(forced!=null)res=forced;
   else{const a=wins(0),b=wins(1);if(a!==b)res=a>b?0:1;else{const ta=S.locs.reduce((s,L,i)=>s+locPow(i,0),0),tb=S.locs.reduce((s,L,i)=>s+locPow(i,1),0);res=ta>tb?0:tb>ta?1:-1}}
@@ -1047,7 +1104,7 @@ function render(){
   <div class="who who-m"><span class="av">${emb(DEF[(S.myDeck||[])[0]]?DEF[S.myDeck[0]].f:'gen')}</span><div><b>${SP?escH(S.online.hostName):'Tu'}</b><small>${SP?escH(S.specDeck):escH((deckObj(S.deckId)||{n:'Il tuo mazzo'}).n)}</small></div></div>
   <div class="who who-o"><div><b>${SP?escH(S.online.opp):'Avversario'}</b><small>${SP?escH(S.specOpp):escH(S.aiName||'')}</small></div><span class="av">${emb(DEF[(S.aiDeck||[])[0]]?DEF[S.aiDeck[0]].f:'gen')}</span></div>
   <div class="top"><div class="turn">Turno ${S.turn}<span>/6</span></div>
-    <div class="stake"><span class="cube"></span> Posta ${S.stake} ${S.snapP&&!SP?'· hai fatto Snap':''}</div>
+    <div class="stake"><span class="cube"></span> Posta ${S.stake} ${S.snapP&&!SP?'· hai fatto Snap':''}</div>${S.online&&!SP?`<span class="watchdot ${S.online.watched?'on':''}" title="${S.online.watched?'Qualcuno sta guardando la partita':'Nessuno sta guardando la partita'}" role="status" aria-label="${S.online.watched?'Qualcuno sta guardando la partita':'Nessuno sta guardando la partita'}"><i></i>Visitatori</span>`:''}
     ${SP?`<div class="row"><span class="spect">👁 Visitatore</span><button class="btn" data-act="specexit">Esci</button></div>`:`<div class="row"><button class="btn brass" data-act="snap" ${S.snapP||S.turn>=6||S.busy?'disabled':''}>Snap!</button><button class="btn" data-act="ret" ${S.busy?'disabled':''}>${S.retArm?'Conferma ritirata':'Ritirati'}</button>${S.online&&zipUrl&&!S.online.shared?`<button class="btn" data-act="share">${S.shareArm?`Conferma: invia a ${escH(S.online.opp)}`:'Invia le mie immagini'}</button>`:''}</div>`}
     ${S.online&&S.online.offer?`<div class="offer"><span><b>${escH(S.online.opp)}</b> ti ha inviato il link alle sue immagini delle carte.</span><div class="row"><button class="btn brass" data-act="offerok">Scarica</button><button class="btn" data-act="offerno">No, grazie</button></div></div>`:''}
     <div class="msg" aria-live="polite">${S.msg||''}</div></div>
@@ -1115,7 +1172,7 @@ function menu(){
   <h2 style="font-size:28px;margin-top:10px">Scegli il tuo mazzo</h2>
   <div class="mtabs" role="group" aria-label="Tipo di mazzi"><button data-mtab="base" aria-pressed="${tab==='base'}"><span class="star">★</span> Mazzi base<small>${bd.length}</small></button><button data-mtab="pers" aria-pressed="${tab==='pers'}">Mazzi personali<small>${md.length+gd.length}</small></button></div>
   <div class="decks">${tab==='base'?(bd.map(deckCard).join('')||'<p class="meta">Hai eliminato tutti i mazzi base. Puoi ripristinarli con il pulsante qui sotto.</p>'):([...md,...gd].map(deckCard).join('')||'<p class="meta">Non hai ancora mazzi personali. Premi “Crea un nuovo mazzo”: lo troverai qui. Anche i mazzi che ti condividono gli altri giocatori finiscono qui.</p>')}</div>
-  <div class="row"><button class="btn pri" data-act="play">Combatti</button><button class="btn" data-act="newdeck">Crea un nuovo mazzo</button>${hidden.length?`<button class="btn" data-act="restore">Ripristina i mazzi base (${hidden.length})</button>`:''}<button class="btn brass" data-act="online">Gioca online</button><button class="btn" data-act="gallery">Immagini carte (${Object.keys(IMG).length}/${D.length})</button></div>
+  <div class="row"><button class="btn pri" data-act="play">Combatti</button><button class="btn" data-act="newdeck">Crea un nuovo mazzo</button>${hidden.length?`<button class="btn" data-act="restore">Ripristina i mazzi base (${hidden.length})</button>`:''}<button class="btn brass" data-act="online">Gioca online</button><button class="btn" data-act="tutorial">▶ Tutorial</button><button class="btn" data-act="gallery">Immagini carte (${Object.keys(IMG).length}/${D.length})</button></div>
   <details class="rules"><summary>Come si gioca</summary><ul>
   <li>Ogni partita dura 6 turni. Al turno N hai N energia. Le fortificazioni si rivelano ai turni 1, 2 e 3.</li>
   <li>Tocca una carta per ingrandirla e leggerne gli effetti. Per giocarla trascinala dove vuoi, oppure fai doppio clic (doppio tocco sul telefono) e poi tocca una fortificazione illuminata. Puoi annullare finché non premi “Fine turno”. Massimo 4 carte per lato in ogni fortificazione.</li>
@@ -1286,7 +1343,7 @@ $('#app').addEventListener('click',e=>{
     case 'roffok':{const R=OL.room;if(!R)return;const op=R.role==='host'?'guest':'host';const u=R.g['share_'+op];R.offerDone=true;roomView();if(u)importUrl(u,true).then(()=>{if(ME&&NET.savePrefs)NET.savePrefs(ME.uid,{zipUrl:u}).catch(()=>{});if(view==='room')roomView()});return}
     case 'rreshare':{const R=OL.room;if(!R||!zipUrl)return;NET.update(R.id,{['share_'+R.role]:zipUrl+(zipUrl.includes('#')?'':'#'+Date.now())}).then(()=>toast('Link inviato di nuovo.',3000)).catch(e=>toast(errIt(e),5000));return}
     case 'rdeckshare':{const R=OL.room;if(!R)return;const did=R.g[R.role+'DeckId'],sd=deckObj(did);if(!sd||!sd.mine||!sd.ok)return;if(!R.deckArm){R.deckArm=true;roomView();setTimeout(()=>{if(OL.room&&OL.room.deckArm){OL.room.deckArm=false;roomView()}},5000);return}R.deckArm=false;const t=Date.now();R.deckSentT=t;R.deckSentId=did;NET.update(R.id,{['deck_'+R.role]:{n:cleanN(sd.n),c:sd.c.slice(),t}}).catch(e=>toast(errIt(e),5000));roomView();return}
-    case 'specexit':{if(S&&S.online&&S.online.unsub)S.online.unsub();S=null;OL.msg='';onlineView();olRefresh();return}
+    case 'specexit':{specStop();if(S&&S.online&&S.online.unsub)S.online.unsub();S=null;OL.msg='';onlineView();olRefresh();return}
     case 'roffno':if(OL.room){OL.room.offerDone=true;roomView()}return;
     case 'roomleave':{const R=OL.room;OL.room=null;if(R){if(typeof R.unsub==='function')R.unsub();if(R.role==='host')NET.remove(R.id).catch(()=>{});else NET.update(R.id,{guest:null,guestName:null,guestDeck:null,guestDeckId:null,guestReady:false,hostReady:false,status:'open'}).catch(()=>{})}onlineView();olRefresh();return}
     case 'share':if(!S||!S.online)return;if(!S.shareArm){S.shareArm=true;render();setTimeout(()=>{if(S&&S.shareArm){S.shareArm=false;render()}},5000);return}
@@ -1297,6 +1354,7 @@ $('#app').addEventListener('click',e=>{
     case 'olrefresh':olRefresh();return;
     case 'viewdeck':dvSel=null;deckView();scrollTo(0,0);return;
     case 'copydeck':{const dk=deckObj(pick);if(dk){const k=newKey();mine[k]={n:cleanN('Copia di '+dk.n),c:dk.c.slice()};saveMine();editKey=k;pick='m:'+k;mtab='pers';store.set('mtab',mtab);store.set('scelta',pick);bf='all';bk='all';builder();scrollTo(0,0)}return}
+    case 'tutorial':tutorial();return;
     case 'gallery':gSel=null;impMsg='';bf='all';bk='all';gallery();scrollTo(0,0);return;
     case 'delimg':if(gSel){delete IMG[gSel];delete IMGC[gSel];idb.del(gSel);const y=scrollY;gallery();scrollTo(0,y)}return;
     case 'clearimg':if(S0.clrArm){S0.clrArm=false;IMG={};IMGC={};BG={};BFS={};applyBg(null);idb.clear();gSel=null;gallery()}else{S0.clrArm=true;gallery();setTimeout(()=>{S0.clrArm=false;if(view==='imgs')gallery()},3000)}return;
@@ -1367,6 +1425,9 @@ async function netInit(){
       async register(email,pw,name){const c=await auth.createUserWithEmailAndPassword(email,pw);await c.user.updateProfile({displayName:name});await db.collection('users').doc(c.user.uid).set({name,cubes:0,wins:0,losses:0,created:Date.now()},{merge:true});return c.user},
       login:(e,p)=>auth.signInWithEmailAndPassword(e,p),logout:()=>auth.signOut(),reset:e=>auth.sendPasswordResetEmail(e),
       async create(g){const r=await db.collection('games').add(g);return r.id},
+      watchSet:(gid,uid)=>db.collection('watch').doc(gid+'_'+uid).set({gid,uid,t:Date.now()}),
+      watchDel:(gid,uid)=>db.collection('watch').doc(gid+'_'+uid).delete(),
+      watchListen:(gid,cb)=>db.collection('watch').where('gid','==',gid).onSnapshot(q=>cb(q.docChanges().map(c=>({type:c.type,...c.doc.data()}))),()=>{}),
       async liveGames(){const q=await db.collection('games').where('status','==','playing').limit(30).get();return q.docs.map(d=>({id:d.id,...d.data()}))},
       async openGames(){const q=await db.collection('games').where('status','==','open').limit(30).get();return q.docs.map(d=>({id:d.id,...d.data()}))},
       async findCode(code){const q=await db.collection('games').where('code','==',code).where('status','==','open').limit(1).get();return q.empty?null:{id:q.docs[0].id,...q.docs[0].data()}},
@@ -1477,6 +1538,8 @@ function startOnline(g,role){
   S.online={gid:g.id,role,opp:iH?g.guestName:g.hostName,done:{},oppSnap:false,last:null};
   S.aiName=S.online.opp;S.deckId=pick;S.bf=battleBg();applyBg(pick,S.bf);S.msg=`Partita online contro ${S.online.opp}`;render();
   S.online.unsub=NET.listen(g.id,onGame);
+  if(NET.watchListen){const gid=g.id,seen={},ol=S.online;const upd=()=>{if(!S||S.online!==ol){clearInterval(iv);if(typeof wu==='function')wu();return}const on=Object.values(seen).some(t=>Date.now()-t<50000);if(on!==!!ol.watched){ol.watched=on;if(!S.busy&&!S.fast)render();else{const w=document.querySelector('.watchdot');if(w){w.classList.toggle('on',on);w.title=on?'Qualcuno sta guardando la partita':'Nessuno sta guardando la partita'}}}};
+    const wu=NET.watchListen(gid,ch=>{for(const c of ch){if(ME&&c.uid===ME.uid)continue;if(c.type==='removed')delete seen[c.uid];else if(c.type==='modified'||Math.abs(Date.now()-(c.t||0))<60000)seen[c.uid]=Date.now()}upd()});const iv=setInterval(upd,10000)}
 }
 function startSpectate(g){
   OL.msg='';view='game';newGame(g.hostDeck,g.guestDeck,{seed:g.seed,role:'host'});
@@ -1484,7 +1547,11 @@ function startSpectate(g){
   S.aiName=g.guestName;S.deckId=g.hostDeckId;S.specDeck=g.hostDeckName||deckName(g.hostDeckId);S.specOpp=g.guestDeckName||deckName(g.guestDeckId);
   S.bf=battleBg();applyBg(pick,S.bf);S.busy=true;S.msg=`Stai guardando ${g.hostName} contro ${g.guestName}`;render();
   S.online.unsub=NET.listen(g.id,specGame);
+  if(NET.watchSet&&ME){const gid=g.id,uid=ME.uid,beat=()=>NET.watchSet(gid,uid).catch(()=>{});beat();SPEC={gid,uid,iv:setInterval(beat,20000)}}
 }
+let SPEC=null;
+function specStop(){if(!SPEC)return;clearInterval(SPEC.iv);if(NET&&NET.watchDel)NET.watchDel(SPEC.gid,SPEC.uid).catch(()=>{});SPEC=null}
+window.addEventListener('pagehide',specStop);
 function specGame(g){
   if(!S||!S.online||!S.online.spec)return;
   if(!g){if(!S.over){S.msg='La partita è stata chiusa.';S.over={res:-2,spec:true,gone:true};render()}return}
@@ -1512,6 +1579,55 @@ function onGame(g){
 
 window.DT={D,LOCS,DECKS,get S(){return S},get ME(){return ME},get mine(){return mine},get hidden(){return hidden},get got(){return got}};
 $('#app').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
+/* ---------- tutorial animato ---------- */
+const TU={i:0,timer:0,left:0,start:0,paused:false};
+function tuData(){
+  const vm=DECKS[0].c.map(id=>DEF[id]),la=(DECKS.find(d=>d.id==='la')||DECKS[1]).c.map(id=>DEF[id]);
+  const W=vm.filter(d=>!d.sup).sort((a,b)=>a.c-b.c),E=la.filter(d=>!d.sup).sort((a,b)=>a.c-b.c),SP=vm.find(d=>d.sup&&d.k==='eq')||D.find(d=>d.sup&&d.k==='eq');
+  const L=[LOCS[0],LOCS[3]||LOCS[1],LOCS[6]||LOCS[2]];return {W,E,SP,L}}
+const tuMini=(d,cls='',st='',p)=>`<div class="tu-mini ${cls}" style="--fc:${FAC[d.f].c};${st}">${p==null?d.p:p}<small>${escH(d.n)}</small></div>`;
+const tuSp='<div class="tu-sp"></div>';
+function tuBoard(o){/* o:{rev:[..],top:[[..]],bot:[[..]],pw:[[o,m,winSide]],locCls:[..]} */const T=tuData();
+  return `<div class="tu-board">${[0,1,2].map(i=>{const r=o.rev&&o.rev[i],L=T.L[i],pw=o.pw&&o.pw[i];
+    const top=(o.top&&o.top[i])||'',bot=(o.bot&&o.bot[i])||'';
+    return `<div class="tu-col"><div class="tu-slots">${top||tuSp+tuSp}</div><div class="tu-loc ${r?'':'hid'} ${(o.locCls&&o.locCls[i])||''}" style="${(o.locSt&&o.locSt[i])||''}">${pw?`<span class="tu-pw o ${pw[2]===1?'win':''}" style="${pw[3]||''}">${pw[0]}</span>`:''}${r?`<div><b>${escH(L.n)}</b><br><em>${L.tac?(L.tac==='F'?'Mischia':'Scontro a fuoco'):'Fortificazione'}</em></div>`:'<b>?</b>'}${pw?`<span class="tu-pw m ${pw[2]===0?'win':''}" style="${pw[3]||''}">${pw[1]}</span>`:''}</div><div class="tu-slots">${bot||tuSp+tuSp}</div></div>`}).join('')}</div>`}
+function tuScenes(){const T=tuData(),w=T.W,e=T.E,d=s=>`animation-delay:${s}s`;
+ return [
+ {t:'Benvenuto in Doomtrooper Snap',p:'Due giocatori, tre fortificazioni, sei turni, mazzi da 12 carte. Vince chi conquista 2 fortificazioni su 3.',dur:8000,
+  h:()=>`<div style="display:grid;gap:22px;justify-items:center"><div class="tu-big a-in">2 su 3</div><div class="tu-board">${[0,1,2].map(i=>`<div class="tu-col"><div class="tu-loc hid a-pop" style="${d(.8+i*.5)}"><b>?</b></div></div>`).join('')}</div><div class="tu-row a-in" style="${d(2.6)}"><span class="tu-tag">6 turni</span><span class="tu-tag">12 carte</span><span class="tu-tag">3 fortificazioni</span></div></div>`},
+ {t:'L’energia',p:'Al turno 1 hai 1 energia, al turno 2 ne hai 2, e così via fino a 6. Ogni carta costa l’energia indicata nel cerchio blu in alto a sinistra.',dur:9000,
+  h:()=>`<div style="display:grid;gap:18px;justify-items:center"><div class="tu-row">${[1,2,3,4,5,6].map(n=>`<div style="display:grid;gap:6px;justify-items:center" class="a-pop" ${''}><div class="tu-orb a-pop" style="${d(.4+n*.55)}">${n}</div><span class="meta a-in" style="${d(.4+n*.55)}">turno ${n}</span></div>`).join('')}</div><div class="tu-hand a-in" style="${d(4)}">${w.slice(0,4).map(x=>cardHTML(x)).join('')}</div></div>`},
+ {t:'Schierare un guerriero',p:'Trascina una carta su una fortificazione, oppure fai doppio tocco sulla carta e poi tocca la fortificazione illuminata. Al massimo 4 carte per lato. Finché non premi “Fine turno” puoi annullare.',dur:9500,
+  h:()=>`<div style="display:grid;gap:8px;justify-items:center">${tuBoard({rev:[1,0,0],locCls:['a-glow','',''],locSt:[d(1),'',''],bot:[tuMini(w[0],'a-slam','animation-delay:2.4s')+tuSp,'','']})}<div class="tu-hand"><div class="a-up" style="${d(1.8)}">${cardHTML(w[0])}</div>${w.slice(1,4).map(x=>cardHTML(x)).join('')}</div></div>`},
+ {t:'La rivelazione',p:'Quando entrambi premete “Fine turno”, le carte si rivelano insieme: prima chi sta vincendo più fortificazioni. Le fortificazioni si scoprono ai turni 1, 2 e 3, ognuna con il suo effetto.',dur:10000,
+  h:()=>`${tuBoard({rev:[1,1,1],locCls:['','a-flip','a-flip'],locSt:['',d(3),d(5)],top:[tuMini(e[0],'a-slam','animation-delay:1.4s')+tuSp,'',''],bot:[tuMini(w[0])+tuSp,'','']})}`},
+ {t:'Il potere',p:'Il numero in basso a destra di ogni guerriero è il suo potere: in ogni fortificazione si somma. Chi ha più potere la vince; se c’è parità vince chi ha più Valore totale (★).',dur:10000,
+  h:()=>`${tuBoard({rev:[1,1,1],pw:[[e[0].p,w[0].p+w[1].p,0],[e[1].p+e[2].p,w[2].p,1],[3,3,0,'']],top:[tuMini(e[0])+tuSp,tuMini(e[1],'a-slam','animation-delay:.6s')+tuMini(e[2],'a-slam','animation-delay:1s'),tuMini({...e[3]||e[0],p:3},'a-slam','animation-delay:2.4s',3)],bot:[tuMini(w[0])+tuMini(w[1],'a-slam','animation-delay:1.6s'),tuMini(w[2],'a-slam','animation-delay:2s')+tuSp,tuMini({...w[3]||w[0]},'a-slam','animation-delay:2.8s',3)+'<span class="tu-tag a-pop" style="animation-delay:4s;align-self:center">★ Valore</span>']})}`},
+ {t:'Combattimento, Tiro, Armatura, Valore',p:'Nelle fortificazioni da mischia ogni 4 punti di Combattimento danno +1 potere, in quelle da scontro a fuoco conta il Tiro. L’Armatura riduce i malus nemici; il Valore decide le parità e dà bonus alle missioni.',dur:11000,
+  h:()=>`<div class="tu-row">${cardHTML(w[1]||w[0],{cls:'a-in'})}<div class="tu-stats">${[['C','Combattimento','mischia'],['T','Tiro','scontro a fuoco'],['A','Armatura','protezione'],['V','Valore','parità e missioni']].map((r,i)=>`<div class="a-in" style="${d(.8+i*1.3)}"><b>${r[0]}</b><span>${r[1]} · <small class="meta">${r[2]}</small></span><i>${[8,6,4,5][i]}</i></div>`).join('')}</div></div>`},
+ {t:'I supporti',p:'Equipaggiamenti, Arte, Simmetria Oscura, carte speciali e missioni si giocano su un guerriero già schierato: tocca la carta in mano, poi il guerriero illuminato.',dur:9500,
+  h:()=>`<div style="display:grid;gap:8px;justify-items:center">${tuBoard({rev:[1,1,0],bot:[tuMini(w[0],'a-glow','animation-delay:1s')+tuSp,'','']})}<div class="tu-row"><div class="a-up" style="${d(2.2)}">${cardHTML(T.SP)}</div><span class="tu-big a-pop" style="${d(3.2)};font-size:46px">+2</span></div></div>`},
+ {t:'Snap e ritirata',p:'Sei sicuro di vincere? Premi Snap: i cubi in palio raddoppiano. All’ultimo turno raddoppiano comunque. Se la partita va male puoi ritirarti e perdi solo la posta attuale.',dur:9500,
+  h:()=>`<div style="display:grid;gap:20px;justify-items:center"><div class="tu-row"><span class="tu-big a-in">1</span><span class="tu-big a-pop" style="${d(1.6)}">→ 2</span><span class="tu-big a-pop" style="${d(3.6)}">→ 4</span></div><div class="tu-stamp a-slam" style="${d(1.2)}">SNAP!</div></div>`},
+ {t:'La vittoria',p:'Alla fine del sesto turno vince chi ha conquistato 2 fortificazioni su 3. Le missioni completate danno cubi extra. Buona battaglia, Doomtrooper!',dur:9000,last:1,
+  h:()=>`${tuBoard({rev:[1,1,1],pw:[[4,9,0],[7,5,1],[6,8,0]],locCls:['a-glow','','a-glow'],locSt:[d(1),'',d(1.6)]})}`}
+ ]}
+function tutorial(){TU.i=0;TU.paused=false;let el=document.getElementById('tut');if(!el){el=document.createElement('div');el.id='tut';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Tutorial');document.body.appendChild(el);
+  el.addEventListener('click',ev=>{const b=ev.target.closest('[data-tu]');if(!b)return;const a=b.dataset.tu;if(a==='x')return tuClose();if(a==='next')return tuGo(TU.i+1);if(a==='prev')return tuGo(TU.i-1);if(a==='pause')return tuPause();if(a==='play'){tuClose();return}})}
+  tuGo(0)}
+function tuGo(i){const sc=tuScenes();if(i<0)i=0;if(i>=sc.length){tuClose();return}TU.i=i;clearTimeout(TU.timer);const el=document.getElementById('tut');if(!el)return;const c=sc[i];TU.paused=false;el.classList.remove('paused');
+  el.innerHTML=`<div class="tu-head"><b>Tutorial</b><span>${i+1} / ${sc.length}</span><button class="btn" data-tu="x">Esci</button></div>
+  <div class="tu-stage">${c.h()}</div>
+  <div class="tu-cap"><h3>${c.t}</h3><p>${c.p}</p></div>
+  <div class="tu-prog" style="--dur:${c.dur}ms">${sc.map((_,k)=>`<i class="${k<i?'done':k===i?'cur':''}"></i>`).join('')}</div>
+  <div class="tu-ctl"><button class="btn" data-tu="prev" ${i?'':'disabled'} aria-label="Indietro">◀</button><button class="btn brass" data-tu="pause" aria-label="Pausa">❚❚</button><button class="btn" data-tu="next" aria-label="Avanti">▶</button>${c.last?'<button class="btn pri" data-tu="play">Inizia a giocare</button>':''}</div>`;
+  TU.left=c.dur;TU.start=Date.now();if(!c.last)TU.timer=setTimeout(()=>tuGo(TU.i+1),c.dur)}
+function tuPause(){const el=document.getElementById('tut');if(!el)return;const b=el.querySelector('[data-tu=pause]');
+  if(!TU.paused){TU.paused=true;clearTimeout(TU.timer);TU.left-=Date.now()-TU.start;el.classList.add('paused');b.textContent='▶';b.setAttribute('aria-label','Riprendi')}
+  else{TU.paused=false;el.classList.remove('paused');TU.start=Date.now();b.textContent='❚❚';b.setAttribute('aria-label','Pausa');if(!tuScenes()[TU.i].last)TU.timer=setTimeout(()=>tuGo(TU.i+1),Math.max(300,TU.left))}}
+function tuClose(){clearTimeout(TU.timer);const el=document.getElementById('tut');if(el)el.remove()}
+document.addEventListener('keydown',e=>{if(!document.getElementById('tut'))return;if(e.key==='Escape')tuClose();else if(e.key==='ArrowRight')tuGo(TU.i+1);else if(e.key==='ArrowLeft')tuGo(TU.i-1);else if(e.key===' '){e.preventDefault();tuPause()}});
+
 let SPL=null;
 function splashSet(){const el=document.querySelector('.splash .sp-img');if(el&&okUrl(SPL))el.style.backgroundImage=`url(${SPL})`}
 function splash(){
