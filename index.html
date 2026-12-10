@@ -32,7 +32,12 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 
 <style>
 /* menu */
-.hero{display:grid;gap:18px;padding:18px 0 8px}
+.hero{display:grid;gap:18px;padding:18px 0 8px;position:relative}
+.ubadge{position:absolute;top:14px;right:0;display:flex;align-items:center;gap:8px;background:#201e19e6;border:1px solid var(--brass);border-radius:99px;padding:4px 4px 4px 14px;max-width:60%}
+.ubadge b{font-weight:700;color:var(--brass);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ubadge .btn{min-height:34px;padding:2px 12px;font-size:14px;border-radius:99px}
+.linkbtn{background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;font-size:14px;justify-self:center;min-height:44px;cursor:pointer}
+.login{max-width:460px;margin:6vh auto 0;display:grid;gap:16px}.login h1{margin:0}.login .olbox{max-width:none}
+@media(max-width:600px){.ubadge{position:static;justify-self:end;max-width:100%}}
 .hero h1{font-size:clamp(40px,8vw,72px);font-weight:900;color:var(--brass);text-shadow:0 3px 0 #000}
 .hero p{margin:0;max-width:62ch;color:var(--mut);font-size:17px}
 .cubes{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px}
@@ -269,7 +274,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.36'};
+const VER={n:'1.37'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -1069,7 +1074,7 @@ function menu(){
   view='menu';S=null;
   const sm=c=>c.map(id=>DEF[id].n).slice(0,5).join(', ')+'…';const cd=custom.length===12?{id:'custom',n:'Il tuo mazzo',d:sm(custom),c:custom}:null;
   if(!deckObj(pick))pick='vm';const gd=gotList().map(x=>({...x,d:'Ricevuto · '+sm(x.c)}));
-  $('#app').innerHTML=`<section class="hero"><span class="ver">Revisione ${VER.n}</span><h1>Doomtrooper Snap</h1><p>Tre fortificazioni, sei turni, dodici carte. Schiera i Doomtrooper delle Corporazioni o le orde della Legione Oscura e conquista due fortificazioni su tre.</p>
+  $('#app').innerHTML=`<section class="hero">${ME?`<div class="ubadge"><b>${escH(ME.name)}</b><button class="btn" data-act="ollogout">Esci</button></div>`:`<div class="ubadge"><b>Senza account</b><button class="btn brass" data-act="tologin">Accedi</button></div>`}<span class="ver">Revisione ${VER.n}</span><h1>Doomtrooper Snap</h1><p>Tre fortificazioni, sei turni, dodici carte. Schiera i Doomtrooper delle Corporazioni o le orde della Legione Oscura e conquista due fortificazioni su tre.</p>
   <div class="row"><span class="cubes"><span class="cube"></span> ${cubes} cubi</span><span style="color:var(--mut)">Vittorie ${record.v} · Sconfitte ${record.s}</span></div></section>
   <h2 style="font-size:28px;margin-top:10px">Scegli il tuo mazzo</h2>
   <div class="decks">${DECKS.map(deckCard).join('')}${cd?deckCard(cd):''}${gd.map(deckCard).join('')}</div>
@@ -1170,8 +1175,8 @@ async function importUrl(raw,silent){
   impMsg='';prog('Estrazione dell’archivio…',.6);await importFiles([f],null,silent);
 }
 $('#app').addEventListener('submit',async e=>{
-  if(e.target.id==='authf'){e.preventDefault();const em=$('#oemail').value.trim(),pw=$('#opw').value,nm=$('#oname')?$('#oname').value.trim():'';OL.msg='Attendi…';onlineView();
-    try{if(OL.mode==='register'){if(!nm){OL.msg='Scegli un nome giocatore.';return onlineView()}await NET.register(em,pw,nm)}else await NET.login(em,pw);OL.msg='';olRefresh()}catch(err){OL.msg=errIt(err);onlineView()}return}
+  if(e.target.id==='authf'){e.preventDefault();const em=$('#oemail').value.trim(),pw=$('#opw').value,nm=$('#oname')?$('#oname').value.trim():'';OL.msg='Attendi…';authView();
+    try{if(OL.mode==='register'){if(!nm){OL.msg='Scegli un nome giocatore.';return authView()}await NET.register(em,pw,nm);if(ME){ME.name=nm;if(view==='menu')menu()}}else await NET.login(em,pw);OL.msg='';if(view==='online')olRefresh()}catch(err){OL.msg=errIt(err);authView()}return}
   if(e.target.id==='rchatf'){e.preventDefault();const R=OL.room,i=$('#rchatin');const x=(i&&i.value||'').trim().slice(0,200);if(!R||!x)return;i.value='';const k='chat.m'+Date.now().toString(36)+'_'+R.role;NET.update(R.id,{[k]:{r:R.role,x,t:Date.now()}}).catch(err=>{toast(errIt(err),5000);if(i&&!i.value)i.value=x});return}
   if(e.target.id==='codef'){e.preventDefault();const c=($('#ocode').value||'').trim().toUpperCase();if(!c)return;try{const g=await NET.findCode(c);if(!g){OL.msg='Nessuna partita aperta con questo codice.';return onlineView()}if(g.host===ME.uid){OL.msg='È la tua partita: aspetta un avversario.';return onlineView()}olJoin(g)}catch(err){OL.msg=errIt(err);onlineView()}return}
   if(e.target.id==='urlf'){e.preventDefault();const v=$('#zipurl').value;if(v)importUrl(v)}});
@@ -1215,9 +1220,12 @@ $('#app').addEventListener('click',e=>{
     case 'clearbf':{for(const k of Object.keys(BFS))idb.del('bf:'+k);BFS={};const y=scrollY;gallery();scrollTo(0,y);return}
     case 'delbg':delete BG[pick];idb.del('bg:'+pick);applyBg(pick);deckView();return;
     case 'online':{if(S&&S.online&&S.online.unsub&&!S.over){}S=null;OL.msg='';onlineView();netInit().then(()=>{if(ME)olRefresh()}).catch(()=>{OL.msg='Impossibile caricare Firebase: la modalità online funziona dalla versione su GitHub Pages.';OL.authReady=true;onlineView()});return}
-    case 'olmode':OL.mode=OL.mode==='login'?'register':'login';OL.msg='';onlineView();return;
-    case 'olreset':{const em=($('#oemail')||{}).value;if(!em){OL.msg='Scrivi la tua email, poi premi di nuovo “Password dimenticata?”.';onlineView();return}NET.reset(em).then(()=>{OL.msg='Ti abbiamo mandato un’email per reimpostare la password.';onlineView()}).catch(e=>{OL.msg=errIt(e);onlineView()});return}
-    case 'ollogout':NET.logout();ME=null;custom=[];got={};store.set('mazzo',custom);store.set('ricevuti',got);store.set('mazzoOwner','');if(!deckObj(pick)){pick='vm';store.set('scelta',pick)}onlineView();return;
+    case 'olmode':OL.mode=OL.mode==='login'?'register':'login';OL.msg='';authView();return;
+    case 'loginretry':boot();return;
+    case 'offline':OL.offline=true;OL.msg='';menu();return;
+    case 'tologin':OL.msg='';OL.mode='login';if(OL.netFail||!NET)boot();else loginView();return;
+    case 'olreset':{const em=($('#oemail')||{}).value;if(!em){OL.msg='Scrivi la tua email, poi premi di nuovo “Password dimenticata?”.';authView();return}NET.reset(em).then(()=>{OL.msg='Ti abbiamo mandato un’email per reimpostare la password.';authView()}).catch(e=>{OL.msg=errIt(e);authView()});return}
+    case 'ollogout':NET.logout();ME=null;custom=[];got={};store.set('mazzo',custom);store.set('ricevuti',got);store.set('mazzoOwner','');if(!deckObj(pick)){pick='vm';store.set('scelta',pick)}OL.offline=false;OL.mode='login';OL.msg='';loginView();return;
     case 'olcreate':olCreate();return;
     case 'rready':{const R=OL.room;if(!R)return;const me=R.role;NET.update(R.id,{[me+'Ready']:!R.g[me+'Ready']}).catch(e=>{OL.msg=errIt(e)});return}
     case 'rshare':{const R=OL.room;if(!R||!zipUrl)return;if(!R.shareArm){R.shareArm=true;roomView();setTimeout(()=>{if(OL.room&&OL.room.shareArm){OL.room.shareArm=false;roomView()}},5000);return}R.shareArm=false;NET.update(R.id,{['share_'+R.role]:zipUrl}).catch(e=>toast(errIt(e),5000));return}
@@ -1319,20 +1327,30 @@ async function netInit(){
     else{custom=[];store.set('mazzo',custom);store.set('mazzoOwner',u.uid)}
     if(u.got&&typeof u.got==='object'){got={};for(const [k,v] of Object.entries(u.got))if(v&&validDeck(v.c))got[k]={n:cleanN(v.n),c:v.c.slice()};store.set('ricevuti',got)}
     else if(own&&own!==u.uid){got={};store.set('ricevuti',got)}
-    if(!deckObj(pick)){pick='vm';store.set('scelta',pick)}if(view==='menu')menu();await imgReady;if(!autoSynced&&u.zipUrl&&Object.keys(IMG).length===0){autoSynced=true;importUrl(u.zipUrl,true)}else if(u&&!u.zipUrl&&zipUrl&&NET.savePrefs){NET.savePrefs(u.uid,{zipUrl}).catch(()=>{})}}if(view==='online')onlineView()});
+    if(!deckObj(pick)){pick='vm';store.set('scelta',pick)}if(view==='menu'||view==='login')menu();await imgReady;if(!autoSynced&&u.zipUrl&&Object.keys(IMG).length===0){autoSynced=true;importUrl(u.zipUrl,true)}else if(u&&!u.zipUrl&&zipUrl&&NET.savePrefs){NET.savePrefs(u.uid,{zipUrl}).catch(()=>{})}}if(view==='online')onlineView();else if(view==='login'){if(u)menu();else loginView()}});
   return NET}
 const errIt=e=>{const c=(e&&e.code)||'';return c.includes('email-already')?'Questa email è già registrata: usa Accedi.':c.includes('invalid-email')?'Email non valida.':c.includes('weak-password')?'La password deve avere almeno 6 caratteri.':c.includes('wrong-password')||c.includes('invalid-credential')||c.includes('user-not-found')?'Email o password non corrette.':c.includes('unauthorized-domain')?'Dominio non autorizzato in Firebase (aggiungi herdomina-ita.github.io).':c.includes('permission')?'Permesso negato: controlla le regole di Firestore.':c.includes('too-many')?'Troppi tentativi, riprova tra poco.':'Errore: '+((e&&e.message)||'connessione non riuscita')};
 const deckName=id=>id==='custom'?'Mazzo personale':(deckObj(id)||{n:'Mazzo'}).n;
+function authForm(){const reg=OL.mode==='register';
+  return `<form class="olform" id="authf">${reg?`<label>Nome giocatore<input id="oname" maxlength="20" required autocomplete="nickname"></label>`:''}
+      <label>Email<input id="oemail" type="email" required autocomplete="email"></label>
+      <label>Password<input id="opw" type="password" minlength="6" required autocomplete="${reg?'new-password':'current-password'}"></label>
+      <div class="row"><button class="btn pri" type="submit">${reg?'Registrati':'Accedi'}</button><button class="btn" type="button" data-act="olmode">${reg?'Ho già un account':'Crea un account'}</button>${reg?'':'<button class="btn" type="button" data-act="olreset">Password dimenticata?</button>'}</div></form>`}
+const authView=()=>view==='login'?loginView():onlineView();
+function loginView(){
+  view='login';S=null;applyBg(pick);
+  const body=OL.netFail?`<p>Non riesco a collegarmi al server degli account. Controlla la connessione e riprova.</p><div class="row"><button class="btn pri" data-act="loginretry">Riprova</button><button class="btn" data-act="offline">Gioca senza account</button></div>`
+    :!OL.authReady?'<p class="meta">Collegamento in corso…</p>'
+    :`<p>${OL.mode==='register'?'Crea il tuo account: i tuoi mazzi e le tue immagini ti seguiranno su ogni dispositivo.':'Accedi con il tuo account per ritrovare i tuoi mazzi.'}</p>${authForm()}`;
+  $('#app').innerHTML=`<section class="login"><span class="ver">Revisione ${VER.n}</span><h1>Doomtrooper Snap</h1><div class="olbox">${body}${OL.msg?`<p class="olmsg" aria-live="polite">${escH(OL.msg)}</p>`:''}</div>${!OL.netFail&&OL.authReady?'<button class="linkbtn" data-act="offline">Gioca contro il computer senza account</button>':''}</section>`;
+}
+function boot(){OL.netFail=false;loginView();netInit().catch(()=>{OL.netFail=true;OL.authReady=true;if(view==='login')loginView()})}
 function onlineView(){
   view='online';S=null;applyBg(pick);
   const dk=deckName(pick);
   let body='';
   if(!OL.authReady)body=`<p class="meta">Collegamento a Firebase…</p>`;
-  else if(!ME){const reg=OL.mode==='register';
-    body=`<form class="olform" id="authf">${reg?`<label>Nome giocatore<input id="oname" maxlength="20" required autocomplete="nickname"></label>`:''}
-      <label>Email<input id="oemail" type="email" required autocomplete="email"></label>
-      <label>Password<input id="opw" type="password" minlength="6" required autocomplete="${reg?'new-password':'current-password'}"></label>
-      <div class="row"><button class="btn pri" type="submit">${reg?'Registrati':'Accedi'}</button><button class="btn" type="button" data-act="olmode">${reg?'Ho già un account':'Crea un account'}</button>${reg?'':'<button class="btn" type="button" data-act="olreset">Password dimenticata?</button>'}</div></form>`}
+  else if(!ME){body=authForm()}
   else{body=`<div class="olme"><b>${escH(ME.name)}</b><span>${ME.cubes} cubi online · ${ME.wins} vittorie · ${ME.losses} sconfitte</span><button class="btn" data-act="ollogout">Esci</button></div>
     <p>Mazzo scelto: <b>${escH(dk)}</b> <span class="meta">(lo cambi dal menu)</span></p>
     <div class="row"><button class="btn pri" data-act="olcreate" ${OL.busy?'disabled':''}>Crea partita</button>
@@ -1411,10 +1429,10 @@ function onGame(g){
   if(mine&&theirs&&!S.online.done[t]&&!S.over){S.online.done[t]=true;S.busy=false;endTurn(theirs)}
 }
 
-if(store.get('olseen',0))setTimeout(()=>{netInit().catch(()=>{})},800);
+
 window.DT={D,LOCS,DECKS,get S(){return S},get ME(){return ME},get custom(){return custom},get got(){return got}};
 $('#app').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
-menu();
+boot();
 try{if('serviceWorker' in navigator&&window.top===window&&/github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 const imgReady=idb.open().then(()=>idb.all()).then(async o=>{o=o||{};IMG={};BG={};for(const k in o){if(k.startsWith('bg:'))BG[k.slice(3)]=o[k];else if(k.startsWith('bf:'))BFS[k.slice(3)]=o[k];else IMG[k]=o[k]}applyBg(view==='game'&&S?S.deckId:pick,view==='game'&&S?S.bf:null);await cropAll();if(view==='menu')menu();else if(view==='imgs')gallery()});
 }
