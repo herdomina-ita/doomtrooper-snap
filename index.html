@@ -145,6 +145,19 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 @media(max-width:600px){#tut .card{width:62px;height:86px;padding:18px 3px 3px}.tu-sp,.tu-mini{width:36px;height:36px}.tu-loc{min-height:80px}.tu-orb{width:52px;height:52px;font-size:26px}}
 .watchdot{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}.watchdot i{width:11px;height:11px;border-radius:50%;background:#d8321e;box-shadow:0 0 6px #d8321e}.watchdot.on i{background:#3fd36b;box-shadow:0 0 8px #3fd36b}
 .expgrid{display:grid;gap:8px;margin-top:6px}.expgrid label{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center}.expgrid input{min-height:44px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:#0006;color:var(--ink);font:inherit;min-width:0}@media(max-width:600px){.expgrid label{grid-template-columns:1fr}}
+.ubtn{display:flex;align-items:center;gap:8px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;min-height:34px;max-width:100%}.ubtn b{color:var(--brass);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ubtn:hover b{text-decoration:underline}
+.ubadge{padding-left:4px}.uav{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;background:#3a3020 center/cover;border:2px solid var(--brass);font:900 16px 'Big Shoulders Display';color:var(--brass)}
+.prof{max-width:720px;margin:20px auto;display:grid;gap:16px}.prof .card2{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:18px}
+.prof .phead{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.prof .pav{width:120px;height:120px;border-radius:50%;flex:none;display:grid;place-items:center;background:#3a3020 center/cover;border:3px solid var(--brass);font:900 54px 'Big Shoulders Display';color:var(--brass);box-shadow:0 0 22px #e9b84a33}
+.prof label{display:grid;gap:4px;font-size:14px;color:var(--mut)}.prof input[type=text]{min-height:44px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:#0006;color:var(--ink);font:inherit;font-size:18px}
+.albo{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.albo div{background:#0005;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.albo b{display:block;font:900 40px 'Big Shoulders Display';line-height:1}.albo span{color:var(--mut);font-size:14px}
+.albo .w b{color:#f2c94c}.albo .l b{color:#e2564a}.albo .r b{color:#9fb0d6}.albo .t b{color:#cfcfcf}
+.gchatbtn{position:relative}.gchatbtn i{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#d8321e;color:#fff;font:700 12px/20px sans-serif;font-style:normal;padding:0 5px}
+#gchat{position:fixed;right:12px;bottom:12px;z-index:120;width:min(360px,calc(100vw - 24px));height:min(440px,70vh);background:#15130fee;border:1px solid var(--brass);border-radius:14px;box-shadow:0 18px 50px #000c;display:none;flex-direction:column;overflow:hidden}#gchat.on{display:flex}
+#gchat header{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}#gchat header b{font:900 20px 'Big Shoulders Display';color:var(--brass)}#gchat header small{color:var(--mut);display:block;font-size:12px}
+#gchat .msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:10px}#gchat .m{max-width:82%;padding:6px 10px;border-radius:12px;background:#2a2720;align-self:flex-start;overflow-wrap:anywhere}#gchat .m.me{align-self:flex-end;background:#3a3020;border:1px solid #c8a24a55}#gchat .m b{display:block;font-size:12px;color:var(--brass)}
+#gchat form{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}#gchat input{flex:1;min-width:0;min-height:44px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:#0006;color:var(--ink);font:inherit}
+body .gm .who .av.pic{background:center/cover;clip-path:none;border-radius:50%;border:2px solid var(--brass)}
 .mtabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}.mtabs button{min-height:48px;padding:6px 18px;border-radius:99px;border:2px solid var(--line);background:var(--pan);color:var(--ink);font:inherit;font-weight:700;font-size:17px;cursor:pointer}.mtabs button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#1b1408}.mtabs small{font-weight:600;opacity:.75;margin-left:4px}
 .star{color:#f2c94c;text-shadow:0 0 8px #f2c94c88;font-size:.9em;flex:none}
 .renf{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.renf input,#bname{min-height:44px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:#0006;color:var(--ink);font-family:inherit;font-weight:700;font-size:22px;max-width:100%;width:320px}
@@ -360,7 +373,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.57'};
+const VER={n:'1.58'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -1076,9 +1089,9 @@ function finish(forced,retreat){
   const bonus=[0,0];if(!retreat){for(const m of S.mis){const t=allIn().find(x=>x.uid===m.uid);const li=t?t.loc:m.li;if(locWin(li)===m.o)bonus[m.o]+=m.n+(t&&stV(t)>=7?1:0)}if(res===0)bonus[0]+=S.cube[0];if(res===1)bonus[1]+=S.cube[1]}
   S.bonus=bonus;
   const gain=(res===0?S.stake:res===1?-S.stake:0)+bonus[0]-bonus[1];
-  if(S.online){if(NET&&ME){NET.stats(ME.uid,res,gain).catch(()=>{});ME.cubes+=gain;if(res===0)ME.wins++;if(res===1)ME.losses++;if(S.online.role==='host')NET.update(S.online.gid,{status:'done'}).catch(()=>{})}if(S.online.unsub)S.online.unsub()}
+  if(S.online){if(NET&&ME){const myRet=!!retreat&&res===1;NET.stats(ME.uid,res,gain,myRet).catch(()=>{});ME.cubes+=gain;if(res===0)ME.wins++;if(res===1&&!myRet)ME.losses++;if(myRet)ME.retreats=(ME.retreats||0)+1;if(res===-1)ME.ties=(ME.ties||0)+1;if(S.online.role==='host')NET.update(S.online.gid,{status:'done'}).catch(()=>{})}if(S.online.unsub)S.online.unsub()}
   else{cubes+=gain;store.set('cubi',cubes);
-  if(res===0)record.v++;else if(res===1)record.s++;store.set('record',record)}
+  if(res===0)record.v++;else if(res===1&&retreat)record.r=(record.r||0)+1;else if(res===1)record.s++;else record.p=(record.p||0)+1;store.set('record',record)}
   S.over={res,gain,retreat};render();
 }
 function retreat(){if(S.over)return;if(S.online){NET.update(S.online.gid,{retreat:S.online.role}).catch(()=>{});}finish(1,true)}
@@ -1116,10 +1129,10 @@ function render(){
       <div class="pw m"><span class="${L.revealed&&locWin(i)===0?'win':''}">${a}${a===b&&locWin(i)===0?' ★':''}</span></div></div>${slots(i,0)}</div>`}).join('');
   const hand=S.hands[0].filter(c=>!S.staged.some(p=>p.c===c)).map(c=>cardHTML(c.def,{cls:(S.dragUid===c.uid?'dragsrc ':'')+(c.def.c>en||(c.def.sup&&!targets(c,0).length)?'no ':'')+(S.sel===c.uid?'sel':''),extra:`data-hand="${c.uid}"`})).join('')||'<span class="meta" style="color:var(--mut)">Mano vuota.</span>';
   $('#app').innerHTML=`<div class="gm">
-  <div class="who who-m"><span class="av">${emb(DEF[(S.myDeck||[])[0]]?DEF[S.myDeck[0]].f:'gen')}</span><div><b>${SP?escH(S.online.hostName):'Tu'}</b><small>${SP?escH(S.specDeck):escH((deckObj(S.deckId)||{n:'Il tuo mazzo'}).n)}</small></div></div>
-  <div class="who who-o"><div><b>${SP?escH(S.online.opp):'Avversario'}</b><small>${SP?escH(S.specOpp):escH(S.aiName||'')}</small></div><span class="av">${emb(DEF[(S.aiDeck||[])[0]]?DEF[S.aiDeck[0]].f:'gen')}</span></div>
+  <div class="who who-m">${S.online&&okUrl(SP?S.online.hostAv:S.online.myAv)?`<span class="av pic" style="background-image:url(${SP?S.online.hostAv:S.online.myAv})"></span>`:`<span class="av">${emb(DEF[(S.myDeck||[])[0]]?DEF[S.myDeck[0]].f:'gen')}</span>`}<div><b>${SP?escH(S.online.hostName):'Tu'}</b><small>${SP?escH(S.specDeck):escH((deckObj(S.deckId)||{n:'Il tuo mazzo'}).n)}</small></div></div>
+  <div class="who who-o"><div><b>${SP?escH(S.online.opp):'Avversario'}</b><small>${SP?escH(S.specOpp):escH(S.aiName||'')}</small></div>${S.online&&okUrl(S.online.oppAv)?`<span class="av pic" style="background-image:url(${S.online.oppAv})"></span>`:`<span class="av">${emb(DEF[(S.aiDeck||[])[0]]?DEF[S.aiDeck[0]].f:'gen')}</span>`}</div>
   <div class="top"><div class="turn">Turno ${S.turn}<span>/6</span></div>
-    <div class="stake"><span class="cube"></span> Posta ${S.stake} ${S.snapP&&!SP?'· hai fatto Snap':''}</div>${S.online&&!SP?`<span class="watchdot ${S.online.watched?'on':''}" title="${S.online.watched?'Qualcuno sta guardando la partita':'Nessuno sta guardando la partita'}" role="status" aria-label="${S.online.watched?'Qualcuno sta guardando la partita':'Nessuno sta guardando la partita'}"><i></i>Visitatori</span>`:''}
+    <div class="stake"><span class="cube"></span> Posta ${S.stake} ${S.snapP&&!SP?'· hai fatto Snap':''}</div>${S.online&&!SP?`<button class="btn gchatbtn" data-act="gchat" aria-label="Chat">💬 Chat${S.online.unread?`<i>${S.online.unread>9?'9+':S.online.unread}</i>`:''}</button>`:''}${S.online&&!SP?`<span class="watchdot ${S.online.watched?'on':''}" title="${S.online.watched?'Qualcuno sta guardando la partita':'Nessuno sta guardando la partita'}" role="status" aria-label="${S.online.watched?'Qualcuno sta guardando la partita':'Nessuno sta guardando la partita'}"><i></i>Visitatori</span>`:''}
     ${SP?`<div class="row"><span class="spect">👁 Visitatore</span><button class="btn" data-act="specexit">Esci</button></div>`:`<div class="row"><button class="btn brass" data-act="snap" ${S.snapP||S.turn>=6||S.busy?'disabled':''}>Snap!</button><button class="btn" data-act="ret" ${S.busy?'disabled':''}>${S.retArm?'Conferma ritirata':'Ritirati'}</button>${S.online&&zipUrl&&!S.online.shared?`<button class="btn" data-act="share">${S.shareArm?`Conferma: invia a ${escH(S.online.opp)}`:'Invia le mie immagini'}</button>`:''}</div>`}
     ${S.online&&S.online.offer?`<div class="offer"><span><b>${escH(S.online.opp)}</b> ti ha inviato il link alle sue immagini delle carte.</span><div class="row"><button class="btn brass" data-act="offerok">Scarica</button><button class="btn" data-act="offerno">No, grazie</button></div></div>`:''}
     <div class="msg" aria-live="polite">${S.msg||''}</div></div>
@@ -1175,7 +1188,7 @@ function deckView(){
   <div class="detail" id="dvd" style="--fc:${d?FAC[d.f].c:'var(--line)'}">${d?`${statsHTML(d,artUrl(d.id))}<h3>${d.n}</h3><span class="meta">${d.sup?KIND[d.k]+' · ':''}${FAC[d.f].n} · costo ${d.c}${d.sup?'':` · potere ${d.p}`}</span><p>${d.t}</p>${linkHTML(d)}`:'<span class="meta">Tocca una carta per leggerla.</span>'}</div>
   <div class="pool">${cards.map(x=>cardHTML(x,{cls:dvSel===x.id?'sel':'',extra:`data-dv="${x.id}"`})).join('')}</div>`;
 }
-function menu(){
+function menu(){if(document.getElementById('gchat'))gchatStop();
   if(typeof clearGhosts==='function')clearGhosts();drag=null;
   setTimeout(()=>applyBg(pick),0);
   view='menu';S=null;
@@ -1183,7 +1196,7 @@ function menu(){
   if(!deckObj(pick)){pick=firstOk();store.set('scelta',pick)}
   const md=mineList().map(x=>({...x,d:x.ok?'Tuo · '+sm(x.c):`Tuo · ${x.c.length}/12 carte, da completare`})),gd=gotList().map(x=>({...x,d:'Ricevuto · '+sm(x.c)})),bd=DECKS.map(x=>deckObj(x.id)).filter(Boolean);
   const pd=deckObj(pick);const tab=mtab||(pd&&!pd.base?'pers':'base');
-  $('#app').innerHTML=`<section class="hero">${ME?`<div class="ubadge"><b>${escH(ME.name)}</b><button class="btn" data-act="ollogout">Esci</button></div>`:`<div class="ubadge"><b>Senza account</b><button class="btn brass" data-act="tologin">Accedi</button></div>`}<span class="ver">Revisione ${VER.n}</span><h1>Doomtrooper Snap</h1><p>Tre fortificazioni, sei turni, dodici carte. Schiera i Doomtrooper delle Corporazioni o le orde della Legione Oscura e conquista due fortificazioni su tre.</p>
+  $('#app').innerHTML=`<section class="hero">${ME?`<div class="ubadge"><button class="ubtn" data-act="profile" aria-label="Il tuo profilo">${avHTML(ME.avatar,ME.name,'uav')}<b>${escH(ME.name)}</b></button><button class="btn" data-act="ollogout">Esci</button></div>`:`<div class="ubadge"><b>Senza account</b><button class="btn brass" data-act="tologin">Accedi</button></div>`}<span class="ver">Revisione ${VER.n}</span><h1>Doomtrooper Snap</h1><p>Tre fortificazioni, sei turni, dodici carte. Schiera i Doomtrooper delle Corporazioni o le orde della Legione Oscura e conquista due fortificazioni su tre.</p>
   <div class="row"><span class="cubes"><span class="cube"></span> ${cubes} cubi</span><span style="color:var(--mut)">Vittorie ${record.v} · Sconfitte ${record.s}</span></div></section>
   <h2 style="font-size:28px;margin-top:10px">Scegli il tuo mazzo</h2>
   <div class="mtabs" role="group" aria-label="Tipo di mazzi"><button data-mtab="base" aria-pressed="${tab==='base'}"><span class="star">★</span> Mazzi base<small>${bd.length}</small></button><button data-mtab="pers" aria-pressed="${tab==='pers'}">Mazzi personali<small>${md.length+gd.length}</small></button></div>
@@ -1305,6 +1318,7 @@ async function importUrl0(raw,silent,kind){
 $('#app').addEventListener('submit',async e=>{
   if(e.target.id==='authf'){e.preventDefault();const em=$('#oemail').value.trim(),pw=$('#opw').value,nm=$('#oname')?$('#oname').value.trim():'';OL.msg='Attendi…';authView();
     try{if(OL.mode==='register'){if(!nm){OL.msg='Scegli un nome giocatore.';return authView()}await NET.register(em,pw,nm);if(ME){ME.name=nm;if(view==='menu')menu()}}else await NET.login(em,pw);OL.msg='';if(view==='online')olRefresh()}catch(err){OL.msg=errIt(err);authView()}return}
+  if(e.target.id==='namef'){e.preventDefault();const v=cleanN($('#pname').value).slice(0,20);if(!v||!ME)return;ME.name=v;NET.savePrefs(ME.uid,{name:v}).then(()=>toast('Nome salvato.',2500)).catch(err=>toast(errIt(err),5000));profileView();return}
   if(e.target.id==='renf'){e.preventDefault();const v=cleanN($('#renin').value);const id=pick;if(v){if(id.startsWith('m:')&&mine[id.slice(2)]){mine[id.slice(2)].n=v;saveMine()}else if(id.startsWith('g:')&&got[id.slice(2)]){got[id.slice(2)].n=v;saveGot()}}S0.ren=false;deckView();return}
   if(e.target.id==='rchatf'){e.preventDefault();const R=OL.room,i=$('#rchatin');const x=(i&&i.value||'').trim().slice(0,200);if(!R||!x)return;i.value='';const k='chat.m'+Date.now().toString(36)+'_'+R.role;NET.update(R.id,{[k]:{r:R.role,x,t:Date.now()}}).catch(err=>{toast(errIt(err),5000);if(i&&!i.value)i.value=x});return}
   if(e.target.id==='codef'){e.preventDefault();const c=($('#ocode').value||'').trim().toUpperCase();if(!c)return;try{const g=await NET.findCode(c);if(!g){OL.msg='Nessuna partita aperta con questo codice.';return onlineView()}if(g.host===ME.uid){OL.msg='È la tua partita: aspetta un avversario.';return onlineView()}olJoin(g)}catch(err){OL.msg=errIt(err);onlineView()}return}
@@ -1333,7 +1347,7 @@ if(nb.startsWith('intro')||nb.startsWith('apertura')||nb.startsWith('splash')){c
   if(PROG&&!forId){PROG.done(impMsg.replace('Abbinate','Fatto! Abbinate'),ok);if(view==='menu')menu();else if(view==='game'&&S)render();else if(view==='room')roomView();return}if(silent){toast(impMsg.replace('Abbinate','Immagini scaricate: abbinate'),7000);if(view==='menu')menu();else if(view==='game'&&S)render();return}
   const y=scrollY;gallery();scrollTo(0,y);
 }
-$('#app').addEventListener('change',async e=>{const t=e.target;if(t.id==='splf'&&t.files.length){const u=await keepOrig(t.files[0]);if(u){SPL=u;await idb.put('splash',u)}const y=scrollY;gallery();const d=$('#spld');if(d)d.open=true;scrollTo(0,y);return}if(t.id==='bname'){const ed=mine[editKey];if(ed){ed.n=cleanN(t.value)||ed.n;t.value=ed.n;saveMine()}return}if(t.id==='bff'&&t.files.length){let i=0;for(const f of t.files){const u=await shrink(f,2560);if(u){const k='campo'+Date.now()+'_'+(i++);BFS[k]=u;await idb.put('bf:'+k,u)}}const y=scrollY;gallery();const d=$('#bfd');if(d)d.open=true;scrollTo(0,y);return}if(t.id==='bgf'&&t.files.length){const u=await shrink(t.files[0],1600);if(u){BG[pick]=u;await idb.put('bg:'+pick,u);applyBg(pick);deckView()}return}if(t.id==='imp'&&t.files.length){impMsg='';$('#gd').innerHTML='<span class="meta">Importazione in corso…</span>';importFiles([...t.files],null)}else if(t.id==='one'&&t.files.length&&gSel)importFiles([t.files[0]],gSel)});
+$('#app').addEventListener('change',async e=>{const t=e.target;if(t.id==='avf'&&t.files.length&&ME){const a=await avFromFile(t.files[0]);if(!a){toast('Non riesco a leggere questa immagine.',4000);return}ME.avatar=a;try{await NET.savePrefs(ME.uid,{avatar:a});toast('Immagine del profilo salvata.',2500)}catch(err){toast(errIt(err),5000)}profileView();return}if(t.id==='splf'&&t.files.length){const u=await keepOrig(t.files[0]);if(u){SPL=u;await idb.put('splash',u)}const y=scrollY;gallery();const d=$('#spld');if(d)d.open=true;scrollTo(0,y);return}if(t.id==='bname'){const ed=mine[editKey];if(ed){ed.n=cleanN(t.value)||ed.n;t.value=ed.n;saveMine()}return}if(t.id==='bff'&&t.files.length){let i=0;for(const f of t.files){const u=await shrink(f,2560);if(u){const k='campo'+Date.now()+'_'+(i++);BFS[k]=u;await idb.put('bf:'+k,u)}}const y=scrollY;gallery();const d=$('#bfd');if(d)d.open=true;scrollTo(0,y);return}if(t.id==='bgf'&&t.files.length){const u=await shrink(t.files[0],1600);if(u){BG[pick]=u;await idb.put('bg:'+pick,u);applyBg(pick);deckView()}return}if(t.id==='imp'&&t.files.length){impMsg='';$('#gd').innerHTML='<span class="meta">Importazione in corso…</span>';importFiles([...t.files],null)}else if(t.id==='one'&&t.files.length&&gSel)importFiles([t.files[0]],gSel)});
 
 /* ---------- eventi ---------- */
 let retTimer;
@@ -1391,6 +1405,9 @@ $('#app').addEventListener('click',e=>{
     case 'viewdeck':dvSel=null;deckView();scrollTo(0,0);return;
     case 'copydeck':{const dk=deckObj(pick);if(dk){const k=newKey();mine[k]={n:cleanN('Copia di '+dk.n),c:dk.c.slice()};saveMine();editKey=k;pick='m:'+k;mtab='pers';store.set('mtab',mtab);store.set('scelta',pick);bf='all';bk='all';builder();scrollTo(0,0)}return}
     case 'tutorial':tutorial();return;
+    case 'profile':profileView();scrollTo(0,0);return;
+    case 'avdel':if(ME){ME.avatar='';NET.savePrefs(ME.uid,{avatar:''}).catch(e=>toast(errIt(e),5000));profileView()}return;
+    case 'gchat':gchatToggle();return;
     case 'gallery':gSel=null;impMsg='';bf='all';bk='all';gallery();scrollTo(0,0);return;
     case 'delimg':if(gSel){delete IMG[gSel];delete IMGC[gSel];idb.del(gSel);const y=scrollY;gallery();scrollTo(0,y)}return;
     case 'clearimg':if(S0.clrArm){S0.clrArm=false;IMG={};IMGC={};BG={};BFS={};applyBg(null);idb.clear();gSel=null;gallery()}else{S0.clrArm=true;gallery();setTimeout(()=>{S0.clrArm=false;if(view==='imgs')gallery()},3000)}return;
@@ -1456,7 +1473,7 @@ async function netInit(){
     await loadScript(b+'firebase-app-compat.js');await loadScript(b+'firebase-auth-compat.js');await loadScript(b+'firebase-firestore-compat.js');
     const fb=window.firebase;fb.initializeApp(FBCFG);const auth=fb.auth(),db=fb.firestore(),FV=fb.firestore.FieldValue;
     NET={
-      onUser(cb){return auth.onAuthStateChanged(async u=>{if(!u)return cb(null);let p={};try{const d=await db.collection('users').doc(u.uid).get();p=d.exists?d.data():{}}catch(e){}cb({uid:u.uid,name:p.name||u.displayName||(u.email||'').split('@')[0],cubes:p.cubes||0,wins:p.wins||0,losses:p.losses||0,zipUrl:p.zipUrl||'',bfUrl:p.bfUrl||'',expUrls:p.expUrls||null,deck:p.deck||null,decks:p.decks||null,hidden:p.hidden||null,got:p.got||null})})},
+      onUser(cb){return auth.onAuthStateChanged(async u=>{if(!u)return cb(null);let p={};try{const d=await db.collection('users').doc(u.uid).get();p=d.exists?d.data():{}}catch(e){}cb({uid:u.uid,email:u.email||'',avatar:typeof p.avatar==='string'&&p.avatar.startsWith('data:image/')?p.avatar:'',retreats:p.retreats||0,ties:p.ties||0,name:p.name||u.displayName||(u.email||'').split('@')[0],cubes:p.cubes||0,wins:p.wins||0,losses:p.losses||0,zipUrl:p.zipUrl||'',bfUrl:p.bfUrl||'',expUrls:p.expUrls||null,deck:p.deck||null,decks:p.decks||null,hidden:p.hidden||null,got:p.got||null})})},
       savePrefs:(uid,data)=>db.collection('users').doc(uid).set(data,{mergeFields:Object.keys(data)}),
       async register(email,pw,name){const c=await auth.createUserWithEmailAndPassword(email,pw);await c.user.updateProfile({displayName:name});await db.collection('users').doc(c.user.uid).set({name,cubes:0,wins:0,losses:0,created:Date.now()},{merge:true});return c.user},
       login:(e,p)=>auth.signInWithEmailAndPassword(e,p),logout:()=>auth.signOut(),reset:e=>auth.sendPasswordResetEmail(e),
@@ -1470,7 +1487,9 @@ async function netInit(){
       update:(id,data)=>db.collection('games').doc(id).update(data),
       listen:(id,cb)=>db.collection('games').doc(id).onSnapshot(d=>{cb(d.exists?{id:d.id,...d.data()}:null)}),
       remove:id=>db.collection('games').doc(id).delete(),
-      stats:(uid,res,gain)=>db.collection('users').doc(uid).set({cubes:FV.increment(gain),wins:FV.increment(res===0?1:0),losses:FV.increment(res===1?1:0)},{merge:true})
+      stats:(uid,res,gain,ret)=>db.collection('users').doc(uid).set({cubes:FV.increment(gain),wins:FV.increment(res===0?1:0),losses:FV.increment(res===1&&!ret?1:0),retreats:FV.increment(res===1&&ret?1:0),ties:FV.increment(res===-1?1:0)},{merge:true}),
+      pchatSend:(gid,m)=>db.collection('games').doc(gid).collection('pchat').add(m),
+      pchatListen:(gid,cb,err)=>db.collection('games').doc(gid).collection('pchat').orderBy('t').limitToLast(80).onSnapshot(q=>cb(q.docs.map(d=>({id:d.id,...d.data()}))),e=>err&&err(e))
     }}
   NET.onUser(async u=>{ME=u;OL.authReady=true;if(u){store.set('olseen',1);
     const own=store.get('mazzoOwner',''),other=own&&own!==u.uid;
@@ -1499,7 +1518,7 @@ function loginView(){
   $('#app').innerHTML=`<section class="login"><span class="ver">Revisione ${VER.n}</span><h1>Doomtrooper Snap</h1><div class="olbox">${body}${OL.msg?`<p class="olmsg" aria-live="polite">${escH(OL.msg)}</p>`:''}</div>${!OL.netFail&&OL.authReady?'<button class="linkbtn" data-act="offline">Gioca contro il computer senza account</button>':''}</section>`;
 }
 function boot(){OL.netFail=false;loginView();netInit().catch(()=>{OL.netFail=true;OL.authReady=true;if(view==='login')loginView()})}
-function onlineView(){
+function onlineView(){if(document.getElementById('gchat'))gchatStop();
   view='online';S=null;applyBg(pick);
   const dk=deckName(pick);
   let body='';
@@ -1523,12 +1542,12 @@ const okDeck=id=>{const d=deckObj(id);return !!(d&&d.ok)};
 async function olCreate(){
   if(!okDeck(pick)){OL.msg='Il tuo mazzo personale deve avere 12 carte.';return onlineView()}
   OL.busy=true;onlineView();
-  try{const code=newCode();const g={code,host:ME.uid,hostName:ME.name,hostDeck:deckOf(pick),hostDeckId:pick,hostDeckName:deckName(pick),hostReady:false,hostVer:VER.n,guest:null,guestName:null,guestDeck:null,guestDeckId:null,guestReady:false,status:'open',seed:Math.random().toString(36).slice(2)+Date.now(),created:Date.now(),plays:{}};
+  try{const code=newCode();const g={code,host:ME.uid,hostName:ME.name,hostAv:await avSmall(ME.avatar),hostDeck:deckOf(pick),hostDeckId:pick,hostDeckName:deckName(pick),hostReady:false,hostVer:VER.n,guest:null,guestName:null,guestDeck:null,guestDeckId:null,guestReady:false,status:'open',seed:Math.random().toString(36).slice(2)+Date.now(),created:Date.now(),plays:{}};
     const id=await NET.create(g);OL.busy=false;OL.msg='';enterRoom({id,...g},'host')
   }catch(e){OL.busy=false;OL.msg=errIt(e);onlineView()}}
 async function olJoin(g){
   if(!okDeck(pick)){OL.msg='Il tuo mazzo personale deve avere 12 carte.';return onlineView()}
-  try{const up={guestVer:VER.n,guest:ME.uid,guestName:ME.name,guestDeck:deckOf(pick),guestDeckId:pick,guestDeckName:deckName(pick),guestReady:false,status:'room'};await NET.update(g.id,up);enterRoom({...g,...up},'guest')}
+  try{const up={guestVer:VER.n,guest:ME.uid,guestName:ME.name,guestAv:await avSmall(ME.avatar),guestDeck:deckOf(pick),guestDeckId:pick,guestDeckName:deckName(pick),guestReady:false,status:'room'};await NET.update(g.id,up);enterRoom({...g,...up},'guest')}
   catch(e){OL.msg=errIt(e);onlineView()}}
 function enterRoom(g,role){
   OL.room={id:g.id,role,g,shareArm:false,offerDone:false};OL.wait=null;roomView();
@@ -1550,11 +1569,11 @@ function roomView(){
   const dsh=g['deck_'+op];if(dsh&&R.deckSeenT!==dsh.t&&validDeck(dsh.c)){R.deckSeenT=dsh.t;setTimeout(()=>askDeck(opName,dsh),PROG?1500:0)}
   if(offer)setTimeout(()=>askImages(opName,g['share_'+op],()=>{R.offerDone=true},g['sharebf_'+op],g['sharexp_'+op]),0);
   const decks=allDecks().filter(d=>d.ok);
-  const plr=(name,deckId,rd,mine_,dn)=>`<div class="rp ${rd?'rdy':''}"><b>${escH(name||'In attesa…')}</b><span>${name?escH(deckId?(mine_&&deckObj(deckId)?deckName(deckId):dn||deckName(deckId)):'nessun mazzo'):'Manda il codice qui sopra'}</span><em>${name?(rd?'Pronto':'Sta scegliendo'):''}</em>${mine_?'<small>(tu)</small>':''}</div>`;
+  const plr=(name,deckId,rd,mine_,dn,av)=>`<div class="rp ${rd?'rdy':''}">${name?avHTML(av,name,'uav'):''}<b>${escH(name||'In attesa…')}</b><span>${name?escH(deckId?(mine_&&deckObj(deckId)?deckName(deckId):dn||deckName(deckId)):'nessun mazzo'):'Manda il codice qui sopra'}</span><em>${name?(rd?'Pronto':'Sta scegliendo'):''}</em>${mine_?'<small>(tu)</small>':''}</div>`;
   $('#app').innerHTML=`<div class="gtop"><div class="row" style="justify-content:space-between"><h2 style="font-size:32px">Stanza di gioco</h2><button class="btn" data-act="roomleave">${me==='host'?'Chiudi la stanza':'Esci dalla stanza'}</button></div></div>
   <div class="olbox" style="max-width:760px">
    <div class="olwait"><span class="meta">Codice della stanza</span><div class="olcode">${escH(g.code)}</div></div>
-   <div class="rplayers">${plr(g.hostName,g.hostDeckId,g.hostReady,me==='host',g.hostDeckName)}<span class="vs">VS</span>${plr(g.guestName,g.guestDeckId,g.guestReady,me==='guest',g.guestDeckName)}</div>
+   <div class="rplayers">${plr(g.hostName,g.hostDeckId,g.hostReady,me==='host',g.hostDeckName,g.hostAv)}<span class="vs">VS</span>${plr(g.guestName,g.guestDeckId,g.guestReady,me==='guest',g.guestDeckName,g.guestAv)}</div>
    ${g.guest&&g.hostVer!==g.guestVer?`<div class="offer" style="border-color:#e0664f"><span>Attenzione: state usando versioni diverse del gioco (${escH(g.hostName)}: ${escH(g.hostVer||'vecchia')}, ${escH(g.guestName)}: ${escH(g.guestVer||'vecchia')}). Chiudete e riaprite l’app, o ricaricate la pagina, finché entrambi vedete la revisione ${escH(VER.n)}.</span></div>`:''}
    ${g.guest?`<div class="rshare">${zipUrl?(sent?`<span class="meta">Link alle tue immagini inviato a ${escH(opName)}. Se non lo vede, controllate di avere la stessa revisione.</span> <button class="btn" data-act="rreshare" style="min-height:36px;padding:2px 12px;font-size:14px">Invia di nuovo</button>`:`<button class="btn" data-act="rshare">${R.shareArm?`Conferma: invia a ${escH(opName)}`:'Invia il link alle mie immagini'}</button>`):'<span class="meta">Per inviare le tue immagini, prima importale da un link in Immagini carte.</span>'}</div>`:''}
    ${g.guest?(()=>{const sd=deckObj(myDeckId);return `<div class="rshare">${sd&&sd.mine&&sd.ok?(R.deckSentId===myDeckId&&g['deck_'+me]&&g['deck_'+me].t===R.deckSentT?`<span class="meta">Mazzo “${escH(sd.n)}” inviato a ${escH(opName)}.</span>`:`<button class="btn" data-act="rdeckshare">${R.deckArm?`Conferma: condividi “${escH(sd.n)}” con ${escH(opName)}`:`Condividi il mazzo “${escH(sd.n)}”`}</button>`):'<span class="meta">Per condividere un tuo mazzo, sceglilo qui sotto.</span>'}</div>`})():''}
@@ -1571,7 +1590,7 @@ function roomView(){
 function startOnline(g,role){
   const iH=role==='host';OL.msg='';
   view='game';newGame(iH?g.hostDeck:g.guestDeck,iH?g.guestDeck:g.hostDeck,{seed:g.seed,role});
-  S.online={gid:g.id,role,opp:iH?g.guestName:g.hostName,done:{},oppSnap:false,last:null};
+  S.online={gid:g.id,role,opp:iH?g.guestName:g.hostName,myAv:iH?g.hostAv:g.guestAv,oppAv:iH?g.guestAv:g.hostAv,done:{},oppSnap:false,last:null};gchatStart(g.id);
   S.aiName=S.online.opp;S.deckId=pick;S.bf=battleBg();applyBg(pick,S.bf);S.msg=`Partita online contro ${S.online.opp}`;render();
   S.online.unsub=NET.listen(g.id,onGame);
   if(NET.watchListen){const gid=g.id,seen={},ol=S.online;const upd=()=>{if(!S||S.online!==ol){clearInterval(iv);if(typeof wu==='function')wu();return}const on=Object.values(seen).some(t=>Date.now()-t<50000);if(on!==!!ol.watched){ol.watched=on;if(!S.busy&&!S.fast)render();else{const w=document.querySelector('.watchdot');if(w){w.classList.toggle('on',on);w.title=on?'Qualcuno sta guardando la partita':'Nessuno sta guardando la partita'}}}};
@@ -1579,7 +1598,7 @@ function startOnline(g,role){
 }
 function startSpectate(g){
   OL.msg='';view='game';newGame(g.hostDeck,g.guestDeck,{seed:g.seed,role:'host'});
-  S.online={gid:g.id,role:'host',spec:true,opp:g.guestName,hostName:g.hostName,done:{},oppSnap:false,hostSnap:false,last:null};
+  S.online={gid:g.id,role:'host',spec:true,opp:g.guestName,hostName:g.hostName,hostAv:g.hostAv,oppAv:g.guestAv,done:{},oppSnap:false,hostSnap:false,last:null};
   S.aiName=g.guestName;S.deckId=g.hostDeckId;S.specDeck=g.hostDeckName||deckName(g.hostDeckId);S.specOpp=g.guestDeckName||deckName(g.guestDeckId);
   S.bf=battleBg();applyBg(pick,S.bf);S.busy=true;S.msg=`Stai guardando ${g.hostName} contro ${g.guestName}`;render();
   S.online.unsub=NET.listen(g.id,specGame);
@@ -1671,6 +1690,38 @@ function tuPause(){const el=document.getElementById('tut');if(!el)return;const b
   else{TU.paused=false;el.classList.remove('paused');TU.start=Date.now();b.textContent='❚❚';b.setAttribute('aria-label','Pausa');if(!tuScenes()[TU.i].last&&!TU.timeUp)TU.timer=setTimeout(()=>{TU.timeUp=true;tuMaybeNext()},Math.max(300,TU.left));tuSay(tuScenes()[TU.i])}}
 function tuClose(){clearTimeout(TU.timer);if(TTS){TU.tok++;speechSynthesis.cancel()}const el=document.getElementById('tut');if(el)el.remove()}
 document.addEventListener('keydown',e=>{if(!document.getElementById('tut'))return;if(e.key==='Escape')tuClose();else if(e.key==='ArrowRight')tuGo(TU.i+1);else if(e.key==='ArrowLeft')tuGo(TU.i-1);else if(e.key===' '){e.preventDefault();tuPause()}});
+
+/* ---------- profilo ---------- */
+function avHTML(a,name,cls){return okUrl(a)?`<span class="${cls}" style="background-image:url(${a})" aria-hidden="true"></span>`:`<span class="${cls}" aria-hidden="true">${escH((name||'?').trim().charAt(0).toUpperCase()||'?')}</span>`}
+function avSmall(a){return new Promise(r=>{if(!okUrl(a))return r('');const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=72;const x=c.getContext('2d'),s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,72,72);r(c.toDataURL('image/jpeg',.8))};im.onerror=()=>r('');im.src=a})}
+function avFromFile(f){return new Promise(r=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,256,256);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',.85))};im.onerror=()=>{URL.revokeObjectURL(u);r('')};im.src=u})}
+function profileView(){if(!ME)return loginView();view='profile';S=null;
+  const w=ME.wins||0,l=ME.losses||0,rt=ME.retreats||0,t=ME.ties||0,tot=w+l+rt+t,pc=tot?Math.round(w/tot*100):0,ai=record||{v:0,s:0};
+  $('#app').innerHTML=`<section class="prof">
+  <div class="row" style="justify-content:space-between"><h2 style="font-size:32px;margin:0">Il tuo profilo</h2><button class="btn" data-act="menu">Torna al menu</button></div>
+  <div class="card2 phead">${avHTML(ME.avatar,ME.name,'pav')}
+    <div style="display:grid;gap:8px"><div class="row"><label class="btn brass filebtn">${okUrl(ME.avatar)?'Cambia immagine':'Scegli immagine profilo'}<input type="file" accept="image/*" id="avf"></label>${okUrl(ME.avatar)?'<button class="btn" data-act="avdel">Togli</button>':''}</div><span class="meta" style="color:var(--mut);font-size:14px">L’immagine viene ritagliata a cerchio. La vede anche il tuo avversario nelle partite online.</span></div></div>
+  <form class="card2" id="namef" style="display:grid;gap:12px">
+    <label>Email<input type="text" value="${escH(ME.email||'')}" readonly aria-readonly="true" style="opacity:.75"></label>
+    <label>Nome giocatore<input type="text" id="pname" maxlength="20" value="${escH(ME.name)}" required></label>
+    <div class="row"><button class="btn pri" type="submit">Salva il nome</button></div></form>
+  <div class="card2"><h3 style="margin:0 0 4px;font-size:26px">🏆 Albo d’oro</h3><p class="meta" style="color:var(--mut);margin:0 0 12px">Partite online: ${tot} giocate${tot?`, ${pc}% vinte`:''} · cubi ${ME.cubes||0}</p>
+    <div class="albo"><div class="w"><b>${w}</b><span>Vinte</span></div><div class="l"><b>${l}</b><span>Perse</span></div><div class="r"><b>${rt}</b><span>Ritirate</span></div><div class="t"><b>${t}</b><span>Pareggi</span></div></div>
+    <p class="meta" style="color:var(--mut);margin:14px 0 0;font-size:14px">Contro il computer, su questo dispositivo: ${ai.v||0} vinte, ${ai.s||0} perse, ${ai.r||0} ritirate${ai.p?`, ${ai.p} pareggi`:''}.</p></div>
+  <div class="row"><button class="btn" data-act="ollogout">Esci dall’account</button></div></section>`}
+/* ---------- chat in partita (solo giocatori) ---------- */
+function gchatEl(){let c=document.getElementById('gchat');if(!c){c=document.createElement('div');c.id='gchat';c.setAttribute('role','dialog');c.setAttribute('aria-label','Chat della partita');document.body.appendChild(c);
+  c.addEventListener('click',e=>{if(e.target.closest('[data-gc=x]'))gchatToggle(false)});
+  c.addEventListener('submit',e=>{e.preventDefault();const i=c.querySelector('input'),x=(i.value||'').trim().slice(0,200);if(!x||!S||!S.online||S.online.spec)return;i.value='';NET.pchatSend(S.online.gid,{r:S.online.role,u:ME&&ME.uid||'',n:ME&&ME.name||'',x,t:Date.now()}).catch(err=>{toast(errIt(err),5000);if(!i.value)i.value=x})})}return c}
+function gchatDraw(){const c=gchatEl(),o=S&&S.online;if(!o)return;const ms=o.pmsgs||[];const keep=c.querySelector('input')?c.querySelector('input').value:'',foc=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#gchat');
+  c.innerHTML=`<header><div><b>Chat</b><small>La leggete solo tu e ${escH(o.opp)}</small></div><button class="btn" data-gc="x" aria-label="Chiudi la chat">✕</button></header><div class="msgs" aria-live="polite">${ms.length?ms.map(m=>`<div class="m ${m.r===o.role?'me':''}"><b>${escH(m.r===o.role?'Tu':(m.n||o.opp))}</b>${escH(m.x)}</div>`).join(''):`<span class="meta" style="margin:auto;color:var(--mut)">Scrivi un messaggio a ${escH(o.opp)}</span>`}</div>${o.pchatErr?`<p class="meta" style="color:#e2564a;padding:0 10px;font-size:13px">${escH(o.pchatErr)}</p>`:''}<form autocomplete="off"><input maxlength="200" placeholder="Messaggio…" aria-label="Messaggio"><button class="btn brass" type="submit">Invia</button></form>`;
+  const i=c.querySelector('input');i.value=keep;if(foc)i.focus();const l=c.querySelector('.msgs');l.scrollTop=l.scrollHeight}
+function gchatToggle(on){const c=gchatEl(),o=S&&S.online;if(!o||o.spec){c.classList.remove('on');return}o.chatOpen=on==null?!o.chatOpen:on;c.classList.toggle('on',o.chatOpen);if(o.chatOpen){o.unread=0;gchatDraw();const i=c.querySelector('input');if(i)i.focus()}gchatBadge()}
+function gchatBadge(){const b=document.querySelector('.gchatbtn');if(!b||!S||!S.online)return;const n=S.online.unread||0;b.innerHTML=`💬 Chat${n?`<i>${n>9?'9+':n}</i>`:''}`;b.setAttribute('aria-label',n?`Chat, ${n} messaggi nuovi`:'Chat')}
+function gchatStart(gid){const o=S.online;o.pmsgs=[];o.unread=0;if(!NET.pchatListen)return;let first=true;
+  o.punsub=NET.pchatListen(gid,ms=>{if(!S||S.online!==o){if(typeof o.punsub==='function')o.punsub();return}const prev=o.pmsgs.length;o.pmsgs=ms;const nw=ms.slice(prev).filter(m=>m.r!==o.role).length;if(!first&&nw&&!o.chatOpen){o.unread=(o.unread||0)+nw;const last=ms[ms.length-1];toast(`${last.n||o.opp}: ${last.x}`,3000)}first=false;if(o.chatOpen)gchatDraw();gchatBadge()},
+    e=>{o.pchatErr='La chat non è attiva: aggiorna le regole di Firebase (vedi istruzioni).';if(o.chatOpen)gchatDraw()})}
+function gchatStop(){const c=document.getElementById('gchat');if(c)c.remove();if(S&&S.online&&typeof S.online.punsub==='function')S.online.punsub()}
 
 let SPL=null;
 function splashSet(){const sp=document.querySelector('.splash');if(!sp)return;const ok=okUrl(SPL),pic=sp.querySelector('.sp-pic'),bl=sp.querySelector('.sp-blur');if(ok){pic.src=SPL;pic.hidden=false;bl.style.backgroundImage=`url(${SPL})`}else pic.hidden=true}
