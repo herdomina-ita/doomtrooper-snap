@@ -358,7 +358,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.49'};
+const VER={n:'1.50'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -1587,7 +1587,15 @@ function onGame(g){
 window.DT={D,LOCS,DECKS,get S(){return S},get ME(){return ME},get mine(){return mine},get hidden(){return hidden},get got(){return got}};
 $('#app').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
 /* ---------- tutorial animato ---------- */
-const TU={i:0,timer:0,left:0,start:0,paused:false};
+const TU={i:0,timer:0,left:0,start:0,paused:false,voice:store.get('tuvoce',1),spoken:true,timeUp:false,tok:0};
+const TTS='speechSynthesis' in window;
+function tuVoice(){const vs=speechSynthesis.getVoices().filter(v=>/^it/i.test(v.lang));return vs.find(v=>/google|natural|neural|online/i.test(v.name))||vs.find(v=>/alice|elsa|isabella|federica|luca/i.test(v.name))||vs[0]||null}
+function tuSay(c){if(!TTS)return;speechSynthesis.cancel();TU.spoken=true;if(!TU.voice||TU.paused)return;
+  const tok=++TU.tok,t=(c.t+'. '+c.p).replace(/[★“”"]/g,'').replace(/\bC\b|\bT\b|\bA\b|\bV\b/g,m=>m);const u=new SpeechSynthesisUtterance(t);u.lang='it-IT';const v=tuVoice();if(v)u.voice=v;u.rate=1.02;u.pitch=.95;
+  TU.spoken=false;const fin=()=>{if(tok!==TU.tok)return;TU.spoken=true;tuMaybeNext()};u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);
+  setTimeout(()=>{if(tok===TU.tok&&!TU.spoken&&!TU.paused&&!speechSynthesis.speaking)fin()},4000)}
+function tuMaybeNext(){if(TU.paused||!document.getElementById('tut'))return;if(TU.timeUp&&TU.spoken&&!tuScenes()[TU.i].last)setTimeout(()=>{if(TU.timeUp&&TU.spoken&&!TU.paused)tuGo(TU.i+1)},700)}
+if(TTS&&speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=()=>{};
 function tuData(){
   const vm=DECKS[0].c.map(id=>DEF[id]),la=(DECKS.find(d=>d.id==='la')||DECKS[1]).c.map(id=>DEF[id]);
   const W=vm.filter(d=>!d.sup).sort((a,b)=>a.c-b.c),E=la.filter(d=>!d.sup).sort((a,b)=>a.c-b.c),SP=vm.find(d=>d.sup&&d.k==='eq')||D.find(d=>d.sup&&d.k==='eq');
@@ -1620,19 +1628,19 @@ function tuScenes(){const T=tuData(),w=T.W,e=T.E,d=s=>`animation-delay:${s}s`;
   h:()=>`${tuBoard({rev:[1,1,1],pw:[[4,9,0],[7,5,1],[6,8,0]],locCls:['a-glow','','a-glow'],locSt:[d(1),'',d(1.6)]})}`}
  ]}
 function tutorial(){TU.i=0;TU.paused=false;let el=document.getElementById('tut');if(!el){el=document.createElement('div');el.id='tut';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Tutorial');document.body.appendChild(el);
-  el.addEventListener('click',ev=>{const b=ev.target.closest('[data-tu]');if(!b)return;const a=b.dataset.tu;if(a==='x')return tuClose();if(a==='next')return tuGo(TU.i+1);if(a==='prev')return tuGo(TU.i-1);if(a==='pause')return tuPause();if(a==='play'){tuClose();return}})}
+  el.addEventListener('click',ev=>{const b=ev.target.closest('[data-tu]');if(!b)return;const a=b.dataset.tu;if(a==='x')return tuClose();if(a==='next')return tuGo(TU.i+1);if(a==='prev')return tuGo(TU.i-1);if(a==='pause')return tuPause();if(a==='voice'){TU.voice=TU.voice?0:1;store.set('tuvoce',TU.voice);b.textContent=TU.voice?'🔊 Voce':'🔇 Voce';b.setAttribute('aria-pressed',!!TU.voice);b.setAttribute('aria-label',TU.voice?'Disattiva la voce':'Attiva la voce');if(TU.voice)tuSay(tuScenes()[TU.i]);else{TU.tok++;speechSynthesis.cancel();TU.spoken=true;tuMaybeNext()}return}if(a==='play'){tuClose();return}})}
   tuGo(0)}
 function tuGo(i){const sc=tuScenes();if(i<0)i=0;if(i>=sc.length){tuClose();return}TU.i=i;clearTimeout(TU.timer);const el=document.getElementById('tut');if(!el)return;const c=sc[i];TU.paused=false;el.classList.remove('paused');
   el.innerHTML=`<div class="tu-head"><b>Tutorial</b><span>${i+1} / ${sc.length}</span><button class="btn" data-tu="x">Esci</button></div>
   <div class="tu-stage">${c.h()}</div>
   <div class="tu-cap"><h3>${c.t}</h3><p>${c.p}</p></div>
   <div class="tu-prog" style="--dur:${c.dur}ms">${sc.map((_,k)=>`<i class="${k<i?'done':k===i?'cur':''}"></i>`).join('')}</div>
-  <div class="tu-ctl"><button class="btn" data-tu="prev" ${i?'':'disabled'} aria-label="Indietro">◀</button><button class="btn brass" data-tu="pause" aria-label="Pausa">❚❚</button><button class="btn" data-tu="next" aria-label="Avanti">▶</button>${c.last?'<button class="btn pri" data-tu="play">Inizia a giocare</button>':''}</div>`;
-  TU.left=c.dur;TU.start=Date.now();if(!c.last)TU.timer=setTimeout(()=>tuGo(TU.i+1),c.dur)}
+  <div class="tu-ctl"><button class="btn" data-tu="prev" ${i?'':'disabled'} aria-label="Indietro">◀</button><button class="btn brass" data-tu="pause" aria-label="Pausa">❚❚</button><button class="btn" data-tu="next" aria-label="Avanti">▶</button>${TTS?`<button class="btn" data-tu="voice" aria-pressed="${!!TU.voice}" aria-label="${TU.voice?'Disattiva la voce':'Attiva la voce'}">${TU.voice?'🔊 Voce':'🔇 Voce'}</button>`:''}${c.last?'<button class="btn pri" data-tu="play">Inizia a giocare</button>':''}</div>`;
+  TU.left=c.dur;TU.start=Date.now();TU.timeUp=false;if(!c.last)TU.timer=setTimeout(()=>{TU.timeUp=true;tuMaybeNext()},c.dur);tuSay(c)}
 function tuPause(){const el=document.getElementById('tut');if(!el)return;const b=el.querySelector('[data-tu=pause]');
-  if(!TU.paused){TU.paused=true;clearTimeout(TU.timer);TU.left-=Date.now()-TU.start;el.classList.add('paused');b.textContent='▶';b.setAttribute('aria-label','Riprendi')}
-  else{TU.paused=false;el.classList.remove('paused');TU.start=Date.now();b.textContent='❚❚';b.setAttribute('aria-label','Pausa');if(!tuScenes()[TU.i].last)TU.timer=setTimeout(()=>tuGo(TU.i+1),Math.max(300,TU.left))}}
-function tuClose(){clearTimeout(TU.timer);const el=document.getElementById('tut');if(el)el.remove()}
+  if(!TU.paused){TU.paused=true;clearTimeout(TU.timer);TU.left-=Date.now()-TU.start;if(TTS){TU.tok++;speechSynthesis.cancel()}el.classList.add('paused');b.textContent='▶';b.setAttribute('aria-label','Riprendi')}
+  else{TU.paused=false;el.classList.remove('paused');TU.start=Date.now();b.textContent='❚❚';b.setAttribute('aria-label','Pausa');if(!tuScenes()[TU.i].last&&!TU.timeUp)TU.timer=setTimeout(()=>{TU.timeUp=true;tuMaybeNext()},Math.max(300,TU.left));tuSay(tuScenes()[TU.i])}}
+function tuClose(){clearTimeout(TU.timer);if(TTS){TU.tok++;speechSynthesis.cancel()}const el=document.getElementById('tut');if(el)el.remove()}
 document.addEventListener('keydown',e=>{if(!document.getElementById('tut'))return;if(e.key==='Escape')tuClose();else if(e.key==='ArrowRight')tuGo(TU.i+1);else if(e.key==='ArrowLeft')tuGo(TU.i-1);else if(e.key===' '){e.preventDefault();tuPause()}});
 
 let SPL=null;
