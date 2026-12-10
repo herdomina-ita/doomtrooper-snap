@@ -191,6 +191,7 @@ body .gm .loc.locart{justify-content:space-between}
 @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-5px) rotate(-3deg)}40%{transform:translateX(5px) rotate(3deg)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
 @keyframes shatter{0%{filter:brightness(2)}100%{transform:scale(.4) rotate(12deg);opacity:0}}
 #toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:60;max-width:min(92vw,520px);background:#201e19f2;border:1px solid var(--brass);color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:600;box-shadow:0 10px 30px #000a;transition:transform .25s}#toast.on{transform:translate(-50%,0)}
+.offer{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;background:#201e19f2;border:1px solid var(--brass);border-radius:10px;padding:8px 12px}
 .hov{outline:3px solid #fff!important;outline-offset:2px}
 .hand .card{touch-action:pan-x;user-select:none;-webkit-user-select:none}
 .detail{margin:12px 0 8px;min-height:84px;background:var(--pan);border:1px solid var(--line);border-left:6px solid var(--fc,var(--line));border-radius:8px;padding:10px 14px;display:grid;gap:2px}
@@ -252,7 +253,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.30'};
+const VER={n:'1.31'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -988,7 +989,8 @@ function render(){
   <div class="who who-o"><div><b>Avversario</b><small>${S.aiName||''}</small></div><span class="av">${emb(DEF[(S.aiDeck||[])[0]]?DEF[S.aiDeck[0]].f:'gen')}</span></div>
   <div class="top"><div class="turn">Turno ${S.turn}<span>/6</span></div>
     <div class="stake"><span class="cube"></span> Posta ${S.stake} ${S.snapP?'· hai fatto Snap':''}</div>
-    <div class="row"><button class="btn brass" data-act="snap" ${S.snapP||S.turn>=6||S.busy?'disabled':''}>Snap!</button><button class="btn" data-act="ret" ${S.busy?'disabled':''}>${S.retArm?'Conferma ritirata':'Ritirati'}</button></div>
+    <div class="row"><button class="btn brass" data-act="snap" ${S.snapP||S.turn>=6||S.busy?'disabled':''}>Snap!</button><button class="btn" data-act="ret" ${S.busy?'disabled':''}>${S.retArm?'Conferma ritirata':'Ritirati'}</button>${S.online&&zipUrl&&!S.online.shared?`<button class="btn" data-act="share">${S.shareArm?`Conferma: invia a ${escH(S.online.opp)}`:'Invia le mie immagini'}</button>`:''}</div>
+    ${S.online&&S.online.offer?`<div class="offer"><span><b>${escH(S.online.opp)}</b> ti ha inviato il link alle sue immagini delle carte.</span><div class="row"><button class="btn brass" data-act="offerok">Scarica</button><button class="btn" data-act="offerno">No, grazie</button></div></div>`:''}
     <div class="msg" aria-live="polite">${S.msg||''}</div></div>
   <div class="board">${fronts}</div>
   ${S.staged.some(p=>p.c.def.sup)?`<div class="pend">${S.staged.filter(p=>p.c.def.sup).map(p=>{const t=allIn().find(x=>x.uid===p.tgt);return `<button data-unst="${p.c.uid}">${p.c.def.n} → ${t?t.def.n:'?'} ✕</button>`}).join('')}</div>`:''}
@@ -1171,6 +1173,10 @@ $('#app').addEventListener('click',e=>{
     case 'olreset':{const em=($('#oemail')||{}).value;if(!em){OL.msg='Scrivi la tua email, poi premi di nuovo “Password dimenticata?”.';onlineView();return}NET.reset(em).then(()=>{OL.msg='Ti abbiamo mandato un’email per reimpostare la password.';onlineView()}).catch(e=>{OL.msg=errIt(e);onlineView()});return}
     case 'ollogout':NET.logout();ME=null;onlineView();return;
     case 'olcreate':olCreate();return;
+    case 'share':if(!S||!S.online)return;if(!S.shareArm){S.shareArm=true;render();setTimeout(()=>{if(S&&S.shareArm){S.shareArm=false;render()}},5000);return}
+      S.shareArm=false;NET.update(S.online.gid,{[`share_${S.online.role}`]:zipUrl}).then(()=>{S.online.shared=true;S.msg=`Link alle immagini inviato a ${S.online.opp}.`;render()}).catch(e=>{S.msg=errIt(e);render()});return;
+    case 'offerok':{const u=S&&S.online&&S.online.offer;if(!u)return;S.online.offer=null;render();importUrl(u,true).then(()=>{if(ME&&NET&&NET.savePrefs)NET.savePrefs(ME.uid,{zipUrl:u}).catch(()=>{})});return}
+    case 'offerno':if(S&&S.online){S.online.offer=null;render()}return;
     case 'olcancel':{const w=OL.wait;OL.wait=null;if(w){if(typeof w.unsub==='function')w.unsub();NET.remove(w.id).catch(()=>{})}onlineView();olRefresh();return}
     case 'olrefresh':olRefresh();return;
     case 'viewdeck':dvSel=null;deckView();scrollTo(0,0);return;
@@ -1302,6 +1308,7 @@ function onGame(g){
   const me=S.online.role,op=me==='host'?'guest':'host';
   if(g.retreat&&!S.over){if(g.retreat===op){S.msg=`${S.online.opp} si è ritirato!`;finish(0,true)}return}
   if(g[`snap_${op}`]&&!S.online.oppSnap&&!S.over){S.online.oppSnap=true;S.snapA=true;S.stake=Math.min(8,S.stake*2);S.msg=`${S.online.opp} ha fatto SNAP! La posta raddoppia.`;if(!S.busy)render()}
+  if(g[`share_${op}`]&&!S.online.offerSeen){S.online.offerSeen=true;S.online.offer=g[`share_${op}`];if(!S.busy)render()}
   const pl=g.plays||{},t=S.turn,mine=pl[`t${t}_${me}`],theirs=pl[`t${t}_${op}`];
   if(mine&&theirs&&!S.online.done[t]&&!S.over){S.online.done[t]=true;S.busy=false;endTurn(theirs)}
 }
