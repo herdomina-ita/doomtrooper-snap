@@ -38,6 +38,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .cubes{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px}
 .cube{width:18px;height:18px;transform:rotate(45deg);background:linear-gradient(135deg,#8fd0ff,#2f6fb0);border:1px solid #bfe6ff;display:inline-block;border-radius:3px}
 .decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin:14px 0}
+.bfgrid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.bfgrid .bgth{width:110px}
 .bgrow{display:flex;gap:14px;align-items:center;margin:12px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#201e19cc}.bgth{flex:none;width:120px;aspect-ratio:16/10;border-radius:6px;background:center/cover;border:1px solid var(--line)}
 .deckw{display:grid;gap:8px;align-content:start}.deckw.on .deck{border-color:var(--brass)}.seedeck{width:100%}
 .deck{text-align:left;padding:14px;border-radius:10px;background:var(--pan);border:2px solid var(--line);display:grid;gap:6px;min-height:118px}
@@ -128,15 +129,16 @@ body .gm .loc.locart{justify-content:space-between}
  body .gm .pw.o{top:-2px}body .gm .pw.m{bottom:-2px}
  body .gm .pw span.win,body .gm .pw.o span.win{background:linear-gradient(#ffc24b,#d4730e);color:#2a1500}
 }
-.orb{position:relative;width:62px;height:62px;flex:none}
-.energy .orb b{position:absolute;inset:11px;border-radius:50%;display:grid;place-items:center;font:900 24px/1 'Big Shoulders Display',sans-serif;color:#fff;text-shadow:0 2px 3px #062048;background:radial-gradient(circle at 34% 28%,#f2fbff 0%,#8fd3ff 16%,#2f8de0 52%,#0b3f86 88%,#06244f 100%);box-shadow:0 0 14px #48b2ff,0 0 30px #2a7fd655,inset 0 -6px 12px #0009,inset 0 5px 8px #ffffff55;border:0;width:auto;height:auto}
+.orb{position:relative;width:52px;height:52px;flex:none}
+.energy .orb b{animation:orbglow 2.4s ease-in-out infinite;position:absolute;inset:6px;border-radius:50%;display:grid;place-items:center;font:900 24px/1 'Big Shoulders Display',sans-serif;color:#fff;text-shadow:0 2px 3px #062048;background:radial-gradient(circle at 34% 28%,#f2fbff 0%,#8fd3ff 16%,#2f8de0 52%,#0b3f86 88%,#06244f 100%);box-shadow:0 0 14px #48b2ff,0 0 30px #2a7fd655,inset 0 -6px 12px #0009,inset 0 5px 8px #ffffff55;border:0;width:auto;height:auto}
 .orbbolts{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:orbspin 9s linear infinite}
 .orbbolts polyline{fill:none;stroke:#d6f3ff;stroke-width:2.2;stroke-linejoin:round;filter:drop-shadow(0 0 2px #59c2ff) drop-shadow(0 0 5px #2a9dff);animation:orbflick 1.4s steps(1) infinite}
 .orbbolts .ring{fill:none;stroke:#7fd0ff;stroke-width:1.2;stroke-dasharray:4 6;opacity:.7;filter:drop-shadow(0 0 3px #2a9dff)}
 @keyframes orbspin{to{transform:rotate(360deg)}}
+@keyframes orbglow{0%,100%{box-shadow:0 0 14px #48b2ff,0 0 30px #2a7fd655,inset 0 -6px 12px #0009,inset 0 5px 8px #ffffff55}50%{box-shadow:0 0 22px #6cc4ff,0 0 48px #2a7fd699,inset 0 -6px 12px #0009,inset 0 5px 8px #ffffff55}}
 @keyframes orbflick{0%,100%{opacity:1}18%{opacity:.15}36%{opacity:.9}52%{opacity:.05}70%{opacity:.85}}
 .energy .orb+span{color:var(--mut)}
-@media(min-width:900px){body .gm .orb{width:128px;height:128px;margin:6px auto}body .gm .energy .orb b{inset:24px;font-size:46px}}
+@media(min-width:900px){body .gm .orb{width:110px;height:110px;margin:10px auto}body .gm .energy .orb b{inset:10px;font-size:46px}}
 .zoom{position:fixed;inset:0;z-index:20;background:#000c;display:grid;place-items:center;padding:16px;overflow:auto}
 .zc{position:relative;width:min(360px,92vw);border-radius:16px;border:4px solid var(--fc);background:#1a1813;box-shadow:0 20px 60px #000;overflow:hidden;animation:zin .18s ease-out}
 @keyframes zin{from{transform:scale(.85);opacity:0}}
@@ -239,7 +241,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.25'};
+const VER={n:'1.26'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -695,8 +697,9 @@ const byLen=D.slice().sort((a,b)=>norm(b.n).length-norm(a.n).length);
 function matchCard(fname){const n=norm(fname.replace(/\.[^.]+$/,''));if(!n)return null;const all=allCards();return all.find(d=>norm(d.n)===n||norm(d.id)===n)||all.slice().sort((a,b)=>norm(b.n).length-norm(a.n).length).find(d=>n.includes(norm(d.n)))||null}
 const allCards=()=>D.concat(LOCS.map(L=>DEF[L.id]));
 function shrink(file,mx=800){return new Promise(r=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const k=Math.min(1,mx/im.width);const cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);{const g=cv.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(im,0,0,cv.width,cv.height);}URL.revokeObjectURL(u);try{r(cv.toDataURL('image/jpeg',.92))}catch(e){r(null)}};im.onerror=()=>{URL.revokeObjectURL(u);r(null)};im.src=u})}
-let BG={};const okUrl=u=>typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u);
-function applyBg(id){const el=document.getElementById('bgl');if(!el)return;const u=BG[id];if(okUrl(u)){el.style.backgroundImage=`linear-gradient(rgba(19,18,15,.55),rgba(19,18,15,.9)),url(${u})`;el.classList.add('on')}else{el.classList.remove('on')}}
+let BG={},BFS={},lastBf=null;const okUrl=u=>typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u);
+function battleBg(){const ks=Object.keys(BFS).filter(k=>okUrl(BFS[k]));if(!ks.length)return null;let k=ks[Math.floor(Math.random()*ks.length)];if(ks.length>1&&k===lastBf)k=ks[(ks.indexOf(k)+1)%ks.length];lastBf=k;return BFS[k]}
+function applyBg(id,url){const el=document.getElementById('bgl');if(!el)return;const u=url||BG[id];if(okUrl(u)){el.style.backgroundImage=`linear-gradient(rgba(19,18,15,.55),rgba(19,18,15,.9)),url(${u})`;el.classList.add('on')}else{el.classList.remove('on')}}
 let CROP={on:1,t:12,h:50,l:6,w:88};try{Object.assign(CROP,JSON.parse(localStorage.getItem('dtsnap.crop')||'{}'))}catch(e){}let CROPF={t:21,h:42,l:15,w:70};try{Object.assign(CROPF,JSON.parse(localStorage.getItem('dtsnap.cropf')||'{}'))}catch(e){}let cset='c';const CS=()=>cset==='f'?CROPF:CROP;let IMGC={};
 function cropOne(id){return new Promise(r=>{const src=IMG[id];if(!src)return r();const K=DEF[id]&&DEF[id].loc?CROPF:CROP;const im=new Image();im.onload=()=>{const sx=im.width*K.l/100,sy=im.height*K.t/100,sw=Math.max(8,im.width*Math.min(K.w,100-K.l)/100),sh=Math.max(8,im.height*Math.min(K.h,100-K.t)/100);const cv=document.createElement('canvas');cv.width=Math.round(sw);cv.height=Math.round(sh);{const g=cv.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(im,sx,sy,sw,sh,0,0,cv.width,cv.height)}try{IMGC[id]=cv.toDataURL('image/jpeg',.93)}catch(e){}r()};im.onerror=()=>r();im.src=src})}
 async function cropAll(){IMGC={};for(const id of Object.keys(IMG))await cropOne(id)}
@@ -969,7 +972,7 @@ function render(){
   ${S.staged.some(p=>p.c.def.sup)?`<div class="pend">${S.staged.filter(p=>p.c.def.sup).map(p=>{const t=allIn().find(x=>x.uid===p.tgt);return `<button data-unst="${p.c.uid}">${p.c.def.n} → ${t?t.def.n:'?'} ✕</button>`}).join('')}</div>`:''}
   ${detailHTML()}
   <div class="hand">${hand}</div>
-  <div class="acts"><div class="energy"><div class="orb" aria-label="Energia ${en}">${ORB}<b>${en}</b></div><span>energia · mazzo ${S.decks[0].length}</span></div>
+  <div class="acts"><div class="energy"><div class="orb" aria-label="Energia ${en}"><b>${en}</b></div><span>energia · mazzo ${S.decks[0].length}</span></div>
     <div class="row"><button class="btn" data-act="undo" ${!S.staged.length||S.busy?'disabled':''}>Annulla mosse</button><button class="btn pri" data-act="end" ${S.busy?'disabled':''}>${S.turn===6?'Fine partita':'Fine turno'}</button></div></div>
   </div>${S.over?overHTML():zoomHTML()}`;
 }
@@ -1068,10 +1071,14 @@ function gallery(){
   view='imgs';const n=Object.keys(IMG).length;
   const pool=allCards().filter(d=>(bf==='all'||d.f===bf)&&kOK(d)).sort((a,b)=>a.f.localeCompare(b.f)||(a.c||0)-(b.c||0));
   $('#app').innerHTML=`<div class="gtop"><div class="row" style="justify-content:space-between"><h2 style="font-size:30px">Immagini carte: ${Object.keys(IMG).filter(k=>DEF[k]).length}/${allCards().length}</h2><div class="row"><label class="btn pri filebtn">Importa immagini, ZIP o RAR<input type="file" accept="image/*,.zip,.rar,application/zip,application/x-rar-compressed,application/vnd.rar" multiple id="imp"></label><button class="btn" data-act="clearimg" ${n?'':'disabled'}>${S0.clrArm?'Conferma: togli tutte':'Togli tutte'}</button><button class="btn" data-act="menu">Menu</button></div></div>
-  <details class="rules" ${n?'':'open'}><summary>${n?'Aggiorna o aggiungi immagini':'Come caricare le immagini'}</summary><div style="color:var(--mut);font-size:15px">Puoi caricare i file dal dispositivo o incollare il link Dropbox a un file ZIP o RAR (il link resta memorizzato). Chiama i file con il nome della carta, ad esempio <b>max-steiner.jpg</b> o <b>Max Steiner.png</b>, e caricali tutti insieme, oppure carica un unico file ZIP o RAR che li contiene: il gioco li abbina da solo. Per gli sfondi dei mazzi chiama il file <b>sfondo-</b> seguito dal nome del mazzo, ad esempio <b>sfondo-capitol.jpg</b> o <b>sfondo-venere-e-marte.jpg</b>. Le immagini restano salvate solo in questo browser, su questo dispositivo.</div>
+  <details class="rules" ${n?'':'open'}><summary>${n?'Aggiorna o aggiungi immagini':'Come caricare le immagini'}</summary><div style="color:var(--mut);font-size:15px">Puoi caricare i file dal dispositivo o incollare il link Dropbox a un file ZIP o RAR (il link resta memorizzato). Chiama i file con il nome della carta, ad esempio <b>max-steiner.jpg</b> o <b>Max Steiner.png</b>, e caricali tutti insieme, oppure carica un unico file ZIP o RAR che li contiene: il gioco li abbina da solo. Per gli sfondi del campo di battaglia chiama i file <b>campo-</b> e quello che vuoi. Per gli sfondi dei mazzi chiama il file <b>sfondo-</b> seguito dal nome del mazzo, ad esempio <b>sfondo-capitol.jpg</b> o <b>sfondo-venere-e-marte.jpg</b>. Le immagini restano salvate solo in questo browser, su questo dispositivo.</div>
   <form class="urlrow" id="urlf"><input type="url" id="zipurl" placeholder="Link Dropbox al file ZIP o RAR" value="${zipUrl.replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';')}" aria-label="Link al file ZIP"><button class="btn brass" type="submit">${zipUrl?'Aggiorna dal link':'Importa da link'}</button></form></details>
   <div class="filters">${['all',...Object.keys(FAC)].map(f=>`<button data-gf="${f}" aria-pressed="${bf===f}">${f==='all'?'Tutte':FAC[f].n}</button>`).join('')}</div>${kfHTML()}</div>
   ${cropHTML()}
+  <details class="rules" id="bfd"><summary>Sfondi del campo di battaglia (${Object.keys(BFS).length})</summary>
+  <p style="color:var(--mut);font-size:15px;margin:6px 0">Carica una o più immagini: a ogni partita il campo di battaglia ne usa una a caso. Nello ZIP o RAR basta che il nome del file inizi con <b>campo</b>, ad esempio <b>campo-luna.jpg</b> o <b>campo 3.png</b>.</p>
+  <div class="dbtns"><label class="btn brass filebtn">Aggiungi sfondi<input type="file" accept="image/*" multiple id="bff"></label>${Object.keys(BFS).length?'<button class="btn" data-act="clearbf">Togli tutti gli sfondi del campo</button>':''}</div>
+  ${Object.keys(BFS).length?`<div class="bfgrid">${Object.keys(BFS).filter(k=>okUrl(BFS[k])).map(k=>`<span class="bgth" style="background-image:url(${BFS[k]})"></span>`).join('')}</div>`:''}</details>
   <div class="detail" id="gd" style="--fc:${gSel?FAC[DEF[gSel].f].c:'var(--line)'}">${galDetail()}</div>
   <div class="pool" id="gpool">${poolG(pool)}</div>`;
 }
@@ -1104,12 +1111,12 @@ async function expand(files){const out=[];for(const f of files){const sig=await 
   else out.push(f)}return out}
 async function importFiles(files,forId){
   if(!forId)files=await expand(files);
-  let ok=0,okB=0;const miss=[];
-  for(const f of files){if(!forId){const nb=norm(f.name.replace(/\.[^.]+$/,''));if(nb.startsWith('sfondo')){const key=nb.slice(6);const dk=[...DECKS,{id:'custom',n:'Il tuo mazzo'}].find(x=>norm(x.n)===key||norm(x.id)===key||norm(x.n).replace(/^(il|la|gli|le)/,'')===key);if(dk){const u=await shrink(f,1600);if(u){BG[dk.id]=u;await idb.put('bg:'+dk.id,u);okB++;continue}}}}const d=forId?DEF[forId]:matchCard(f.name);if(!d){miss.push(f.name);continue}const url=await shrink(f);if(!url){miss.push(f.name);continue}IMG[d.id]=url;await idb.put(d.id,url);await cropOne(d.id);ok++}
-  impMsg=forId?'':`${impMsg.startsWith('Non')||impMsg.startsWith('Il file')?impMsg+' ':''}Abbinate ${ok} immagini${okB?` e ${okB} sfondi`:''}.${miss.length?` Non riconosciute: ${miss.slice(0,12).join(', ')}${miss.length>12?'…':''}`:''}`;
+  let ok=0,okB=0,okF=0;const miss=[];
+  for(const f of files){if(!forId){const nb=norm(f.name.replace(/\.[^.]+$/,''));if(nb.startsWith('campo')){const u=await shrink(f,1600);if(u){BFS[nb]=u;await idb.put('bf:'+nb,u);okF++;continue}}if(nb.startsWith('sfondo')){const key=nb.slice(6);const dk=[...DECKS,{id:'custom',n:'Il tuo mazzo'}].find(x=>norm(x.n)===key||norm(x.id)===key||norm(x.n).replace(/^(il|la|gli|le)/,'')===key);if(dk){const u=await shrink(f,1600);if(u){BG[dk.id]=u;await idb.put('bg:'+dk.id,u);okB++;continue}}}}const d=forId?DEF[forId]:matchCard(f.name);if(!d){miss.push(f.name);continue}const url=await shrink(f);if(!url){miss.push(f.name);continue}IMG[d.id]=url;await idb.put(d.id,url);await cropOne(d.id);ok++}
+  impMsg=forId?'':`${impMsg.startsWith('Non')||impMsg.startsWith('Il file')?impMsg+' ':''}Abbinate ${ok} immagini${okB?`, ${okB} sfondi dei mazzi`:''}${okF?`, ${okF} sfondi del campo di battaglia`:''}.${miss.length?` Non riconosciute: ${miss.slice(0,12).join(', ')}${miss.length>12?'…':''}`:''}`;
   const y=scrollY;gallery();scrollTo(0,y);
 }
-$('#app').addEventListener('change',async e=>{const t=e.target;if(t.id==='bgf'&&t.files.length){const u=await shrink(t.files[0],1600);if(u){BG[pick]=u;await idb.put('bg:'+pick,u);applyBg(pick);deckView()}return}if(t.id==='imp'&&t.files.length){impMsg='';$('#gd').innerHTML='<span class="meta">Importazione in corso…</span>';importFiles([...t.files],null)}else if(t.id==='one'&&t.files.length&&gSel)importFiles([t.files[0]],gSel)});
+$('#app').addEventListener('change',async e=>{const t=e.target;if(t.id==='bff'&&t.files.length){let i=0;for(const f of t.files){const u=await shrink(f,1600);if(u){const k='campo'+Date.now()+'_'+(i++);BFS[k]=u;await idb.put('bf:'+k,u)}}const y=scrollY;gallery();const d=$('#bfd');if(d)d.open=true;scrollTo(0,y);return}if(t.id==='bgf'&&t.files.length){const u=await shrink(t.files[0],1600);if(u){BG[pick]=u;await idb.put('bg:'+pick,u);applyBg(pick);deckView()}return}if(t.id==='imp'&&t.files.length){impMsg='';$('#gd').innerHTML='<span class="meta">Importazione in corso…</span>';importFiles([...t.files],null)}else if(t.id==='one'&&t.files.length&&gSel)importFiles([t.files[0]],gSel)});
 
 /* ---------- eventi ---------- */
 let retTimer;
@@ -1125,18 +1132,19 @@ $('#app').addEventListener('click',e=>{
   if(a.gimg){gSel=a.gimg;impMsg='';const y=scrollY;gallery();scrollTo(0,y);const g=$('#gd');if(g&&g.getBoundingClientRect().top<0||g&&g.getBoundingClientRect().bottom>innerHeight)g.scrollIntoView({block:'start'});return}
   if(a.pool){const id=a.pool;if(custom.includes(id))custom=custom.filter(x=>x!==id);else if(custom.length<12)custom.push(id);store.set('mazzo',custom);const y=scrollY;builder();scrollTo(0,y);const d=DEF[id];$('#bd').style.setProperty('--fc',FAC[d.f].c);$('#bd').innerHTML=d.sup?`${statsHTML(d,artUrl(d.id))}<h3>${d.n}</h3><span class="meta">${KIND[d.k]} · ${FAC[d.f].n} · costo ${d.c}</span><p>${d.t}</p>${linkHTML(d)}`:`${statsHTML(d,artUrl(d.id))}<h3>${d.n}</h3><span class="meta">${FAC[d.f].n} · costo ${d.c} · potere ${d.p}</span><p>${d.t}</p>${linkHTML(d)}`;return}
   switch(a.act){
-    case 'play':{const others=DECKS.filter(d=>d.id!==pick);const ai=rnd(others);view='game';newGame(deckOf(pick),ai.c.slice());S.deckId=pick;applyBg(pick);S.aiName=ai.n;S.msg=`Il tuo avversario gioca: ${ai.n}`;render();return}
+    case 'play':{const others=DECKS.filter(d=>d.id!==pick);const ai=rnd(others);view='game';newGame(deckOf(pick),ai.c.slice());S.deckId=pick;S.bf=battleBg();applyBg(pick,S.bf);S.aiName=ai.n;S.msg=`Il tuo avversario gioca: ${ai.n}`;render();return}
     case 'build':bf='all';bk='all';builder();scrollTo(0,0);return;
+    case 'clearbf':{for(const k of Object.keys(BFS))idb.del('bf:'+k);BFS={};const y=scrollY;gallery();scrollTo(0,y);return}
     case 'delbg':delete BG[pick];idb.del('bg:'+pick);applyBg(pick);deckView();return;
     case 'viewdeck':dvSel=null;deckView();scrollTo(0,0);return;
     case 'copydeck':{const dk=DECKS.find(x=>x.id===pick);if(dk){custom=dk.c.slice();store.set('mazzo',custom);pick='custom';store.set('scelta',pick);bf='all';bk='all';builder();scrollTo(0,0)}return}
     case 'gallery':gSel=null;impMsg='';bf='all';bk='all';gallery();scrollTo(0,0);return;
     case 'delimg':if(gSel){delete IMG[gSel];delete IMGC[gSel];idb.del(gSel);const y=scrollY;gallery();scrollTo(0,y)}return;
-    case 'clearimg':if(S0.clrArm){S0.clrArm=false;IMG={};IMGC={};BG={};applyBg(null);idb.clear();gSel=null;gallery()}else{S0.clrArm=true;gallery();setTimeout(()=>{S0.clrArm=false;if(view==='imgs')gallery()},3000)}return;
+    case 'clearimg':if(S0.clrArm){S0.clrArm=false;IMG={};IMGC={};BG={};BFS={};applyBg(null);idb.clear();gSel=null;gallery()}else{S0.clrArm=true;gallery();setTimeout(()=>{S0.clrArm=false;if(view==='imgs')gallery()},3000)}return;
     case 'clear':custom=[];store.set('mazzo',custom);builder();return;
     case 'save':if(custom.length===12)pick='custom';store.set('scelta',pick);menu();return;
     case 'menu':menu();return;
-    case 'again':{view='game';const an=S.aiName,di=S.deckId;newGame(S.myDeck,S.aiDeck);S.aiName=an;S.deckId=di;S.msg=`Rivincita contro: ${an}`;render();return}
+    case 'again':{view='game';const an=S.aiName,di=S.deckId;newGame(S.myDeck,S.aiDeck);S.aiName=an;S.deckId=di;S.bf=battleBg();applyBg(di,S.bf);S.msg=`Rivincita contro: ${an}`;render();return}
     case 'look':S.over=null;S.busy=true;S.msg='Partita finita. Torna al menu dal pulsante qui sotto.';render();$('[data-act=end]').outerHTML='<button class="btn pri" data-act="menu">Menu</button>';return;
     case 'end':endTurn();return;
     case 'undo':S.staged=[];S.sel=null;render();return;
@@ -1183,7 +1191,7 @@ window.DT={D,LOCS,DECKS,get S(){return S}};
 $('#app').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
 menu();
 try{if('serviceWorker' in navigator&&window.top===window&&/github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-idb.open().then(()=>idb.all()).then(async o=>{o=o||{};IMG={};BG={};for(const k in o){if(k.startsWith('bg:'))BG[k.slice(3)]=o[k];else IMG[k]=o[k]}applyBg(view==='game'&&S?S.deckId:pick);await cropAll();if(view==='menu')menu();else if(view==='imgs')gallery()});
+idb.open().then(()=>idb.all()).then(async o=>{o=o||{};IMG={};BG={};for(const k in o){if(k.startsWith('bg:'))BG[k.slice(3)]=o[k];else if(k.startsWith('bf:'))BFS[k.slice(3)]=o[k];else IMG[k]=o[k]}applyBg(view==='game'&&S?S.deckId:pick,view==='game'&&S?S.bf:null);await cropAll();if(view==='menu')menu();else if(view==='imgs')gallery()});
 }
 </script>
 </body></html>
