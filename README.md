@@ -21,6 +21,17 @@ Ci sono tutte le **339 carte del set base** Doomtrooper.
 - **15 fortificazioni** (Heimburg, San Dorado, Fukido, Longshore, The HQ, The Cathedral, Secret HQ, le cinque Cittadelle, Foxhole, Installation e Spiked Barricade): sono il campo di battaglia, ognuna con il suo effetto, e mostrano la loro immagine se la carichi.
 - 11 mazzi pronti (tra cui uno per ogni corporazione, la Fratellanza e la Legione Oscura) e un costruttore di mazzi, con filtri per fazione e per tipo di carta.
 
+## Gioco online
+
+Dal menu, **Gioca online** permette di sfidare un'altra persona (serve la versione su GitHub Pages o l'app installata):
+
+- ci si registra con email, password e nome giocatore (Firebase Authentication);
+- si **crea una partita** con il mazzo scelto e si manda il **codice** all'avversario, oppure ci si **unisce** a una partita aperta;
+- i turni sono simultanei come in Snap: quando entrambi premono "Fine turno" le carte si rivelano su tutti e due gli schermi; gli effetti casuali usano un seme condiviso, così il risultato è identico per entrambi;
+- Snap e ritirata funzionano anche online; cubi, vittorie e sconfitte online sono salvati nel profilo (Firestore).
+
+La configurazione Firebase in `index.html` contiene solo identificativi pubblici del progetto; l'accesso ai dati è protetto dalle regole di sicurezza di Firestore.
+
 ## Immagini delle carte
 
 Le illustrazioni originali **non sono incluse** nel repository. Puoi caricare le tue dalla schermata *Immagini carte*:
