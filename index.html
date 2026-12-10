@@ -200,7 +200,7 @@ body .gm .loc.locart{justify-content:space-between}
 .gm>.detail{display:none}
 @media(max-width:899px){.gm .slots{min-height:0;gap:3px}.gm .mini{aspect-ratio:1/1}.gm .hand .card{width:86px;height:118px}.gm .acts{flex-wrap:nowrap;gap:8px}.gm .acts .row{flex-wrap:nowrap;gap:6px}.gm .energy span{max-width:70px}.gm .acts .btn{padding:6px 12px}.gm .energy span{font-size:14px}.gm .top .row .btn{min-height:40px;padding:4px 14px}.gm .loc{min-height:96px;padding:6px 4px 30px}.gm .loc i{font-size:12px}.gm .hand{padding-top:4px}.gm .top{padding:2px 0 6px}.gm .turn{font-size:24px}.gm .msg{font-size:14px;min-height:20px}}
 @media(min-width:900px){
- body .gm{--mw:clamp(48px,7.2vh,80px);max-width:1280px;display:grid;grid-template-columns:200px minmax(0,1fr) 200px;grid-template-areas:"wm board wo" "top board acts" "pend pend pend" "hand hand hand";grid-template-rows:auto 1fr auto auto;gap:6px 18px;min-height:calc(100vh - 30px);align-items:start}
+ body .gm{--k:1;--mw:calc(clamp(44px,7.2vh,80px)*var(--k));max-width:1280px;display:grid;grid-template-columns:200px minmax(0,1fr) 200px;grid-template-areas:"wm board wo" "top board acts" "pend pend pend" "hand hand hand";grid-template-rows:auto 1fr auto auto;gap:6px 18px;min-height:0;align-items:start}
  body .gm .who{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:#0009;border:1px solid #ffffff22}
  body .gm .who b{display:block;font:900 20px 'Big Shoulders Display'}body .gm .who small{color:var(--mut);font-size:14px}
  body .gm .who .av{width:54px;height:54px;flex:none;display:grid;place-items:center;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:linear-gradient(160deg,#4b5b7a,#1b2233);color:#cfd9ee}body .gm .who .av svg{width:30px;height:30px}
@@ -216,7 +216,7 @@ body .gm .loc.locart{justify-content:space-between}
  
  
  body .gm .hand{grid-area:hand;justify-content:center;overflow:visible;padding:14px 0 4px;min-height:0}
- body .gm .hand .card{width:clamp(100px,14vh,128px);height:clamp(140px,19.5vh,178px);margin-left:-22px;transition:transform .15s,margin .15s}
+ body .gm .hand .card{width:calc(clamp(84px,14vh,128px)*var(--k));height:calc(clamp(118px,19.5vh,178px)*var(--k));margin-left:-22px;transition:transform .15s,margin .15s}
  body .gm .hand .card:first-child{margin-left:0}
  body .gm .hand .card:hover{transform:translateY(-22px) scale(1.08);z-index:5;margin-right:18px}
  body .gm .hand .card.sel{transform:translateY(-26px);z-index:6}
@@ -227,7 +227,7 @@ body .gm .loc.locart{justify-content:space-between}
  body .gm .mini .n{top:auto;bottom:2px;left:3px;right:3px;max-height:none;font-size:11px;text-align:center;background:linear-gradient(transparent,#000c);padding-top:8px}
  body .gm .mini .p{top:-2px;right:-2px;bottom:auto;min-width:28px;height:28px;display:grid;place-items:center;font-size:17px;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:linear-gradient(#f5a623,#c46a0b);color:#fff;text-shadow:0 1px 0 #0008}
  body .gm .mini .p.up{color:#eaffd5;background:linear-gradient(#5cc26b,#2a7b37)}body .gm .mini .p.dn{color:#ffe3de;background:linear-gradient(#e2564a,#8f1d14)}
- body .gm .loc{min-height:clamp(120px,19vh,170px);padding:30px 18px 36px;clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%);border:0;box-shadow:none;background:linear-gradient(160deg,#3a4c7a,#1c2342);justify-content:center}
+ body .gm .loc{min-height:calc(clamp(96px,19vh,170px)*var(--k));padding:30px 18px 36px;clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%);border:0;box-shadow:none;background:linear-gradient(160deg,#3a4c7a,#1c2342);justify-content:center}
  body .gm .loc.can{box-shadow:none;background:linear-gradient(160deg,#6b5a2a,#3a2f13)}
  body .gm .loc b{font-size:22px}body .gm .loc i{font-size:13px}
  body .gm .front{gap:10px;position:relative}
@@ -360,7 +360,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.53'};
+const VER={n:'1.54'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -1098,6 +1098,12 @@ function detailHTML(){
   const st=d.st,p=c.loc!=null?pow(c):d.p;const extra=[...(c.as?[...c.as].map(f=>'conta come '+FAC[f].n):[]),...(c.x&&c.x.all?['immune alle abilità nemiche']:[]),...(c.x&&c.x.ds?['Immune alla Simmetria Oscura']:[]),...(c.x&&c.x.art?['Immune all’Arte']:[]),...(c.x&&c.x.regen?['Rigenerazione']:[])];
   return `<div class="detail" style="--fc:${FAC[d.f].c}">${statsHTML(d,artUrl(d.id),c)}<h3>${d.n}</h3><span class="meta">${FAC[d.f].n} · costo ${d.c} · potere ${p}${p!==d.p?` (base ${d.p})`:''}${c.owner===1?' · avversario':''}</span><p>${d.t}</p>${c.att&&c.att.length?`<p><b>Supporti:</b> ${c.att.join(', ')}</p>`:''}${extra.length?`<p><b>Stato:</b> ${extra.join(', ')}</p>`:''}${linkHTML(d)}</div>`;
 }
+function fitGame(){const g=document.querySelector('.gm');if(!g)return;if(innerWidth<900){g.style.removeProperty('--k');return}
+  const over=()=>document.documentElement.scrollHeight-innerHeight;let k=parseFloat(g.style.getPropertyValue('--k'))||1;
+  if(over()<=1&&k<1){const k2=Math.min(1,k+.05);g.style.setProperty('--k',k2);if(over()>1)g.style.setProperty('--k',k)}
+  let n=0;while(over()>1&&k>.55&&n++<12){k=Math.max(.55,k-.05);g.style.setProperty('--k',k)}
+  if(over()>1)scrollTo(0,0)}
+let fitK=1;addEventListener('resize',()=>{if(view==='game'){const g=document.querySelector('.gm');if(g)g.style.setProperty('--k',1);fitGame()}});
 function render(){
   if(!S)return;if(S.fast)return;const SP=!!(S.online&&S.online.spec);
   const used=spent(S.staged),en=S.en[0]-used,sel=S.sel!=null?S.hands[0].find(c=>c.uid===S.sel):null;
@@ -1125,6 +1131,7 @@ function render(){
   <div class="acts"><div class="energy"><div class="orb" aria-label="Energia ${en}"><b>${en}</b></div><span>energia · mazzo ${S.decks[0].length}</span></div>
     <div class="row"><button class="btn" data-act="undo" ${!S.staged.length||S.busy?'disabled':''}>Annulla mosse</button><button class="btn pri" data-act="end" ${S.busy?'disabled':''}>${S.turn===6?'Fine partita':'Fine turno'}</button></div></div>`}
   </div>${S.over?overHTML():zoomHTML()}`;
+  {const g=document.querySelector('.gm');if(g&&fitK<1)g.style.setProperty('--k',fitK)}fitGame();{const g=document.querySelector('.gm');if(g)fitK=parseFloat(g.style.getPropertyValue('--k'))||1}
 }
 function zoomHTML(){
   const z=S.zoom;if(!z)return '';let d,c=null,p=null,extra='',btns='';
