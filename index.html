@@ -152,6 +152,9 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .prof label{display:grid;gap:4px;font-size:14px;color:var(--mut)}.prof input[type=text]{min-height:44px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:#0006;color:var(--ink);font:inherit;font-size:18px}
 .albo{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.albo div{background:#0005;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.albo b{display:block;font:900 40px 'Big Shoulders Display';line-height:1}.albo span{color:var(--mut);font-size:14px}
 .albo .w b{color:#f2c94c}.albo .l b{color:#e2564a}.albo .r b{color:#9fb0d6}.albo .t b{color:#cfcfcf}
+.avcrop{position:relative;width:min(280px,70vw);aspect-ratio:1;margin:6px auto 12px;border-radius:50%;overflow:hidden;touch-action:none;cursor:grab;background:#000;border:3px solid var(--brass);box-shadow:0 0 0 2000px #0000,0 0 26px #e9b84a44;user-select:none}
+.avcrop.drag{cursor:grabbing}.avcrop img{position:absolute;max-width:none;pointer-events:none;-webkit-user-drag:none}
+.avzoom{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:12px}.avzoom input{width:min(240px,60vw)}
 .gchatbtn{position:relative}.gchatbtn i{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#d8321e;color:#fff;font:700 12px/20px sans-serif;font-style:normal;padding:0 5px}
 #gchat{position:fixed;right:12px;bottom:12px;z-index:120;width:min(360px,calc(100vw - 24px));height:min(440px,70vh);background:#15130fee;border:1px solid var(--brass);border-radius:14px;box-shadow:0 18px 50px #000c;display:none;flex-direction:column;overflow:hidden}#gchat.on{display:flex}
 #gchat header{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}#gchat header b{font:900 20px 'Big Shoulders Display';color:var(--brass)}#gchat header small{color:var(--mut);display:block;font-size:12px}
@@ -373,7 +376,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.59'};
+const VER={n:'1.60'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -823,6 +826,7 @@ const idb={db:null,
  open(){return new Promise(r=>{try{const q=indexedDB.open('dtsnap',1);q.onupgradeneeded=()=>q.result.createObjectStore('img');q.onsuccess=()=>{this.db=q.result;r()};q.onerror=()=>r()}catch(e){r()}})},
  tx(mode,fn){return new Promise(r=>{try{if(!this.db)return r();const t=this.db.transaction('img',mode);fn(t.objectStore('img'));t.oncomplete=()=>r();t.onerror=()=>r()}catch(e){r()}})},
  all(){return new Promise(r=>{try{if(!this.db)return r({});const out={};const c=this.db.transaction('img').objectStore('img').openCursor();c.onsuccess=()=>{const k=c.result;if(k){out[k.key]=k.value;k.continue()}else r(out)};c.onerror=()=>r(out)}catch(e){r({})}})},
+ get(k){return new Promise(r=>{try{if(!this.db)return r(null);const q=this.db.transaction('img').objectStore('img').get(k);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)}catch(e){r(null)}})},
  put(k,v){return this.tx('readwrite',s=>s.put(v,k))},del(k){return this.tx('readwrite',s=>s.delete(k))},clear(){return this.tx('readwrite',s=>s.clear())}};
 const dtUrl=d=>'https://doomtrooperdb.com/en/cards/'+d.n.toLowerCase().replace(/&/g,'%26').replace(/\s+/g,'-');
 const statsHTML=(d,a,c)=>{const th=a?`<span class="thumb" style="background-image:url(${a})"></span>`:'';if(d.sup)return th?`<div class="dhead">${th}</div>`:'';const bx=(base,w)=>w?`${base} <small>(${w>0?'+':''}${w})</small>`:base;const L=[['Combattimento',bx(d.st[0],c&&c.wF)],['Tiro',bx(d.st[1],c&&c.wS)],['Armatura',bx(d.st[2],c&&c.wA)],['Valore',bx(d.st[3],c&&c.wV)]];return `<div class="dhead">${th}<div class="stats">${L.map(([n,v])=>`<div><span>${n}</span><b>${v}</b></div>`).join('')}<div class="sm">Combattimento e Tiro danno bonus nelle fortificazioni da mischia o da tiro; l’Armatura riduce i malus (−1 ogni 6 punti) e da 9 in su evita la distruzione; il Valore decide le parità.</div></div></div>`};
@@ -1347,7 +1351,7 @@ if(nb.startsWith('intro')||nb.startsWith('apertura')||nb.startsWith('splash')){c
   if(PROG&&!forId){PROG.done(impMsg.replace('Abbinate','Fatto! Abbinate'),ok);if(view==='menu')menu();else if(view==='game'&&S)render();else if(view==='room')roomView();return}if(silent){toast(impMsg.replace('Abbinate','Immagini scaricate: abbinate'),7000);if(view==='menu')menu();else if(view==='game'&&S)render();return}
   const y=scrollY;gallery();scrollTo(0,y);
 }
-$('#app').addEventListener('change',async e=>{const t=e.target;if(t.id==='avf'&&t.files.length&&ME){const a=await avFromFile(t.files[0]);if(!a){toast('Non riesco a leggere questa immagine.',4000);return}ME.avatar=a;try{await NET.savePrefs(ME.uid,{avatar:a});toast('Immagine del profilo salvata.',2500)}catch(err){toast(errIt(err),5000)}profileView();return}if(t.id==='splf'&&t.files.length){const u=await keepOrig(t.files[0]);if(u){SPL=u;await idb.put('splash',u)}const y=scrollY;gallery();const d=$('#spld');if(d)d.open=true;scrollTo(0,y);return}if(t.id==='bname'){const ed=mine[editKey];if(ed){ed.n=cleanN(t.value)||ed.n;t.value=ed.n;saveMine()}return}if(t.id==='bff'&&t.files.length){let i=0;for(const f of t.files){const u=await shrink(f,2560);if(u){const k='campo'+Date.now()+'_'+(i++);BFS[k]=u;await idb.put('bf:'+k,u)}}const y=scrollY;gallery();const d=$('#bfd');if(d)d.open=true;scrollTo(0,y);return}if(t.id==='bgf'&&t.files.length){const u=await shrink(t.files[0],1600);if(u){BG[pick]=u;await idb.put('bg:'+pick,u);applyBg(pick);deckView()}return}if(t.id==='imp'&&t.files.length){impMsg='';$('#gd').innerHTML='<span class="meta">Importazione in corso…</span>';importFiles([...t.files],null)}else if(t.id==='one'&&t.files.length&&gSel)importFiles([t.files[0]],gSel)});
+$('#app').addEventListener('change',async e=>{const t=e.target;if(t.id==='avf'&&t.files.length&&ME){const a=await avSrcFromFile(t.files[0]);t.value='';if(!a){toast('Non riesco a leggere questa immagine.',4000);return}try{await idb.put('avsrc:'+ME.uid,a)}catch(e){}avEditor(a);return}if(t.id==='splf'&&t.files.length){const u=await keepOrig(t.files[0]);if(u){SPL=u;await idb.put('splash',u)}const y=scrollY;gallery();const d=$('#spld');if(d)d.open=true;scrollTo(0,y);return}if(t.id==='bname'){const ed=mine[editKey];if(ed){ed.n=cleanN(t.value)||ed.n;t.value=ed.n;saveMine()}return}if(t.id==='bff'&&t.files.length){let i=0;for(const f of t.files){const u=await shrink(f,2560);if(u){const k='campo'+Date.now()+'_'+(i++);BFS[k]=u;await idb.put('bf:'+k,u)}}const y=scrollY;gallery();const d=$('#bfd');if(d)d.open=true;scrollTo(0,y);return}if(t.id==='bgf'&&t.files.length){const u=await shrink(t.files[0],1600);if(u){BG[pick]=u;await idb.put('bg:'+pick,u);applyBg(pick);deckView()}return}if(t.id==='imp'&&t.files.length){impMsg='';$('#gd').innerHTML='<span class="meta">Importazione in corso…</span>';importFiles([...t.files],null)}else if(t.id==='one'&&t.files.length&&gSel)importFiles([t.files[0]],gSel)});
 
 /* ---------- eventi ---------- */
 let retTimer;
@@ -1406,6 +1410,7 @@ $('#app').addEventListener('click',e=>{
     case 'copydeck':{const dk=deckObj(pick);if(dk){const k=newKey();mine[k]={n:cleanN('Copia di '+dk.n),c:dk.c.slice()};saveMine();editKey=k;pick='m:'+k;mtab='pers';store.set('mtab',mtab);store.set('scelta',pick);bf='all';bk='all';builder();scrollTo(0,0)}return}
     case 'tutorial':tutorial();return;
     case 'profile':profileView();scrollTo(0,0);return;
+    case 'avadj':if(ME){(async()=>{let src='';try{src=await idb.get('avsrc:'+ME.uid)}catch(e){}avEditor(okUrl(src)?src:ME.avatar)})()}return;
     case 'avdel':if(ME){ME.avatar='';NET.savePrefs(ME.uid,{avatar:''}).catch(e=>toast(errIt(e),5000));profileView()}return;
     case 'gchat':gchatToggle();return;
     case 'gallery':gSel=null;impMsg='';bf='all';bk='all';gallery();scrollTo(0,0);return;
@@ -1700,7 +1705,7 @@ function profileView(){if(!ME)return loginView();view='profile';S=null;
   $('#app').innerHTML=`<section class="prof">
   <div class="row" style="justify-content:space-between"><h2 style="font-size:32px;margin:0">Il tuo profilo</h2><button class="btn" data-act="menu">Torna al menu</button></div>
   <div class="card2 phead">${avHTML(ME.avatar,ME.name,'pav')}
-    <div style="display:grid;gap:8px"><div class="row"><label class="btn brass filebtn">${okUrl(ME.avatar)?'Cambia immagine':'Scegli immagine profilo'}<input type="file" accept="image/*" id="avf"></label>${okUrl(ME.avatar)?'<button class="btn" data-act="avdel">Togli</button>':''}</div><span class="meta" style="color:var(--mut);font-size:14px">L’immagine viene ritagliata a cerchio. La vede anche il tuo avversario nelle partite online.</span></div></div>
+    <div style="display:grid;gap:8px"><div class="row"><label class="btn brass filebtn">${okUrl(ME.avatar)?'Cambia immagine':'Scegli immagine profilo'}<input type="file" accept="image/*" id="avf"></label>${okUrl(ME.avatar)?'<button class="btn" data-act="avadj">Regola</button><button class="btn" data-act="avdel">Togli</button>':''}</div><span class="meta" style="color:var(--mut);font-size:14px">Dopo averla scelta puoi spostarla e ingrandirla. La vede anche il tuo avversario nelle partite online.</span></div></div>
   <form class="card2" id="namef" style="display:grid;gap:12px">
     <label>Email<input type="text" value="${escH(ME.email||'')}" readonly aria-readonly="true" style="opacity:.75"></label>
     <label>Nome giocatore<input type="text" id="pname" maxlength="20" value="${escH(ME.name)}" required></label>
@@ -1722,6 +1727,37 @@ function gchatStart(gid){const o=S.online;o.pmsgs=[];o.unread=0;if(!NET.pchatLis
   o.punsub=NET.pchatListen(gid,ms=>{if(!S||S.online!==o){if(typeof o.punsub==='function')o.punsub();return}const prev=o.pmsgs.length;o.pmsgs=ms;const nw=ms.slice(prev).filter(m=>m.r!==o.role).length;if(!first&&nw&&!o.chatOpen){o.unread=(o.unread||0)+nw;const last=ms[ms.length-1];toast(`${last.n||o.opp}: ${last.x}`,3000)}first=false;if(o.chatOpen)gchatDraw();gchatBadge()},
     e=>{o.pchatErr='La chat non è attiva: aggiorna le regole di Firebase (vedi istruzioni).';if(o.chatOpen)gchatDraw()})}
 function gchatStop(){const c=document.getElementById('gchat');if(c)c.remove();if(S&&S.online&&typeof S.online.punsub==='function')S.online.punsub()}
+
+/* ---------- regolazione immagine profilo ---------- */
+function avEditor(src){if(!okUrl(src)&&!/^blob:/.test(src))return;
+  const m=imodal(`<h3>Regola l’immagine</h3><p style="font-size:14px;color:var(--mut);margin:0 0 6px">Trascina per spostarla. Rotellina del mouse o due dita per ingrandire e rimpicciolire.</p>
+    <div class="avcrop" id="avc" aria-label="Anteprima dell’immagine del profilo"><img alt="" id="avi"></div>
+    <div class="avzoom"><span aria-hidden="true">−</span><input type="range" id="avz" min="1" max="5" step="0.01" value="1" aria-label="Ingrandimento"><span aria-hidden="true">+</span></div>
+    <div class="row"><button class="btn brass" data-im="save">Salva</button><button class="btn" data-im="no">Annulla</button></div>`);
+  const box=m.querySelector('#avc'),img=m.querySelector('#avi'),rng=m.querySelector('#avz');
+  const st={z:1,ox:0,oy:0,w:1,h:1,V:280};
+  const V=()=>box.clientWidth||280,base=()=>V()/Math.min(st.w,st.h),dw=()=>st.w*base()*st.z,dh=()=>st.h*base()*st.z;
+  const clamp=()=>{const mx=Math.max(0,(dw()-V())/2),my=Math.max(0,(dh()-V())/2);st.ox=Math.max(-mx,Math.min(mx,st.ox));st.oy=Math.max(-my,Math.min(my,st.oy))};
+  const draw=()=>{clamp();const v=V();img.style.width=dw()+'px';img.style.height=dh()+'px';img.style.left=(v/2-dw()/2+st.ox)+'px';img.style.top=(v/2-dh()/2+st.oy)+'px';rng.value=st.z};
+  const zoomAt=(z2,px,py)=>{z2=Math.max(1,Math.min(5,z2));const r=z2/st.z;st.ox=px-(px-st.ox)*r;st.oy=py-(py-st.oy)*r;st.z=z2;draw()};
+  img.onload=()=>{st.w=img.naturalWidth;st.h=img.naturalHeight;draw()};img.src=src;
+  const pts=new Map();let last=null;
+  const rel=e=>{const r=box.getBoundingClientRect();return[e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2]};
+  box.addEventListener('pointerdown',e=>{box.setPointerCapture(e.pointerId);pts.set(e.pointerId,rel(e));box.classList.add('drag');last=null});
+  box.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId),cur=rel(e);pts.set(e.pointerId,cur);
+    if(pts.size===1){st.ox+=cur[0]-prev[0];st.oy+=cur[1]-prev[1];draw()}
+    else if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+      if(last){st.ox+=mid[0]-last.mid[0];st.oy+=mid[1]-last.mid[1];zoomAt(st.z*d/last.d,mid[0],mid[1])}last={d,mid}}});
+  const up=e=>{pts.delete(e.pointerId);last=null;if(!pts.size)box.classList.remove('drag')};
+  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+  box.addEventListener('wheel',e=>{e.preventDefault();const [px,py]=rel(e);zoomAt(st.z*Math.exp(-e.deltaY*0.0015),px,py)},{passive:false});
+  rng.addEventListener('input',()=>zoomAt(+rng.value,0,0));
+  box.tabIndex=0;box.addEventListener('keydown',e=>{const k={ArrowLeft:[8,0],ArrowRight:[-8,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[e.key];if(k){e.preventDefault();st.ox+=k[0];st.oy+=k[1];draw()}else if(e.key==='+'||e.key==='='){zoomAt(st.z*1.1,0,0)}else if(e.key==='-'){zoomAt(st.z/1.1,0,0)}});
+  m._h=async a=>{if(a==='no'){imodal('');return}if(a!=='save'||!ME)return;
+    const O=256,v=V(),k=O/v,c=document.createElement('canvas');c.width=c.height=O;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,O,O);
+    x.drawImage(img,(v/2-dw()/2+st.ox)*k,(v/2-dh()/2+st.oy)*k,dw()*k,dh()*k);const av=c.toDataURL('image/jpeg',.88);
+    imodal('');ME.avatar=av;try{await NET.savePrefs(ME.uid,{avatar:av});toast('Immagine del profilo salvata.',2500)}catch(err){toast(errIt(err),5000)}if(view==='profile')profileView()}}
+function avSrcFromFile(f){return new Promise(r=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const sc=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',.9))};im.onerror=()=>{URL.revokeObjectURL(u);r('')};im.src=u})}
 
 let SPL=null;
 function splashSet(){const sp=document.querySelector('.splash');if(!sp)return;const ok=okUrl(SPL),pic=sp.querySelector('.sp-pic'),bl=sp.querySelector('.sp-blur');if(ok){pic.src=SPL;pic.hidden=false;bl.style.backgroundImage=`url(${SPL})`}else pic.hidden=true}
@@ -1746,7 +1782,7 @@ window.addEventListener('popstate',()=>{if(document.getElementById('tut')){tuClo
   goMenu()});
 boot();
 try{if('serviceWorker' in navigator&&window.top===window&&/github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-const imgReady=idb.open().then(()=>idb.all()).then(async o=>{o=o||{};IMG={};BG={};for(const k in o){if(k==='splash'){SPL=o[k];splashSet();continue}if(k.startsWith('bg:'))BG[k.slice(3)]=o[k];else if(k.startsWith('bf:'))BFS[k.slice(3)]=o[k];else IMG[k]=o[k]}applyBg(view==='game'&&S?S.deckId:pick,view==='game'&&S?S.bf:null);await cropAll();if(view==='menu')menu();else if(view==='imgs')gallery()});
+const imgReady=idb.open().then(()=>idb.all()).then(async o=>{o=o||{};IMG={};BG={};for(const k in o){if(k==='splash'){SPL=o[k];splashSet();continue}if(k.startsWith('bg:'))BG[k.slice(3)]=o[k];else if(k.startsWith('bf:'))BFS[k.slice(3)]=o[k];else if(DEF[k])IMG[k]=o[k]}applyBg(view==='game'&&S?S.deckId:pick,view==='game'&&S?S.bf:null);await cropAll();if(view==='menu')menu();else if(view==='imgs')gallery()});
 }
 </script>
 </body></html>
