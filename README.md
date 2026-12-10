@@ -26,7 +26,7 @@ Ci sono tutte le **339 carte del set base** Doomtrooper.
 Dal menu, **Gioca online** permette di sfidare un'altra persona (serve la versione su GitHub Pages o l'app installata):
 
 - ci si registra con email, password e nome giocatore (Firebase Authentication);
-- si **crea una partita** con il mazzo scelto e si manda il **codice** all'avversario, oppure ci si **unisce** a una partita aperta;
+- si **crea una stanza** e si manda il **codice** all'avversario, oppure ci si **unisce** a una stanza aperta; nella stanza entrambi scelgono il mazzo, possono inviarsi il link alle proprie immagini e premono "Sono pronto";
 - i turni sono simultanei come in Snap: quando entrambi premono "Fine turno" le carte si rivelano su tutti e due gli schermi; gli effetti casuali usano un seme condiviso, così il risultato è identico per entrambi;
 - Snap e ritirata funzionano anche online; cubi, vittorie e sconfitte online sono salvati nel profilo (Firestore).
 

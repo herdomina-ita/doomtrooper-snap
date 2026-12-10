@@ -38,6 +38,11 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .cubes{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px}
 .cube{width:18px;height:18px;transform:rotate(45deg);background:linear-gradient(135deg,#8fd0ff,#2f6fb0);border:1px solid #bfe6ff;display:inline-block;border-radius:3px}
 .decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin:14px 0}
+.rplayers{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.rp{background:var(--pan);border:2px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:2px}.rp.rdy{border-color:#6fbf5a}.rp b{font:900 22px 'Big Shoulders Display'}.rp span{color:var(--mut)}.rp em{font-style:normal;font-weight:700;color:var(--brass)}.rp.rdy em{color:#8fd96f}.rp small{color:var(--mut)}
+.vs{font:900 28px 'Big Shoulders Display';color:var(--brass)}
+.rdecks{display:flex;flex-wrap:wrap;gap:8px}.chipdeck{min-height:44px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--pan);font-weight:600}.chipdeck[aria-pressed=true]{background:var(--brass);color:#1b1408;border-color:var(--brass)}.chipdeck:disabled{opacity:.6}
+@media(max-width:600px){.rplayers{grid-template-columns:1fr}.vs{text-align:center}}
 .olbox{max-width:620px;display:grid;gap:12px;margin-top:12px}
 .olform{display:grid;gap:12px;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:18px}
 .olform label{display:grid;gap:4px;font-weight:600}.olform input{min-height:44px;font-size:16px;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:#0006;color:var(--ink)}
@@ -253,7 +258,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.31'};
+const VER={n:'1.32'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -1152,11 +1157,12 @@ $('#app').addEventListener('change',async e=>{const t=e.target;if(t.id==='bff'&&
 /* ---------- eventi ---------- */
 let retTimer;
 $('#app').addEventListener('click',e=>{
-  if(e.target.closest('a,label,input'))return;const t=e.target.closest('[data-act],[data-hand],[data-loc],[data-insp],[data-deck],[data-pool],[data-bf],[data-bk],[data-gf],[data-gimg],[data-unst],[data-dv],[data-cset],[data-join],[data-act=zclose]');if(!t)return;
+  if(e.target.closest('a,label,input'))return;const t=e.target.closest('[data-act],[data-hand],[data-loc],[data-insp],[data-deck],[data-pool],[data-bf],[data-bk],[data-gf],[data-gimg],[data-unst],[data-dv],[data-cset],[data-join],[data-rdeck],[data-act=zclose]');if(!t)return;
   const a=t.dataset;
   if(a.deck){pick=a.deck;store.set('scelta',pick);menu();return}
   if(a.bf){bf=a.bf;builder();return}
   if(a.dv){dvSel=a.dv;const y=scrollY;deckView();scrollTo(0,y);const g=$('#dvd');if(g&&(g.getBoundingClientRect().top<0||g.getBoundingClientRect().bottom>innerHeight))g.scrollIntoView({block:'start'});return}
+  if(a.rdeck){const R=OL.room;if(!R||!okDeck(a.rdeck))return;const me=R.role;pick=a.rdeck;store.set('scelta',pick);NET.update(R.id,{[me+'Deck']:deckOf(a.rdeck),[me+'DeckId']:a.rdeck,[me+'Ready']:false}).catch(e=>toast(errIt(e),5000));return}
   if(a.join){const g=OL.games.find(x=>x.id===a.join);if(g&&ME)olJoin(g);return}
   if(a.cset){cset=a.cset;const y=scrollY;gallery();const d=$('#cropd');if(d)d.open=true;scrollTo(0,y);return}
   if(a.gf){bf=a.gf;gallery();return}
@@ -1173,6 +1179,11 @@ $('#app').addEventListener('click',e=>{
     case 'olreset':{const em=($('#oemail')||{}).value;if(!em){OL.msg='Scrivi la tua email, poi premi di nuovo “Password dimenticata?”.';onlineView();return}NET.reset(em).then(()=>{OL.msg='Ti abbiamo mandato un’email per reimpostare la password.';onlineView()}).catch(e=>{OL.msg=errIt(e);onlineView()});return}
     case 'ollogout':NET.logout();ME=null;onlineView();return;
     case 'olcreate':olCreate();return;
+    case 'rready':{const R=OL.room;if(!R)return;const me=R.role;NET.update(R.id,{[me+'Ready']:!R.g[me+'Ready']}).catch(e=>{OL.msg=errIt(e)});return}
+    case 'rshare':{const R=OL.room;if(!R||!zipUrl)return;if(!R.shareArm){R.shareArm=true;roomView();setTimeout(()=>{if(OL.room&&OL.room.shareArm){OL.room.shareArm=false;roomView()}},5000);return}R.shareArm=false;NET.update(R.id,{['share_'+R.role]:zipUrl}).catch(e=>toast(errIt(e),5000));return}
+    case 'roffok':{const R=OL.room;if(!R)return;const op=R.role==='host'?'guest':'host';const u=R.g['share_'+op];R.offerDone=true;roomView();if(u)importUrl(u,true).then(()=>{if(ME&&NET.savePrefs)NET.savePrefs(ME.uid,{zipUrl:u}).catch(()=>{});if(view==='room')roomView()});return}
+    case 'roffno':if(OL.room){OL.room.offerDone=true;roomView()}return;
+    case 'roomleave':{const R=OL.room;OL.room=null;if(R){if(typeof R.unsub==='function')R.unsub();if(R.role==='host')NET.remove(R.id).catch(()=>{});else NET.update(R.id,{guest:null,guestName:null,guestDeck:null,guestDeckId:null,guestReady:false,hostReady:false,status:'open'}).catch(()=>{})}onlineView();olRefresh();return}
     case 'share':if(!S||!S.online)return;if(!S.shareArm){S.shareArm=true;render();setTimeout(()=>{if(S&&S.shareArm){S.shareArm=false;render()}},5000);return}
       S.shareArm=false;NET.update(S.online.gid,{[`share_${S.online.role}`]:zipUrl}).then(()=>{S.online.shared=true;S.msg=`Link alle immagini inviato a ${S.online.opp}.`;render()}).catch(e=>{S.msg=errIt(e);render()});return;
     case 'offerok':{const u=S&&S.online&&S.online.offer;if(!u)return;S.online.offer=null;render();importUrl(u,true).then(()=>{if(ME&&NET&&NET.savePrefs)NET.savePrefs(ME.uid,{zipUrl:u}).catch(()=>{})});return}
@@ -1186,7 +1197,7 @@ $('#app').addEventListener('click',e=>{
     case 'clearimg':if(S0.clrArm){S0.clrArm=false;IMG={};IMGC={};BG={};BFS={};applyBg(null);idb.clear();gSel=null;gallery()}else{S0.clrArm=true;gallery();setTimeout(()=>{S0.clrArm=false;if(view==='imgs')gallery()},3000)}return;
     case 'clear':custom=[];store.set('mazzo',custom);builder();return;
     case 'save':if(custom.length===12)pick='custom';store.set('scelta',pick);menu();return;
-    case 'menu':if(S&&S.online&&typeof S.online.unsub==='function')S.online.unsub();if(OL.wait){const w=OL.wait;OL.wait=null;if(typeof w.unsub==='function')w.unsub();NET.remove(w.id).catch(()=>{})}menu();return;
+    case 'menu':if(OL.room){const R=OL.room;OL.room=null;if(typeof R.unsub==='function')R.unsub();if(R.role==='host')NET.remove(R.id).catch(()=>{});else NET.update(R.id,{guest:null,guestName:null,guestDeck:null,guestDeckId:null,guestReady:false,hostReady:false,status:'open'}).catch(()=>{})}if(S&&S.online&&typeof S.online.unsub==='function')S.online.unsub();if(OL.wait){const w=OL.wait;OL.wait=null;if(typeof w.unsub==='function')w.unsub();NET.remove(w.id).catch(()=>{})}menu();return;
     case 'again':{view='game';const an=S.aiName,di=S.deckId;newGame(S.myDeck,S.aiDeck);S.aiName=an;S.deckId=di;S.bf=battleBg();applyBg(di,S.bf);S.msg=`Rivincita contro: ${an}`;render();return}
     case 'look':S.over=null;S.busy=true;S.msg='Partita finita. Torna al menu dal pulsante qui sotto.';render();$('[data-act=end]').outerHTML='<button class="btn pri" data-act="menu">Menu</button>';return;
     case 'end':endTurn();return;
@@ -1254,7 +1265,7 @@ async function netInit(){
       async openGames(){const q=await db.collection('games').where('status','==','open').limit(30).get();return q.docs.map(d=>({id:d.id,...d.data()}))},
       async findCode(code){const q=await db.collection('games').where('code','==',code).where('status','==','open').limit(1).get();return q.empty?null:{id:q.docs[0].id,...q.docs[0].data()}},
       update:(id,data)=>db.collection('games').doc(id).update(data),
-      listen:(id,cb)=>db.collection('games').doc(id).onSnapshot(d=>{if(d.exists)cb({id:d.id,...d.data()})}),
+      listen:(id,cb)=>db.collection('games').doc(id).onSnapshot(d=>{cb(d.exists?{id:d.id,...d.data()}:null)}),
       remove:id=>db.collection('games').doc(id).delete(),
       stats:(uid,res,gain)=>db.collection('users').doc(uid).set({cubes:FV.increment(gain),wins:FV.increment(res===0?1:0),losses:FV.increment(res===1?1:0)},{merge:true})
     }}
@@ -1272,7 +1283,6 @@ function onlineView(){
       <label>Email<input id="oemail" type="email" required autocomplete="email"></label>
       <label>Password<input id="opw" type="password" minlength="6" required autocomplete="${reg?'new-password':'current-password'}"></label>
       <div class="row"><button class="btn pri" type="submit">${reg?'Registrati':'Accedi'}</button><button class="btn" type="button" data-act="olmode">${reg?'Ho già un account':'Crea un account'}</button>${reg?'':'<button class="btn" type="button" data-act="olreset">Password dimenticata?</button>'}</div></form>`}
-  else if(OL.wait){body=`<div class="olwait"><p>Partita creata con il mazzo <b>${escH(dk)}</b>. Manda questo codice al tuo avversario:</p><div class="olcode">${escH(OL.wait.code)}</div><p class="meta">In attesa che qualcuno si unisca…</p><button class="btn" data-act="olcancel">Annulla partita</button></div>`}
   else{body=`<div class="olme"><b>${escH(ME.name)}</b><span>${ME.cubes} cubi online · ${ME.wins} vittorie · ${ME.losses} sconfitte</span><button class="btn" data-act="ollogout">Esci</button></div>
     <p>Mazzo scelto: <b>${escH(dk)}</b> <span class="meta">(lo cambi dal menu)</span></p>
     <div class="row"><button class="btn pri" data-act="olcreate" ${OL.busy?'disabled':''}>Crea partita</button>
@@ -1285,17 +1295,46 @@ function onlineView(){
 }
 async function olRefresh(){try{const gs=await NET.openGames();OL.games=gs.filter(g=>Date.now()-(g.created||0)<3*3600e3).sort((a,b)=>(b.created||0)-(a.created||0))}catch(e){OL.msg=errIt(e)}if(view==='online')onlineView()}
 function newCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<5;i++)c+=A[Math.floor(Math.random()*A.length)];return c}
+const okDeck=id=>id!=='custom'||custom.length===12;
 async function olCreate(){
-  if(pick==='custom'&&custom.length!==12){OL.msg='Il tuo mazzo personale deve avere 12 carte.';return onlineView()}
+  if(!okDeck(pick)){OL.msg='Il tuo mazzo personale deve avere 12 carte.';return onlineView()}
   OL.busy=true;onlineView();
-  try{const code=newCode();const g={code,host:ME.uid,hostName:ME.name,hostDeck:deckOf(pick),hostDeckId:pick,guest:null,guestName:null,guestDeck:null,status:'open',seed:Math.random().toString(36).slice(2)+Date.now(),created:Date.now(),plays:{}};
-    const id=await NET.create(g);OL.wait={id,code};OL.busy=false;OL.msg='';onlineView();
-    OL.wait.unsub=NET.listen(id,gg=>{if(gg.status==='playing'&&gg.guest&&OL.wait&&OL.wait.id===id){const u=OL.wait.unsub;OL.wait=null;if(typeof u==='function')u();startOnline(gg,'host')}})
+  try{const code=newCode();const g={code,host:ME.uid,hostName:ME.name,hostDeck:deckOf(pick),hostDeckId:pick,hostReady:false,guest:null,guestName:null,guestDeck:null,guestDeckId:null,guestReady:false,status:'open',seed:Math.random().toString(36).slice(2)+Date.now(),created:Date.now(),plays:{}};
+    const id=await NET.create(g);OL.busy=false;OL.msg='';enterRoom({id,...g},'host')
   }catch(e){OL.busy=false;OL.msg=errIt(e);onlineView()}}
 async function olJoin(g){
-  if(pick==='custom'&&custom.length!==12){OL.msg='Il tuo mazzo personale deve avere 12 carte.';return onlineView()}
-  try{await NET.update(g.id,{guest:ME.uid,guestName:ME.name,guestDeck:deckOf(pick),guestDeckId:pick,status:'playing'});startOnline({...g,guest:ME.uid,guestName:ME.name,guestDeck:deckOf(pick),status:'playing'},'guest')}
+  if(!okDeck(pick)){OL.msg='Il tuo mazzo personale deve avere 12 carte.';return onlineView()}
+  try{const up={guest:ME.uid,guestName:ME.name,guestDeck:deckOf(pick),guestDeckId:pick,guestReady:false,status:'room'};await NET.update(g.id,up);enterRoom({...g,...up},'guest')}
   catch(e){OL.msg=errIt(e);onlineView()}}
+function enterRoom(g,role){
+  OL.room={id:g.id,role,g,shareArm:false,offerDone:false};OL.wait=null;roomView();
+  OL.room.unsub=NET.listen(g.id,gg=>{const R=OL.room;if(!R||R.id!==g.id)return;
+    if(!gg){const u=R.unsub;OL.room=null;if(typeof u==='function')u();OL.msg='La stanza è stata chiusa dall’altro giocatore.';if(view==='room')onlineView();return}
+    if(role==='guest'&&gg.guest!==ME.uid){const u=R.unsub;OL.room=null;if(typeof u==='function')u();OL.msg='Sei uscito dalla stanza.';if(view==='room')onlineView();return}
+    R.g=gg;
+    if(gg.status==='playing'){const u=R.unsub;OL.room=null;if(typeof u==='function')u();const did=role==='host'?gg.hostDeckId:gg.guestDeckId;if(did)pick=did;startOnline(gg,role);return}
+    if(role==='host'&&gg.guest&&gg.hostReady&&gg.guestReady&&gg.status!=='playing'){NET.update(g.id,{status:'playing'}).catch(()=>{})}
+    if(view==='room')roomView()})}
+function roomView(){
+  const R=OL.room;if(!R)return onlineView();view='room';S=null;
+  const g=R.g,me=R.role,op=me==='host'?'guest':'host';
+  const myDeckId=g[me+'DeckId'],opName=g[op+'Name'],ready=g[me+'Ready'],opReady=g[op+'Ready'];
+  applyBg(myDeckId||pick);
+  const offer=g['share_'+op]&&!R.offerDone,sent=!!g['share_'+me];
+  const decks=[...DECKS,...(custom.length===12?[{id:'custom',n:'Il tuo mazzo',c:custom}]:[])];
+  const plr=(name,deckId,rd,mine)=>`<div class="rp ${rd?'rdy':''}"><b>${escH(name||'In attesa…')}</b><span>${name?escH(deckId?deckName(deckId):'nessun mazzo'):'Manda il codice qui sopra'}</span><em>${name?(rd?'Pronto':'Sta scegliendo'):''}</em>${mine?'<small>(tu)</small>':''}</div>`;
+  $('#app').innerHTML=`<div class="gtop"><div class="row" style="justify-content:space-between"><h2 style="font-size:32px">Stanza di gioco</h2><button class="btn" data-act="roomleave">${me==='host'?'Chiudi la stanza':'Esci dalla stanza'}</button></div></div>
+  <div class="olbox" style="max-width:760px">
+   <div class="olwait"><span class="meta">Codice della stanza</span><div class="olcode">${escH(g.code)}</div></div>
+   <div class="rplayers">${plr(g.hostName,g.hostDeckId,g.hostReady,me==='host')}<span class="vs">VS</span>${plr(g.guestName,g.guestDeckId,g.guestReady,me==='guest')}</div>
+   ${offer?`<div class="offer"><span><b>${escH(opName)}</b> ti ha inviato il link alle sue immagini delle carte.</span><div class="row"><button class="btn brass" data-act="roffok">Scarica</button><button class="btn" data-act="roffno">No, grazie</button></div></div>`:''}
+   ${g.guest?`<div class="rshare">${zipUrl?(sent?`<span class="meta">Link alle tue immagini inviato a ${escH(opName)}.</span>`:`<button class="btn" data-act="rshare">${R.shareArm?`Conferma: invia a ${escH(opName)}`:'Invia il link alle mie immagini'}</button>`):'<span class="meta">Per inviare le tue immagini, prima importale da un link in Immagini carte.</span>'}</div>`:''}
+   <h3 style="font-size:22px">Scegli il tuo mazzo</h3>
+   <div class="rdecks">${decks.map(d=>`<button class="chipdeck" data-rdeck="${d.id}" aria-pressed="${myDeckId===d.id}" ${ready?'disabled':''}>${escH(d.n)}</button>`).join('')}</div>
+   <div class="row"><button class="btn ${ready?'':'pri'}" data-act="rready" ${!g.guest||!myDeckId?'disabled':''}>${ready?'Non sono pronto':'Sono pronto'}</button>
+   <span class="meta">${!g.guest?'In attesa che l’avversario entri con il codice…':ready&&opReady?'Si parte!':ready?`In attesa che ${escH(opName)} sia pronto…`:'Quando avete scelto il mazzo, premete entrambi “Sono pronto”.'}</span></div>
+  </div>`;
+}
 function startOnline(g,role){
   const iH=role==='host';OL.msg='';
   view='game';newGame(iH?g.hostDeck:g.guestDeck,iH?g.guestDeck:g.hostDeck,{seed:g.seed,role});
@@ -1304,7 +1343,7 @@ function startOnline(g,role){
   S.online.unsub=NET.listen(g.id,onGame);
 }
 function onGame(g){
-  if(!S||!S.online||g.id!==S.online.gid)return;S.online.last=g;
+  if(!g||!S||!S.online||g.id!==S.online.gid)return;S.online.last=g;
   const me=S.online.role,op=me==='host'?'guest':'host';
   if(g.retreat&&!S.over){if(g.retreat===op){S.msg=`${S.online.opp} si è ritirato!`;finish(0,true)}return}
   if(g[`snap_${op}`]&&!S.online.oppSnap&&!S.over){S.online.oppSnap=true;S.snapA=true;S.stake=Math.min(8,S.stake*2);S.msg=`${S.online.opp} ha fatto SNAP! La posta raddoppia.`;if(!S.busy)render()}
