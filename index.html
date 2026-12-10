@@ -61,7 +61,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .deckw{display:grid;gap:8px;align-content:start}.deckw.on .deck{border-color:var(--brass)}.seedeck{width:100%}
 .deck{text-align:left;padding:14px;border-radius:10px;background:var(--pan);border:2px solid var(--line);display:grid;gap:6px;min-height:118px}
 .deck[aria-pressed=true]{border-color:var(--brass);box-shadow:0 0 0 3px #d2a74a33}
-.deck h3{font-size:24px;display:flex;align-items:center;gap:8px}.mtabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}.mtabs button{min-height:48px;padding:6px 18px;border-radius:99px;border:2px solid var(--line);background:var(--pan);color:var(--ink);font:inherit;font-weight:700;font-size:17px;cursor:pointer}.mtabs button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#1b1408}.mtabs small{font-weight:600;opacity:.75;margin-left:4px}
+.deck h3{font-size:24px;display:flex;align-items:center;gap:8px}.spect{display:inline-flex;align-items:center;min-height:40px;padding:4px 14px;border-radius:99px;border:1px solid #8fe3ff;color:#bfefff;font-weight:700;background:#0d2a3acc}
+.mtabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}.mtabs button{min-height:48px;padding:6px 18px;border-radius:99px;border:2px solid var(--line);background:var(--pan);color:var(--ink);font:inherit;font-weight:700;font-size:17px;cursor:pointer}.mtabs button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#1b1408}.mtabs small{font-weight:600;opacity:.75;margin-left:4px}
 .star{color:#f2c94c;text-shadow:0 0 8px #f2c94c88;font-size:.9em;flex:none}
 .renf{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.renf input,#bname{min-height:44px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:#0006;color:var(--ink);font-family:inherit;font-weight:700;font-size:22px;max-width:100%;width:320px}
 .deck small{color:var(--mut);font-size:14px}
@@ -276,10 +277,10 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.38'};
+const VER={n:'1.39'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
 const FAC={bau:{n:'Bauhaus',c:'#4a7fd4'},cap:{n:'Capitol',c:'#d67a32'},imp:{n:'Imperial',c:'#a8804a'},mis:{n:'Mishima',c:'#c8374a'},cyb:{n:'Cybertronic',c:'#93acbf'},fra:{n:'Fratellanza',c:'#dcc274'},leg:{n:'Legione Oscura',c:'#86b434'},car:{n:'Cartello',c:'#b0a28c'},gen:{n:'Generale',c:'#a39882'}};
 const EMB={
 bau:'<circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4" stroke="currentColor" stroke-width="3"/>',
@@ -951,6 +952,7 @@ function aiPlan(){
   return plan;
 
 }
+const whoN=o=>S&&S.online&&S.online.spec?(o?S.online.opp:S.online.hostName):(o?'Avversario':'Tu');
 async function endTurn(remote){
   if(S.online&&!remote){if(S.waiting||S.busy||S.over)return;S.waiting=true;S.busy=true;S.sel=null;S.msg=`In attesa di ${S.online.opp}…`;render();
     NET.update(S.online.gid,{[`plays.t${S.turn}_${S.online.role}`]:S.staged.map(p=>({u:p.c.uid,li:p.li,t:p.tgt||null}))}).catch(e=>{S.waiting=false;S.busy=false;S.msg='Errore di rete: riprova.';render()});return}
@@ -961,28 +963,29 @@ async function endTurn(remote){
   S.hands[0]=S.hands[0].filter(c=>!mine.some(p=>p.c===c));
   const w0=wins(0),w1=wins(1);
   const first=w0>w1?0:w1>w0?1:(()=>{const h=R()<.5;if(!S.online)return h?0:1;return h===(S.online.role==='host')?0:1})();
-  S.msg=first===0?'Riveli per primo.':'L’avversario rivela per primo.';render();await sleep(600);
+  S.msg=S.online&&S.online.spec?`${escH(whoN(first))} rivela per primo.`:first===0?'Riveli per primo.':'L’avversario rivela per primo.';render();await sleep(600);
   const order=first===0?[...mine.map(p=>({...p,o:0})),...ai.map(p=>({...p,o:1}))]:[...ai.map(p=>({...p,o:1})),...mine.map(p=>({...p,o:0}))];
   for(const p of order){
     const L=S.locs[p.li];
     if(p.o===0)S.staged=S.staged.filter(x=>x.c!==p.c);
     if(p.c.def.sup){const t=allIn().find(x=>x.uid===p.tgt);
-      if(!t||(!p.c.def.foe&&t.owner!==p.o)||(p.c.def.foe&&t.owner===p.o)){S.msg=`${p.o?'Avversario':'Tu'}: ${p.c.def.n} non ha più un bersaglio`}
-      else{flash=new Set([t.uid]);S.msg=`${p.o?'Avversario':'Tu'}: ${p.c.def.n} su ${t.def.n}`;render();await sleep(300);FXQ=[];applySup(p.c,t);await playFX()}
+      if(!t||(!p.c.def.foe&&t.owner!==p.o)||(p.c.def.foe&&t.owner===p.o)){S.msg=`${whoN(p.o)}: ${p.c.def.n} non ha più un bersaglio`}
+      else{flash=new Set([t.uid]);S.msg=`${whoN(p.o)}: ${p.c.def.n} su ${t.def.n}`;render();await sleep(300);FXQ=[];applySup(p.c,t);await playFX()}
       render();await sleep(650);continue}
     if(L.cards[p.o].length>=capOf(L)){if(S.hands[p.o].length<7)S.hands[p.o].push(p.c);continue}
-    p.c.loc=p.li;L.cards[p.o].push(p.c);flash=new Set([p.c.uid]);S.msg=`${p.o?'Avversario':'Tu'}: ${p.c.def.n}`;
+    p.c.loc=p.li;L.cards[p.o].push(p.c);flash=new Set([p.c.uid]);S.msg=`${whoN(p.o)}: ${p.c.def.n}`;
     S.enterUid=p.c.uid;render();S.enterUid=null;burst(p.c.uid);
     if(p.c.def.rev){await sleep(620);FXQ=[];p.c.def.rev(p.c);await playFX();render();await sleep(380)}
     else{await sleep(800)}
   }
   S.staged=[];flash=new Set();S.busy=false;S.waiting=false;
   if(S.turn>=6)return finish(null);
-  if(S.online){nextTurn();if(S.online.last)onGame(S.online.last);return}
+  if(S.online){nextTurn();if(S.online.spec){S.busy=true;S.online.idle=false}if(S.online.last)onGame(S.online.last);return}
   if(S.turn>=4&&S.stake>=4&&wins(1)===0&&Math.random()<.6){S.msg='L’avversario si ritira!';return finish(0,true)}
   nextTurn();
 }
 function finish(forced,retreat){
+  if(S.online&&S.online.spec){const a=wins(0),b=wins(1);let res=a>b?0:b>a?1:-1;if(res===-1){const ta=S.locs.reduce((s,L,i)=>s+locPow(i,0),0),tb=S.locs.reduce((s,L,i)=>s+locPow(i,1),0);res=ta>tb?0:tb>ta?1:-1}S.fast=false;S.over={res,spec:true};if(S.online.unsub)S.online.unsub();render();return}
   let res;
   if(forced!=null)res=forced;
   else{const a=wins(0),b=wins(1);if(a!==b)res=a>b?0:1;else{const ta=S.locs.reduce((s,L,i)=>s+locPow(i,0),0),tb=S.locs.reduce((s,L,i)=>s+locPow(i,1),0);res=ta>tb?0:tb>ta?1:-1}}
@@ -1012,7 +1015,7 @@ function detailHTML(){
   return `<div class="detail" style="--fc:${FAC[d.f].c}">${statsHTML(d,artUrl(d.id),c)}<h3>${d.n}</h3><span class="meta">${FAC[d.f].n} · costo ${d.c} · potere ${p}${p!==d.p?` (base ${d.p})`:''}${c.owner===1?' · avversario':''}</span><p>${d.t}</p>${c.att&&c.att.length?`<p><b>Supporti:</b> ${c.att.join(', ')}</p>`:''}${extra.length?`<p><b>Stato:</b> ${extra.join(', ')}</p>`:''}${linkHTML(d)}</div>`;
 }
 function render(){
-  if(!S)return;
+  if(!S)return;if(S.fast)return;const SP=!!(S.online&&S.online.spec);
   const used=spent(S.staged),en=S.en[0]-used,sel=S.sel!=null?S.hands[0].find(c=>c.uid===S.sel):null;
   S._tg=sel&&sel.def.sup&&sel.def.c<=en&&!S.busy?new Set(targets(sel,0).map(t=>t.uid)):null;
   const fronts=S.locs.map((L,i)=>{
@@ -1023,19 +1026,20 @@ function render(){
       <div class="pw m"><span class="${L.revealed&&locWin(i)===0?'win':''}">${a}${a===b&&locWin(i)===0?' ★':''}</span></div></div>${slots(i,0)}</div>`}).join('');
   const hand=S.hands[0].filter(c=>!S.staged.some(p=>p.c===c)).map(c=>cardHTML(c.def,{cls:(S.dragUid===c.uid?'dragsrc ':'')+(c.def.c>en||(c.def.sup&&!targets(c,0).length)?'no ':'')+(S.sel===c.uid?'sel':''),extra:`data-hand="${c.uid}"`})).join('')||'<span class="meta" style="color:var(--mut)">Mano vuota.</span>';
   $('#app').innerHTML=`<div class="gm">
-  <div class="who who-m"><span class="av">${emb(DEF[(S.myDeck||[])[0]]?DEF[S.myDeck[0]].f:'gen')}</span><div><b>Tu</b><small>${(deckObj(S.deckId)||{n:'Il tuo mazzo'}).n}</small></div></div>
-  <div class="who who-o"><div><b>Avversario</b><small>${S.aiName||''}</small></div><span class="av">${emb(DEF[(S.aiDeck||[])[0]]?DEF[S.aiDeck[0]].f:'gen')}</span></div>
+  <div class="who who-m"><span class="av">${emb(DEF[(S.myDeck||[])[0]]?DEF[S.myDeck[0]].f:'gen')}</span><div><b>${SP?escH(S.online.hostName):'Tu'}</b><small>${SP?escH(S.specDeck):escH((deckObj(S.deckId)||{n:'Il tuo mazzo'}).n)}</small></div></div>
+  <div class="who who-o"><div><b>${SP?escH(S.online.opp):'Avversario'}</b><small>${SP?escH(S.specOpp):escH(S.aiName||'')}</small></div><span class="av">${emb(DEF[(S.aiDeck||[])[0]]?DEF[S.aiDeck[0]].f:'gen')}</span></div>
   <div class="top"><div class="turn">Turno ${S.turn}<span>/6</span></div>
-    <div class="stake"><span class="cube"></span> Posta ${S.stake} ${S.snapP?'· hai fatto Snap':''}</div>
-    <div class="row"><button class="btn brass" data-act="snap" ${S.snapP||S.turn>=6||S.busy?'disabled':''}>Snap!</button><button class="btn" data-act="ret" ${S.busy?'disabled':''}>${S.retArm?'Conferma ritirata':'Ritirati'}</button>${S.online&&zipUrl&&!S.online.shared?`<button class="btn" data-act="share">${S.shareArm?`Conferma: invia a ${escH(S.online.opp)}`:'Invia le mie immagini'}</button>`:''}</div>
+    <div class="stake"><span class="cube"></span> Posta ${S.stake} ${S.snapP&&!SP?'· hai fatto Snap':''}</div>
+    ${SP?`<div class="row"><span class="spect">👁 Visitatore</span><button class="btn" data-act="specexit">Esci</button></div>`:`<div class="row"><button class="btn brass" data-act="snap" ${S.snapP||S.turn>=6||S.busy?'disabled':''}>Snap!</button><button class="btn" data-act="ret" ${S.busy?'disabled':''}>${S.retArm?'Conferma ritirata':'Ritirati'}</button>${S.online&&zipUrl&&!S.online.shared?`<button class="btn" data-act="share">${S.shareArm?`Conferma: invia a ${escH(S.online.opp)}`:'Invia le mie immagini'}</button>`:''}</div>`}
     ${S.online&&S.online.offer?`<div class="offer"><span><b>${escH(S.online.opp)}</b> ti ha inviato il link alle sue immagini delle carte.</span><div class="row"><button class="btn brass" data-act="offerok">Scarica</button><button class="btn" data-act="offerno">No, grazie</button></div></div>`:''}
     <div class="msg" aria-live="polite">${S.msg||''}</div></div>
   <div class="board">${fronts}</div>
   ${S.staged.some(p=>p.c.def.sup)?`<div class="pend">${S.staged.filter(p=>p.c.def.sup).map(p=>{const t=allIn().find(x=>x.uid===p.tgt);return `<button data-unst="${p.c.uid}">${p.c.def.n} → ${t?t.def.n:'?'} ✕</button>`}).join('')}</div>`:''}
   ${detailHTML()}
-  <div class="hand">${hand}</div>
+  ${SP?`<div class="hand"><span class="meta" style="color:var(--mut)">Stai guardando la partita come visitatore: le mani dei giocatori restano nascoste.</span></div>
+  <div class="acts"><div class="energy"><span>Mano di ${escH(S.online.hostName)}: ${S.hands[0].length} carte · ${escH(S.online.opp)}: ${S.hands[1].length} carte</span></div></div>`:`<div class="hand">${hand}</div>
   <div class="acts"><div class="energy"><div class="orb" aria-label="Energia ${en}"><b>${en}</b></div><span>energia · mazzo ${S.decks[0].length}</span></div>
-    <div class="row"><button class="btn" data-act="undo" ${!S.staged.length||S.busy?'disabled':''}>Annulla mosse</button><button class="btn pri" data-act="end" ${S.busy?'disabled':''}>${S.turn===6?'Fine partita':'Fine turno'}</button></div></div>
+    <div class="row"><button class="btn" data-act="undo" ${!S.staged.length||S.busy?'disabled':''}>Annulla mosse</button><button class="btn pri" data-act="end" ${S.busy?'disabled':''}>${S.turn===6?'Fine partita':'Fine turno'}</button></div></div>`}
   </div>${S.over?overHTML():zoomHTML()}`;
 }
 function zoomHTML(){
@@ -1057,7 +1061,8 @@ function zoomHTML(){
    ${!d.sup?statsHTML(d,null,c):''}
    <div class="zbtns">${btns}${linkHTML(d)}</div></div></div></div>`;
 }
-function overHTML(){const o=S.over;const t=o.res===0?'Vittoria':o.res===1?'Sconfitta':'Pareggio';const why=o.retreat?(o.res===0?'L’avversario si è ritirato.':'Ti sei ritirato.'):`Fortificazioni vinte: tu ${wins(0)}, avversario ${wins(1)}.`;
+function overHTML(){const o=S.over;if(o.spec){const H=S.online.hostName,G=S.online.opp;const t=o.gone?'Partita chiusa':o.res===0?`Vince ${escH(H)}`:o.res===1?`Vince ${escH(G)}`:'Pareggio';const why=o.gone?'I giocatori hanno chiuso la partita.':o.retreat?`${escH(o.res===0?G:H)} si è ritirato.`:`Fortificazioni vinte: ${escH(H)} ${wins(0)}, ${escH(G)} ${wins(1)}.`;
+  return `<div class="over"><div><h2>${t}</h2><p>${why}</p><div class="row" style="justify-content:center"><button class="btn pri" data-act="specexit">Esci</button><button class="btn" data-act="look">Guarda il tavolo</button></div></div></div>`}const t=o.res===0?'Vittoria':o.res===1?'Sconfitta':'Pareggio';const why=o.retreat?(o.res===0?'L’avversario si è ritirato.':'Ti sei ritirato.'):`Fortificazioni vinte: tu ${wins(0)}, avversario ${wins(1)}.`;
 return `<div class="over"><div><h2>${t}</h2><p>${why}</p>${S.bonus&&(S.bonus[0]||S.bonus[1])?`<p>Missioni e bonus: tu +${S.bonus[0]}, avversario +${S.bonus[1]}</p>`:''}<p class="cubes"><span class="cube"></span> ${o.gain>=0?'+':''}${o.gain} cubi · totale ${S.online&&ME?ME.cubes+' online':cubes}</p><div class="row" style="justify-content:center">${S.online?'<button class="btn pri" data-act="online">Torna alla lobby</button>':'<button class="btn pri" data-act="again">Rivincita</button>'}<button class="btn" data-act="menu">Menu</button><button class="btn" data-act="look">Guarda il tavolo</button></div></div></div>`}
 
 /* ---------- menu e deck builder ---------- */
@@ -1218,13 +1223,14 @@ $('#app').addEventListener('change',async e=>{const t=e.target;if(t.id==='bname'
 /* ---------- eventi ---------- */
 let retTimer;
 $('#app').addEventListener('click',e=>{
-  if(e.target.closest('a,label,input'))return;const t=e.target.closest('[data-act],[data-hand],[data-loc],[data-insp],[data-deck],[data-pool],[data-bf],[data-bk],[data-gf],[data-gimg],[data-unst],[data-dv],[data-cset],[data-join],[data-rdeck],[data-mtab],[data-act=zclose]');if(!t)return;
+  if(e.target.closest('a,label,input'))return;const t=e.target.closest('[data-act],[data-hand],[data-loc],[data-insp],[data-deck],[data-pool],[data-bf],[data-bk],[data-gf],[data-gimg],[data-unst],[data-dv],[data-cset],[data-join],[data-rdeck],[data-mtab],[data-spec],[data-act=zclose]');if(!t)return;
   const a=t.dataset;
   if(a.mtab){mtab=a.mtab;store.set('mtab',mtab);menu();return}
   if(a.deck){pick=a.deck;store.set('scelta',pick);menu();return}
   if(a.bf){bf=a.bf;builder();return}
   if(a.dv){dvSel=a.dv;const y=scrollY;deckView();scrollTo(0,y);const g=$('#dvd');if(g&&(g.getBoundingClientRect().top<0||g.getBoundingClientRect().bottom>innerHeight))g.scrollIntoView({block:'start'});return}
   if(a.rdeck){const R=OL.room;if(!R||!okDeck(a.rdeck))return;const me=R.role;pick=a.rdeck;store.set('scelta',pick);NET.update(R.id,{[me+'Deck']:deckOf(a.rdeck),[me+'DeckId']:a.rdeck,[me+'DeckName']:deckName(a.rdeck),[me+'Ready']:false}).catch(e=>toast(errIt(e),5000));return}
+  if(a.spec){const g=(OL.live||[]).find(x=>x.id===a.spec);if(g&&ME&&NET)startSpectate(g);return}
   if(a.join){const g=OL.games.find(x=>x.id===a.join);if(g&&ME)olJoin(g);return}
   if(a.cset){cset=a.cset;const y=scrollY;gallery();const d=$('#cropd');if(d)d.open=true;scrollTo(0,y);return}
   if(a.gf){bf=a.gf;gallery();return}
@@ -1256,6 +1262,7 @@ $('#app').addEventListener('click',e=>{
     case 'roffok':{const R=OL.room;if(!R)return;const op=R.role==='host'?'guest':'host';const u=R.g['share_'+op];R.offerDone=true;roomView();if(u)importUrl(u,true).then(()=>{if(ME&&NET.savePrefs)NET.savePrefs(ME.uid,{zipUrl:u}).catch(()=>{});if(view==='room')roomView()});return}
     case 'rreshare':{const R=OL.room;if(!R||!zipUrl)return;NET.update(R.id,{['share_'+R.role]:zipUrl+(zipUrl.includes('#')?'':'#'+Date.now())}).then(()=>toast('Link inviato di nuovo.',3000)).catch(e=>toast(errIt(e),5000));return}
     case 'rdeckshare':{const R=OL.room;if(!R)return;const did=R.g[R.role+'DeckId'],sd=deckObj(did);if(!sd||!sd.mine||!sd.ok)return;if(!R.deckArm){R.deckArm=true;roomView();setTimeout(()=>{if(OL.room&&OL.room.deckArm){OL.room.deckArm=false;roomView()}},5000);return}R.deckArm=false;const t=Date.now();R.deckSentT=t;R.deckSentId=did;NET.update(R.id,{['deck_'+R.role]:{n:cleanN(sd.n),c:sd.c.slice(),t}}).catch(e=>toast(errIt(e),5000));roomView();return}
+    case 'specexit':{if(S&&S.online&&S.online.unsub)S.online.unsub();S=null;OL.msg='';onlineView();olRefresh();return}
     case 'roffno':if(OL.room){OL.room.offerDone=true;roomView()}return;
     case 'roomleave':{const R=OL.room;OL.room=null;if(R){if(typeof R.unsub==='function')R.unsub();if(R.role==='host')NET.remove(R.id).catch(()=>{});else NET.update(R.id,{guest:null,guestName:null,guestDeck:null,guestDeckId:null,guestReady:false,hostReady:false,status:'open'}).catch(()=>{})}onlineView();olRefresh();return}
     case 'share':if(!S||!S.online)return;if(!S.shareArm){S.shareArm=true;render();setTimeout(()=>{if(S&&S.shareArm){S.shareArm=false;render()}},5000);return}
@@ -1273,7 +1280,7 @@ $('#app').addEventListener('click',e=>{
     case 'save':pick='m:'+editKey;store.set('scelta',pick);menu();return;
     case 'menu':if(OL.room){const R=OL.room;OL.room=null;if(typeof R.unsub==='function')R.unsub();if(R.role==='host')NET.remove(R.id).catch(()=>{});else NET.update(R.id,{guest:null,guestName:null,guestDeck:null,guestDeckId:null,guestReady:false,hostReady:false,status:'open'}).catch(()=>{})}if(S&&S.online&&typeof S.online.unsub==='function')S.online.unsub();if(OL.wait){const w=OL.wait;OL.wait=null;if(typeof w.unsub==='function')w.unsub();NET.remove(w.id).catch(()=>{})}menu();return;
     case 'again':{view='game';const an=S.aiName,di=S.deckId;newGame(S.myDeck,S.aiDeck);S.aiName=an;S.deckId=di;S.bf=battleBg();applyBg(di,S.bf);S.msg=`Rivincita contro: ${an}`;render();return}
-    case 'look':S.over=null;S.busy=true;S.msg='Partita finita. Torna al menu dal pulsante qui sotto.';render();$('[data-act=end]').outerHTML='<button class="btn pri" data-act="menu">Menu</button>';return;
+    case 'look':S.over=null;S.busy=true;S.msg='Partita finita. Torna al menu dal pulsante qui sotto.';render();($('[data-act=end]')||{}).outerHTML='<button class="btn pri" data-act="menu">Menu</button>';return;
     case 'end':endTurn();return;
     case 'undo':S.staged=[];S.sel=null;render();return;
     case 'snap':if(!S.snapP&&S.turn<6&&!S.over){if(S.online)NET.update(S.online.gid,{[`snap_${S.online.role}`]:S.turn}).catch(()=>{});S.snapP=true;S.stake=Math.min(8,S.stake*2);S.msg='SNAP! La posta raddoppia.';render()}return;
@@ -1336,6 +1343,7 @@ async function netInit(){
       async register(email,pw,name){const c=await auth.createUserWithEmailAndPassword(email,pw);await c.user.updateProfile({displayName:name});await db.collection('users').doc(c.user.uid).set({name,cubes:0,wins:0,losses:0,created:Date.now()},{merge:true});return c.user},
       login:(e,p)=>auth.signInWithEmailAndPassword(e,p),logout:()=>auth.signOut(),reset:e=>auth.sendPasswordResetEmail(e),
       async create(g){const r=await db.collection('games').add(g);return r.id},
+      async liveGames(){const q=await db.collection('games').where('status','==','playing').limit(30).get();return q.docs.map(d=>({id:d.id,...d.data()}))},
       async openGames(){const q=await db.collection('games').where('status','==','open').limit(30).get();return q.docs.map(d=>({id:d.id,...d.data()}))},
       async findCode(code){const q=await db.collection('games').where('code','==',code).where('status','==','open').limit(1).get();return q.empty?null:{id:q.docs[0].id,...q.docs[0].data()}},
       update:(id,data)=>db.collection('games').doc(id).update(data),
@@ -1381,12 +1389,14 @@ function onlineView(){
     <div class="row"><button class="btn pri" data-act="olcreate" ${OL.busy?'disabled':''}>Crea partita</button>
     <form class="row" id="codef"><input id="ocode" placeholder="Codice partita" maxlength="9" aria-label="Codice partita" style="min-height:44px;font-size:16px;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:#0006;color:var(--ink);width:170px;text-transform:uppercase"><button class="btn brass" type="submit">Unisciti</button></form></div>
     <h3 style="margin-top:18px;font-size:22px">Partite aperte <button class="btn" data-act="olrefresh" style="min-height:36px;padding:2px 12px;font-size:14px;margin-left:8px">Aggiorna</button></h3>
-    <div class="olist">${OL.games.length?OL.games.map(g=>`<div class="olg"><div><b>${escH(g.hostName)}</b><span class="meta">${escH(g.hostDeckName||deckName(g.hostDeckId))} · codice ${escH(g.code)}</span></div>${g.host===ME.uid?'<span class="meta">la tua</span>':`<button class="btn brass" data-join="${escH(g.id)}">Unisciti</button>`}</div>`).join(''):'<p class="meta">Nessuna partita aperta. Creane una e manda il codice a un amico.</p>'}</div>`}
+    <div class="olist">${OL.games.length?OL.games.map(g=>`<div class="olg"><div><b>${escH(g.hostName)}</b><span class="meta">${escH(g.hostDeckName||deckName(g.hostDeckId))} · codice ${escH(g.code)}</span></div>${g.host===ME.uid?'<span class="meta">la tua</span>':`<button class="btn brass" data-join="${escH(g.id)}">Unisciti</button>`}</div>`).join(''):'<p class="meta">Nessuna partita aperta. Creane una e manda il codice a un amico.</p>'}</div>
+    <h3 style="margin-top:18px;font-size:22px">Partite in corso</h3>
+    <div class="olist">${(OL.live||[]).length?OL.live.map(g=>`<div class="olg"><div><b>${escH(g.hostName)} contro ${escH(g.guestName||'?')}</b><span class="meta">${escH(g.hostDeckName||deckName(g.hostDeckId))} · ${escH(g.guestDeckName||deckName(g.guestDeckId))}</span></div>${g.host===ME.uid||g.guest===ME.uid?'<span class="meta">la tua</span>':`<button class="btn" data-spec="${escH(g.id)}">Guarda</button>`}</div>`).join(''):'<p class="meta">Nessuna partita in corso in questo momento.</p>'}</div>`}
   $('#app').innerHTML=`<div class="gtop"><div class="row" style="justify-content:space-between"><h2 style="font-size:32px">Gioca online</h2><button class="btn" data-act="menu">Menu</button></div></div>
   <div class="olbox">${body}${OL.msg?`<p class="olmsg" aria-live="polite">${escH(OL.msg)}</p>`:''}</div>
   <p class="note">La modalità online funziona dalla versione su GitHub Pages o dall’app installata. Le immagini delle carte restano personali: ognuno vede le sue.</p>`;
 }
-async function olRefresh(){try{const gs=await NET.openGames();OL.games=gs.filter(g=>Date.now()-(g.created||0)<3*3600e3).sort((a,b)=>(b.created||0)-(a.created||0))}catch(e){OL.msg=errIt(e)}if(view==='online')onlineView()}
+async function olRefresh(){const fresh=g=>Date.now()-(g.created||0)<3*3600e3,ord=(a,b)=>(b.created||0)-(a.created||0);try{const gs=await NET.openGames();OL.games=gs.filter(fresh).sort(ord)}catch(e){OL.msg=errIt(e)}try{OL.live=NET.liveGames?(await NET.liveGames()).filter(fresh).sort(ord):[]}catch(e){OL.live=[]}if(view==='online')onlineView()}
 function newCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<5;i++)c+=A[Math.floor(Math.random()*A.length)];return c}
 const okDeck=id=>{const d=deckObj(id);return !!(d&&d.ok)};
 async function olCreate(){
@@ -1444,8 +1454,29 @@ function startOnline(g,role){
   S.aiName=S.online.opp;S.deckId=pick;S.bf=battleBg();applyBg(pick,S.bf);S.msg=`Partita online contro ${S.online.opp}`;render();
   S.online.unsub=NET.listen(g.id,onGame);
 }
+function startSpectate(g){
+  OL.msg='';view='game';newGame(g.hostDeck,g.guestDeck,{seed:g.seed,role:'host'});
+  S.online={gid:g.id,role:'host',spec:true,opp:g.guestName,hostName:g.hostName,done:{},oppSnap:false,hostSnap:false,last:null};
+  S.aiName=g.guestName;S.deckId=g.hostDeckId;S.specDeck=g.hostDeckName||deckName(g.hostDeckId);S.specOpp=g.guestDeckName||deckName(g.guestDeckId);
+  S.bf=battleBg();applyBg(pick,S.bf);S.busy=true;S.msg=`Stai guardando ${g.hostName} contro ${g.guestName}`;render();
+  S.online.unsub=NET.listen(g.id,specGame);
+}
+function specGame(g){
+  if(!S||!S.online||!S.online.spec)return;
+  if(!g){if(!S.over){S.msg='La partita è stata chiusa.';S.over={res:-2,spec:true,gone:true};render()}return}
+  if(g.id!==S.online.gid)return;S.online.last=g;
+  if(g.retreat&&!S.over&&!S.fast){const w=g.retreat==='host'?1:0;S.msg=`${g.retreat==='host'?g.hostName:g.guestName} si è ritirato!`;S.over={res:w,spec:true,retreat:true};if(S.online.unsub)S.online.unsub();render();return}
+  if(g.snap_host&&!S.online.hostSnap){S.online.hostSnap=true;S.snapP=true;S.stake=Math.min(8,S.stake*2);S.msg=`${g.hostName} ha fatto SNAP!`;if(!S.waitingRev)render()}
+  if(g.snap_guest&&!S.online.oppSnap){S.online.oppSnap=true;S.snapA=true;S.stake=Math.min(8,S.stake*2);S.msg=`${g.guestName} ha fatto SNAP!`;if(!S.waitingRev)render()}
+  const pl=g.plays||{},t=S.turn,a=pl[`t${t}_host`],b=pl[`t${t}_guest`];
+  if(a&&b&&!S.online.done[t]&&!S.over){S.online.done[t]=true;
+    S.fast=!!(pl[`t${t+1}_host`]&&pl[`t${t+1}_guest`])||(t===6?false:false);S.waitingRev=true;
+    S.staged=a.map(p=>({c:S.hands[0].find(x=>x.uid===p.u),li:p.li,tgt:p.t})).filter(p=>p.c);
+    endTurn(b).then(()=>{S&&(S.waitingRev=false)})}
+  else if(!S.busy||S.online.idle){S.fast=false;S.online.idle=true;S.busy=true;S.msg=S.fast?S.msg:`Turno ${S.turn}: i giocatori stanno scegliendo le carte…`;render()}
+}
 function onGame(g){
-  if(!g||!S||!S.online||g.id!==S.online.gid)return;S.online.last=g;
+  if(!g||!S||!S.online||g.id!==S.online.gid)return;if(S.online.spec)return specGame(g);S.online.last=g;
   const me=S.online.role,op=me==='host'?'guest':'host';
   if(g.retreat&&!S.over){if(g.retreat===op){S.msg=`${S.online.opp} si è ritirato!`;finish(0,true)}return}
   if(g[`snap_${op}`]&&!S.online.oppSnap&&!S.over){S.online.oppSnap=true;S.snapA=true;S.stake=Math.min(8,S.stake*2);S.msg=`${S.online.opp} ha fatto SNAP! La posta raddoppia.`;if(!S.busy)render()}
