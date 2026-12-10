@@ -251,7 +251,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.28'};
+const VER={n:'1.29'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -1038,6 +1038,7 @@ function deckView(){
   <div class="pool">${cards.map(x=>cardHTML(x,{cls:dvSel===x.id?'sel':'',extra:`data-dv="${x.id}"`})).join('')}</div>`;
 }
 function menu(){
+  if(typeof clearGhosts==='function')clearGhosts();drag=null;
   setTimeout(()=>applyBg(pick),0);
   view='menu';S=null;
   const cd=custom.length===12?{id:'custom',n:'Il tuo mazzo',d:custom.map(id=>DEF[id].n).slice(0,5).join(', ')+'…',c:custom}:null;
@@ -1202,14 +1203,18 @@ function dropAt(c,x,y){const el=document.elementFromPoint(x,y);if(!el)return fal
   if(c.def.sup){const m=el.closest('[data-insp]');if(!m)return false;const d=ds.find(q=>q.t.uid===+m.dataset.insp);if(d){stageTo(c,d);return true}return false}
   const l=el.closest('[data-loc]')||(el.closest('.front')&&el.closest('.front').querySelector('[data-loc]'));if(!l)return false;const d=ds.find(q=>q.li===+l.dataset.loc);if(d){stageTo(c,d);return true}return false}
 let drag=null,lastTap={uid:0,t:0},tapTimer=null;
+const clearGhosts=()=>{document.querySelectorAll('.drag-ghost').forEach(g=>g.remove());document.querySelectorAll('.hov').forEach(x=>x.classList.remove('hov'))};
+window.addEventListener('pointerdown',()=>{if(!drag)clearGhosts()},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&drag){clearGhosts();drag=null;if(S){S.dragUid=null;S.sel=null}}});
 $('#app').addEventListener('pointerdown',e=>{const h=e.target.closest('[data-hand]');if(!h||!S||S.busy||S.over||e.button>0)return;drag={uid:+h.dataset.hand,x:e.clientX,y:e.clientY,on:false,src:h,id:e.pointerId}});
 window.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
   if(!drag.on){if(Math.hypot(dx,dy)<10)return;if(Math.abs(dx)>Math.abs(dy)*1.3&&e.pointerType==='touch'){drag=null;return}
-    const c=S.hands[0].find(x=>x.uid===drag.uid);if(!c){drag=null;return}drag.on=true;drag.c=c;S.dragUid=c.uid;const g=drag.src.cloneNode(true);g.classList.add('drag-ghost');g.style.width=drag.src.offsetWidth+'px';document.body.appendChild(g);drag.g=g;S.sel=c.uid;S.zoom=null;render()}
+    const c=S.hands[0].find(x=>x.uid===drag.uid);if(!c){drag=null;return}drag.on=true;drag.c=c;S.dragUid=c.uid;try{document.documentElement.setPointerCapture(e.pointerId)}catch(_){}const g=drag.src.cloneNode(true);g.classList.add('drag-ghost');g.style.width=drag.src.offsetWidth+'px';document.body.appendChild(g);drag.g=g;S.sel=c.uid;S.zoom=null;render()}
   e.preventDefault();drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';
   document.querySelectorAll('.hov').forEach(x=>x.classList.remove('hov'));const el=document.elementFromPoint(e.clientX,e.clientY);if(el){const t=el.closest('.loc.can,.mini.can');if(t)t.classList.add('hov')}},{passive:false});
 function endDrag(e){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;
-  if(d.on){d.g.remove();S.dragUid=null;document.querySelectorAll('.hov').forEach(x=>x.classList.remove('hov'));if(!dropAt(d.c,e.clientX,e.clientY)){S.sel=null;S.msg='Rilascia la carta su una fortificazione o un guerriero illuminato.';render()}return}
+  try{document.documentElement.releasePointerCapture(e.pointerId)}catch(_){}
+  if(d.on){d.g.remove();clearGhosts();S.dragUid=null;document.querySelectorAll('.hov').forEach(x=>x.classList.remove('hov'));if(!dropAt(d.c,e.clientX,e.clientY)){S.sel=null;S.msg='Rilascia la carta su una fortificazione o un guerriero illuminato.';render()}return}
   if(e.type==='pointercancel')return;
   const now=Date.now();const c=S.hands[0].find(x=>x.uid===d.uid);if(!c)return;
   if(lastTap.uid===d.uid&&now-lastTap.t<320){clearTimeout(tapTimer);lastTap={uid:0,t:0};S.zoom=null;arm(c);return}
