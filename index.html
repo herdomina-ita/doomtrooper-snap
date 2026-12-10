@@ -258,7 +258,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.32'};
+const VER={n:'1.33'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -1182,6 +1182,7 @@ $('#app').addEventListener('click',e=>{
     case 'rready':{const R=OL.room;if(!R)return;const me=R.role;NET.update(R.id,{[me+'Ready']:!R.g[me+'Ready']}).catch(e=>{OL.msg=errIt(e)});return}
     case 'rshare':{const R=OL.room;if(!R||!zipUrl)return;if(!R.shareArm){R.shareArm=true;roomView();setTimeout(()=>{if(OL.room&&OL.room.shareArm){OL.room.shareArm=false;roomView()}},5000);return}R.shareArm=false;NET.update(R.id,{['share_'+R.role]:zipUrl}).catch(e=>toast(errIt(e),5000));return}
     case 'roffok':{const R=OL.room;if(!R)return;const op=R.role==='host'?'guest':'host';const u=R.g['share_'+op];R.offerDone=true;roomView();if(u)importUrl(u,true).then(()=>{if(ME&&NET.savePrefs)NET.savePrefs(ME.uid,{zipUrl:u}).catch(()=>{});if(view==='room')roomView()});return}
+    case 'rreshare':{const R=OL.room;if(!R||!zipUrl)return;NET.update(R.id,{['share_'+R.role]:zipUrl+(zipUrl.includes('#')?'':'#'+Date.now())}).then(()=>toast('Link inviato di nuovo.',3000)).catch(e=>toast(errIt(e),5000));return}
     case 'roffno':if(OL.room){OL.room.offerDone=true;roomView()}return;
     case 'roomleave':{const R=OL.room;OL.room=null;if(R){if(typeof R.unsub==='function')R.unsub();if(R.role==='host')NET.remove(R.id).catch(()=>{});else NET.update(R.id,{guest:null,guestName:null,guestDeck:null,guestDeckId:null,guestReady:false,hostReady:false,status:'open'}).catch(()=>{})}onlineView();olRefresh();return}
     case 'share':if(!S||!S.online)return;if(!S.shareArm){S.shareArm=true;render();setTimeout(()=>{if(S&&S.shareArm){S.shareArm=false;render()}},5000);return}
@@ -1299,12 +1300,12 @@ const okDeck=id=>id!=='custom'||custom.length===12;
 async function olCreate(){
   if(!okDeck(pick)){OL.msg='Il tuo mazzo personale deve avere 12 carte.';return onlineView()}
   OL.busy=true;onlineView();
-  try{const code=newCode();const g={code,host:ME.uid,hostName:ME.name,hostDeck:deckOf(pick),hostDeckId:pick,hostReady:false,guest:null,guestName:null,guestDeck:null,guestDeckId:null,guestReady:false,status:'open',seed:Math.random().toString(36).slice(2)+Date.now(),created:Date.now(),plays:{}};
+  try{const code=newCode();const g={code,host:ME.uid,hostName:ME.name,hostDeck:deckOf(pick),hostDeckId:pick,hostReady:false,hostVer:VER.n,guest:null,guestName:null,guestDeck:null,guestDeckId:null,guestReady:false,status:'open',seed:Math.random().toString(36).slice(2)+Date.now(),created:Date.now(),plays:{}};
     const id=await NET.create(g);OL.busy=false;OL.msg='';enterRoom({id,...g},'host')
   }catch(e){OL.busy=false;OL.msg=errIt(e);onlineView()}}
 async function olJoin(g){
   if(!okDeck(pick)){OL.msg='Il tuo mazzo personale deve avere 12 carte.';return onlineView()}
-  try{const up={guest:ME.uid,guestName:ME.name,guestDeck:deckOf(pick),guestDeckId:pick,guestReady:false,status:'room'};await NET.update(g.id,up);enterRoom({...g,...up},'guest')}
+  try{const up={guestVer:VER.n,guest:ME.uid,guestName:ME.name,guestDeck:deckOf(pick),guestDeckId:pick,guestReady:false,status:'room'};await NET.update(g.id,up);enterRoom({...g,...up},'guest')}
   catch(e){OL.msg=errIt(e);onlineView()}}
 function enterRoom(g,role){
   OL.room={id:g.id,role,g,shareArm:false,offerDone:false};OL.wait=null;roomView();
@@ -1320,15 +1321,16 @@ function roomView(){
   const g=R.g,me=R.role,op=me==='host'?'guest':'host';
   const myDeckId=g[me+'DeckId'],opName=g[op+'Name'],ready=g[me+'Ready'],opReady=g[op+'Ready'];
   applyBg(myDeckId||pick);
-  const offer=g['share_'+op]&&!R.offerDone,sent=!!g['share_'+me];
+  if(g['share_'+op]&&R.offerSeenUrl!==g['share_'+op]){R.offerSeenUrl=g['share_'+op];R.offerDone=false}const offer=g['share_'+op]&&!R.offerDone,sent=!!g['share_'+me];
   const decks=[...DECKS,...(custom.length===12?[{id:'custom',n:'Il tuo mazzo',c:custom}]:[])];
   const plr=(name,deckId,rd,mine)=>`<div class="rp ${rd?'rdy':''}"><b>${escH(name||'In attesa…')}</b><span>${name?escH(deckId?deckName(deckId):'nessun mazzo'):'Manda il codice qui sopra'}</span><em>${name?(rd?'Pronto':'Sta scegliendo'):''}</em>${mine?'<small>(tu)</small>':''}</div>`;
   $('#app').innerHTML=`<div class="gtop"><div class="row" style="justify-content:space-between"><h2 style="font-size:32px">Stanza di gioco</h2><button class="btn" data-act="roomleave">${me==='host'?'Chiudi la stanza':'Esci dalla stanza'}</button></div></div>
   <div class="olbox" style="max-width:760px">
    <div class="olwait"><span class="meta">Codice della stanza</span><div class="olcode">${escH(g.code)}</div></div>
    <div class="rplayers">${plr(g.hostName,g.hostDeckId,g.hostReady,me==='host')}<span class="vs">VS</span>${plr(g.guestName,g.guestDeckId,g.guestReady,me==='guest')}</div>
+   ${g.guest&&g.hostVer!==g.guestVer?`<div class="offer" style="border-color:#e0664f"><span>Attenzione: state usando versioni diverse del gioco (${escH(g.hostName)}: ${escH(g.hostVer||'vecchia')}, ${escH(g.guestName)}: ${escH(g.guestVer||'vecchia')}). Chiudete e riaprite l’app, o ricaricate la pagina, finché entrambi vedete la revisione ${escH(VER.n)}.</span></div>`:''}
    ${offer?`<div class="offer"><span><b>${escH(opName)}</b> ti ha inviato il link alle sue immagini delle carte.</span><div class="row"><button class="btn brass" data-act="roffok">Scarica</button><button class="btn" data-act="roffno">No, grazie</button></div></div>`:''}
-   ${g.guest?`<div class="rshare">${zipUrl?(sent?`<span class="meta">Link alle tue immagini inviato a ${escH(opName)}.</span>`:`<button class="btn" data-act="rshare">${R.shareArm?`Conferma: invia a ${escH(opName)}`:'Invia il link alle mie immagini'}</button>`):'<span class="meta">Per inviare le tue immagini, prima importale da un link in Immagini carte.</span>'}</div>`:''}
+   ${g.guest?`<div class="rshare">${zipUrl?(sent?`<span class="meta">Link alle tue immagini inviato a ${escH(opName)}. Se non lo vede, controllate di avere la stessa revisione.</span> <button class="btn" data-act="rreshare" style="min-height:36px;padding:2px 12px;font-size:14px">Invia di nuovo</button>`:`<button class="btn" data-act="rshare">${R.shareArm?`Conferma: invia a ${escH(opName)}`:'Invia il link alle mie immagini'}</button>`):'<span class="meta">Per inviare le tue immagini, prima importale da un link in Immagini carte.</span>'}</div>`:''}
    <h3 style="font-size:22px">Scegli il tuo mazzo</h3>
    <div class="rdecks">${decks.map(d=>`<button class="chipdeck" data-rdeck="${d.id}" aria-pressed="${myDeckId===d.id}" ${ready?'disabled':''}>${escH(d.n)}</button>`).join('')}</div>
    <div class="row"><button class="btn ${ready?'':'pri'}" data-act="rready" ${!g.guest||!myDeckId?'disabled':''}>${ready?'Non sono pronto':'Sono pronto'}</button>
