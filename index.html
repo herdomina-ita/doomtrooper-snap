@@ -162,6 +162,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 #gchat form{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}#gchat input{flex:1;min-width:0;min-height:44px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:#0006;color:var(--ink);font:inherit}
 body .gm .who .av.pic{background:center/cover;clip-path:none;border-radius:50%;border:2px solid var(--brass)}
 .diffrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0 0}.diffrow span{color:var(--mut);margin-right:4px}.diffrow button{min-height:40px;padding:4px 14px;border-radius:99px;border:1px solid var(--line);background:var(--pan);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.diffrow button[aria-pressed=true]{background:#7a1f14;border-color:#d8321e;color:#fff}
+.lbwrap{overflow-x:auto}.lb{width:100%;border-collapse:collapse;font-size:16px}.lb th{text-align:left;color:var(--mut);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.lb td{padding:7px 8px;border-bottom:1px solid #ffffff10;white-space:nowrap}.lb tr.me td{background:#3a302066}.lb .pos{font:900 20px 'Big Shoulders Display';width:40px}.lb .pts{font:900 20px 'Big Shoulders Display';color:var(--brass)}.lbn{display:flex;align-items:center;gap:8px}
 .mtabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}.mtabs button{min-height:48px;padding:6px 18px;border-radius:99px;border:2px solid var(--line);background:var(--pan);color:var(--ink);font:inherit;font-weight:700;font-size:17px;cursor:pointer}.mtabs button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#1b1408}.mtabs small{font-weight:600;opacity:.75;margin-left:4px}
 .star{color:#f2c94c;text-shadow:0 0 8px #f2c94c88;font-size:.9em;flex:none}
 .renf{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.renf input,#bname{min-height:44px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:#0006;color:var(--ink);font-family:inherit;font-weight:700;font-size:22px;max-width:100%;width:320px}
@@ -377,7 +378,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.62'};
+const VER={n:'1.63'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -1099,7 +1100,7 @@ function finish(forced,retreat){
   const bonus=[0,0];if(!retreat){for(const m of S.mis){const t=allIn().find(x=>x.uid===m.uid);const li=t?t.loc:m.li;if(locWin(li)===m.o)bonus[m.o]+=m.n+(t&&stV(t)>=7?1:0)}if(res===0)bonus[0]+=S.cube[0];if(res===1)bonus[1]+=S.cube[1]}
   S.bonus=bonus;
   const gain=(res===0?S.stake:res===1?-S.stake:0)+bonus[0]-bonus[1];
-  if(S.online){if(NET&&ME){const myRet=!!retreat&&res===1;NET.stats(ME.uid,res,gain,myRet).catch(()=>{});ME.cubes+=gain;if(res===0)ME.wins++;if(res===1&&!myRet)ME.losses++;if(myRet)ME.retreats=(ME.retreats||0)+1;if(res===-1)ME.ties=(ME.ties||0)+1;if(S.online.role==='host')NET.update(S.online.gid,{status:'done'}).catch(()=>{})}if(S.online.unsub)S.online.unsub()}
+  if(S.online){if(NET&&ME){const myRet=!!retreat&&res===1;NET.stats(ME.uid,res,gain,myRet).catch(()=>{});ME.cubes+=gain;if(res===0)ME.wins++;if(res===1&&!myRet)ME.losses++;if(myRet)ME.retreats=(ME.retreats||0)+1;if(res===-1)ME.ties=(ME.ties||0)+1;setTimeout(lbPush,800);if(S.online.role==='host')NET.update(S.online.gid,{status:'done'}).catch(()=>{})}if(S.online.unsub)S.online.unsub()}
   else{cubes+=gain;store.set('cubi',cubes);
   if(res===0)record.v++;else if(res===1&&retreat)record.r=(record.r||0)+1;else if(res===1)record.s++;else record.p=(record.p||0)+1;store.set('record',record)}
   S.over={res,gain,retreat};render();
@@ -1329,7 +1330,7 @@ async function importUrl0(raw,silent,kind){
 $('#app').addEventListener('submit',async e=>{
   if(e.target.id==='authf'){e.preventDefault();const em=$('#oemail').value.trim(),pw=$('#opw').value,nm=$('#oname')?$('#oname').value.trim():'';OL.msg='Attendi…';authView();
     try{if(OL.mode==='register'){if(!nm){OL.msg='Scegli un nome giocatore.';return authView()}await NET.register(em,pw,nm);if(ME){ME.name=nm;if(view==='menu')menu()}}else await NET.login(em,pw);OL.msg='';if(view==='online')olRefresh()}catch(err){OL.msg=errIt(err);authView()}return}
-  if(e.target.id==='namef'){e.preventDefault();const v=cleanN($('#pname').value).slice(0,20);if(!v||!ME)return;ME.name=v;NET.savePrefs(ME.uid,{name:v}).then(()=>toast('Nome salvato.',2500)).catch(err=>toast(errIt(err),5000));profileView();return}
+  if(e.target.id==='namef'){e.preventDefault();const v=cleanN($('#pname').value).slice(0,20);if(!v||!ME)return;ME.name=v;NET.savePrefs(ME.uid,{name:v}).then(()=>{toast('Nome salvato.',2500);lbPush()}).catch(err=>toast(errIt(err),5000));profileView();return}
   if(e.target.id==='renf'){e.preventDefault();const v=cleanN($('#renin').value);const id=pick;if(v){if(id.startsWith('m:')&&mine[id.slice(2)]){mine[id.slice(2)].n=v;saveMine()}else if(id.startsWith('g:')&&got[id.slice(2)]){got[id.slice(2)].n=v;saveGot()}}S0.ren=false;deckView();return}
   if(e.target.id==='rchatf'){e.preventDefault();const R=OL.room,i=$('#rchatin');const x=(i&&i.value||'').trim().slice(0,200);if(!R||!x)return;i.value='';const k='chat.m'+Date.now().toString(36)+'_'+R.role;NET.update(R.id,{[k]:{r:R.role,x,t:Date.now()}}).catch(err=>{toast(errIt(err),5000);if(i&&!i.value)i.value=x});return}
   if(e.target.id==='codef'){e.preventDefault();const c=($('#ocode').value||'').trim().toUpperCase();if(!c)return;try{const g=await NET.findCode(c);if(!g){OL.msg='Nessuna partita aperta con questo codice.';return onlineView()}if(g.host===ME.uid){OL.msg='È la tua partita: aspetta un avversario.';return onlineView()}olJoin(g)}catch(err){OL.msg=errIt(err);onlineView()}return}
@@ -1418,6 +1419,7 @@ $('#app').addEventListener('click',e=>{
     case 'copydeck':{const dk=deckObj(pick);if(dk){const k=newKey();mine[k]={n:cleanN('Copia di '+dk.n),c:dk.c.slice()};saveMine();editKey=k;pick='m:'+k;mtab='pers';store.set('mtab',mtab);store.set('scelta',pick);bf='all';bk='all';builder();scrollTo(0,0)}return}
     case 'tutorial':tutorial();return;
     case 'profile':profileView();scrollTo(0,0);return;
+    case 'lb':if(!ME){toast('Accedi con il tuo account per vedere la classifica.',3000);return}lbView();scrollTo(0,0);return;
     case 'avadj':if(ME){(async()=>{let src='';try{src=await idb.get('avsrc:'+ME.uid)}catch(e){}avEditor(okUrl(src)?src:ME.avatar)})()}return;
     case 'avdel':if(ME){ME.avatar='';NET.savePrefs(ME.uid,{avatar:''}).catch(e=>toast(errIt(e),5000));profileView()}return;
     case 'gchat':gchatToggle();return;
@@ -1501,10 +1503,12 @@ async function netInit(){
       listen:(id,cb)=>db.collection('games').doc(id).onSnapshot(d=>{cb(d.exists?{id:d.id,...d.data()}:null)}),
       remove:id=>db.collection('games').doc(id).delete(),
       stats:(uid,res,gain,ret)=>db.collection('users').doc(uid).set({cubes:FV.increment(gain),wins:FV.increment(res===0?1:0),losses:FV.increment(res===1&&!ret?1:0),retreats:FV.increment(res===1&&ret?1:0),ties:FV.increment(res===-1?1:0)},{merge:true}),
+      lbSet:(uid,d)=>db.collection('leaderboard').doc(uid).set(d,{merge:true}),
+      lbTop:async()=>{const q=await db.collection('leaderboard').orderBy('points','desc').limit(100).get();return q.docs.map(d=>({uid:d.id,...d.data()}))},
       pchatSend:(gid,m)=>db.collection('games').doc(gid).collection('pchat').add(m),
       pchatListen:(gid,cb,err)=>db.collection('games').doc(gid).collection('pchat').orderBy('t').limitToLast(80).onSnapshot(q=>cb(q.docs.map(d=>({id:d.id,...d.data()}))),e=>err&&err(e))
     }}
-  NET.onUser(async u=>{ME=u;OL.authReady=true;if(u){store.set('olseen',1);
+  NET.onUser(async u=>{ME=u;OL.authReady=true;if(u){store.set('olseen',1);setTimeout(lbPush,2000);
     const own=store.get('mazzoOwner',''),other=own&&own!==u.uid;
     if(u.decks&&typeof u.decks==='object'){mine={};for(const [k,v] of Object.entries(u.decks))if(v&&Array.isArray(v.c))mine[k]={n:cleanN(v.n)||'Mazzo',c:v.c.filter(id=>DEF[id]&&!DEF[id].loc).slice(0,12)};store.set('mazzi',mine);store.set('mazzoOwner',u.uid)}
     else if(Array.isArray(u.deck)&&u.deck.length){mine={[newKey()]:{n:'Il mio mazzo',c:u.deck.filter(id=>DEF[id])}};saveMine()}
@@ -1537,7 +1541,7 @@ function onlineView(){if(document.getElementById('gchat'))gchatStop();
   let body='';
   if(!OL.authReady)body=`<p class="meta">Collegamento a Firebase…</p>`;
   else if(!ME){body=authForm()}
-  else{body=`<div class="olme"><b>${escH(ME.name)}</b><span>${ME.cubes} cubi online · ${ME.wins} vittorie · ${ME.losses} sconfitte</span><button class="btn" data-act="ollogout">Esci</button></div>
+  else{body=`<div class="olme"><b>${escH(ME.name)}</b><span>${ME.cubes} cubi online · ${ME.wins} vittorie · ${ME.losses} sconfitte</span><button class="btn brass" data-act="lb">🏆 Classifica</button><button class="btn" data-act="ollogout">Esci</button></div>
     <p>Mazzo scelto: <b>${escH(dk)}</b> <span class="meta">(lo cambi dal menu)</span></p>
     <div class="row"><button class="btn pri" data-act="olcreate" ${OL.busy?'disabled':''}>Crea partita</button>
     <form class="row" id="codef"><input id="ocode" placeholder="Codice partita" maxlength="9" aria-label="Codice partita" style="min-height:44px;font-size:16px;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:#0006;color:var(--ink);width:170px;text-transform:uppercase"><button class="btn brass" type="submit">Unisciti</button></form></div>
@@ -1721,7 +1725,7 @@ function profileView(){if(!ME)return loginView();view='profile';S=null;
   <div class="card2"><h3 style="margin:0 0 4px;font-size:26px">🏆 Albo d’oro</h3><p class="meta" style="color:var(--mut);margin:0 0 12px">Partite online: ${tot} giocate${tot?`, ${pc}% vinte`:''} · cubi ${ME.cubes||0}</p>
     <div class="albo"><div class="w"><b>${w}</b><span>Vinte</span></div><div class="l"><b>${l}</b><span>Perse</span></div><div class="r"><b>${rt}</b><span>Ritirate</span></div><div class="t"><b>${t}</b><span>Pareggi</span></div></div>
     <p class="meta" style="color:var(--mut);margin:14px 0 0;font-size:14px">Contro il computer, su questo dispositivo: ${ai.v||0} vinte, ${ai.s||0} perse, ${ai.r||0} ritirate${ai.p?`, ${ai.p} pareggi`:''}.</p></div>
-  <div class="row"><button class="btn" data-act="ollogout">Esci dall’account</button></div></section>`}
+  <div class="row"><button class="btn brass" data-act="lb">🏆 Classifica online</button><button class="btn" data-act="ollogout">Esci dall’account</button></div></section>`}
 /* ---------- chat in partita (solo giocatori) ---------- */
 function gchatEl(){let c=document.getElementById('gchat');if(!c){c=document.createElement('div');c.id='gchat';c.setAttribute('role','dialog');c.setAttribute('aria-label','Chat della partita');document.body.appendChild(c);
   c.addEventListener('click',e=>{if(e.target.closest('[data-gc=x]'))gchatToggle(false)});
@@ -1764,8 +1768,24 @@ function avEditor(src){if(!okUrl(src)&&!/^blob:/.test(src))return;
   m._h=async a=>{if(a==='no'){imodal('');return}if(a!=='save'||!ME)return;
     const O=256,v=V(),k=O/v,c=document.createElement('canvas');c.width=c.height=O;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,O,O);
     x.drawImage(img,(v/2-dw()/2+st.ox)*k,(v/2-dh()/2+st.oy)*k,dw()*k,dh()*k);const av=c.toDataURL('image/jpeg',.88);
-    imodal('');ME.avatar=av;try{await NET.savePrefs(ME.uid,{avatar:av});toast('Immagine del profilo salvata.',2500)}catch(err){toast(errIt(err),5000)}if(view==='profile')profileView()}}
+    imodal('');ME.avatar=av;try{await NET.savePrefs(ME.uid,{avatar:av});toast('Immagine del profilo salvata.',2500);lbPush()}catch(err){toast(errIt(err),5000)}if(view==='profile')profileView()}}
 function avSrcFromFile(f){return new Promise(r=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const sc=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',.9))};im.onerror=()=>{URL.revokeObjectURL(u);r('')};im.src=u})}
+
+/* ---------- classifica online ---------- */
+const lbPts=(w,l,t,r)=>w*3+t*1-r*1;
+async function lbPush(){if(!ME||!NET||!NET.lbSet)return;const w=ME.wins||0,l=ME.losses||0,t=ME.ties||0,r=ME.retreats||0;if(w+l+t+r===0)return;
+  try{await NET.lbSet(ME.uid,{name:ME.name,avatar:await avSmall(ME.avatar),wins:w,losses:l,ties:t,retreats:r,games:w+l+t+r,points:lbPts(w,l,t,r),updated:Date.now()})}catch(e){}}
+async function lbView(){view='lb';S=null;applyBg(pick);
+  $('#app').innerHTML=`<section class="prof" style="max-width:860px"><div class="row" style="justify-content:space-between"><h2 style="font-size:32px;margin:0">🏆 Classifica online</h2><div class="row"><button class="btn" data-act="online">Gioca online</button><button class="btn" data-act="menu">Menu</button></div></div><div class="card2"><p class="meta">Caricamento…</p></div></section>`;
+  let rows=[],err='';try{await lbPush();rows=await NET.lbTop()}catch(e){err=/permission/i.test(String(e&&(e.code||e.message)))?'La classifica non è attiva: aggiorna le regole di Firebase (vedi istruzioni).':errIt(e)}
+  if(view!=='lb')return;
+  rows=rows.filter(r=>(r.games||0)>0).map(r=>({...r,pc:r.games?r.wins/r.games:0})).sort((a,b)=>(b.points-a.points)||(b.pc-a.pc)||(b.wins-a.wins)||(a.games-b.games));
+  let pos=0,prev=null;rows.forEach((r,i)=>{const key=r.points+'|'+r.pc+'|'+r.wins;if(key!==prev){pos=i+1;prev=key}r.pos=pos});
+  const box=document.querySelector('.prof .card2');
+  box.innerHTML=err?`<p style="color:#e2564a">${escH(err)}</p>`:rows.length?`<p class="meta" style="color:var(--mut);margin:0 0 10px;font-size:14px">Punti: vittoria 3 · pareggio 1 · sconfitta 0 · ritiro −1. A parità di punti conta la percentuale di vittorie.</p>
+  <div class="lbwrap"><table class="lb"><thead><tr><th>#</th><th>Giocatore</th><th>Punti</th><th title="Vinte">V</th><th title="Pareggi">P</th><th title="Perse">S</th><th title="Ritirate">R</th><th>% vinte</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr class="${ME&&r.uid===ME.uid?'me':''}"><td class="pos">${r.pos<=3?['🥇','🥈','🥉'][r.pos-1]:r.pos}</td><td><span class="lbn">${avHTML(r.avatar,r.name,'uav')}<b>${escH(r.name||'?')}</b></span></td><td class="pts">${r.points}</td><td>${r.wins||0}</td><td>${r.ties||0}</td><td>${r.losses||0}</td><td>${r.retreats||0}</td><td>${Math.round(r.pc*100)}%</td></tr>`).join('')}</tbody></table></div>`
+  :'<p class="meta">Ancora nessuna partita online conclusa. Gioca contro un amico per entrare in classifica!</p>'}
 
 let SPL=null;
 function splashSet(){const sp=document.querySelector('.splash');if(!sp)return;const ok=okUrl(SPL),pic=sp.querySelector('.sp-pic'),bl=sp.querySelector('.sp-blur');if(ok){pic.src=SPL;pic.hidden=false;bl.style.backgroundImage=`url(${SPL})`}else pic.hidden=true}
