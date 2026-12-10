@@ -51,5 +51,5 @@ Dalla versione su GitHub Pages, con Chrome o Edge, si può installare come app: 
 ## Avvio
 
 Il gioco è un unico file, `index.html`. Puoi aprirlo direttamente nel browser oppure pubblicarlo con GitHub Pages: *Settings → Pages → Deploy from a branch → main / (root)*.
-
+https://herdomina-ita.github.io/doomtrooper-snap/
 Servono due risorse esterne: i font Google, e JSZip da cdnjs, che viene scaricato solo quando importi uno ZIP. Per i RAR il gioco usa `unrar.js` (node-unrar-js, licenza MIT), incluso nel repository e caricato solo quando serve.
