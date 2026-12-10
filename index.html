@@ -162,6 +162,16 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 #gchat form{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}#gchat input{flex:1;min-width:0;min-height:44px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:#0006;color:var(--ink);font:inherit}
 body .gm .who .av.pic{background:center/cover;clip-path:none;border-radius:50%;border:2px solid var(--brass)}
 .diffrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0 0}.diffrow span{color:var(--mut);margin-right:4px}.diffrow button{min-height:40px;padding:4px 14px;border-radius:99px;border:1px solid var(--line);background:var(--pan);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.diffrow button[aria-pressed=true]{background:#7a1f14;border-color:#d8321e;color:#fff}
+.podium{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:end;gap:10px;margin:6px 0 18px}
+.pod{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;min-width:0}.pod .medal{font-size:28px;line-height:1}
+.pod .pav2{border-radius:50%;display:grid;place-items:center;background:#3a3020 center/cover;border:3px solid var(--brass);font-family:'Big Shoulders Display';font-weight:900;color:var(--brass)}
+.pod .pn{font-family:'Big Shoulders Display';font-weight:900;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pod .pp{color:var(--brass);font-weight:700}.pod .ps{color:var(--mut);font-size:13px}
+.pod .step{width:100%;margin-top:6px;border-radius:10px 10px 0 0;display:grid;place-items:center;font:900 30px 'Big Shoulders Display';color:#1b1408}
+.pod.p1 .pav2{width:110px;height:110px;font-size:50px;border-color:#f2c94c;box-shadow:0 0 26px #f2c94c88}.pod.p1 .pn{font-size:30px}.pod.p1 .pp{font-size:20px}.pod.p1 .medal{font-size:40px}.pod.p1 .step{height:96px;background:linear-gradient(#ffe38a,#c99a2e)}
+.pod.p2 .pav2{width:84px;height:84px;font-size:38px;border-color:#d8dde6}.pod.p2 .pn{font-size:24px}.pod.p2 .pp{font-size:17px}.pod.p2 .medal{font-size:32px}.pod.p2 .step{height:70px;background:linear-gradient(#f1f3f7,#9aa3b2)}
+.pod.p3 .pav2{width:68px;height:68px;font-size:30px;border-color:#d79157}.pod.p3 .pn{font-size:20px}.pod.p3 .pp{font-size:15px}.pod.p3 .medal{font-size:26px}.pod.p3 .step{height:50px;background:linear-gradient(#f0b07a,#9c5a26)}
+.pod.me .pn{text-decoration:underline;text-decoration-color:var(--brass)}
+@media(max-width:600px){.podium{gap:6px}.pod.p1 .pav2{width:78px;height:78px;font-size:36px}.pod.p2 .pav2{width:60px;height:60px;font-size:28px}.pod.p3 .pav2{width:50px;height:50px;font-size:22px}.pod.p1 .pn{font-size:22px}.pod.p2 .pn{font-size:18px}.pod.p3 .pn{font-size:16px}.pod .ps{font-size:11px}.pod.p1 .step{height:70px}.pod.p2 .step{height:50px}.pod.p3 .step{height:36px}}
 .lbwrap{overflow-x:auto}.lb{width:100%;border-collapse:collapse;font-size:16px}.lb th{text-align:left;color:var(--mut);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.lb td{padding:7px 8px;border-bottom:1px solid #ffffff10;white-space:nowrap}.lb tr.me td{background:#3a302066}.lb .pos{font:900 20px 'Big Shoulders Display';width:40px}.lb .pts{font:900 20px 'Big Shoulders Display';color:var(--brass)}.lbn{display:flex;align-items:center;gap:8px;min-width:0}.lbn b{overflow:hidden;text-overflow:ellipsis;max-width:180px}
 @media(max-width:600px){.lb{font-size:14px}.lb th,.lb td{padding:6px 4px}.lb .pos,.lb .pts{font-size:17px;width:auto}.lb .uav{width:26px;height:26px;font-size:13px}.lbn{gap:5px}.lbn b{max-width:92px}.lb .pc{display:none}.prof>.row:first-child{flex-wrap:wrap;gap:8px}.prof>.row:first-child h2{font-size:26px!important}.prof .card2{padding:12px}}
 .mtabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}.mtabs button{min-height:48px;padding:6px 18px;border-radius:99px;border:2px solid var(--line);background:var(--pan);color:var(--ink);font:inherit;font-weight:700;font-size:17px;cursor:pointer}.mtabs button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#1b1408}.mtabs small{font-weight:600;opacity:.75;margin-left:4px}
@@ -379,7 +389,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.64'};
+const VER={n:'1.65'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -1505,7 +1515,7 @@ async function netInit(){
       remove:id=>db.collection('games').doc(id).delete(),
       stats:(uid,res,gain,ret)=>db.collection('users').doc(uid).set({cubes:FV.increment(gain),wins:FV.increment(res===0?1:0),losses:FV.increment(res===1&&!ret?1:0),retreats:FV.increment(res===1&&ret?1:0),ties:FV.increment(res===-1?1:0)},{merge:true}),
       lbSet:(uid,d)=>db.collection('leaderboard').doc(uid).set(d,{merge:true}),
-      lbTop:async()=>{const q=await db.collection('leaderboard').orderBy('points','desc').limit(100).get();return q.docs.map(d=>({uid:d.id,...d.data()}))},
+      lbTop:async()=>{const q=await db.collection('leaderboard').orderBy('points','desc').limit(1000).get();return q.docs.map(d=>({uid:d.id,...d.data()}))},
       pchatSend:(gid,m)=>db.collection('games').doc(gid).collection('pchat').add(m),
       pchatListen:(gid,cb,err)=>db.collection('games').doc(gid).collection('pchat').orderBy('t').limitToLast(80).onSnapshot(q=>cb(q.docs.map(d=>({id:d.id,...d.data()}))),e=>err&&err(e))
     }}
@@ -1783,9 +1793,13 @@ async function lbView(){view='lb';S=null;applyBg(pick);
   rows=rows.filter(r=>(r.games||0)>0).map(r=>({...r,pc:r.games?r.wins/r.games:0})).sort((a,b)=>(b.points-a.points)||(b.pc-a.pc)||(b.wins-a.wins)||(a.games-b.games));
   let pos=0,prev=null;rows.forEach((r,i)=>{const key=r.points+'|'+r.pc+'|'+r.wins;if(key!==prev){pos=i+1;prev=key}r.pos=pos});
   const box=document.querySelector('.prof .card2');
-  box.innerHTML=err?`<p style="color:#e2564a">${escH(err)}</p>`:rows.length?`<p class="meta" style="color:var(--mut);margin:0 0 10px;font-size:14px">Punti: vittoria 3 · pareggio 1 · sconfitta 0 · ritiro −1. A parità di punti conta la percentuale di vittorie.</p>
-  <div class="lbwrap"><table class="lb"><thead><tr><th>#</th><th>Giocatore</th><th>Punti</th><th title="Vinte">V</th><th title="Pareggi">P</th><th title="Perse">S</th><th title="Ritirate">R</th><th class="pc">% vinte</th></tr></thead><tbody>
-  ${rows.map(r=>`<tr class="${ME&&r.uid===ME.uid?'me':''}"><td class="pos">${r.pos<=3?['🥇','🥈','🥉'][r.pos-1]:r.pos}</td><td><span class="lbn">${avHTML(r.avatar,r.name,'uav')}<b>${escH(r.name||'?')}</b></span></td><td class="pts">${r.points}</td><td>${r.wins||0}</td><td>${r.ties||0}</td><td>${r.losses||0}</td><td>${r.retreats||0}</td><td class="pc">${Math.round(r.pc*100)}%</td></tr>`).join('')}</tbody></table></div>`
+  const top=rows.slice(0,3),rest=rows.slice(3);
+  const pod=r=>{const k=rows.indexOf(r);return `<div class="pod p${k+1} ${ME&&r.uid===ME.uid?'me':''}"><span class="medal">${['🥇','🥈','🥉'][k]}</span>${avHTML(r.avatar,r.name,'pav2')}<b class="pn">${escH(r.name||'?')}</b><span class="pp">${r.points} punti</span><span class="ps">${r.wins||0} V · ${r.ties||0} P · ${r.losses||0} S · ${r.retreats||0} R</span><div class="step">${r.pos}</div></div>`};
+  const order=[top[1],top[0],top[2]].filter(Boolean);
+  box.innerHTML=err?`<p style="color:#e2564a">${escH(err)}</p>`:rows.length?`<p class="meta" style="color:var(--mut);margin:0 0 10px;font-size:14px">Tutti i giocatori con almeno una partita online. Punti: vittoria 3 · pareggio 1 · sconfitta 0 · ritiro −1. A parità di punti conta la percentuale di vittorie.</p>
+  <div class="podium">${order.map(pod).join('')}</div>
+  ${rest.length?`<div class="lbwrap"><table class="lb"><thead><tr><th>#</th><th>Giocatore</th><th>Punti</th><th title="Vinte">V</th><th title="Pareggi">P</th><th title="Perse">S</th><th title="Ritirate">R</th><th class="pc">% vinte</th></tr></thead><tbody>
+  ${rest.map(r=>`<tr class="${ME&&r.uid===ME.uid?'me':''}"><td class="pos">${r.pos}</td><td><span class="lbn">${avHTML(r.avatar,r.name,'uav')}<b>${escH(r.name||'?')}</b></span></td><td class="pts">${r.points}</td><td>${r.wins||0}</td><td>${r.ties||0}</td><td>${r.losses||0}</td><td>${r.retreats||0}</td><td class="pc">${Math.round(r.pc*100)}%</td></tr>`).join('')}</tbody></table></div>`:''}`
   :'<p class="meta">Ancora nessuna partita online conclusa. Gioca contro un amico per entrare in classifica!</p>'}
 
 let SPL=null;
