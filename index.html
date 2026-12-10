@@ -42,7 +42,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .hero p{margin:0;max-width:62ch;color:var(--mut);font-size:17px}
 .cubes{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px}
 .cube{width:18px;height:18px;transform:rotate(45deg);background:linear-gradient(135deg,#8fd0ff,#2f6fb0);border:1px solid #bfe6ff;display:inline-block;border-radius:3px}
-.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin:14px 0}
+.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));grid-auto-rows:1fr;gap:12px;margin:14px 0}
+.decks .deckw{grid-template-rows:1fr;align-content:stretch}.decks .deckw .deck{height:100%}.decks .deck{align-content:start;grid-template-rows:auto auto 1fr}
 .rplayers{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
 .rp{background:var(--pan);border:2px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:2px}.rp.rdy{border-color:#6fbf5a}.rp b{font:900 22px 'Big Shoulders Display'}.rp span{color:var(--mut)}.rp em{font-style:normal;font-weight:700;color:var(--brass)}.rp.rdy em{color:#8fd96f}.rp small{color:var(--mut)}
 .vs{font:900 28px 'Big Shoulders Display';color:var(--brass)}
@@ -359,7 +360,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.52'};
+const VER={n:'1.53'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -1153,7 +1154,7 @@ let view='menu',bf='all',bk='all';
 const KF=[['all','Tutti i tipi'],['war','Guerrieri'],['eq','Equipaggiamenti'],['art','Arte'],['ds','Simmetria Oscura'],['sp','Speciali'],['mi','Missioni'],['fo','Fortificazioni']];
 const kOK=d=>bk==='all'||(bk==='war'?!d.sup:d.k===bk);
 const kfHTML=()=>`<div class="filters">${KF.map(([k,n])=>`<button data-bk="${k}" aria-pressed="${bk===k}">${n}</button>`).join('')}</div>`;
-function deckCard(d){const fs=[...new Set(d.c.map(id=>DEF[id].f))];if(!d.d)d={...d,d:''};const on=pick===d.id;return `<div class="deckw ${on?'on':''}"><button class="deck ${okUrl(BG[d.id])?'hasbg':''}" data-deck="${d.id}" aria-pressed="${on}" ${okUrl(BG[d.id])?`style="background-image:linear-gradient(180deg,rgba(19,18,15,.88),rgba(19,18,15,.35) 55%,rgba(19,18,15,.85)),url(${BG[d.id]})"`:''}><h3>${d.base?'<span class="star" title="Mazzo base" aria-label="Mazzo base">★</span>':''}${escH(d.n)}</h3><div class="chips">${fs.map(chip).join('')}</div><small>${d.d}</small></button>${on?`<button class="btn brass seedeck" data-act="viewdeck">Vedi le carte del mazzo</button>`:''}</div>`}
+function deckCard(d){const fs=[...new Set(d.c.map(id=>DEF[id].f))];if(!d.d)d={...d,d:''};const on=pick===d.id;return `<div class="deckw ${on?'on':''}"><button class="deck ${okUrl(BG[d.id])?'hasbg':''}" data-deck="${d.id}" aria-pressed="${on}" ${okUrl(BG[d.id])?`style="background-image:linear-gradient(180deg,rgba(19,18,15,.88),rgba(19,18,15,.35) 55%,rgba(19,18,15,.85)),url(${BG[d.id]})"`:''}><h3>${d.base?'<span class="star" title="Mazzo base" aria-label="Mazzo base">★</span>':''}${escH(d.n)}</h3><div class="chips">${fs.map(chip).join('')}</div><small>${d.d}</small></button></div>`}
 let dvSel=null;
 function deckView(){
   applyBg(pick);
@@ -1180,7 +1181,7 @@ function menu(){
   <h2 style="font-size:28px;margin-top:10px">Scegli il tuo mazzo</h2>
   <div class="mtabs" role="group" aria-label="Tipo di mazzi"><button data-mtab="base" aria-pressed="${tab==='base'}"><span class="star">★</span> Mazzi base<small>${bd.length}</small></button><button data-mtab="pers" aria-pressed="${tab==='pers'}">Mazzi personali<small>${md.length+gd.length}</small></button></div>
   <div class="decks">${tab==='base'?(bd.map(deckCard).join('')||'<p class="meta">Hai eliminato tutti i mazzi base. Puoi ripristinarli con il pulsante qui sotto.</p>'):([...md,...gd].map(deckCard).join('')||'<p class="meta">Non hai ancora mazzi personali. Premi “Crea un nuovo mazzo”: lo troverai qui. Anche i mazzi che ti condividono gli altri giocatori finiscono qui.</p>')}</div>
-  <div class="row"><button class="btn pri" data-act="play">Combatti</button><button class="btn" data-act="newdeck">Crea un nuovo mazzo</button>${hidden.length?`<button class="btn" data-act="restore">Ripristina i mazzi base (${hidden.length})</button>`:''}<button class="btn brass" data-act="online">Gioca online</button><button class="btn" data-act="tutorial">▶ Tutorial</button><button class="btn" data-act="gallery">Immagini carte (${Object.keys(IMG).length}/${D.length})</button></div>
+  <div class="row"><button class="btn pri" data-act="play">Combatti</button>${deckObj(pick)?`<button class="btn brass" data-act="viewdeck">Vedi le carte: ${escH(deckObj(pick).n)}</button>`:''}<button class="btn" data-act="newdeck">Crea un nuovo mazzo</button>${hidden.length?`<button class="btn" data-act="restore">Ripristina i mazzi base (${hidden.length})</button>`:''}<button class="btn brass" data-act="online">Gioca online</button><button class="btn" data-act="tutorial">▶ Tutorial</button><button class="btn" data-act="gallery">Immagini carte (${Object.keys(IMG).length}/${D.length})</button></div>
   <details class="rules"><summary>Come si gioca</summary><ul>
   <li>Ogni partita dura 6 turni. Al turno N hai N energia. Le fortificazioni si rivelano ai turni 1, 2 e 3.</li>
   <li>Tocca una carta per ingrandirla e leggerne gli effetti. Per giocarla trascinala dove vuoi, oppure fai doppio clic (doppio tocco sul telefono) e poi tocca una fortificazione illuminata. Puoi annullare finché non premi “Fine turno”. Massimo 4 carte per lato in ogni fortificazione.</li>
