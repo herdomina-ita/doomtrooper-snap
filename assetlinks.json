@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.herdomina_ita.twa",
+        "sha256_cert_fingerprints": ["62:9A:0B:2F:D9:4E:69:AE:C1:E2:1B:47:8A:AE:15:40:55:45:7B:21:A0:48:D4:3A:AF:0E:AD:84:13:91:09:63"]
+      }
+    }]
