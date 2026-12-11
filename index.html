@@ -390,7 +390,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.75'};
+const VER={n:'1.76'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -507,7 +507,7 @@ const D=[
 {id:'heretic',n:'Heretic',f:'leg',st:[2,2,2,3],c:1,p:1,needFoe:1,t:'Alla rivelazione: −1 a una carta nemica casuale qui.',rev:c=>{const t=rnd(foes(c));if(t)hurt(c,t,1)}},
 {id:'fury',n:'Immaculate Fury',f:'leg',st:[5,12,7,8],c:5,p:8,needFoe:1,t:'Massacro: alla rivelazione, distrugge tutte le carte nemiche di costo 1 qui. Seguace di Algeroth.',rev:c=>{for(const t of foes(c).filter(x=>x.def.c===1))kill(c,t)}},
 {id:'legsemai',n:'Legionnaire of Semai',f:'leg',st:[1,2,3,2],c:1,p:2,t:'Rancore: continuo, +2 se una tua carta è già stata distrutta. Seguace di Semai.',aura:self(s=>S.grave[s.owner].length>0,2)},
-{id:'nepalg',n:'Nepharite of Algeroth',f:'leg',st:[11,5,6,8],c:5,p:6,imArt:1,t:'Immune all’Arte. Continuo: le tue altre carte Legione Oscura qui hanno +2. Signore della morte: +1 ogni volta che una carta viene distrutta.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'leg')?2:0,onDeath:(w,t)=>{if(w!==t)boost(w,1)}},
+{id:'nepalg',n:'Nepharite of Algeroth',f:'leg',st:[11,5,6,8],c:5,p:6,imArt:1,t:'Immune all’Arte. Continuo: le tue altre carte Legione Oscura qui hanno +2. Signore della morte: +1 ogni volta che una carta viene distrutta (massimo +4).',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'leg')?2:0,onDeath:(w,t)=>{if(w!==t&&(w.dk||0)<4){w.dk=(w.dk||0)+1;boost(w,1)}}},
 {id:'nepdem',n:'Nepharite of Demnogonis',f:'leg',st:[4,5,2,5],c:3,p:3,imArt:1,regen:1,needFoe:1,t:'Immune all’Arte. Rigenerazione. Alla rivelazione: −1 a tutte le carte nemiche qui.',rev:c=>foes(c).slice().forEach(t=>hurt(c,t,1))},
 {id:'nepili',n:'Nepharite of Ilian',f:'leg',st:[8,5,4,7],c:3,p:4,imArt:1,needFoe:1,rev:slay(4),t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 4 o meno.'},
 {id:'nepmua',n:'Nepharite of Muawijhe',f:'leg',st:[6,8,3,7],c:3,p:4,imArt:1,needFoe:1,t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno; se ci riesci, aggiungi uno Screaming Legionnaire alla tua mano.',rev:c=>{if(slay(3)(c))give(c.owner,'screaming')}},
@@ -515,7 +515,7 @@ const D=[
 {id:'pretorian',n:'Pretorian Stalker',f:'leg',st:[12,3,8,7],c:4,p:6,imAll:1,t:'Predatore invisibile: le carte nemiche non possono colpirlo con le loro abilità. Seguace di Algeroth.'},
 {id:'screaming',n:'Screaming Legionnaire',f:'leg',st:[3,2,1,3],c:1,p:2,t:'Vento di Follia: alla rivelazione, −1 a tutte le altre carte qui, anche alle tue.',rev:c=>{mates(c).forEach(t=>hurt(c,t,1));foes(c).slice().forEach(t=>hurt(c,t,1))}},
 {id:'templar',n:'Templar',f:'leg',st:[4,7,5,6],c:4,p:6,needFoe:1,t:'Alla rivelazione: −2 alla carta nemica più forte qui (−4 se è della Fratellanza). Seguace di Ilian.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,isF(t,'fra')?4:2)}},
-{id:'undead',n:'Undead Legionnaire',f:'leg',st:[3,1,2,2],c:1,p:2,regen:1,regenX2:1,t:'Non muore mai: quando viene distrutta, torna nella tua mano col potere raddoppiato. Seguace di Algeroth.'},
+{id:'undead',n:'Undead Legionnaire',f:'leg',st:[3,1,2,2],c:1,p:2,regen:1,regenX2:1,t:'Non muore mai: quando viene distrutta, torna nella tua mano; le prime 2 volte col potere raddoppiato (massimo 8). Seguace di Algeroth.'},
 {id:'zenith',n:'Zenithian Soulslayer',f:'leg',st:[7,2,6,6],c:4,p:6,t:'Follia: alla rivelazione, −1 a tutte le carte nemiche in gioco. Seguace di Muawijhe.',rev:c=>inPlay(1-c.owner).slice().forEach(t=>hurt(c,t,1))},
 {id:'murdoch',n:'Edward S. Murdoch',f:'imp',st:[7,4,7,7],c:4,p:5,imDS:1,t:IDS+' Continuo: i tuoi Golden Lion hanno +2 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='lion'?2:0,grant:(s,x)=>x.owner===s.owner&&x.def.id==='lion'},
 {id:'mcbride',n:'Sgt. McBride',f:'imp',st:[5,5,4,5],c:3,p:4,t:'Continuo: i tuoi Blood Beret hanno +2.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='beret'?2:0},
@@ -854,29 +854,29 @@ golgothas-mirror|eq|leg|1|p:1,energy:1
 infrared-goggles|eq|gen|1|p:2
 scrambling-device|eq|gen|1|p:1,oppDis:1
 banishment|art|fra|2|killFac:leg
-changeling-power|ds|leg|1|p:3
+changeling-power|ds|leg|1|custom
 yahoo|mi|gen|2|kill:2,mission:1
 honor-the-emperor|mi|mis|2|mission:2|mis
-symmetry-failure|sp|fra|1|imDSAll
+symmetry-failure|sp|fra|1|foe,custom
 impale|sp|leg|2|kill:3|leg
 festering-wounds|sp|gen|2|debEvery:1
 combat-fatigue|sp|gen|2|debA:2
 leashed|sp|gen|1|foe,p:-3
 missing-in-action|sp|gen|2|foe,bounce
-martyr|sp|gen|2|buffHere:2
+martyr|sp|gen|2|custom
 total-eclipse|sp|gen|2|nullLoc
 economic-collapse|sp|gen|2|oppE:2
-extortion|sp|gen|1|oppE:1
+extortion|sp|gen|1|custom
 leveled-field|sp|gen|2|foe,strip
 rescue-mission|sp|gen|1|raise
 cliffhanger|sp|gen|2|draw:1,p:2
 surplus|sp|gen|1|energy:1
 double-time|sp|gen|1|draw:2
 fortify-warzone|sp|gen|2|shieldHere
-territorial-advantage|sp|gen|1|p:3
+territorial-advantage|sp|gen|1|custom
 change-in-momentum|sp|gen|1|coin
 stolen-paperwork|sp|gen|1|oppDis:1
-tucked-away|sp|gen|2|oppDis:2
+tucked-away|sp|gen|1|custom
 undying-loyalty|sp|gen|1|imAll
 inquisition|sp|fra|2|killHer
 tax-refund|sp|gen|1|energy:2
@@ -894,6 +894,24 @@ for(const line of (SUPRAW+'\n'+GOLRAW).split('\n')){const [id,k,f,c,fx,r0]=line.
   D.push({id,n:slugName(id),f,k,c:+c,p:0,fx:toks.filter(t=>t!=='foe'),foe,r,wt,t:head+' '+txt,sup:1});
 }
 
+/* effetti su misura delle carte Golgotha */
+const SFX={
+ 'symmetry-failure':(src,t)=>{hurt(src,t,isF(t,'leg')?(/^nep/.test(t.def.id)?5:3):1)},
+ 'martyr':(src,t,o)=>{const L=S.locs[t.loc];const others=L.cards[o].filter(x=>x!==t);if(kill(t,t))others.forEach(x=>boost(x,3))},
+ 'territorial-advantage':(src,t)=>{boost(t,locWin(t.loc)===t.owner?3:5)},
+ 'tucked-away':(src,t)=>{t.x.all=1;boost(t,1)},
+ 'changeling-power':(src,t)=>{const e=best(foes(t));if(e&&e.def.p>t.def.p)boost(t,e.def.p-t.def.p);else boost(t,1)},
+ 'extortion':(src,t,o)=>{S.eb[1-o]-=1;S.eb[o]+=1},
+};
+const STX={
+ 'symmetry-failure':'Si gioca su una carta nemica. Fallimento della Simmetria: −3 se è della Legione Oscura (−5 se è un Nefarita), altrimenti −1.',
+ 'martyr':'Si gioca su un tuo guerriero. Martire: il guerriero si sacrifica e tutte le tue altre carte nella sua fortificazione prendono +3.',
+ 'territorial-advantage':'Si gioca su un tuo guerriero. +3, oppure +5 se in quella fortificazione stai perdendo.',
+ 'tucked-away':'Si gioca su un tuo guerriero. Al riparo: +1 e diventa immune a tutte le carte nemiche.',
+ 'changeling-power':'Si gioca su un tuo guerriero (serve la Legione Oscura). Mutaforma: il guerriero prende il potere base della carta nemica più forte nella sua fortificazione (almeno +1).',
+ 'extortion':'Si gioca su un tuo guerriero. Estorsione: il prossimo turno l’avversario ha 1 energia in meno e tu 1 in più.',
+};
+for(const d of D)if(STX[d.id])d.t=STX[d.id];
 for(const d of D)if(GOLSUP.has(d.id))d.set='gol';
 const SETS=[['base','Set base'],['gol','Golgotha']];
 const DEF=Object.fromEntries(D.map(d=>[d.id,d]));
@@ -986,8 +1004,8 @@ function burst(uid){if(RM.matches)return;const el=document.querySelector(`.mini[
       d.style.left=(cx+(Math.random()-.5)*r.width*.8)+'px';d.style.top=cy+'px';d.style.width=d.style.height=sz+'px';d.style.setProperty('--dx',(Math.cos(ang)*dist)+'px');d.style.setProperty('--dy',(Math.sin(ang)*dist-(type==='dust'?6:0))+'px');d.style.animationDuration=(450+Math.random()*450)+'ms';d.style.animationDelay=(Math.random()*80)+'ms';document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}
   },330)}
 function toast(msg,ms){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}if(!msg){t.classList.remove('on');return}t.textContent=msg;t.classList.add('on');clearTimeout(t._h);if(ms)t._h=setTimeout(()=>t.classList.remove('on'),ms)}
-let FXQ=[];const RM=matchMedia('(prefers-reduced-motion: reduce)');
-function fx(src,t,txt,kind){if(!S||!t||src===t)return;const sv=src.vis||src.uid;const a=document.querySelector(`.mini[data-insp="${sv}"]`),b=document.querySelector(`.mini[data-insp="${t.uid}"]`);if(!b)return;FXQ.push({a,ar:a&&a.getBoundingClientRect(),b,br:b.getBoundingClientRect(),txt,kind,ally:src.owner===t.owner})}
+let FXQ=[];let SIM=false;const RM=matchMedia('(prefers-reduced-motion: reduce)');
+function fx(src,t,txt,kind){if(SIM||!S||!t||src===t)return;const sv=src.vis||src.uid;const a=document.querySelector(`.mini[data-insp="${sv}"]`),b=document.querySelector(`.mini[data-insp="${t.uid}"]`);if(!b)return;FXQ.push({a,ar:a&&a.getBoundingClientRect(),b,br:b.getBoundingClientRect(),txt,kind,ally:src.owner===t.owner})}
 function popText(r,txt,kind){const d=document.createElement('div');d.className='fxt '+(kind||'');d.textContent=txt;d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height/2)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}
 async function playOne(ev){
   const {a,ar,b,br}=ev;
@@ -1003,7 +1021,7 @@ async function playOne(ev){
 async function playFX(){const q=FXQ;FXQ=[];if(!q.length)return;if(q.length>3){await Promise.all(q.map(playOne))}else{for(const ev of q)await playOne(ev)}await sleep(250)}
 function hurt(src,t,n){if(immune(t,src)){fx(src,t,'Immune','imm');say(`${t.def.n} è immune a ${src.def.n}`);return}const r=src.owner!==t.owner?Math.min(armRed(t)+(t.loc!=null&&S.locs[t.loc].def.cover&&!S.locs[t.loc].nul?1:0),n):0;n-=r;if(n<=0){fx(src,t,'Armatura!','imm');say(`${t.def.n}: l’Armatura assorbe il colpo`);return}fx(src,t,`−${n}`,src.owner===t.owner?'self':'');t.mod-=n;flash.add(t.uid);say(`${src.def.n}: −${n} a ${t.def.n}${r?` (Armatura −${r})`:''}`)}
 function boost(t,n){t.mod+=n;flash.add(t.uid)}
-function kill(src,t){if(src!==t&&immune(t,src)){fx(src,t,'Immune','imm');say(`${t.def.n} è immune a ${src.def.n}`);return false}if(src!==t&&src.owner!==t.owner&&stA(t)>=9){fx(src,t,'Regge! −2','imm');t.mod-=2;flash.add(t.uid);say(`${t.def.n}: l’Armatura regge (−2 invece di essere distrutto)`);return false}fx(src,t,'Distrutto','kill');const L=S.locs[t.loc];L.cards[t.owner]=L.cards[t.owner].filter(x=>x!==t);t.loc=null;if((t.def.regen||t.x.regen)&&S.hands[t.owner].length<7){if(t.def.regenX2)t.gro=(t.gro||0)+t.def.p+(t.gro||0);reset(t);S.hands[t.owner].push(t);say(`${t.def.n} si rigenera e torna in mano`)}else{S.grave[t.owner].push(t);say(src===t?`${t.def.n} si distrugge`:`${src.def.n} distrugge ${t.def.n}`)}for(const w of allIn())if(w.def.onDeath)w.def.onDeath(w,t);return true}
+function kill(src,t){if(src!==t&&immune(t,src)){fx(src,t,'Immune','imm');say(`${t.def.n} è immune a ${src.def.n}`);return false}if(src!==t&&src.owner!==t.owner&&stA(t)>=9){fx(src,t,'Regge! −2','imm');t.mod-=2;flash.add(t.uid);say(`${t.def.n}: l’Armatura regge (−2 invece di essere distrutto)`);return false}fx(src,t,'Distrutto','kill');const L=S.locs[t.loc];L.cards[t.owner]=L.cards[t.owner].filter(x=>x!==t);t.loc=null;if((t.def.regen||t.x.regen)&&S.hands[t.owner].length<7){if(t.def.regenX2&&(t.regN||0)<2){t.regN=(t.regN||0)+1;t.gro=(t.gro||0)+t.def.p+(t.gro||0)}reset(t);S.hands[t.owner].push(t);say(`${t.def.n} si rigenera e torna in mano`)}else{S.grave[t.owner].push(t);say(src===t?`${t.def.n} si distrugge`:`${src.def.n} distrugge ${t.def.n}`)}for(const w of allIn())if(w.def.onDeath)w.def.onDeath(w,t);return true}
 function move(src,t){const opts=S.locs.map((L,i)=>i).filter(i=>i!==t.loc&&S.locs[i].revealed&&S.locs[i].cards[t.owner].length<(S.locs[i].def.cap||4));const to=rnd(opts);if(to==null)return;fx(src,t,'Spostato','imm');const L=S.locs[t.loc];L.cards[t.owner]=L.cards[t.owner].filter(x=>x!==t);t.loc=to;S.locs[to].cards[t.owner].push(t);say(`${src.def.n} sposta ${t.def.n} a ${S.locs[to].def.n}`)}
 function draw(o){if(S.hands[o].length<7&&S.decks[o].length)S.hands[o].push(S.decks[o].pop())}
 function tutor(o,id){const i=S.decks[o].findIndex(c=>c.def.id===id);if(i>=0&&S.hands[o].length<7){S.hands[o].push(S.decks[o].splice(i,1)[0]);say(`${DEF[id].n} arriva in mano`)}}
@@ -1030,7 +1048,7 @@ function applySup(card,t){
       case 'debA':foes(src).slice().forEach(e=>hurt(src,e,n));break;
       case 'kill':lastKill=slay(n)(src);break;
       case 'giveK':if(lastKill)give(o,a);break;
-      case 'imDS':t.x.ds=1;break;case 'imArt':t.x.art=1;break;case 'imAll':t.x.all=1;break;case 'regen':t.x.regen=1;break;
+      case 'imDS':t.x.ds=1;break;case 'imArt':t.x.art=1;break;case 'imAll':t.x.all=1;break;case 'custom':if(SFX[d.id])SFX[d.id](src,t,o);break;case 'regen':t.x.regen=1;break;
       case 'draw':for(let i=0;i<n;i++)draw(o);break;
       case 'energy':S.eb[o]+=n;break;case 'oppE':S.eb[1-o]-=n;break;
       case 'oppDis':for(let i=0;i<n;i++){const h=S.hands[1-o];if(h.length)h.splice(Math.floor(R()*h.length),1)}break;
@@ -1156,10 +1174,32 @@ function aiScore(plan){const add=[[0,0],[0,0],[0,0]];
   const AIK={a:4,b:3,g:60};const left=6-S.turn,sc=AIK.a+left*AIK.b,used=plan.reduce((a,p)=>a+p.c.def.c,0);
   const pr=[0,1,2].map(i=>{const d=locPow(i,1)+add[i][1]-(locPow(i,0)+add[i][0]);const room=capOf(S.locs[i])-S.locs[i].cards[1].length-plan.filter(p=>p.li===i&&!p.c.def.sup).length;return 1/(1+Math.exp(-(d+(room<=0?-1.5:0))/sc))});
   const [a,b,c]=pr;return a*b+a*c+b*c-2*a*b*c+used*.004}
+/* IA Difficile: per ogni piano candidato simula davvero le rivelazioni e gli effetti su una copia della partita */
+const DEFSET=new Set([...D,...LOCS]);
+function aiClone(o,m){if(o===null||typeof o!=='object')return o;if(DEFSET.has(o))return o;if(m.has(o))return m.get(o);
+  if(o instanceof Set){const r=new Set(o);m.set(o,r);return r}
+  if(Array.isArray(o)){const r=[];m.set(o,r);for(const v of o)r.push(aiClone(v,m));return r}
+  const r={};m.set(o,r);for(const k in o)r[k]=aiClone(o[k],m);return r}
+function aiSim(plan){const S0=S,fl0=flash,U0=U,FQ=FXQ,R0=S.rng;let v=0;
+  try{SIM=true;const C=aiClone(S0,new Map());C.rng=Math.random;C.online=null;S=C;flash=new Set();FXQ=[];
+    const byU=u=>C.hands[1].find(x=>x.uid===u);
+    for(const p of plan){const c=byU(p.c.uid);if(!c)continue;C.hands[1]=C.hands[1].filter(x=>x!==c);
+      if(c.def.sup){const t=allIn().find(x=>x.uid===p.tgt);if(t&&((!c.def.foe&&t.owner===1)||(c.def.foe&&t.owner===0)))applySup(c,t);continue}
+      const L=C.locs[p.li];if(L.cards[1].length>=capOf(L))continue;c.loc=p.li;L.cards[1].push(c);
+      if(c.def.rev)c.def.rev(c);for(const w of L.cards[1])if(w!==c&&w.def.onPlayHere)w.def.onPlayHere(w,c)}
+    for(const w of allIn())if(w.def.eot)w.def.eot(w);
+    const left=6-S0.turn,sc=1+left;
+    const pr=[0,1,2].map(i=>{const d=locPow(i,1)-locPow(i,0);const room=capOf(C.locs[i])-C.locs[i].cards[1].length;
+      return 1/(1+Math.exp(-(d+(left>0&&room<=0?-1:0)+(left>0&&!C.locs[i].revealed?0:0))/sc))});
+    const [a,b,c]=pr;v=a*b+a*c+b*c-2*a*b*c+C.hands[1].length*.003*left;
+  }catch(e){v=-1}finally{S=S0;flash=fl0;U=U0;FXQ=FQ;SIM=false;if(R0)S.rng=R0}
+  return v}
 function aiPlan(){const lv=S.ai||'medio';if(lv!=='difficile')return aiGreedy();
-  let best=aiGreedy('difficile',.4),bs=aiScore(best);
-  const AIK={a:4,b:3,g:60};for(let k=0;k<AIK.g;k++){const p=k<30?aiGreedy('difficile',3+k*.2,.15):aiGreedy('medio',4,.25);const s=aiScore(p);if(s>bs){bs=s;best=p}}
-  return best}
+  const seen=new Set();let best=null,bs=-9;
+  const tryP=p=>{const key=p.map(x=>x.c.uid+':'+(x.li??'')+':'+(x.tgt||'')).sort().join('|');if(seen.has(key))return;seen.add(key);const v=aiSim(p);if(v>bs){bs=v;best=p}};
+  tryP(aiGreedy('difficile',.4));tryP([]);
+  for(let k=0;k<80;k++)tryP(k<35?aiGreedy('difficile',2+k*.25,.12):aiGreedy('medio',5,.3));
+  return best||[]}
 
 const whoN=o=>S&&S.online&&S.online.spec?(o?S.online.opp:S.online.hostName):(o?'Avversario':'Tu');
 async function endTurn(remote){
