@@ -52,7 +52,14 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .olbox{max-width:620px;display:grid;gap:12px;margin-top:12px}
 .olform{display:grid;gap:12px;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:18px}
 .olform label{display:grid;gap:4px;font-weight:600}.olform input{min-height:44px;font-size:16px;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:#0006;color:var(--ink)}
-.olme{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 16px}.olme b{font:900 24px 'Big Shoulders Display'}.olme span{color:var(--mut)}.olme .uav{width:48px;height:48px;font-size:22px}.gav .uav{width:30px;height:30px;font-size:14px;border-width:1px}.olmi{flex:1 1 160px;min-width:0;display:grid}.olmi b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.olbtns{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:600px){.olbtns{width:100%}.olbtns .btn{flex:1}}
+.olme{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 16px}.olme b{font:900 24px 'Big Shoulders Display'}.olme span{color:var(--mut)}.olme .uav{width:48px;height:48px;font-size:22px}
+.pustar{position:absolute;bottom:4px;left:6px;z-index:4;color:#e0332b;font-size:24px;line-height:1;text-shadow:0 0 3px #000,0 0 8px #e0332b88;pointer-events:none}
+.camps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}
+.campb{position:relative;display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;padding:16px;border-radius:14px;border:2px solid var(--fc);background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 30%,#16150f),#16150f);color:var(--ink);cursor:pointer;font:inherit;min-height:130px}
+.campb b{font:900 28px 'Big Shoulders Display';color:var(--fc)}.campb span:not(.e){font-size:15px}.campb i{margin-top:auto;font-style:normal;font-size:13px;color:var(--mut)}.campb .e{position:absolute;top:10px;right:12px;opacity:.8}
+.campb.soon{opacity:.45;cursor:default;filter:grayscale(.6)}
+.ctext{font-size:19px;line-height:1.65;min-height:12em;padding:16px 18px;border-radius:12px;background:#0007;border:1px solid var(--line);cursor:pointer;white-space:normal}
+.caret{color:var(--brass);animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}.gav .uav{width:30px;height:30px;font-size:14px;border-width:1px}.olmi{flex:1 1 160px;min-width:0;display:grid}.olmi b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.olbtns{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:600px){.olbtns{width:100%}.olbtns .btn{flex:1}}
 .olist{display:grid;gap:8px}.olg{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:10px 14px}.olg div{display:grid}
 .olwait{background:var(--pan);border:1px solid var(--brass);border-radius:12px;padding:18px;display:grid;gap:10px;justify-items:start}
 .olcode{font:900 54px 'Big Shoulders Display';letter-spacing:.12em;color:var(--brass)}
@@ -390,7 +397,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.95'};
+const VER={n:'1.96'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -938,8 +945,8 @@ function applyBg(id,url){const el=document.getElementById('bgl');if(!el)return;c
 let CROP={on:1,t:12,h:50,l:6,w:88};try{Object.assign(CROP,JSON.parse(localStorage.getItem('dtsnap.crop')||'{}'))}catch(e){}let CROPF={t:21,h:42,l:15,w:70};try{Object.assign(CROPF,JSON.parse(localStorage.getItem('dtsnap.cropf')||'{}'))}catch(e){}let cset='c';const CS=()=>cset==='f'?CROPF:CROP;let IMGC={};
 function cropOne(id){return new Promise(r=>{const src=IMG[id];if(!src)return r();const K=DEF[id]&&DEF[id].loc?CROPF:CROP;const im=new Image();im.onload=()=>{const sx=im.width*K.l/100,sy=im.height*K.t/100,sw=Math.max(8,im.width*Math.min(K.w,100-K.l)/100),sh=Math.max(8,im.height*Math.min(K.h,100-K.t)/100);const cv=document.createElement('canvas');cv.width=Math.round(sw);cv.height=Math.round(sh);{const g=cv.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(im,sx,sy,sw,sh,0,0,cv.width,cv.height)}try{IMGC[id]=cv.toDataURL('image/jpeg',.93)}catch(e){}r()};im.onerror=()=>r();im.src=src})}
 async function cropAll(){IMGC={};for(const id of Object.keys(IMG))await cropOne(id)}
-const artUrl0=id=>IMG[id]&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(IMG[id])?IMG[id]:null;
-const artUrl=id=>{const u=artUrl0(id);if(!u)return null;if(CROP.on&&IMGC[id]&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(IMGC[id]))return IMGC[id];return u};
+const artUrl0=id=>{if(!IMG[id]&&typeof DEF!=='undefined'&&DEF[id]&&DEF[id].base)id=DEF[id].base;return IMG[id]&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(IMG[id])?IMG[id]:null};
+const artUrl=id=>{const u=artUrl0(id);if(!u)return null;if(!IMG[id]&&typeof DEF!=='undefined'&&DEF[id]&&DEF[id].base)id=DEF[id].base;if(CROP.on&&IMGC[id]&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(IMGC[id]))return IMGC[id];return u};
 
 const TAC={F:'Mischia: +1 ogni 4 punti di Combattimento.',S:'Scontro a fuoco: +1 ogni 4 punti di Tiro.'};
 const LOCS=[
@@ -1236,7 +1243,7 @@ async function endTurn(remote){
   if(S.ai==='difficile'?(S.turn>=4&&S.stake>=2&&aiScore([])<(S.stake>=4?.25:.15)):(S.turn>=4&&S.stake>=4&&wins(1)===0&&Math.random()<.6)){S.msg='L’avversario si ritira!';return finish(0,true)}
   nextTurn();
 }
-function finish(forced,retreat){
+function finish(forced,retreat){setTimeout(()=>{if(S&&S.camp&&S.over&&!S.camp.done){S.camp.done=1;if(S.over.res===0&&campStep(S.camp.id)===S.camp.st){store.set('camp.'+S.camp.id,S.camp.st+1);campSave()}if(view==='game')render()}},0);
   if(S.online&&S.online.spec){const a=wins(0),b=wins(1);let res=a>b?0:b>a?1:-1;if(res===-1){const ta=S.locs.reduce((s,L,i)=>s+locPow(i,0),0),tb=S.locs.reduce((s,L,i)=>s+locPow(i,1),0);res=ta>tb?0:tb>ta?1:-1}S.fast=false;S.over={res,spec:true};if(S.online.unsub)S.online.unsub();specStop();render();return}
   let res;
   if(forced!=null)res=forced;
@@ -1253,8 +1260,8 @@ function retreat(){if(S.over)return;if(S.online){NET.update(S.online.gid,{retrea
 
 /* ---------- rendering ---------- */
 const chip=f=>`<span class="chip" style="background:${FAC[f].c}">${FAC[f].n}</span>`;
-function cardHTML(d,{cls='',act='',cur=null,extra=''}={}){const pc=cur==null?d.p:cur,a=artUrl(d.id);return `<button class="card ${cls} ${a?'hasart':''} ${d.sup?'supc':''}" style="--fc:${FAC[d.f].c}" ${act} ${extra}>${a?`<span class="art" style="background-image:url(${a})"></span>`:''}${d.loc?'':`<span class="c">${d.c}</span>`}<span class="e">${emb(d.f)}</span><span class="nm">${d.n}</span><span class="fx">${d.t}</span>${d.sup?`<span class="kd">${KIND[d.k]}</span>`:`<span class="p">${pc}</span>`}</button>`}
-function miniHTML(c,wait){const p=wait?c.def.p:pow(c),cls=p>c.def.p?'up':p<c.def.p?'dn':'';const a=artUrl(c.def.id);return `<div class="mini ${wait?'wait':''} ${a?'hasart':''} ${S&&S.enterUid===c.uid?'enter':flash.has(c.uid)?'pop':''} ${S.insp===c.uid?'sel':''} ${S._tg&&S._tg.has(c.uid)?'can':''}" style="--fc:${FAC[c.def.f].c}${a?`;background-image:url(${a})`:''}" data-insp="${c.uid}" tabindex="0" role="button" aria-label="${c.def.n}, potere ${p}">${emb(c.def.f)}<span class="n">${c.def.n}</span><span class="p ${cls}">${p}</span>${(c.att&&c.att.length)||S.staged.some(q=>q.tgt===c.uid)?`<span class="at">⚙${(c.att||[]).length}${S.staged.some(q=>q.tgt===c.uid)?'+':''}</span>`:''}</div>`}
+function cardHTML(d,{cls='',act='',cur=null,extra=''}={}){const pc=cur==null?d.p:cur,a=artUrl(d.id);return `<button class="card ${cls} ${a?'hasart':''} ${d.sup?'supc':''}" style="--fc:${FAC[d.f].c}" ${act} ${extra}>${a?`<span class="art" style="background-image:url(${a})"></span>`:''}${d.loc?'':`<span class="c">${d.c}</span>`}${d.pu?'<span class="pustar" title="Carta potenziata">★</span>':''}<span class="e">${emb(d.f)}</span><span class="nm">${d.n}</span><span class="fx">${d.t}</span>${d.sup?`<span class="kd">${KIND[d.k]}</span>`:`<span class="p">${pc}</span>`}</button>`}
+function miniHTML(c,wait){const p=wait?c.def.p:pow(c),cls=p>c.def.p?'up':p<c.def.p?'dn':'';const a=artUrl(c.def.id);return `<div class="mini ${wait?'wait':''} ${a?'hasart':''} ${S&&S.enterUid===c.uid?'enter':flash.has(c.uid)?'pop':''} ${S.insp===c.uid?'sel':''} ${S._tg&&S._tg.has(c.uid)?'can':''}" style="--fc:${FAC[c.def.f].c}${a?`;background-image:url(${a})`:''}" data-insp="${c.uid}" tabindex="0" role="button" aria-label="${c.def.n}, potere ${p}">${c.def.pu?'<span class="pustar">★</span>':''}${emb(c.def.f)}<span class="n">${c.def.n}</span><span class="p ${cls}">${p}</span>${(c.att&&c.att.length)||S.staged.some(q=>q.tgt===c.uid)?`<span class="at">⚙${(c.att||[]).length}${S.staged.some(q=>q.tgt===c.uid)?'+':''}</span>`:''}</div>`}
 function slots(i,o){const L=S.locs[i];const list=L.cards[o].map(c=>miniHTML(c,false));if(o===0)S.staged.filter(p=>p.li===i&&!p.c.def.sup).forEach(p=>list.push(miniHTML(p.c,true)));const cap=capOf(L);while(list.length<4)list.push(list.length<cap?'<div class="mini empty"></div>':'<div class="mini empty" style="opacity:.25"></div>');const arr=o===1?[list[2],list[3],list[0],list[1]]:list;return `<div class="slots ${o?'opp':'me'}">${arr.join('')}</div>`}
 function findCard(uid){for(const L of S.locs)for(const s of L.cards)for(const c of s)if(c.uid===uid)return c;for(const c of S.hands[0])if(c.uid===uid)return c;for(const p of S.staged)if(p.c.uid===uid)return p.c;return null}
 function detailHTML(){
@@ -1322,7 +1329,7 @@ function zoomHTML(){
 }
 function overHTML(){const o=S.over;if(o.spec){const H=S.online.hostName,G=S.online.opp;const t=o.gone?'Partita chiusa':o.res===0?`Vince ${escH(H)}`:o.res===1?`Vince ${escH(G)}`:'Pareggio';const why=o.gone?'I giocatori hanno chiuso la partita.':o.retreat?`${escH(o.res===0?G:H)} si è ritirato.`:`Fortificazioni vinte: ${escH(H)} ${wins(0)}, ${escH(G)} ${wins(1)}.`;
   return `<div class="over"><div><h2>${t}</h2><p>${why}</p><div class="row" style="justify-content:center"><button class="btn pri" data-act="specexit">Esci</button><button class="btn" data-act="look">Guarda il tavolo</button></div></div></div>`}const t=o.res===0?'Vittoria':o.res===1?'Sconfitta':'Pareggio';const why=o.retreat?(o.res===0?'L’avversario si è ritirato.':'Ti sei ritirato.'):`Fortificazioni vinte: tu ${wins(0)}, avversario ${wins(1)}.`+(!S.online&&S.aiSel==='misto'&&S.ai?` Il computer era a livello ${diffN(S.ai)}.`:'');
-return `<div class="over"><div><h2>${t}</h2><p>${why}</p>${S.bonus&&(S.bonus[0]||S.bonus[1])?`<p>Missioni e bonus: tu +${S.bonus[0]}, avversario +${S.bonus[1]}</p>`:''}<p class="cubes"><span class="cube"></span> ${o.gain>=0?'+':''}${o.gain} cubi · totale ${S.online&&ME?ME.cubes+' online':cubes}</p><div class="row" style="justify-content:center">${S.online?'<button class="btn pri" data-act="online">Torna alla lobby</button>':'<button class="btn pri" data-act="again">Rivincita</button>'}<button class="btn" data-act="menu">Menu</button><button class="btn" data-act="look">Guarda il tavolo</button></div></div></div>`}
+return `<div class="over"><div><h2>${t}</h2><p>${why}</p>${S.bonus&&(S.bonus[0]||S.bonus[1])?`<p>Missioni e bonus: tu +${S.bonus[0]}, avversario +${S.bonus[1]}</p>`:''}<p class="cubes"><span class="cube"></span> ${o.gain>=0?'+':''}${o.gain} cubi · totale ${S.online&&ME?ME.cubes+' online':cubes}</p><div class="row" style="justify-content:center">${S.camp?(o.res===0?'<button class="btn pri" data-act="campcont">Continua la storia ▸</button>':'<button class="btn pri" data-act="campfight">Riprova la battaglia</button><button class="btn" data-act="camps">Campagne</button>'):S.online?'<button class="btn pri" data-act="online">Torna alla lobby</button>':'<button class="btn pri" data-act="again">Rivincita</button>'}<button class="btn" data-act="menu">Menu</button><button class="btn" data-act="look">Guarda il tavolo</button></div></div></div>`}
 
 /* ---------- menu e deck builder ---------- */
 let view='menu',bf='all',bk='all';
@@ -1358,7 +1365,7 @@ function menu(){if(document.getElementById('gchat'))gchatStop();
   <h2 style="font-size:28px;margin-top:10px">Scegli il tuo mazzo</h2>
   <div class="mtabs" role="group" aria-label="Tipo di mazzi"><button data-mtab="base" aria-pressed="${tab==='base'}"><span class="star">★</span> Mazzi base<small>${bd.length}</small></button><button data-mtab="pers" aria-pressed="${tab==='pers'}">Mazzi personali<small>${md.length+gd.length}</small></button></div>
   <div class="decks">${tab==='base'?(bd.map(deckCard).join('')||'<p class="meta">Hai eliminato tutti i mazzi base. Puoi ripristinarli con il pulsante qui sotto.</p>'):([...md,...gd].map(deckCard).join('')||'<p class="meta">Non hai ancora mazzi personali. Premi “Crea un nuovo mazzo”: lo troverai qui. Anche i mazzi che ti condividono gli altri giocatori finiscono qui.</p>')}</div>
-  <div class="row"><button class="btn pri" data-act="play">Combatti offline</button>${deckObj(pick)?`<button class="btn brass" data-act="viewdeck">Vedi le carte: ${escH(deckObj(pick).n)}</button>`:''}<button class="btn" data-act="newdeck">Crea un nuovo mazzo</button><button class="btn" data-act="impdeck">Importa mazzo</button><button class="btn" data-act="premi">🎁 Premi (${cubiTot()} cubi)</button>${hidden.length?`<button class="btn" data-act="restore">Ripristina i mazzi base (${hidden.length})</button>`:''}<button class="btn brass" data-act="online">Gioca online</button><button class="btn" data-act="tutorial">▶ Tutorial</button><button class="btn" data-act="gallery">Immagini carte (${Object.keys(IMG).length}/${D.length})</button></div>
+  <div class="row"><button class="btn pri" data-act="play">Combatti offline</button>${deckObj(pick)?`<button class="btn brass" data-act="viewdeck">Vedi le carte: ${escH(deckObj(pick).n)}</button>`:''}<button class="btn" data-act="newdeck">Crea un nuovo mazzo</button><button class="btn" data-act="impdeck">Importa mazzo</button><button class="btn" data-act="premi">🎁 Premi (${cubiTot()} cubi)</button>${hidden.length?`<button class="btn" data-act="restore">Ripristina i mazzi base (${hidden.length})</button>`:''}<button class="btn brass" data-act="camps">⚔ Campagne</button><button class="btn brass" data-act="online">Gioca online</button><button class="btn" data-act="tutorial">▶ Tutorial</button><button class="btn" data-act="gallery">Immagini carte (${Object.keys(IMG).length}/${D.length})</button></div>
   <details class="rules"><summary>Come si gioca</summary><ul>
   <li>Ogni partita dura 6 turni. Al turno N hai N energia. Le fortificazioni si rivelano ai turni 1, 2 e 3.</li>
   <li>Tocca una carta per ingrandirla e leggerne gli effetti. Per giocarla trascinala dove vuoi, oppure fai doppio clic (doppio tocco sul telefono) e poi tocca una fortificazione illuminata. Puoi annullare finché non premi “Fine turno”. Massimo 4 carte per lato in ogni fortificazione.</li>
@@ -1571,8 +1578,9 @@ $('#app').addEventListener('change',async e=>{const t=e.target;if(t.id==='autosh
 /* ---------- eventi ---------- */
 let retTimer;
 $('#app').addEventListener('click',e=>{
-  if(e.target.closest('a,label,input'))return;const t=e.target.closest('[data-act],[data-hand],[data-loc],[data-insp],[data-deck],[data-pool],[data-bf],[data-bk],[data-gf],[data-gimg],[data-unst],[data-dv],[data-cset],[data-join],[data-rdeck],[data-mtab],[data-spec],[data-diff],[data-act=zclose]');if(!t)return;
+  if(e.target.closest('a,label,input'))return;const t=e.target.closest('[data-camp]:not([data-act]),[data-act],[data-hand],[data-loc],[data-insp],[data-deck],[data-pool],[data-bf],[data-bk],[data-gf],[data-gimg],[data-unst],[data-dv],[data-cset],[data-join],[data-rdeck],[data-mtab],[data-spec],[data-diff],[data-act=zclose]');if(!t)return;
   const a=t.dataset;
+  if(a.camp&&!a.act){campView(a.camp);return}
   if(a.diff){aiDiff=a.diff;store.set('aidiff',aiDiff);menu();return}
   if(a.mtab){mtab=a.mtab;store.set('mtab',mtab);menu();return}
   if(a.deck){pick=a.deck;store.set('scelta',pick);menu();return}
@@ -1641,6 +1649,13 @@ $('#app').addEventListener('click',e=>{
     case 'tutorial':tutorial();return;
     case 'impdeck':importDeckUI();return;
     case 'premi':premiView();return;
+    case 'camps':campsView();return;
+    case 'campfight':campFight(a.camp||(S&&S.camp&&S.camp.id));return;
+    case 'campcont':{const id=S&&S.camp&&S.camp.id;if(id)campView(id);return}
+    case 'campreset':{if(!S0.crArm){S0.crArm=true;t.textContent='Conferma: ricomincia';setTimeout(()=>{S0.crArm=false},4000);return}S0.crArm=false;store.set('camp.'+a.camp,0);campSave();campView(a.camp);return}
+    case 'campskip':{const el=$('#ctext');if(el&&el._fin)el._fin();return}
+    case 'campvoice':{store.set('campvoce',store.get('campvoce',0)?0:1);t.textContent=store.get('campvoce',0)?'🔊 Voce sì':'🔈 Voce no';if(!store.get('campvoce',0)&&TTS)speechSynthesis.cancel();return}
+    case 'campnext':{const id=a.camp,C=CAMPS.find(c=>c.id===id);if(!C)return;const st=campStep(id),step=C.steps[st];if(TTS)speechSynthesis.cancel();if(step&&step.end){for(const r of C.reward)if(!campPU.includes(r))campPU.push(r)}store.set('camp.'+id,st+1);campSave();campView(id);return}
     case 'cubizero':{if(!isOwner())return;if((cubes||0)<0){cubes=0;store.set('cubi',0)}if((ME.cubes||0)<0){ME.cubes=0;NET.savePrefs(ME.uid,{cubes:0}).then(()=>toast('Cubi riportati a 0')).catch(()=>toast('Non sono riuscito a salvare i cubi online: riprova'))}else toast('Cubi riportati a 0');profileView();return}
     case 'expdeck':{const dk=deckObj(pick);if(!dk)return;const t=deckText(dk);(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Testo del mazzo copiato: incollalo dove vuoi.',3500)).catch(()=>{const m=imodal(`<h3>Testo del mazzo</h3><textarea rows="12" style="width:100%;border-radius:10px;background:#0006;color:var(--ink);border:1px solid var(--line);padding:10px;font:inherit" readonly>${escH(t)}</textarea><div class="row"><button class="btn" data-im="no">Chiudi</button></div>`);m._h=()=>imodal('')});return}
     case 'profile':profileView();scrollTo(0,0);return;
@@ -1713,7 +1728,7 @@ async function netInit(){
     await loadScript(b+'firebase-app-compat.js');await loadScript(b+'firebase-auth-compat.js');await loadScript(b+'firebase-firestore-compat.js');
     const fb=window.firebase;fb.initializeApp(FBCFG);const auth=fb.auth(),db=fb.firestore(),FV=fb.firestore.FieldValue;
     NET={
-      onUser(cb){return auth.onAuthStateChanged(async u=>{if(!u)return cb(null);try{const rm=await db.collection('removed').doc(u.uid).get();if(rm.exists){try{await db.collection('removed').doc(u.uid).delete()}catch(e){}try{await db.collection('users').doc(u.uid).delete()}catch(e){}let gone=false;try{await u.delete();gone=true}catch(e){}if(!gone)try{await auth.signOut()}catch(e){}OL.msg=gone?'Il tuo account è stato eliminato dall’amministratore: puoi registrarti di nuovo con la stessa email.':'Il tuo account è stato rimosso dall’amministratore. Per registrarti di nuovo con la stessa email, chiedigli di eliminarlo anche da Firebase.';OL.removed=true;return cb(null)}}catch(e){}let p={};try{const d=await db.collection('users').doc(u.uid).get();p=d.exists?d.data():{}}catch(e){}cb({uid:u.uid,premiMax:p.premiMax||0,email:u.email||'',avatar:typeof p.avatar==='string'&&p.avatar.startsWith('data:image/')?p.avatar:'',retreats:p.retreats||0,ties:p.ties||0,name:p.name||u.displayName||(u.email||'').split('@')[0],cubes:p.cubes||0,wins:p.wins||0,losses:p.losses||0,zipUrl:p.zipUrl||'',bfUrl:p.bfUrl||'',expUrls:p.expUrls||null,deck:p.deck||null,decks:p.decks||null,hidden:p.hidden||null,got:p.got||null})})},
+      onUser(cb){return auth.onAuthStateChanged(async u=>{if(!u)return cb(null);try{const rm=await db.collection('removed').doc(u.uid).get();if(rm.exists){try{await db.collection('removed').doc(u.uid).delete()}catch(e){}try{await db.collection('users').doc(u.uid).delete()}catch(e){}let gone=false;try{await u.delete();gone=true}catch(e){}if(!gone)try{await auth.signOut()}catch(e){}OL.msg=gone?'Il tuo account è stato eliminato dall’amministratore: puoi registrarti di nuovo con la stessa email.':'Il tuo account è stato rimosso dall’amministratore. Per registrarti di nuovo con la stessa email, chiedigli di eliminarlo anche da Firebase.';OL.removed=true;return cb(null)}}catch(e){}let p={};try{const d=await db.collection('users').doc(u.uid).get();p=d.exists?d.data():{}}catch(e){}cb({uid:u.uid,premiMax:p.premiMax||0,email:u.email||'',avatar:typeof p.avatar==='string'&&p.avatar.startsWith('data:image/')?p.avatar:'',retreats:p.retreats||0,ties:p.ties||0,campPU:Array.isArray(p.campPU)?p.campPU:null,camps:p.camps||null,name:p.name||u.displayName||(u.email||'').split('@')[0],cubes:p.cubes||0,wins:p.wins||0,losses:p.losses||0,zipUrl:p.zipUrl||'',bfUrl:p.bfUrl||'',expUrls:p.expUrls||null,deck:p.deck||null,decks:p.decks||null,hidden:p.hidden||null,got:p.got||null})})},
       savePrefs:(uid,data)=>db.collection('users').doc(uid).set(data,{mergeFields:Object.keys(data)}),
       async register(email,pw,name){const c=await auth.createUserWithEmailAndPassword(email,pw);await c.user.updateProfile({displayName:name});await db.collection('users').doc(c.user.uid).set({name,cubes:0,wins:0,losses:0,created:Date.now()},{merge:true});return c.user},
       login:(e,p)=>auth.signInWithEmailAndPassword(e,p),logout:()=>auth.signOut(),reset:e=>auth.sendPasswordResetEmail(e),
@@ -1747,7 +1762,7 @@ async function netInit(){
       pchatSend:(gid,m)=>db.collection('games').doc(gid).collection('pchat').add(m),
       pchatListen:(gid,cb,err)=>db.collection('games').doc(gid).collection('pchat').orderBy('t').limitToLast(80).onSnapshot(q=>cb(q.docs.map(d=>({id:d.id,...d.data()}))),e=>err&&err(e))
     }}
-  NET.onUser(async u=>{ME=u;OL.authReady=true;giftWire(u);setTimeout(imgStartup,2500);if(u&&NET.playerSet)NET.playerSet(u.uid,{name:u.name||'',t:Date.now(),seen:Date.now()}).catch(()=>{});if(u){store.set('olseen',1);setTimeout(lbPush,2000);if(u.premiMax>premiMax){premiMax=u.premiMax;store.set('premimax',premiMax)}setTimeout(premiUpd,2500);
+  NET.onUser(async u=>{ME=u;OL.authReady=true;giftWire(u);setTimeout(imgStartup,2500);if(u&&NET.playerSet)NET.playerSet(u.uid,{name:u.name||'',t:Date.now(),seen:Date.now()}).catch(()=>{});if(u){store.set('olseen',1);setTimeout(lbPush,2000);if(u.premiMax>premiMax){premiMax=u.premiMax;store.set('premimax',premiMax)}if(u.campPU){for(const x of u.campPU)if(DEF[x]&&!campPU.includes(x))campPU.push(x);store.set('campPU',campPU)}if(u.camps)for(const [k,v] of Object.entries(u.camps))if(+v>campStep(k))store.set('camp.'+k,+v);setTimeout(premiUpd,2500);
     const own=store.get('mazzoOwner',''),other=own&&own!==u.uid;
     if(u.decks&&typeof u.decks==='object'){mine={};for(const [k,v] of Object.entries(u.decks))if(v&&Array.isArray(v.c))mine[k]={n:cleanN(v.n)||'Mazzo',c:v.c.filter(id=>DEF[id]&&!DEF[id].loc).slice(0,12)};store.set('mazzi',mine);store.set('mazzoOwner',u.uid)}
     else if(Array.isArray(u.deck)&&u.deck.length){mine={[newKey()]:{n:'Il mio mazzo',c:u.deck.filter(id=>DEF[id])}};saveMine()}
@@ -1888,6 +1903,87 @@ function onGame(g){
   if(mine&&theirs&&!S.online.done[t]&&!S.over){S.online.done[t]=true;S.busy=false;endTurn(theirs)}
 }
 
+
+/* ---------- CAMPAGNE ---------- */
+const PU_IDS=['max','valerie','ranger','dragoon','hussar'];
+for(const id of PU_IDS){const b=D.find(d=>d.id===id);if(!b)continue;const pu=Object.assign({},b,{id:id+'-pu',base:id,pu:1,set:'camp',p:b.p+2,t:b.t+' ★ Potenziata dalla campagna Bauhaus: +2 potere.'});D.push(pu);DEF[pu.id]=pu}
+let campPU=store.get('campPU',[]);
+const CAMPS=[
+ {id:'bau',f:'bau',n:'Bauhaus',title:'La Notte di Graveton',deck:'f-bau',reward:PU_IDS.map(x=>x+'-pu'),steps:[
+  {t:'Prologo · La pioggia di Graveton',x:`Venere. Da sei giorni la pioggia non smette di cadere sulle giungle di Graveton, e da sei giorni il convoglio 17 della Bauhaus non risponde alla radio.
+
+Trasportava medicinali per le miniere di Heimburg. Nient'altro, dicono i registri. Ma il Duca in persona ha ordinato di ritrovarlo, e i Duchi non si scomodano per delle casse di bende.
+
+Ti affidano due squadre di Hussar e Dragoon, una manciata di Venusian Ranger e un ordine scritto a mano: "Riportate il carico. Non apritelo."
+
+Al tramonto, sul sentiero del fiume, trovate il primo camion rovesciato. I conducenti non ci sono. Al loro posto, impronte che non appartengono a nessun uomo. Poi la giungla si zittisce di colpo, e dagli alberi arrivano i primi colpi.`},
+  {b:{deck:'la',ai:'facile',n:'Imboscata sul fiume',e:'Legione di Algeroth'}},
+  {t:'Capitolo II · Il villaggio muto',x:`I Legionari Non Morti si ritirano nella nebbia, lasciando dietro di sé un odore di carne bruciata. Del carico, nemmeno l'ombra.
+
+Le tracce portano a Kessel, un villaggio di coltivatori di caffè. Nessun cane abbaia, nessuna luce alle finestre. Nella cappella trovate gli abitanti: inginocchiati, immobili, gli occhi rivolti a un simbolo inciso nel legno con le unghie.
+
+Una sola persona parla ancora. È una bambina, e ripete sempre la stessa frase: "La torre nera canta. La torre nera vuole la scatola."
+
+È allora che arriva un messaggio dal comando: Valerie Duval e le sue Etoiles Mortant sono in viaggio per raggiungervi. Ma prima che sorga il sole, il canto della torre si fa sentire anche da voi. I Nephariti sono già qui.`},
+  {b:{deck:'ap',ai:'medio',n:'Il canto dei Nephariti',e:'Gli Apostoli Oscuri'}},
+  {t:'Capitolo III · Ombre a Heimburg',x:`Valerie Duval atterra all'alba, la spada ancora sporca della battaglia precedente. "Il convoglio non è stato preso dalla Legione", dice, gettando sul tavolo un distintivo strappato. "Non solo, almeno."
+
+È un'insegna del Cartello: mercenari di Cybertronic e piloti Imperial, pagati per far sparire le casse prima che arrivassero a Heimburg. Qualcuno, dentro le mura della città, ha venduto la rotta.
+
+Le casse ora sono nell'hangar 9 del porto franco, pronte a essere caricate su un aereo diretto alla torre nera. Il Cartello tratta con l'Oscurità, e non vuole testimoni.
+
+Max Steiner vi aspetta all'uscita dell'hangar. "Riprendete il carico", ordina. "Al resto penserà la Bauhaus."`},
+  {b:{deck:'ca',ai:'difficile',n:'L’hangar 9',e:'Il Cartello'}},
+  {t:'Capitolo IV · La Cittadella di Ossa',x:`Nelle casse recuperate non ci sono medicinali. C'è un cristallo nero, freddo come la notte, avvolto in sigilli della Fratellanza. Un frammento della Simmetria Oscura, sottratto a un monastero e destinato a Heimburg per essere studiato. E ora la Legione lo rivuole.
+
+La torre nera si alza sopra la giungla come una spina conficcata nel cielo. Una Cittadella di Ossa, cresciuta in pochi giorni dove prima c'era una palude. Dentro, un Nefarita di Algeroth attende il cristallo per aprire una porta che non dovrebbe esistere.
+
+Max Steiner carica il fucile e guarda i vostri uomini, uno per uno. "Non c'è nessun altro", dice. "Se cadiamo noi, cade Venere."
+
+Le porte della Cittadella si aprono da sole. Vi stavano aspettando.`},
+  {b:{deck:['undead','nepalg','templar','necro','centurion','razide','pretorian','ezoghoul','fury','alakhai','dark-fire','dimensional-warp'],ai:'difficile',n:'Il Nefarita di Algeroth',e:'La Cittadella di Ossa',boss:1}},
+  {t:'Epilogo · Il sole su Heimburg',x:`Il Nefarita cade urlando, e con lui crolla la Cittadella: le ossa si sbriciolano in polvere, la torre affonda nella palude e, per la prima volta da giorni, smette di piovere.
+
+Il cristallo viene sigillato in una cassa di piombo e consegnato agli Inquisitori della Fratellanza. Nessuno saprà mai chi, dentro Heimburg, aveva venduto la rotta. Ma da quel giorno, al porto franco, i piloti del Cartello non atterrano più.
+
+Il Duca vi riceve nella sala grande. Non dice molto: i Duchi non ne hanno bisogno. Vi consegna un sigillo d'oro, e il diritto di portare in battaglia i suoi uomini migliori, equipaggiati come mai prima.
+
+Max Steiner, Valerie Duval e i veterani di Graveton combatteranno ancora al vostro fianco. Più forti di prima.`,end:1}
+ ]},
+ {id:'cap',f:'cap',n:'Capitol',soon:1},{id:'imp',f:'imp',n:'Imperial',soon:1},{id:'mis',f:'mis',n:'Mishima',soon:1},{id:'cyb',f:'cyb',n:'Cybertronic',soon:1},{id:'fra',f:'fra',n:'Fratellanza',soon:1}
+];
+const campStep=id=>store.get('camp.'+id,0);
+function campSave(){store.set('campPU',campPU);if(ME&&NET&&NET.savePrefs)NET.savePrefs(ME.uid,{campPU,camps:Object.fromEntries(CAMPS.filter(c=>!c.soon).map(c=>[c.id,campStep(c.id)]))}).catch(()=>{})}
+function campsView(){view='camps';S=null;applyBg(pick);imodal('');campTW&&clearInterval(campTW);if(TTS)speechSynthesis.cancel();
+  $('#app').innerHTML=`<section class="prof" style="max-width:1100px"><div class="row" style="justify-content:space-between"><h2 style="font-size:34px;margin:0">⚔ Campagne</h2><button class="btn pri" data-act="menu">← Menu principale</button></div>
+  <p class="meta">Storie da giocare contro il computer: capitoli da leggere e battaglie da vincere. Alla fine, carte potenziate (★ rossa) da usare nei tuoi mazzi.</p>
+  <div class="camps">${CAMPS.map(c=>{const st=c.soon?0:campStep(c.id),tot=c.steps?c.steps.length:0,done=!c.soon&&st>=tot;return `<button class="campb ${c.soon?'soon':''}" style="--fc:${FAC[c.f].c}" ${c.soon?'disabled':`data-camp="${c.id}"`}><span class="e">${emb(c.f)}</span><b>${c.n}</b><span>${c.soon?'In preparazione':escH(c.title)}</span><i>${c.soon?'':done?'Completata ✓':st?`Capitolo ${Math.floor(st/2)+1} di ${Math.ceil(tot/2)}`:'Nuova campagna'}</i></button>`}).join('')}</div></section>`;scrollTo(0,0)}
+let campTW=null;
+function campView(id){const C=CAMPS.find(c=>c.id===id);if(!C||C.soon)return campsView();view='camp';S=null;applyBg('f-'+C.f);imodal('');clearInterval(campTW);if(TTS)speechSynthesis.cancel();
+  let st=campStep(id);if(st>=C.steps.length){return campDone(C)}
+  const step=C.steps[st];const chap=Math.floor(st/2)+1,tot=Math.ceil(C.steps.length/2);
+  if(step.b){const B=step.b;$('#app').innerHTML=`<section class="prof camp" style="max-width:900px"><div class="row" style="justify-content:space-between"><span class="meta">${escH(C.title)} · Battaglia ${Math.ceil(st/2)}</span><button class="btn" data-act="camps">← Campagne</button></div>
+    <h2 style="font-size:36px;margin:6px 0">${B.boss?'☠ ':''}${escH(B.n)}</h2><p>Il tuo mazzo: <b>Bauhaus</b>${campPU.length?' (con le carte potenziate che hai già vinto)':''}. Avversario: <b>${escH(B.e)}</b> · computer ${diffN(B.ai)}.</p><p class="meta">Vinci per proseguire la storia. Se perdi, puoi riprovare quante volte vuoi.</p>
+    <div class="row"><button class="btn pri" data-act="campfight" data-camp="${id}">⚔ Combatti</button><button class="btn" data-act="campreset" data-camp="${id}">Ricomincia la campagna</button></div></section>`;scrollTo(0,0);return}
+  $('#app').innerHTML=`<section class="prof camp" style="max-width:900px"><div class="row" style="justify-content:space-between"><span class="meta">${escH(C.title)} · ${chap} di ${tot}</span><span class="row"><button class="btn" data-act="campvoice" style="min-height:36px;padding:2px 12px;font-size:14px">${store.get('campvoce',0)?'🔊 Voce sì':'🔈 Voce no'}</button><button class="btn" data-act="camps" style="min-height:36px;padding:2px 12px;font-size:14px">← Campagne</button></span></div>
+   <h2 style="font-size:34px;margin:8px 0">${escH(step.t)}</h2><div id="ctext" class="ctext" data-act="campskip"></div>
+   <div class="row" id="cnext" style="visibility:hidden"><button class="btn pri" data-act="campnext" data-camp="${id}">${step.end?'Ricevi le ricompense':'Continua ▸'}</button></div><p class="meta" id="chint">Tocca il testo per mostrarlo tutto.</p></section>`;scrollTo(0,0);
+  const full=step.x,el=$('#ctext');let i=0;
+  if(TTS&&store.get('campvoce',0)){const u=new SpeechSynthesisUtterance(full.replace(/\n+/g,' '));u.lang='it-IT';const v=tuVoice();if(v)u.voice=v;u.rate=1;u.pitch=.95;speechSynthesis.speak(u)}
+  const show=()=>{el.innerHTML=escH(full.slice(0,i)).replace(/\n/g,'<br>')+(i<full.length?'<span class="caret">▌</span>':'')};
+  const fin=()=>{clearInterval(campTW);i=full.length;show();const n=$('#cnext');if(n)n.style.visibility='visible';const h=$('#chint');if(h)h.remove()};
+  campTW=setInterval(()=>{if(!document.getElementById('ctext')){clearInterval(campTW);return}i+=full[i]==='\n'?1:2;if(i>=full.length)return fin();show()},store.get('campvoce',0)?55:28);
+  el._fin=fin;show()}
+function campDone(C){view='camp';$('#app').innerHTML=`<section class="prof camp" style="max-width:1000px"><div class="row" style="justify-content:space-between"><span class="meta">${escH(C.title)}</span><button class="btn" data-act="camps">← Campagne</button></div>
+  <h2 style="font-size:36px;margin:6px 0">Campagna completata ✓</h2><p>Queste carte potenziate sono tue: le trovi nel creatore di mazzi accanto alle carte normali, con la <b style="color:#e0332b">★ rossa</b>.</p>
+  <div class="pool">${C.reward.map(id=>cardHTML(DEF[id])).join('')}</div>
+  <div class="row"><button class="btn pri" data-act="menu">Menu principale</button><button class="btn" data-act="campreset" data-camp="${C.id}">Rigioca la campagna</button></div></section>`;scrollTo(0,0)}
+function campFight(id){const C=CAMPS.find(c=>c.id===id);const st=campStep(id),B=C.steps[st]&&C.steps[st].b;if(!B)return campView(id);
+  let my=deckOf(C.deck).slice();for(const pu of campPU){const b=DEF[pu]&&DEF[pu].base;const k=my.indexOf(b);if(k>=0)my[k]=pu}
+  const ai=Array.isArray(B.deck)?B.deck.slice():DECKS.find(d=>d.id===B.deck).c.slice();
+  view='game';newGame(my,ai);S.camp={id,st};S.aiSel=B.ai;S.ai=B.ai;S.deckId=C.deck;S.bf=battleBg();applyBg(C.deck,S.bf);S.aiName=B.e;
+  if(st<=1){const hb=LOCS.find(l=>l.id==='heimburg');if(hb&&!S.locs.some(L=>L.def===hb))S.locs[2]={def:hb,revealed:false,cards:[[],[]]}}
+  S.msg=`${B.n}: affronti ${B.e} · computer ${diffN(B.ai)}`;render()}
 
 /* inattività online: dopo 5 minuti senza la mossa dell'avversario, vince chi aspetta */
 const IDLE_MS=5*60e3;
@@ -2078,7 +2174,7 @@ const isOwner=()=>!!ME&&String(ME.email||'').trim().toLowerCase()==='herdomina@g
 const cubiTot=()=>(cubes||0)+(ME&&ME.cubes||0);
 function premiUpd(){const t=cubiTot();if(t>premiMax){const before=REWARDS.filter(r=>r.at<=premiMax).length;premiMax=t;store.set('premimax',premiMax);if(ME&&NET&&NET.savePrefs)NET.savePrefs(ME.uid,{premiMax}).catch(()=>{});
   const now=REWARDS.filter(r=>r.at<=premiMax);if(now.length>before){const nw=now.slice(before);const named=nw.filter(r=>r.id&&DEF[r.id]);toast(named.length?`Premio sbloccato: ${named.map(r=>DEF[r.id].n).join(', ')}!`:`Hai raggiunto ${nw[nw.length-1].at} cubi: premio sbloccato!`,5000)}}}
-const locked=id=>REWARDS.some(r=>r.id===id&&r.at>premiMax);
+const locked=id=>(DEF[id]&&DEF[id].pu&&!campPU.includes(id))||REWARDS.some(r=>r.id===id&&r.at>premiMax);
 function premiView(){view='premi';S=null;applyBg(pick);imodal('');
   $('#app').innerHTML=`<section class="prof" style="max-width:1200px"><div class="row" style="justify-content:space-between"><h2 style="font-size:32px;margin:0">🎁 Premi cubi</h2><button class="btn pri" data-act="menu">← Menu principale</button></div>${premiHTML(1)}</section>`;scrollTo(0,0);premiScroll()}
 function premiScroll(){}
