@@ -390,7 +390,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.74'};
+const VER={n:'1.75'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -441,7 +441,7 @@ const D=[
 {id:'dragoon',n:'Dragoon',f:'bau',st:[1,3,5,3],c:1,p:2,t:'Carica: alla rivelazione, +2 se qui non ci sono ancora carte nemiche.',rev:c=>{if(!foes(c).length)boost(c,2)}},
 {id:'etoiles',n:'Etoiles Mortant',f:'bau',st:[4,2,6,4],c:2,p:2,t:'Continuo: +3 se qui c’è una carta Legione Oscura nemica.',aura:self(legHere,3)},
 {id:'hussar',n:'Hussar',f:'bau',st:[2,2,3,2],c:1,p:2,t:'Continuo: +2 se hai un Dragoon o un altro Hussar in gioco.',aura:self(s=>inPlay(s.owner).some(y=>y!==s&&['dragoon','hussar'].includes(y.def.id)),2)},
-{id:'ranger',n:'Venusian Ranger',f:'bau',st:[4,3,4,4],c:2,p:3,imDS:1,t:IDS+' Esploratore della giungla: continuo, +2 se è la tua unica carta qui.',aura:self(s=>!mates(s).length,2)},
+{id:'ranger',n:'Venusian Ranger',f:'bau',st:[4,3,4,4],c:2,p:2,imDS:1,t:IDS+' Agguato nella giungla: fine del turno, +2 se qui non ci sono carte nemiche.',eot:c=>{if(!foes(c).length)boost(c,2)}},
 // Capitol
 {id:'hunter',n:'Mitch Hunter',f:'cap',st:[4,7,7,7],c:4,p:5,imDS:1,t:IDS+' Continuo: le tue altre carte Capitol qui hanno +1 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'cap')?1:0,grant:(s,x)=>x.owner===s.owner&&x.loc===s.loc&&isF(x,'cap')},
 {id:'lane',n:'Lane Chung',f:'cap',st:[3,6,4,4],c:2,p:2,t:'Continuo: +4 se hai Pam Afton in gioco.',aura:self(s=>inPlay(s.owner).some(y=>y.def.id==='pam'),4)},
@@ -450,7 +450,7 @@ const D=[
 {id:'marine',n:'Free Marine',f:'cap',st:[4,6,4,5],c:3,p:4,imAll:1,t:'Le carte nemiche non possono colpirlo con le loro abilità.'},
 {id:'infantry',n:'Infantry',f:'cap',st:[2,3,2,2],c:1,p:1,rev:fs,fsx:1,t:FS},
 {id:'banshee',n:'Martian Banshee',f:'cap',st:[1,5,3,3],c:1,p:1,rev:fs,fsx:1,t:FS},
-{id:'sealion',n:'Sea Lion',f:'cap',st:[3,4,4,4],c:2,p:2,needFoe:1,rev:slay(2),t:'Sterminatore: alla rivelazione, distruggi una carta nemica qui con potere 2 o meno.'},
+{id:'sealion',n:'Sea Lion',f:'cap',st:[3,4,4,4],c:2,p:2,needFoe:1,rev:slay(2),t:'Sterminatore: alla rivelazione, distruggi una carta nemica qui con potere 2 o meno. Dopo che giochi un’altra carta qui, +1.',onPlayHere:(w,c)=>boost(w,1)},
 {id:'sunset',n:'Sunset Striker',f:'cap',st:[3,3,3,3],c:1,p:1,t:'Continuo: +2 per ogni altra tua carta Capitol qui.',aura:(s,x)=>x===s?2*mates(s).filter(y=>isF(y,'cap')).length:0},
 // Imperial
 {id:'gallagher',n:'Sean Gallagher',f:'imp',st:[10,3,8,8],c:5,p:7,imDS:1,t:IDS+' Continuo: i tuoi Clansman hanno +2; lui ha +3 se qui c’è una carta Legione Oscura nemica.',aura:(s,x)=>(x.owner===s.owner&&x.def.id==='clansman'?2:0)+(x===s&&legHere(s)?3:0)},
@@ -488,7 +488,7 @@ const D=[
 {id:'majoris',n:'Inquisitor Majoris',f:'fra',st:[7,7,7,8],c:5,p:6,needFoe:1,t:'Alla rivelazione: −2 a ogni carta Legione Oscura nemica qui.',rev:c=>foes(c).filter(x=>isF(x,'leg')).forEach(t=>hurt(c,t,2))},
 {id:'keeper',n:'Keeper of the Art',f:'fra',st:[3,3,5,4],c:2,p:3,t:'Continuo: le tue altre carte della Fratellanza qui hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'fra')?1:0},
 {id:'mortificator',n:'Mortificator',f:'fra',st:[3,3,3,3],c:1,p:1,needFoe:1,rev:slay(2),t:'Alla rivelazione: distruggi una carta nemica qui con potere 2 o meno.'},
-{id:'mystic',n:'Mystic',f:'fra',st:[4,4,4,5],c:3,p:4,t:'Alla rivelazione: +1 a tutte le tue altre carte qui.',rev:c=>mates(c).forEach(t=>boost(t,1))},
+{id:'mystic',n:'Mystic',f:'fra',st:[4,4,4,5],c:3,p:3,t:'Alla rivelazione: +1 a tutte le tue altre carte qui. Fine del turno: se stai vincendo qui peschi una carta, altrimenti +1.',rev:c=>mates(c).forEach(t=>boost(t,1)),eot:c=>{if(locWin(c.loc)===c.owner)draw(c.owner);else boost(c,1)}},
 {id:'revisor',n:'Revisor',f:'fra',st:[3,3,3,3],c:1,p:1,needFoe:1,t:'Manipolazione: alla rivelazione, sposta la carta nemica più forte di qui in un’altra fortificazione.',rev:c=>{const t=best(foes(c).filter(x=>!immune(x,c)));if(t)move(c,t)}},
 {id:'sacred',n:'Sacred Warrior',f:'fra',st:[3,3,3,3],c:1,p:1,t:'Alla rivelazione: +1 a tutte le tue altre carte qui.',rev:c=>mates(c).forEach(t=>boost(t,1))},
 {id:'valkyrie',n:'Valkyrie',f:'fra',st:[3,3,3,3],c:1,p:1,t:'Premonizione: alla rivelazione, pesca una carta.',rev:c=>draw(c.owner)},
@@ -498,16 +498,16 @@ const D=[
 {id:'razide',n:'Razide',f:'leg',st:[9,2,7,7],c:4,p:6,t:'Furia: continuo, +3 se qui c’è una carta nemica più forte di lui. Seguace di Algeroth.',aura:self(s=>foes(s).some(y=>y.def.p+y.mod>s.def.p+s.mod),3)},
 {id:'billy',n:'Billy',f:'leg',st:[4,4,4,5],c:3,p:3,needFoe:1,t:'Eretico: alla rivelazione, −2 a una carta nemica casuale qui.',rev:c=>{const t=rnd(foes(c));if(t)hurt(c,t,2)}},
 {id:'blessedleg',n:'Blessed Legionnaire',f:'leg',st:[2,2,1,3],c:1,p:1,needFoe:1,rev:slay(2),t:'Alla rivelazione: distruggi una carta nemica qui con potere 2 o meno.'},
-{id:'cairath',n:'Cairath',f:'leg',st:[8,2,6,6],c:4,p:5,needFoe:1,rev:slay(4),t:'Alla rivelazione: distruggi una carta nemica qui con potere 4 o meno.'},
-{id:'callisto',n:'Callistonian Intruder',f:'leg',st:[4,4,6,6],c:4,p:5,regen:1,t:'Rigenerazione: quando viene distrutta, torna nella tua mano.'},
+{id:'cairath',n:'Cairath',f:'leg',st:[8,2,6,6],c:4,p:5,needFoe:1,rev:slay(4),t:'Alla rivelazione: distruggi una carta nemica qui con potere 4 o meno. Fine del turno: +1.',eot:c=>boost(c,1)},
+{id:'callisto',n:'Callistonian Intruder',f:'leg',st:[4,4,6,6],c:4,p:5,regen:1,t:'Rigenerazione: quando viene distrutta, torna nella tua mano. Infiltrato: fine del turno, +2 se qui non ci sono carte nemiche.',eot:c=>{if(!foes(c).length)boost(c,2)}},
 {id:'centurion',n:'Centurion',f:'leg',st:[4,4,4,5],c:3,p:3,t:'Continuo: le tue altre carte Legione Oscura qui hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'leg')?1:0},
 {id:'child',n:'Child of Ilian',f:'leg',st:[1,3,2,2],c:1,p:2,t:'Vuoto: alla rivelazione, l’avversario scarta una carta a caso. Seguace di Ilian.',rev:c=>{const h=S.hands[1-c.owner];if(h.length){h.splice(Math.floor(R()*h.length),1);say(`${c.def.n}: l’avversario scarta una carta`)}}},
 {id:'curator',n:'Curator',f:'leg',st:[3,4,3,4],c:2,p:3,needFoe:1,t:'Contagio: alla rivelazione, −1 a tutte le carte nemiche qui. Seguace di Demnogonis.',rev:c=>foes(c).slice().forEach(t=>hurt(c,t,1))},
-{id:'ezoghoul',n:'Ezoghoul',f:'leg',st:[5,8,7,8],c:5,p:7,t:'Divoratore: alla rivelazione, distrugge la tua altra carta più debole qui e prende +3. Seguace di Algeroth.',rev:c=>{const m=mates(c).sort((a,b)=>pow(a)-pow(b))[0];if(m&&kill(c,m))boost(c,3)}},
+{id:'ezoghoul',n:'Ezoghoul',f:'leg',st:[5,8,7,8],c:5,p:6,t:'Divoratore: alla rivelazione, distrugge tutte le tue altre carte qui e prende +3 per ognuna. Seguace di Algeroth.',rev:c=>{for(const m of mates(c).slice())if(kill(c,m))boost(c,3)}},
 {id:'heretic',n:'Heretic',f:'leg',st:[2,2,2,3],c:1,p:1,needFoe:1,t:'Alla rivelazione: −1 a una carta nemica casuale qui.',rev:c=>{const t=rnd(foes(c));if(t)hurt(c,t,1)}},
-{id:'fury',n:'Immaculate Fury',f:'leg',st:[5,12,7,8],c:5,p:8,needFoe:1,t:'Alla rivelazione: −2 alla carta nemica più forte qui. Seguace di Algeroth.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,2)}},
+{id:'fury',n:'Immaculate Fury',f:'leg',st:[5,12,7,8],c:5,p:8,needFoe:1,t:'Massacro: alla rivelazione, distrugge tutte le carte nemiche di costo 1 qui. Seguace di Algeroth.',rev:c=>{for(const t of foes(c).filter(x=>x.def.c===1))kill(c,t)}},
 {id:'legsemai',n:'Legionnaire of Semai',f:'leg',st:[1,2,3,2],c:1,p:2,t:'Rancore: continuo, +2 se una tua carta è già stata distrutta. Seguace di Semai.',aura:self(s=>S.grave[s.owner].length>0,2)},
-{id:'nepalg',n:'Nepharite of Algeroth',f:'leg',st:[11,5,6,8],c:5,p:6,imArt:1,t:'Immune all’Arte. Continuo: le tue altre carte Legione Oscura qui hanno +2.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'leg')?2:0},
+{id:'nepalg',n:'Nepharite of Algeroth',f:'leg',st:[11,5,6,8],c:5,p:6,imArt:1,t:'Immune all’Arte. Continuo: le tue altre carte Legione Oscura qui hanno +2. Signore della morte: +1 ogni volta che una carta viene distrutta.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'leg')?2:0,onDeath:(w,t)=>{if(w!==t)boost(w,1)}},
 {id:'nepdem',n:'Nepharite of Demnogonis',f:'leg',st:[4,5,2,5],c:3,p:3,imArt:1,regen:1,needFoe:1,t:'Immune all’Arte. Rigenerazione. Alla rivelazione: −1 a tutte le carte nemiche qui.',rev:c=>foes(c).slice().forEach(t=>hurt(c,t,1))},
 {id:'nepili',n:'Nepharite of Ilian',f:'leg',st:[8,5,4,7],c:3,p:4,imArt:1,needFoe:1,rev:slay(4),t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 4 o meno.'},
 {id:'nepmua',n:'Nepharite of Muawijhe',f:'leg',st:[6,8,3,7],c:3,p:4,imArt:1,needFoe:1,t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno; se ci riesci, aggiungi uno Screaming Legionnaire alla tua mano.',rev:c=>{if(slay(3)(c))give(c.owner,'screaming')}},
@@ -515,7 +515,7 @@ const D=[
 {id:'pretorian',n:'Pretorian Stalker',f:'leg',st:[12,3,8,7],c:4,p:6,imAll:1,t:'Predatore invisibile: le carte nemiche non possono colpirlo con le loro abilità. Seguace di Algeroth.'},
 {id:'screaming',n:'Screaming Legionnaire',f:'leg',st:[3,2,1,3],c:1,p:2,t:'Vento di Follia: alla rivelazione, −1 a tutte le altre carte qui, anche alle tue.',rev:c=>{mates(c).forEach(t=>hurt(c,t,1));foes(c).slice().forEach(t=>hurt(c,t,1))}},
 {id:'templar',n:'Templar',f:'leg',st:[4,7,5,6],c:4,p:6,needFoe:1,t:'Alla rivelazione: −2 alla carta nemica più forte qui (−4 se è della Fratellanza). Seguace di Ilian.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,isF(t,'fra')?4:2)}},
-{id:'undead',n:'Undead Legionnaire',f:'leg',st:[3,1,2,2],c:1,p:2,regen:1,t:'Rigenerazione: quando viene distrutta, torna nella tua mano. Seguace di Algeroth.'},
+{id:'undead',n:'Undead Legionnaire',f:'leg',st:[3,1,2,2],c:1,p:2,regen:1,regenX2:1,t:'Non muore mai: quando viene distrutta, torna nella tua mano col potere raddoppiato. Seguace di Algeroth.'},
 {id:'zenith',n:'Zenithian Soulslayer',f:'leg',st:[7,2,6,6],c:4,p:6,t:'Follia: alla rivelazione, −1 a tutte le carte nemiche in gioco. Seguace di Muawijhe.',rev:c=>inPlay(1-c.owner).slice().forEach(t=>hurt(c,t,1))},
 {id:'murdoch',n:'Edward S. Murdoch',f:'imp',st:[7,4,7,7],c:4,p:5,imDS:1,t:IDS+' Continuo: i tuoi Golden Lion hanno +2 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='lion'?2:0,grant:(s,x)=>x.owner===s.owner&&x.def.id==='lion'},
 {id:'mcbride',n:'Sgt. McBride',f:'imp',st:[5,5,4,5],c:3,p:4,t:'Continuo: i tuoi Blood Beret hanno +2.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='beret'?2:0},
@@ -967,7 +967,7 @@ let pick=store.get('scelta','vm');
 /* ---------- motore ---------- */
 let U=0;
 const mk=(id,o,uid)=>({uid:uid||++U,def:DEF[id],owner:o,mod:0,loc:null,x:{},as:new Set(),att:[]});
-const reset=c=>{c.mod=0;c.x={};c.as=new Set();c.att=[];c.noImm=0;c.loc=null;c.wF=c.wS=c.wA=c.wV=0};
+const reset=c=>{c.mod=c.gro||0;c.x={};c.as=new Set();c.att=[];c.noImm=0;c.loc=null;c.wF=c.wS=c.wA=c.wV=0};
 const shuf=(a,rf=Math.random)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rf()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function pow(c){let p=c.def.p+c.mod;if(c.loc==null||!S)return p;const L=S.locs[c.loc];if(L.def.bonus&&!L.nul)p+=L.def.bonus(c);if(L.def.tac&&!L.nul&&c.def.st)p+=Math.floor((L.def.tac==='F'?stF(c):stS(c))/4);for(const s of allIn())if(s.def.aura)p+=s.def.aura(s,c)||0;return p}
 const locPow=(i,o)=>S.locs[i].cards[o].reduce((a,c)=>a+pow(c),0);
@@ -1003,7 +1003,7 @@ async function playOne(ev){
 async function playFX(){const q=FXQ;FXQ=[];if(!q.length)return;if(q.length>3){await Promise.all(q.map(playOne))}else{for(const ev of q)await playOne(ev)}await sleep(250)}
 function hurt(src,t,n){if(immune(t,src)){fx(src,t,'Immune','imm');say(`${t.def.n} è immune a ${src.def.n}`);return}const r=src.owner!==t.owner?Math.min(armRed(t)+(t.loc!=null&&S.locs[t.loc].def.cover&&!S.locs[t.loc].nul?1:0),n):0;n-=r;if(n<=0){fx(src,t,'Armatura!','imm');say(`${t.def.n}: l’Armatura assorbe il colpo`);return}fx(src,t,`−${n}`,src.owner===t.owner?'self':'');t.mod-=n;flash.add(t.uid);say(`${src.def.n}: −${n} a ${t.def.n}${r?` (Armatura −${r})`:''}`)}
 function boost(t,n){t.mod+=n;flash.add(t.uid)}
-function kill(src,t){if(src!==t&&immune(t,src)){fx(src,t,'Immune','imm');say(`${t.def.n} è immune a ${src.def.n}`);return false}if(src!==t&&src.owner!==t.owner&&stA(t)>=9){fx(src,t,'Regge! −2','imm');t.mod-=2;flash.add(t.uid);say(`${t.def.n}: l’Armatura regge (−2 invece di essere distrutto)`);return false}fx(src,t,'Distrutto','kill');const L=S.locs[t.loc];L.cards[t.owner]=L.cards[t.owner].filter(x=>x!==t);t.loc=null;if((t.def.regen||t.x.regen)&&S.hands[t.owner].length<7){reset(t);S.hands[t.owner].push(t);say(`${t.def.n} si rigenera e torna in mano`)}else{S.grave[t.owner].push(t);say(src===t?`${t.def.n} si distrugge`:`${src.def.n} distrugge ${t.def.n}`)}return true}
+function kill(src,t){if(src!==t&&immune(t,src)){fx(src,t,'Immune','imm');say(`${t.def.n} è immune a ${src.def.n}`);return false}if(src!==t&&src.owner!==t.owner&&stA(t)>=9){fx(src,t,'Regge! −2','imm');t.mod-=2;flash.add(t.uid);say(`${t.def.n}: l’Armatura regge (−2 invece di essere distrutto)`);return false}fx(src,t,'Distrutto','kill');const L=S.locs[t.loc];L.cards[t.owner]=L.cards[t.owner].filter(x=>x!==t);t.loc=null;if((t.def.regen||t.x.regen)&&S.hands[t.owner].length<7){if(t.def.regenX2)t.gro=(t.gro||0)+t.def.p+(t.gro||0);reset(t);S.hands[t.owner].push(t);say(`${t.def.n} si rigenera e torna in mano`)}else{S.grave[t.owner].push(t);say(src===t?`${t.def.n} si distrugge`:`${src.def.n} distrugge ${t.def.n}`)}for(const w of allIn())if(w.def.onDeath)w.def.onDeath(w,t);return true}
 function move(src,t){const opts=S.locs.map((L,i)=>i).filter(i=>i!==t.loc&&S.locs[i].revealed&&S.locs[i].cards[t.owner].length<(S.locs[i].def.cap||4));const to=rnd(opts);if(to==null)return;fx(src,t,'Spostato','imm');const L=S.locs[t.loc];L.cards[t.owner]=L.cards[t.owner].filter(x=>x!==t);t.loc=to;S.locs[to].cards[t.owner].push(t);say(`${src.def.n} sposta ${t.def.n} a ${S.locs[to].def.n}`)}
 function draw(o){if(S.hands[o].length<7&&S.decks[o].length)S.hands[o].push(S.decks[o].pop())}
 function tutor(o,id){const i=S.decks[o].findIndex(c=>c.def.id===id);if(i>=0&&S.hands[o].length<7){S.hands[o].push(S.decks[o].splice(i,1)[0]);say(`${DEF[id].n} arriva in mano`)}}
@@ -1184,10 +1184,13 @@ async function endTurn(remote){
     if(L.cards[p.o].length>=capOf(L)){if(S.hands[p.o].length<7)S.hands[p.o].push(p.c);continue}
     p.c.loc=p.li;L.cards[p.o].push(p.c);flash=new Set([p.c.uid]);S.msg=`${whoN(p.o)}: ${p.c.def.n}`;
     S.enterUid=p.c.uid;render();S.enterUid=null;burst(p.c.uid);
+    for(const w of L.cards[p.o])if(w!==p.c&&w.def.onPlayHere){w.def.onPlayHere(w,p.c);flash.add(w.uid)}
     if(p.c.def.rev){await sleep(620);FXQ=[];p.c.def.rev(p.c);await playFX();render();await sleep(380)}
     else{await sleep(800)}
   }
-  S.staged=[];flash=new Set();S.busy=false;S.waiting=false;
+  S.staged=[];flash=new Set();
+  {let any=false;for(const w of allIn())if(w.def.eot){w.def.eot(w);any=true}if(any){render();await sleep(S.fast?0:500)}}
+  S.busy=false;S.waiting=false;
   if(S.turn>=6)return finish(null);
   if(S.online){nextTurn();if(S.online.spec){S.busy=true;S.online.idle=false}if(S.online.last)onGame(S.online.last);return}
   if(S.ai==='difficile'?(S.turn>=4&&S.stake>=2&&aiScore([])<(S.stake>=4?.25:.15)):(S.turn>=4&&S.stake>=4&&wins(1)===0&&Math.random()<.6)){S.msg='L’avversario si ritira!';return finish(0,true)}
