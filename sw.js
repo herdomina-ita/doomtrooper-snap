@@ -1,5 +1,5 @@
 // Doomtrooper Snap: rete prima (per avere sempre l'ultima revisione), cache se offline.
-const CACHE = 'dtsnap-v17';
+const CACHE = 'dtsnap-v18';
 const FILES = ['./', './index.html', './unrar.js', './manifest.json', './icon-legione-192.png', './icon-legione-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
