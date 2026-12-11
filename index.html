@@ -390,7 +390,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.92'};
+const VER={n:'1.93'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -1110,7 +1110,7 @@ function newGame(myDeck,aiDeck,opt){
   nextTurn();
 }
 function nextTurn(){
-  S.turn++;S.staged=[];S.sel=null;S.en=[0,1].map(o=>Math.max(0,S.turn+S.eb[o]));S.eb=[0,0];
+  S.turn++;if(S.online)S.online.turnT=Date.now();S.staged=[];S.sel=null;S.en=[0,1].map(o=>Math.max(0,S.turn+S.eb[o]));S.eb=[0,0];
   if(S.turn<=3){const L=S.locs[S.turn-1];L.revealed=true;S.msg=`Rivelata: ${L.def.n}`;if(L.def.onReveal)L.def.onReveal()}
   draw(0);draw(1);
   if(S.turn===6){S.stake=Math.min(8,S.stake*2);S.msg='Ultimo turno: la posta raddoppia!'}
@@ -1874,7 +1874,7 @@ function specGame(g){
 function onGame(g){
   if(!g||!S||!S.online||g.id!==S.online.gid)return;if(S.online.spec)return specGame(g);S.online.last=g;{const oa=g[(S.online.role==='host'?'guest':'host')+'Av'];if(oa&&oa!==S.online.oppAv){S.online.oppAv=oa;if(!S.busy)render()}}
   const me=S.online.role,op=me==='host'?'guest':'host';
-  if(g.retreat&&!S.over){if(g.retreat===op){S.msg=`${S.online.opp} si è ritirato!`;finish(0,true)}return}
+  if(g.retreat&&!S.over){if(g.retreat===op){S.msg=g.idle?`${S.online.opp} è inattivo da 5 minuti: vinci a tavolino!`:`${S.online.opp} si è ritirato!`;finish(0,true)}else if(g.retreat===me&&g.idle){S.msg='Sei rimasto inattivo per 5 minuti: la partita è persa a tavolino.';finish(1)}return}
   if(g[`snap_${op}`]&&!S.online.oppSnap&&!S.over){S.online.oppSnap=true;S.snapA=true;S.stake=Math.min(8,S.stake*2);S.msg=`${S.online.opp} ha fatto SNAP! La posta raddoppia.`;if(!S.busy)render()}
   if(g[`share_${op}`]&&!S.online.offerSeen){S.online.offerSeen=true;askImages(S.online.opp,g[`share_${op}`],null,g[`sharebf_${op}`],g[`sharexp_${op}`])}
   const pl=g.plays||{},t=S.turn,mine=pl[`t${t}_${me}`],theirs=pl[`t${t}_${op}`];
@@ -1882,6 +1882,14 @@ function onGame(g){
 }
 
 
+/* inattività online: dopo 5 minuti senza la mossa dell'avversario, vince chi aspetta */
+const IDLE_MS=5*60e3;
+setInterval(()=>{const kill=()=>{const b=document.getElementById('idlebar');if(b)b.remove()};if(!S||!S.online||S.online.spec||S.over){kill();return}if(!S.online.turnT)S.online.turnT=Date.now();const g=S.online.last||{};const me=S.online.role,op=me==='host'?'guest':'host';const pl=g.plays||{};
+  const mineIn=!!pl[`t${S.turn}_${me}`]||S.waiting,theirs=!!pl[`t${S.turn}_${op}`];if(theirs||!mineIn){kill();return}
+  const left=(window.__IDLE||IDLE_MS)-(Date.now()-S.online.turnT);
+  if(left<=0){if(S.online.idleSent)return;S.online.idleSent=true;NET.update(S.online.gid,{retreat:op,idle:true}).catch(()=>{S.online.idleSent=false});return}
+  if(left<=Math.min(120e3,(window.__IDLE||IDLE_MS)*.5)){let b=document.getElementById('idlebar');if(!b){b=document.createElement('div');b.id='idlebar';b.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:60;background:#1b1a17ee;border:1px solid #e0b04a;border-radius:10px;padding:6px 14px;font-size:15px;color:#f3e6c4;max-width:92vw;text-align:center';document.body.appendChild(b)}const m=Math.floor(left/60000),sx=Math.floor(left%60000/1000);b.textContent=`${S.online.opp} non ha ancora giocato: se non muove entro ${m}:${String(sx).padStart(2,'0')}, vinci a tavolino.`}else kill()
+},1000);
 window.DT={D,LOCS,DECKS,get S(){return S},get ME(){return ME},get mine(){return mine},get hidden(){return hidden},get got(){return got}};
 $('#app').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
 /* ---------- tutorial animato ---------- */
