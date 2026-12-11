@@ -390,7 +390,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.73'};
+const VER={n:'1.74'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -438,10 +438,10 @@ const D=[
 {id:'max',n:'Max Steiner',f:'bau',st:[4,7,9,8],c:5,p:7,imDS:1,t:IDS+' Continuo: le tue altre carte Bauhaus hanno +1 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x!==s&&x.owner===s.owner&&isF(x,'bau')?1:0,grant:(s,x)=>x.owner===s.owner&&isF(x,'bau')},
 {id:'valerie',n:'Valerie Duval',f:'bau',st:[8,4,8,8],c:5,p:7,needFoe:1,t:'Continuo: le tue Etoiles Mortant hanno +3. Alla rivelazione: −3 alla carta Legione Oscura nemica più forte qui.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='etoiles'?3:0,rev:c=>{const t=best(foes(c).filter(x=>isF(x,'leg')));if(t)hurt(c,t,3)}},
 {id:'blitzer',n:'Bauhaus Blitzer',f:'bau',st:[3,3,3,3],c:1,p:1,needFoe:1,t:'Alla rivelazione: −2 alla carta nemica più forte qui.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,2)}},
-{id:'dragoon',n:'Dragoon',f:'bau',st:[1,3,5,3],c:1,p:2,t:'Nessuna abilità.'},
+{id:'dragoon',n:'Dragoon',f:'bau',st:[1,3,5,3],c:1,p:2,t:'Carica: alla rivelazione, +2 se qui non ci sono ancora carte nemiche.',rev:c=>{if(!foes(c).length)boost(c,2)}},
 {id:'etoiles',n:'Etoiles Mortant',f:'bau',st:[4,2,6,4],c:2,p:2,t:'Continuo: +3 se qui c’è una carta Legione Oscura nemica.',aura:self(legHere,3)},
-{id:'hussar',n:'Hussar',f:'bau',st:[2,2,3,2],c:1,p:2,t:'Nessuna abilità.'},
-{id:'ranger',n:'Venusian Ranger',f:'bau',st:[4,3,4,4],c:2,p:3,imDS:1,t:IDS},
+{id:'hussar',n:'Hussar',f:'bau',st:[2,2,3,2],c:1,p:2,t:'Continuo: +2 se hai un Dragoon o un altro Hussar in gioco.',aura:self(s=>inPlay(s.owner).some(y=>y!==s&&['dragoon','hussar'].includes(y.def.id)),2)},
+{id:'ranger',n:'Venusian Ranger',f:'bau',st:[4,3,4,4],c:2,p:3,imDS:1,t:IDS+' Esploratore della giungla: continuo, +2 se è la tua unica carta qui.',aura:self(s=>!mates(s).length,2)},
 // Capitol
 {id:'hunter',n:'Mitch Hunter',f:'cap',st:[4,7,7,7],c:4,p:5,imDS:1,t:IDS+' Continuo: le tue altre carte Capitol qui hanno +1 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'cap')?1:0,grant:(s,x)=>x.owner===s.owner&&x.loc===s.loc&&isF(x,'cap')},
 {id:'lane',n:'Lane Chung',f:'cap',st:[3,6,4,4],c:2,p:2,t:'Continuo: +4 se hai Pam Afton in gioco.',aura:self(s=>inPlay(s.owner).some(y=>y.def.id==='pam'),4)},
@@ -454,7 +454,7 @@ const D=[
 {id:'sunset',n:'Sunset Striker',f:'cap',st:[3,3,3,3],c:1,p:1,t:'Continuo: +2 per ogni altra tua carta Capitol qui.',aura:(s,x)=>x===s?2*mates(s).filter(y=>isF(y,'cap')).length:0},
 // Imperial
 {id:'gallagher',n:'Sean Gallagher',f:'imp',st:[10,3,8,8],c:5,p:7,imDS:1,t:IDS+' Continuo: i tuoi Clansman hanno +2; lui ha +3 se qui c’è una carta Legione Oscura nemica.',aura:(s,x)=>(x.owner===s.owner&&x.def.id==='clansman'?2:0)+(x===s&&legHere(s)?3:0)},
-{id:'beret',n:'Blood Beret',f:'imp',st:[4,4,3,4],c:2,p:3,imDS:1,t:IDS},
+{id:'beret',n:'Blood Beret',f:'imp',st:[4,4,3,4],c:2,p:3,imDS:1,needFoe:1,t:IDS+' Commando: alla rivelazione, −1 alla carta nemica più forte qui.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,1)}},
 {id:'clansman',n:'Clansman',f:'imp',st:[4,2,3,3],c:1,p:2,t:'Continuo: +2 se qui c’è una carta Legione Oscura nemica.',aura:self(legHere,2)},
 {id:'lion',n:'Golden Lion',f:'imp',st:[3,3,3,3],c:1,p:1,t:'Continuo: +1 per ogni altra tua carta Imperial qui.',aura:(s,x)=>x===s?mates(s).filter(y=>isF(y,'imp')).length:0},
 {id:'rams',n:'Rams Air Cavalry',f:'imp',st:['–',4,6,5],c:3,p:4,t:'Aviotrasportata: alla rivelazione, −1 alla carta nemica più forte in ognuna delle altre fortificazioni.',rev:c=>S.locs.forEach((L,i)=>{if(i!==c.loc){const t=best(L.cards[1-c.owner]);if(t)hurt(c,t,1)}})},
@@ -462,61 +462,61 @@ const D=[
 {id:'rogue',n:'Rogue',f:'imp',st:[5,3,4,4],c:2,p:2,t:'Continuo: +2 se è la tua unica carta Imperial qui.',aura:self(s=>!mates(s).some(y=>isF(y,'imp')),2)},
 {id:'trencher',n:'Trencher',f:'imp',st:[3,2,2,3],c:1,p:1,t:'Continuo: +3 se è la tua unica carta qui (si è scavato una buca).',aura:self(s=>!mates(s).length,3)},
 {id:'wolfbane',n:'Wolfbane Light Cavalry',f:'imp',st:[5,4,4,5],c:3,p:3,needFoe:1,t:'Alla rivelazione: −1 a tutte le carte nemiche qui.',rev:c=>foes(c).slice().forEach(t=>hurt(c,t,1))},
-{id:'youngguard',n:'Young Guard',f:'imp',st:[2,4,3,3],c:1,p:2,t:'Nessuna abilità.'},
+{id:'youngguard',n:'Young Guard',f:'imp',st:[2,4,3,3],c:1,p:2,t:'Continuo: +1 per ogni altra tua carta Imperial in gioco (massimo +3).',aura:(s,x)=>x===s?Math.min(3,inPlay(s.owner).filter(y=>y!==s&&isF(y,'imp')).length):0},
 // Mishima
-{id:'tatsu',n:'Tatsu',f:'mis',st:[6,6,7,7],c:4,p:5,imDS:1,t:IDS+' Continuo: i tuoi Samurai e Hatamoto hanno +2 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x.owner===s.owner&&['samurai','hatamoto'].includes(x.def.id)?2:0,grant:(s,x)=>x.owner===s.owner&&['samurai','hatamoto'].includes(x.def.id)},
-{id:'hatamoto',n:'Hatamoto',f:'mis',st:[4,4,4,4],c:2,p:3,t:'Nessuna abilità.'},
-{id:'samurai',n:'Samurai',f:'mis',st:[3,3,3,3],c:1,p:1,rev:fs,fsx:1,t:FS},
+{id:'tatsu',n:'Tatsu',f:'mis',st:[6,6,7,7],c:4,p:6,imDS:1,t:IDS+' Continuo: i tuoi Samurai e Hatamoto hanno +2 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x.owner===s.owner&&['samurai','hatamoto'].includes(x.def.id)?2:0,grant:(s,x)=>x.owner===s.owner&&['samurai','hatamoto'].includes(x.def.id)},
+{id:'hatamoto',n:'Hatamoto',f:'mis',st:[4,4,4,4],c:2,p:3,t:'Guardia del signore: continuo, +3 se qui hai un Samurai, Yojimbo o un’altra personalità Mishima.',aura:self(s=>mates(s).some(y=>isF(y,'mis')&&(y.def.id==='samurai'||y.def.c>=4)),3)},
+{id:'samurai',n:'Samurai',f:'mis',st:[3,3,3,3],c:1,p:2,rev:fs,fsx:1,t:FS},
 {id:'suicide',n:'Suicide Warhead',f:'mis',st:[10,0,0,3],c:3,p:0,imDS:1,needFoe:1,t:IDS+' Kamikaze: alla rivelazione, distrugge la carta nemica più forte qui con potere 7 o meno, poi si distrugge.',rev:c=>{slay(7)(c);kill(c,c)}},
-{id:'yojimbo',n:'Yojimbo',f:'mis',st:[7,5,7,7],c:4,p:5,t:'Continuo: le tue altre carte Mishima qui hanno +1; i tuoi Hatamoto ovunque hanno +2.',aura:(s,x)=>x!==s&&x.owner===s.owner?((x.loc===s.loc&&isF(x,'mis')?1:0)+(x.def.id==='hatamoto'?2:0)):0},
-{id:'warhead',n:'Combat Warhead',f:'mis',st:[4,4,3,4],c:2,p:3,imDS:1,t:IDS},
+{id:'yojimbo',n:'Yojimbo',f:'mis',st:[7,5,7,7],c:4,p:5,t:'Continuo: le tue altre carte Mishima qui hanno +2; i tuoi Hatamoto ovunque hanno +2.',aura:(s,x)=>x!==s&&x.owner===s.owner?((x.loc===s.loc&&isF(x,'mis')?2:0)+(x.def.id==='hatamoto'?2:0)):0},
+{id:'warhead',n:'Combat Warhead',f:'mis',st:[4,4,3,4],c:2,p:3,imDS:1,t:IDS+' Continuo: +1 per ogni altra tua carta Mishima qui.',aura:(s,x)=>x===s?mates(s).filter(y=>isF(y,'mis')).length:0},
 // Cybertronic
-{id:'chasseur',n:'Chasseur',f:'cyb',st:[4,3,4,4],c:2,p:3,imDS:1,t:IDS},
-{id:'chemiman',n:'Chemiman',f:'cyb',st:[4,4,4,4],c:2,p:2,imDS:1,needFoe:1,rev:slay(2),t:IDS+' Alla rivelazione: distruggi una carta nemica qui con potere 2 o meno.'},
-{id:'cuirassier',n:'Cuirassier',f:'cyb',st:[5,2,4,5],c:3,p:4,imDS:1,t:IDS},
-{id:'machinator',n:'Machinator',f:'cyb',st:[3,3,3,3],c:1,p:2,imDS:1,t:IDS},
-{id:'twitcher',n:'Twitcher',f:'cyb',st:[2,2,2,2],c:1,p:2,t:'Nessuna abilità.'},
-{id:'mp',n:'Cybercurity MP',f:'cyb',st:[3,3,4,3],c:1,p:1,imDS:1,t:IDS+' Alla rivelazione: +1 a un’altra tua carta qui.',rev:c=>{const t=rnd(mates(c));if(t)boost(t,1)}},
-{id:'fayklaus',n:'Fay & Klaus',f:'cyb',st:[3,3,3,5],c:3,p:3,imDS:1,t:IDS+' Continuo: +3 se hai un’altra carta Cybertronic qui.',aura:self(s=>mates(s).some(y=>isF(y,'cyb')),3)},
+{id:'chasseur',n:'Chasseur',f:'cyb',st:[4,3,4,4],c:2,p:3,imDS:1,t:IDS+' Tattiche di squadra: continuo, +2 se qui hai un’altra carta Cybertronic.',aura:self(s=>mates(s).some(y=>isF(y,'cyb')),2)},
+{id:'chemiman',n:'Chemiman',f:'cyb',st:[4,4,4,4],c:2,p:3,imDS:1,needFoe:1,rev:slay(2),t:IDS+' Alla rivelazione: distruggi una carta nemica qui con potere 2 o meno.'},
+{id:'cuirassier',n:'Cuirassier',f:'cyb',st:[5,2,4,5],c:3,p:5,imDS:1,needFoe:1,t:IDS+' Assalto corazzato: alla rivelazione, −2 alla carta nemica più forte qui.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,2)}},
+{id:'machinator',n:'Machinator',f:'cyb',st:[3,3,3,3],c:1,p:2,imDS:1,t:IDS+' Alla rivelazione: +1 a ogni altra tua carta Cybertronic qui.',rev:c=>mates(c).filter(y=>isF(y,'cyb')).forEach(t=>boost(t,1))},
+{id:'twitcher',n:'Twitcher',f:'cyb',st:[2,2,2,2],c:1,p:2,t:'Alla rivelazione: se qui hai un’altra carta Cybertronic, pesca una carta.',rev:c=>{if(mates(c).some(y=>isF(y,'cyb')))draw(c.owner)}},
+{id:'mp',n:'Cybercurity MP',f:'cyb',st:[3,3,4,3],c:1,p:1,imDS:1,t:IDS+' Alla rivelazione: +1 a tutte le tue altre carte qui.',rev:c=>mates(c).forEach(t=>boost(t,1))},
+{id:'fayklaus',n:'Fay & Klaus',f:'cyb',st:[3,3,3,5],c:3,p:4,imDS:1,t:IDS+' Continuo: +2 per ogni altra tua carta Cybertronic qui.',aura:(s,x)=>x===s?2*mates(s).filter(y=>isF(y,'cyb')).length:0},
 // Fratellanza
 {id:'archangel',n:'Archangel',f:'fra',st:[3,3,3,3],c:1,p:1,t:'Alla rivelazione: +2 a un’altra tua carta qui.',rev:c=>{const t=rnd(mates(c));if(t)boost(t,2)}},
 {id:'nikodemus',n:'Archinquisitor Nikodemus',f:'fra',st:[8,8,8,9],c:6,p:8,imDS:1,t:IDS+' Continuo: le tue altre carte qui hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc?1:0},
-{id:'laura',n:'Blessed Vestal Laura',f:'fra',st:[4,4,4,5],c:3,p:3,t:'Continuo: le tue Valkyrie hanno +3; le tue altre carte della Fratellanza qui sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='valkyrie'?3:0,grant:(s,x)=>x.owner===s.owner&&x.loc===s.loc&&isF(x,'fra')},
+{id:'laura',n:'Blessed Vestal Laura',f:'fra',st:[4,4,4,5],c:3,p:4,t:'Continuo: le tue Valkyrie hanno +3; le tue altre carte della Fratellanza qui sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='valkyrie'?3:0,grant:(s,x)=>x.owner===s.owner&&x.loc===s.loc&&isF(x,'fra')},
 {id:'dominic',n:'Cardinal Dominic',f:'fra',st:[10,7,10,10],c:6,p:9,imDS:1,needFoe:1,t:IDS+' Alla rivelazione: distrugge la carta Legione Oscura nemica più forte qui.',rev:c=>{const t=best(foes(c).filter(x=>isF(x,'leg')&&!immune(x,c)));if(t)kill(c,t)}},
 {id:'crenshaw',n:'Crenshaw the Mortificator',f:'fra',st:[3,7,8,7],c:4,p:4,needFoe:1,t:'Continuo: i tuoi Mortificator hanno +2. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='mortificator'?2:0,rev:slay(3)},
-{id:'inquisitor',n:'Inquisitor',f:'fra',st:[4,4,4,4],c:2,p:2,needFoe:1,t:'Esorcismo: alla rivelazione, −3 alla carta Legione Oscura nemica più forte qui.',rev:c=>{const t=best(foes(c).filter(x=>isF(x,'leg')));if(t)hurt(c,t,3)}},
+{id:'inquisitor',n:'Inquisitor',f:'fra',st:[4,4,4,4],c:2,p:3,needFoe:1,t:'Esorcismo: alla rivelazione, −3 alla carta Legione Oscura nemica più forte qui.',rev:c=>{const t=best(foes(c).filter(x=>isF(x,'leg')));if(t)hurt(c,t,3)}},
 {id:'majoris',n:'Inquisitor Majoris',f:'fra',st:[7,7,7,8],c:5,p:6,needFoe:1,t:'Alla rivelazione: −2 a ogni carta Legione Oscura nemica qui.',rev:c=>foes(c).filter(x=>isF(x,'leg')).forEach(t=>hurt(c,t,2))},
-{id:'keeper',n:'Keeper of the Art',f:'fra',st:[3,3,5,4],c:2,p:2,t:'Continuo: le tue altre carte della Fratellanza qui hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'fra')?1:0},
+{id:'keeper',n:'Keeper of the Art',f:'fra',st:[3,3,5,4],c:2,p:3,t:'Continuo: le tue altre carte della Fratellanza qui hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'fra')?1:0},
 {id:'mortificator',n:'Mortificator',f:'fra',st:[3,3,3,3],c:1,p:1,needFoe:1,rev:slay(2),t:'Alla rivelazione: distruggi una carta nemica qui con potere 2 o meno.'},
-{id:'mystic',n:'Mystic',f:'fra',st:[4,4,4,5],c:3,p:3,t:'Alla rivelazione: +1 a tutte le tue altre carte qui.',rev:c=>mates(c).forEach(t=>boost(t,1))},
+{id:'mystic',n:'Mystic',f:'fra',st:[4,4,4,5],c:3,p:4,t:'Alla rivelazione: +1 a tutte le tue altre carte qui.',rev:c=>mates(c).forEach(t=>boost(t,1))},
 {id:'revisor',n:'Revisor',f:'fra',st:[3,3,3,3],c:1,p:1,needFoe:1,t:'Manipolazione: alla rivelazione, sposta la carta nemica più forte di qui in un’altra fortificazione.',rev:c=>{const t=best(foes(c).filter(x=>!immune(x,c)));if(t)move(c,t)}},
 {id:'sacred',n:'Sacred Warrior',f:'fra',st:[3,3,3,3],c:1,p:1,t:'Alla rivelazione: +1 a tutte le tue altre carte qui.',rev:c=>mates(c).forEach(t=>boost(t,1))},
 {id:'valkyrie',n:'Valkyrie',f:'fra',st:[3,3,3,3],c:1,p:1,t:'Premonizione: alla rivelazione, pesca una carta.',rev:c=>draw(c.owner)},
 // Legione Oscura
 {id:'alakhai',n:'Alakhai the Cunning',f:'leg',st:[9,9,12,12],c:6,p:8,imArt:1,t:'Immune all’Arte. Continuo: le tue altre carte Legione Oscura hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&isF(x,'leg')?1:0},
-{id:'necro',n:'Necromutant',f:'leg',st:[4,4,4,4],c:2,p:3,t:'Nessuna abilità. Seguace di Algeroth.'},
-{id:'razide',n:'Razide',f:'leg',st:[9,2,7,7],c:4,p:6,t:'Nessuna abilità. Seguace di Algeroth.'},
+{id:'necro',n:'Necromutant',f:'leg',st:[4,4,4,4],c:2,p:3,needFoe:1,t:'Alla rivelazione: −1 alla carta nemica più forte qui. Seguace di Algeroth.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,1)}},
+{id:'razide',n:'Razide',f:'leg',st:[9,2,7,7],c:4,p:6,t:'Furia: continuo, +3 se qui c’è una carta nemica più forte di lui. Seguace di Algeroth.',aura:self(s=>foes(s).some(y=>y.def.p+y.mod>s.def.p+s.mod),3)},
 {id:'billy',n:'Billy',f:'leg',st:[4,4,4,5],c:3,p:3,needFoe:1,t:'Eretico: alla rivelazione, −2 a una carta nemica casuale qui.',rev:c=>{const t=rnd(foes(c));if(t)hurt(c,t,2)}},
 {id:'blessedleg',n:'Blessed Legionnaire',f:'leg',st:[2,2,1,3],c:1,p:1,needFoe:1,rev:slay(2),t:'Alla rivelazione: distruggi una carta nemica qui con potere 2 o meno.'},
-{id:'cairath',n:'Cairath',f:'leg',st:[8,2,6,6],c:4,p:4,needFoe:1,rev:slay(4),t:'Alla rivelazione: distruggi una carta nemica qui con potere 4 o meno.'},
+{id:'cairath',n:'Cairath',f:'leg',st:[8,2,6,6],c:4,p:5,needFoe:1,rev:slay(4),t:'Alla rivelazione: distruggi una carta nemica qui con potere 4 o meno.'},
 {id:'callisto',n:'Callistonian Intruder',f:'leg',st:[4,4,6,6],c:4,p:5,regen:1,t:'Rigenerazione: quando viene distrutta, torna nella tua mano.'},
 {id:'centurion',n:'Centurion',f:'leg',st:[4,4,4,5],c:3,p:3,t:'Continuo: le tue altre carte Legione Oscura qui hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'leg')?1:0},
-{id:'child',n:'Child of Ilian',f:'leg',st:[1,3,2,2],c:1,p:2,t:'Nessuna abilità. Seguace di Ilian.'},
-{id:'curator',n:'Curator',f:'leg',st:[3,4,3,4],c:2,p:3,t:'Nessuna abilità. Seguace di Demnogonis.'},
-{id:'ezoghoul',n:'Ezoghoul',f:'leg',st:[5,8,7,8],c:5,p:7,t:'Nessuna abilità. Seguace di Algeroth.'},
+{id:'child',n:'Child of Ilian',f:'leg',st:[1,3,2,2],c:1,p:2,t:'Vuoto: alla rivelazione, l’avversario scarta una carta a caso. Seguace di Ilian.',rev:c=>{const h=S.hands[1-c.owner];if(h.length){h.splice(Math.floor(R()*h.length),1);say(`${c.def.n}: l’avversario scarta una carta`)}}},
+{id:'curator',n:'Curator',f:'leg',st:[3,4,3,4],c:2,p:3,needFoe:1,t:'Contagio: alla rivelazione, −1 a tutte le carte nemiche qui. Seguace di Demnogonis.',rev:c=>foes(c).slice().forEach(t=>hurt(c,t,1))},
+{id:'ezoghoul',n:'Ezoghoul',f:'leg',st:[5,8,7,8],c:5,p:7,t:'Divoratore: alla rivelazione, distrugge la tua altra carta più debole qui e prende +3. Seguace di Algeroth.',rev:c=>{const m=mates(c).sort((a,b)=>pow(a)-pow(b))[0];if(m&&kill(c,m))boost(c,3)}},
 {id:'heretic',n:'Heretic',f:'leg',st:[2,2,2,3],c:1,p:1,needFoe:1,t:'Alla rivelazione: −1 a una carta nemica casuale qui.',rev:c=>{const t=rnd(foes(c));if(t)hurt(c,t,1)}},
-{id:'fury',n:'Immaculate Fury',f:'leg',st:[5,12,7,8],c:5,p:8,t:'Nessuna abilità. Seguace di Algeroth.'},
-{id:'legsemai',n:'Legionnaire of Semai',f:'leg',st:[1,2,3,2],c:1,p:2,t:'Nessuna abilità. Seguace di Semai.'},
+{id:'fury',n:'Immaculate Fury',f:'leg',st:[5,12,7,8],c:5,p:8,needFoe:1,t:'Alla rivelazione: −2 alla carta nemica più forte qui. Seguace di Algeroth.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,2)}},
+{id:'legsemai',n:'Legionnaire of Semai',f:'leg',st:[1,2,3,2],c:1,p:2,t:'Rancore: continuo, +2 se una tua carta è già stata distrutta. Seguace di Semai.',aura:self(s=>S.grave[s.owner].length>0,2)},
 {id:'nepalg',n:'Nepharite of Algeroth',f:'leg',st:[11,5,6,8],c:5,p:6,imArt:1,t:'Immune all’Arte. Continuo: le tue altre carte Legione Oscura qui hanno +2.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'leg')?2:0},
-{id:'nepdem',n:'Nepharite of Demnogonis',f:'leg',st:[4,5,2,5],c:3,p:2,imArt:1,regen:1,needFoe:1,t:'Immune all’Arte. Rigenerazione. Alla rivelazione: −1 a tutte le carte nemiche qui.',rev:c=>foes(c).slice().forEach(t=>hurt(c,t,1))},
-{id:'nepili',n:'Nepharite of Ilian',f:'leg',st:[8,5,4,7],c:4,p:4,imArt:1,needFoe:1,rev:slay(4),t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 4 o meno.'},
-{id:'nepmua',n:'Nepharite of Muawijhe',f:'leg',st:[6,8,3,7],c:4,p:4,imArt:1,needFoe:1,t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno; se ci riesci, aggiungi uno Screaming Legionnaire alla tua mano.',rev:c=>{if(slay(3)(c))give(c.owner,'screaming')}},
-{id:'nepsem',n:'Nepharite of Semai',f:'leg',st:[5,4,5,6],c:4,p:4,imArt:1,needFoe:1,t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno; se ci riesci, aggiungi uno Screaming Legionnaire alla tua mano.',rev:c=>{if(slay(3)(c))give(c.owner,'screaming')}},
-{id:'pretorian',n:'Pretorian Stalker',f:'leg',st:[12,3,8,7],c:4,p:6,t:'Nessuna abilità. Seguace di Algeroth.'},
+{id:'nepdem',n:'Nepharite of Demnogonis',f:'leg',st:[4,5,2,5],c:3,p:3,imArt:1,regen:1,needFoe:1,t:'Immune all’Arte. Rigenerazione. Alla rivelazione: −1 a tutte le carte nemiche qui.',rev:c=>foes(c).slice().forEach(t=>hurt(c,t,1))},
+{id:'nepili',n:'Nepharite of Ilian',f:'leg',st:[8,5,4,7],c:3,p:4,imArt:1,needFoe:1,rev:slay(4),t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 4 o meno.'},
+{id:'nepmua',n:'Nepharite of Muawijhe',f:'leg',st:[6,8,3,7],c:3,p:4,imArt:1,needFoe:1,t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno; se ci riesci, aggiungi uno Screaming Legionnaire alla tua mano.',rev:c=>{if(slay(3)(c))give(c.owner,'screaming')}},
+{id:'nepsem',n:'Nepharite of Semai',f:'leg',st:[5,4,5,6],c:3,p:4,imArt:1,needFoe:1,t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno; se ci riesci, aggiungi uno Screaming Legionnaire alla tua mano.',rev:c=>{if(slay(3)(c))give(c.owner,'screaming')}},
+{id:'pretorian',n:'Pretorian Stalker',f:'leg',st:[12,3,8,7],c:4,p:6,imAll:1,t:'Predatore invisibile: le carte nemiche non possono colpirlo con le loro abilità. Seguace di Algeroth.'},
 {id:'screaming',n:'Screaming Legionnaire',f:'leg',st:[3,2,1,3],c:1,p:2,t:'Vento di Follia: alla rivelazione, −1 a tutte le altre carte qui, anche alle tue.',rev:c=>{mates(c).forEach(t=>hurt(c,t,1));foes(c).slice().forEach(t=>hurt(c,t,1))}},
-{id:'templar',n:'Templar',f:'leg',st:[4,7,5,6],c:4,p:6,t:'Nessuna abilità. Seguace di Ilian.'},
-{id:'undead',n:'Undead Legionnaire',f:'leg',st:[3,1,2,2],c:1,p:2,t:'Nessuna abilità. Seguace di Algeroth.'},
-{id:'zenith',n:'Zenithian Soulslayer',f:'leg',st:[7,2,6,6],c:4,p:6,t:'Nessuna abilità. Seguace di Muawijhe.'},
+{id:'templar',n:'Templar',f:'leg',st:[4,7,5,6],c:4,p:6,needFoe:1,t:'Alla rivelazione: −2 alla carta nemica più forte qui (−4 se è della Fratellanza). Seguace di Ilian.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,isF(t,'fra')?4:2)}},
+{id:'undead',n:'Undead Legionnaire',f:'leg',st:[3,1,2,2],c:1,p:2,regen:1,t:'Rigenerazione: quando viene distrutta, torna nella tua mano. Seguace di Algeroth.'},
+{id:'zenith',n:'Zenithian Soulslayer',f:'leg',st:[7,2,6,6],c:4,p:6,t:'Follia: alla rivelazione, −1 a tutte le carte nemiche in gioco. Seguace di Muawijhe.',rev:c=>inPlay(1-c.owner).slice().forEach(t=>hurt(c,t,1))},
 {id:'murdoch',n:'Edward S. Murdoch',f:'imp',st:[7,4,7,7],c:4,p:5,imDS:1,t:IDS+' Continuo: i tuoi Golden Lion hanno +2 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='lion'?2:0,grant:(s,x)=>x.owner===s.owner&&x.def.id==='lion'},
 {id:'mcbride',n:'Sgt. McBride',f:'imp',st:[5,5,4,5],c:3,p:4,t:'Continuo: i tuoi Blood Beret hanno +2.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='beret'?2:0},
 {id:'ex-bauhaus-freelancer',n:'Ex-Bauhaus Freelancer',f:'bau',st:[2,2,4,1],c:1,p:2,free:1,t:'Freelancer. Continuo: +1 se hai un’altra carta Bauhaus qui.',aura:self(s=>mates(s).some(y=>isF(y,'bau')),1)},
@@ -534,7 +534,7 @@ bacteria-grenade|eq|leg|1|deb:2
 bauhaus-great-infurior|eq|bau|3|p:4
 bayonet|eq|gen|1|p:1
 blessed-armor|eq|fra|1|p:1,imDS|dt
-cap-7000p|eq|cyb|3|p:4
+cap-7000p|eq|cyb|3|p:5
 capitol-sword-of-honor|eq|cap|1|p:1,fs:1
 clansman-claymore|eq|imp|1|p:1,pIf:clansman:2
 combat-armor|eq|gen|1|p:1
@@ -835,16 +835,16 @@ const GOLW=[
 {id:'timothy-macguire',n:'Timothy MacGuire',f:'imp',st:[4,10,7,7],c:4,p:5,t:'Continuo: i tuoi Golden Lion hanno +4.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='lion'?4:0},
 {id:'golgotha-mistress-of-symmetry',n:'Golgotha, Mistress of Symmetry',f:'leg',st:['-','-','-',10],c:5,p:3,t:'Non combatte. Continuo: tutte le tue altre carte Legione Oscura hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&isF(x,'leg')?1:0},
 {id:'yuichiro',n:'Yuichiro',f:'mis',st:[7,7,9,9],c:5,p:7,imDS:1,t:IDS+' Continuo: i tuoi Samurai hanno +3.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='samurai'?3:0},
-{id:'pretorian-behemoth',n:'Pretorian Behemoth',f:'leg',st:[13,7,9,10],c:6,p:9,imArt:1,t:'Immune all’Arte.'},
+{id:'pretorian-behemoth',n:'Pretorian Behemoth',f:'leg',st:[13,7,9,10],c:6,p:9,imArt:1,t:'Immune all’Arte. Colosso: continuo, +2 se è la tua unica carta qui.',aura:self(s=>!mates(s).length,2)},
 {id:'fury-elite-guard',n:'Fury Elite Guard',f:'fra',st:[5,6,7,7],c:4,p:5,t:'Continuo: le tue altre carte della Fratellanza qui hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'fra')?1:0},
 {id:'shinobi',n:'Shinobi',f:'mis',st:[5,9,8,8],c:5,p:6,t:'Continuo: i tuoi Hatamoto hanno +4.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='hatamoto'?4:0},
 {id:'coral-beach',n:'Coral Beach',f:'cyb',st:[7,8,7,8],c:5,p:6,imDS:1,t:IDS+' Continuo: i tuoi Chasseur hanno +3.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='chasseur'?3:0},
-{id:'saladin',n:'Saladin',f:'leg',st:[12,8,10,11],c:6,p:10,imArt:1,t:'Immune all’Arte.'},
+{id:'saladin',n:'Saladin',f:'leg',st:[12,8,10,11],c:6,p:10,imArt:1,t:'Immune all’Arte. Continuo: le tue altre carte Legione Oscura qui hanno +2.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'leg')?2:0},
 {id:'inquisitor-simon',n:'Inquisitor Simon',f:'fra',st:[5,10,8,9],c:5,p:7,needFoe:1,t:'Alla rivelazione: −3 alla carta Legione Oscura nemica più forte qui.',rev:c=>{const t=best(foes(c).filter(x=>isF(x,'leg')));if(t)hurt(c,t,3)}},
-{id:'desert-scorpion',n:'Desert Scorpion',f:'cap',st:[3,6,4,5],c:2,p:3,t:'Nessuna abilità.'},
+{id:'desert-scorpion',n:'Desert Scorpion',f:'cap',st:[3,6,4,5],c:2,p:3,t:'Imboscata nel deserto: continuo, +2 se qui non ci sono carte nemiche.',aura:self(s=>!foes(s).length,2)},
 {id:'sergeant-carter',n:'Sergeant Carter',f:'cap',st:[2,6,8,7],c:4,p:4,t:'Continuo: le tue Infantry hanno +4.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='infantry'?4:0},
-{id:'doomsday-proclaimer',n:'Doomsday Proclaimer',f:'leg',st:[3,7,7,5],c:2,p:3,imArt:1,t:'Immune all’Arte.'},
-{id:'last-ritesman',n:'Last Ritesman',f:'leg',st:[3,7,8,7],c:3,p:4,t:'Nessuna abilità.'},
+{id:'doomsday-proclaimer',n:'Doomsday Proclaimer',f:'leg',st:[3,7,7,5],c:2,p:3,imArt:1,t:'Immune all’Arte. Alla rivelazione: −1 a ogni carta della Fratellanza nemica in gioco.',rev:c=>inPlay(1-c.owner).filter(y=>isF(y,'fra')).forEach(t=>hurt(c,t,1))},
+{id:'last-ritesman',n:'Last Ritesman',f:'leg',st:[3,7,8,7],c:3,p:4,t:'Ultimo rito: alla rivelazione, +1 alle tue altre carte Legione Oscura qui.',rev:c=>mates(c).filter(y=>isF(y,'leg')).forEach(t=>boost(t,1))},
 {id:'infantry-sniper',n:'Infantry Sniper',f:'cap',st:[3,9,5,9],c:5,p:6,needFoe:1,t:'Alla rivelazione: −2 alla carta nemica più forte qui.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,2)}},
 ];
 for(const w of GOLW){w.set='gol';if(w.imArt)w.imArt=1;D.push(w)}
@@ -955,7 +955,7 @@ const DECKS=[
 {id:'f-cap',n:'Capitol',d:'Solo Capitol: fanteria, Sunset Striker, Free Marine e Big Bob Watts, con il velivolo Purple Shark.',c:['infantry','banshee','sunset','ex-capitol-freelancer','sealion','lane','pam','marine','hunter','bob','sherman-74-model-13-bolter','purple-shark']},
 {id:'f-imp',n:'Imperial',d:'Solo Imperial: Clansman, Golden Lion e Blood Beret con Gallagher, Murdoch e McBride, più la cavalleria aerea.',c:['clansman','lion','rogue','beret','wolfbane','rams','mcbride','trevor','murdoch','gallagher','clansman-claymore','hmg-mk-xixb-charger']},
 {id:'f-mis',n:'Mishima',d:'Solo Mishima: Samurai, Hatamoto e Suicide Warhead con Tatsu e Yojimbo, più l’aereo Kamikaze.',c:['samurai','ex-mishima-freelancer','hatamoto','warhead','suicide','tatsu','yojimbo','scalper','lucky-shot','sworn-vengeance','exonerated-ronin','fukimura-no-12-kamikaze']},
-{id:'f-cyb',n:'Cybertronic',d:'Solo Cybertronic: guerrieri immuni alla Simmetria Oscura, Fay & Klaus, il Ticker e l’aereo CAP 7000P.',c:['twitcher','machinator','mp','ex-cybertronic-freelancer','chasseur','chemiman','cuirassier','fayklaus','punisher-blade','ticker','recalled','cap-7000p']}
+{id:'f-cyb',n:'Cybertronic',d:'Solo Cybertronic: guerrieri immuni alla Simmetria Oscura, Fay & Klaus, il Ticker e l’aereo CAP 7000P.',c:['twitcher','machinator','mp','ex-cybertronic-freelancer','chasseur','chemiman','cuirassier','fayklaus','punisher-blade','ticker','cybernetic-power-arm','cap-7000p']}
 ];
 
 
@@ -1927,7 +1927,7 @@ const REWARDS=(()=>{const by=(a,b)=>a.c-b.c||a.p-b.p||a.n.localeCompare(b.n);con
   // due carte per traguardo; traguardi che crescono piano piano: 5, 11, 16 … fino a circa 245 cubi
   return out.map((d,i)=>{const j=Math.floor(i/2)+1;return {at:Math.round(5*j+.15*j*j),id:d.id}})})();
 let premiMax=store.get('premimax',0);
-const isOwner=()=>!!ME&&/herdomina/i.test((ME.email||'')+' '+(ME.name||''));
+const isOwner=()=>!!ME&&String(ME.email||'').trim().toLowerCase()==='herdomina@gmail.com';
 const cubiTot=()=>(cubes||0)+(ME&&ME.cubes||0);
 function premiUpd(){const t=cubiTot();if(t>premiMax){const before=REWARDS.filter(r=>r.at<=premiMax).length;premiMax=t;store.set('premimax',premiMax);if(ME&&NET&&NET.savePrefs)NET.savePrefs(ME.uid,{premiMax}).catch(()=>{});
   const now=REWARDS.filter(r=>r.at<=premiMax);if(now.length>before){const nw=now.slice(before);const named=nw.filter(r=>r.id&&DEF[r.id]);toast(named.length?`Premio sbloccato: ${named.map(r=>DEF[r.id].n).join(', ')}!`:`Hai raggiunto ${nw[nw.length-1].at} cubi: premio sbloccato!`,5000)}}}
