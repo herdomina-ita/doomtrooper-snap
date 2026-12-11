@@ -85,6 +85,7 @@ body.dragging{user-select:none;-webkit-user-select:none}
 .camps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}
 .campb{position:relative;display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;padding:16px;border-radius:14px;border:2px solid var(--fc);background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 30%,#16150f),#16150f);color:var(--ink);cursor:pointer;font:inherit;min-height:130px}
 .campb b{font:900 28px 'Big Shoulders Display';color:var(--fc)}.campb span:not(.e){font-size:15px}.campb i{margin-top:auto;font-style:normal;font-size:13px;color:var(--mut)}.campb .e{position:absolute;top:10px;right:12px;opacity:.8}
+.qopts{display:grid;gap:10px;margin-top:6px}.qopt{display:grid;gap:4px;text-align:left;padding:14px 16px;border:2px solid var(--brass)}.qopt b{font-size:20px}.qopt span{font-size:14px;color:var(--mut)}
 .campb.soon{opacity:.45;cursor:default;filter:grayscale(.6)}
 .ctext{font-size:19px;line-height:1.65;min-height:12em;padding:16px 18px;border-radius:12px;background:#0007;border:1px solid var(--line);cursor:pointer;white-space:normal}
 .caret{color:var(--brass);animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}.gav .uav{width:30px;height:30px;font-size:14px;border-width:1px}.olmi{flex:1 1 160px;min-width:0;display:grid}.olmi b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.olbtns{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:600px){.olbtns{width:100%}.olbtns .btn{flex:1}}
@@ -425,7 +426,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'2.11'};
+const VER={n:'2.12'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -481,12 +482,12 @@ const D=[
 {id:'hunter',n:'Mitch Hunter',f:'cap',st:[4,7,7,7],c:4,p:5,imDS:1,t:IDS+' Continuo: le tue altre carte Capitol qui hanno +1 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'cap')?1:0,grant:(s,x)=>x.owner===s.owner&&x.loc===s.loc&&isF(x,'cap')},
 {id:'lane',n:'Lane Chung',f:'cap',st:[3,6,4,4],c:2,p:2,t:'Continuo: +4 se hai Pam Afton in gioco.',aura:self(s=>inPlay(s.owner).some(y=>y.def.id==='pam'),4)},
 {id:'pam',n:'Pam Afton',f:'cap',st:[2,5,4,4],c:2,p:3,t:'Alla rivelazione: se Lane Chung è nel tuo mazzo, mettilo in mano.',rev:c=>tutor(c.owner,'lane')},
-{id:'bob',n:'Big Bob Watts',f:'cap',st:[5,8,7,7],c:4,p:6,imDS:1,t:IDS+' Continuo: i tuoi Free Marine e Infantry hanno +2.',aura:(s,x)=>x.owner===s.owner&&['marine','infantry'].includes(x.def.id)?2:0},
+{id:'bob',n:'Big Bob Watts',f:'cap',st:[5,8,7,7],c:4,p:6,imDS:1,t:IDS+' Continuo: i tuoi Free Marine e Infantry hanno +1.',aura:(s,x)=>x.owner===s.owner&&['marine','infantry'].includes(x.def.id)?1:0},
 {id:'marine',n:'Free Marine',f:'cap',st:[4,6,4,5],c:3,p:4,imAll:1,t:'Le carte nemiche non possono colpirlo con le loro abilità.'},
 {id:'infantry',n:'Infantry',f:'cap',st:[2,3,2,2],c:1,p:1,rev:fs,fsx:1,t:FS},
 {id:'banshee',n:'Martian Banshee',f:'cap',st:[1,5,3,3],c:1,p:1,rev:fs,fsx:1,t:FS},
 {id:'sealion',n:'Sea Lion',f:'cap',st:[3,4,4,4],c:2,p:2,needFoe:1,rev:slay(2),t:'Sterminatore: alla rivelazione, distruggi una carta nemica qui con potere 2 o meno. Dopo che giochi un’altra carta qui, +1.',onPlayHere:(w,c)=>boost(w,1)},
-{id:'sunset',n:'Sunset Striker',f:'cap',st:[3,3,3,3],c:1,p:1,t:'Continuo: +2 per ogni altra tua carta Capitol qui.',aura:(s,x)=>x===s?2*mates(s).filter(y=>isF(y,'cap')).length:0},
+{id:'sunset',n:'Sunset Striker',f:'cap',st:[3,3,3,3],c:1,p:1,t:'Continuo: +1 per ogni altra tua carta Capitol qui (massimo +3).',aura:(s,x)=>x===s?Math.min(3,mates(s).filter(y=>isF(y,'cap')).length):0},
 // Imperial
 {id:'gallagher',n:'Sean Gallagher',f:'imp',st:[10,3,8,8],c:5,p:7,imDS:1,t:IDS+' Continuo: i tuoi Clansman hanno +2; lui ha +3 se qui c’è una carta Legione Oscura nemica.',aura:(s,x)=>(x.owner===s.owner&&x.def.id==='clansman'?2:0)+(x===s&&legHere(s)?3:0)},
 {id:'beret',n:'Blood Beret',f:'imp',st:[4,4,3,4],c:2,p:3,imDS:1,needFoe:1,t:IDS+' Commando: alla rivelazione, attacca la carta nemica più forte qui con potere uguale o minore del suo e la distrugge, ma perde 1 potere.',rev:c=>attack(c,1)},
@@ -507,10 +508,10 @@ const D=[
 {id:'warhead',n:'Combat Warhead',f:'mis',st:[4,4,3,4],c:2,p:3,imDS:1,t:IDS+' Continuo: +1 per ogni altra tua carta Mishima qui.',aura:(s,x)=>x===s?mates(s).filter(y=>isF(y,'mis')).length:0},
 // Cybertronic
 {id:'chasseur',n:'Chasseur',f:'cyb',st:[4,3,4,4],c:2,p:3,imDS:1,t:IDS+' Tattiche di squadra: continuo, +2 se qui hai un’altra carta Cybertronic.',aura:self(s=>mates(s).some(y=>isF(y,'cyb')),2)},
-{id:'chemiman',n:'Chemiman',f:'cyb',st:[4,4,4,4],c:2,p:3,imDS:1,copier:1,t:IDS+' Imitazione: alla rivelazione, copia l’effetto alla rivelazione dell’ultima altra tua carta giocata qui.',rev:c=>copyRev(c)},
+{id:'chemiman',n:'Chemiman',f:'cyb',st:[4,4,4,4],c:2,p:4,imDS:1,copier:1,t:IDS+' Imitazione: alla rivelazione, copia l’effetto alla rivelazione dell’ultima altra tua carta giocata qui.',rev:c=>copyRev(c)},
 {id:'cuirassier',n:'Cuirassier',f:'cyb',st:[5,2,4,5],c:3,p:5,imDS:1,needFoe:1,t:IDS+' Assalto corazzato: alla rivelazione, −2 alla carta nemica più forte qui.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,2)}},
 {id:'machinator',n:'Machinator',f:'cyb',st:[3,3,3,3],c:1,p:2,imDS:1,t:IDS+' Alla rivelazione: +1 a ogni altra tua carta Cybertronic qui.',rev:c=>mates(c).filter(y=>isF(y,'cyb')).forEach(t=>boost(t,1))},
-{id:'twitcher',n:'Twitcher',f:'cyb',st:[2,2,2,2],c:1,p:2,t:'Alla rivelazione: se qui hai un’altra carta Cybertronic, pesca una carta.',rev:c=>{if(mates(c).some(y=>isF(y,'cyb')))draw(c.owner)}},
+{id:'twitcher',n:'Twitcher',f:'cyb',st:[2,2,2,2],c:1,p:3,t:'Alla rivelazione: se qui hai un’altra carta Cybertronic, pesca una carta.',rev:c=>{if(mates(c).some(y=>isF(y,'cyb')))draw(c.owner)}},
 {id:'mp',n:'Cybercurity MP',f:'cyb',st:[3,3,4,3],c:1,p:1,imDS:1,t:IDS+' Alla rivelazione: +1 a tutte le tue altre carte qui.',rev:c=>mates(c).forEach(t=>boost(t,1))},
 {id:'fayklaus',n:'Fay & Klaus',f:'cyb',st:[3,3,3,5],c:3,p:4,imDS:1,t:IDS+' Continuo: +2 per ogni altra tua carta Cybertronic qui.',aura:(s,x)=>x===s?2*mates(s).filter(y=>isF(y,'cyb')).length:0},
 // Fratellanza
@@ -532,7 +533,7 @@ const D=[
 {id:'necro',n:'Necromutant',f:'leg',st:[4,4,4,4],c:2,p:3,t:'Contagio: a fine turno, se qui c’è spazio, si moltiplica (al massimo 2 copie). Seguace di Algeroth.',eot:c=>multiply(c,2)},
 {id:'razide',n:'Razide',f:'leg',st:[9,2,7,7],c:4,p:6,t:'Furia: continuo, +3 se qui c’è una carta nemica più forte di lui. Seguace di Algeroth.',aura:self(s=>foes(s).some(y=>y.def.p+y.mod>s.def.p+s.mod),3)},
 {id:'billy',n:'Billy',f:'leg',st:[4,4,4,5],c:3,p:3,needFoe:1,t:'Eretico: alla rivelazione, −2 a una carta nemica casuale qui.',rev:c=>{const t=rnd(foes(c));if(t)hurt(c,t,2)}},
-{id:'blessedleg',n:'Blessed Legionnaire',f:'leg',st:[2,2,1,3],c:1,p:1,needFoe:1,rev:slay(2),t:'Alla rivelazione: distruggi una carta nemica qui con potere 2 o meno.'},
+{id:'blessedleg',n:'Blessed Legionnaire',f:'leg',st:[2,2,1,3],c:1,p:2,needFoe:1,rev:slay(2),t:'Alla rivelazione: distruggi una carta nemica qui con potere 2 o meno.'},
 {id:'cairath',n:'Cairath',f:'leg',st:[8,2,6,6],c:4,p:5,needFoe:1,rev:slay(4),t:'Alla rivelazione: distruggi una carta nemica qui con potere 4 o meno. Fine del turno: +1.',eot:c=>boost(c,1)},
 {id:'callisto',n:'Callistonian Intruder',f:'leg',st:[4,4,6,6],c:4,p:5,regen:1,t:'Rigenerazione: quando viene distrutta, torna nella tua mano. Infiltrato: fine del turno, +2 se qui non ci sono carte nemiche.',eot:c=>{if(!foes(c).length)boost(c,2)}},
 {id:'centurion',n:'Centurion',f:'leg',st:[4,4,4,5],c:3,p:3,t:'Alla rivelazione: chiama qui 1 Legionario Non Morto (potere 1). Continuo: le tue altre carte Legione Oscura qui hanno +1.',rev:c=>summon(c,'tok-leg',1),aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'leg')?1:0},
@@ -543,10 +544,10 @@ const D=[
 {id:'fury',n:'Immaculate Fury',f:'leg',st:[5,12,7,8],c:5,p:8,needFoe:1,t:'Massacro: alla rivelazione, distrugge tutte le carte nemiche di costo 1 qui. Seguace di Algeroth.',rev:c=>{for(const t of foes(c).filter(x=>x.def.c===1))kill(c,t)}},
 {id:'legsemai',n:'Legionnaire of Semai',f:'leg',st:[1,2,3,2],c:1,p:2,t:'Rancore: continuo, +2 se una tua carta è già stata distrutta. Seguace di Semai.',aura:self(s=>S.grave[s.owner].length>0,2)},
 {id:'nepalg',n:'Nepharite of Algeroth',f:'leg',st:[11,5,6,8],c:5,p:6,imArt:1,t:'Immune all’Arte. Continuo: le tue altre carte Legione Oscura qui hanno +2. Signore della morte: +1 ogni volta che una carta viene distrutta (massimo +4).',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'leg')?2:0,onDeath:(w,t)=>{if(w!==t&&(w.dk||0)<4){w.dk=(w.dk||0)+1;boost(w,1)}}},
-{id:'nepdem',n:'Nepharite of Demnogonis',f:'leg',st:[4,5,2,5],c:3,p:3,imArt:1,regen:1,needFoe:1,t:'Immune all’Arte. Rigenerazione. Alla rivelazione: −1 a tutte le carte nemiche qui.',rev:c=>foes(c).slice().forEach(t=>hurt(c,t,1))},
-{id:'nepili',n:'Nepharite of Ilian',f:'leg',st:[8,5,4,7],c:3,p:4,imArt:1,needFoe:1,rev:slay(4),t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 4 o meno.'},
-{id:'nepmua',n:'Nepharite of Muawijhe',f:'leg',st:[6,8,3,7],c:3,p:4,imArt:1,needFoe:1,t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno; se ci riesci, aggiungi uno Screaming Legionnaire alla tua mano.',rev:c=>{if(slay(3)(c))give(c.owner,'screaming')}},
-{id:'nepsem',n:'Nepharite of Semai',f:'leg',st:[5,4,5,6],c:3,p:4,imArt:1,needFoe:1,t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno; se ci riesci, aggiungi uno Screaming Legionnaire alla tua mano.',rev:c=>{if(slay(3)(c))give(c.owner,'screaming')}},
+{id:'nepdem',n:'Nepharite of Demnogonis',f:'leg',st:[4,5,2,5],c:3,p:4,imArt:1,regen:1,needFoe:1,t:'Immune all’Arte. Rigenerazione. Alla rivelazione: −1 a tutte le carte nemiche qui.',rev:c=>foes(c).slice().forEach(t=>hurt(c,t,1))},
+{id:'nepili',n:'Nepharite of Ilian',f:'leg',st:[8,5,4,7],c:3,p:5,imArt:1,needFoe:1,rev:slay(4),t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 4 o meno.'},
+{id:'nepmua',n:'Nepharite of Muawijhe',f:'leg',st:[6,8,3,7],c:3,p:5,imArt:1,needFoe:1,t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno; se ci riesci, aggiungi uno Screaming Legionnaire alla tua mano.',rev:c=>{if(slay(3)(c))give(c.owner,'screaming')}},
+{id:'nepsem',n:'Nepharite of Semai',f:'leg',st:[5,4,5,6],c:3,p:5,imArt:1,needFoe:1,t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno; se ci riesci, aggiungi uno Screaming Legionnaire alla tua mano.',rev:c=>{if(slay(3)(c))give(c.owner,'screaming')}},
 {id:'pretorian',n:'Pretorian Stalker',f:'leg',st:[12,3,8,7],c:4,p:6,imAll:1,t:'Predatore invisibile: le carte nemiche non possono colpirlo con le loro abilità. Seguace di Algeroth.'},
 {id:'screaming',n:'Screaming Legionnaire',f:'leg',st:[3,2,1,3],c:1,p:2,t:'Vento di Follia: alla rivelazione, −1 a tutte le altre carte qui, anche alle tue.',rev:c=>{mates(c).forEach(t=>hurt(c,t,1));foes(c).slice().forEach(t=>hurt(c,t,1))}},
 {id:'templar',n:'Templar',f:'leg',st:[4,7,5,6],c:4,p:6,needFoe:1,t:'Alla rivelazione: −2 alla carta nemica più forte qui (−4 se è della Fratellanza). Seguace di Ilian.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,isF(t,'fra')?4:2)}},
@@ -1279,7 +1280,7 @@ async function endTurn(remote){
   if(S.ai==='difficile'?(S.turn>=4&&S.stake>=2&&aiScore([])<(S.stake>=4?.25:.15)):(S.turn>=4&&S.stake>=4&&wins(1)===0&&Math.random()<.6)){S.msg='L’avversario si ritira!';return finish(0,true)}
   nextTurn();
 }
-function finish(forced,retreat){setTimeout(()=>{if(S&&S.over&&!S.fast&&!S.sndDone){S.sndDone=1;sfx(S.over.res===0?'win':S.over.res===1?'lose':'turn')}},50);setTimeout(()=>{if(S&&S.camp&&S.over&&!S.camp.done){S.camp.done=1;if(S.over.res===0&&campStep(S.camp.id)===S.camp.st){store.set('camp.'+S.camp.id,S.camp.st+1);campSave()}if(view==='game')render()}},0);
+function finish(forced,retreat){setTimeout(()=>{if(S&&S.over&&!S.fast&&!S.sndDone){S.sndDone=1;sfx(S.over.res===0?'win':S.over.res===1?'lose':'turn')}},50);setTimeout(()=>{if(S&&S.camp&&S.over&&!S.camp.done){campWin();if(view==='game')render()}},0);
   if(S.online&&S.online.spec){const a=wins(0),b=wins(1);let res=a>b?0:b>a?1:-1;if(res===-1){const ta=S.locs.reduce((s,L,i)=>s+locPow(i,0),0),tb=S.locs.reduce((s,L,i)=>s+locPow(i,1),0);res=ta>tb?0:tb>ta?1:-1}S.fast=false;S.over={res,spec:true};if(S.online.unsub)S.online.unsub();specStop();render();return}
   let res;
   if(forced!=null)res=forced;
@@ -1785,10 +1786,11 @@ $('#app').addEventListener('click',e=>{
     case 'senddeck':sendDeckUI();return;
     case 'campfight':campFight(a.camp||(S&&S.camp&&S.camp.id));return;
     case 'campcont':{const id=S&&S.camp&&S.camp.id;if(id)campView(id);return}
-    case 'campreset':{if(!S0.crArm){S0.crArm=true;t.textContent='Conferma: ricomincia';setTimeout(()=>{S0.crArm=false},4000);return}S0.crArm=false;store.set('camp.'+a.camp,0);campSave();campView(a.camp);return}
+    case 'campreset':{if(!S0.crArm){S0.crArm=true;t.textContent='Conferma: ricomincia';setTimeout(()=>{S0.crArm=false},4000);return}S0.crArm=false;const C=CAMPS.find(c=>c.id===a.camp);const o=campSt(a.camp);campSet(a.camp,{node:C.start,path:[],done:false,ends:o.ends||[]});campView(a.camp);return}
     case 'campskip':{const el=$('#ctext');if(el&&el._fin)el._fin();return}
     case 'campvoice':{store.set('campvoce',store.get('campvoce',0)?0:1);t.textContent=store.get('campvoce',0)?'🔊 Voce sì':'🔈 Voce no';if(!store.get('campvoce',0)&&TTS)speechSynthesis.cancel();return}
-    case 'campnext':{const id=a.camp,C=CAMPS.find(c=>c.id===id);if(!C)return;const st=campStep(id),step=C.steps[st];if(TTS)speechSynthesis.cancel();if(step&&step.end){for(const r of C.reward)if(!campPU.includes(r))campPU.push(r)}store.set('camp.'+id,st+1);campSave();campView(id);return}
+    case 'campnext':{const C=CAMPS.find(c=>c.id===a.camp);if(!C)return;if(TTS)speechSynthesis.cancel();const st=campSt(a.camp),N=C.nodes[st.node];if(N.k==='e')campEnd(a.camp);else campGo(a.camp,N.next);return}
+    case 'campopt':{const C=CAMPS.find(c=>c.id===a.camp);if(!C)return;if(TTS)speechSynthesis.cancel();const st=campSt(a.camp),N=C.nodes[st.node];const o=N.o&&N.o[+a.i];if(o)campGo(a.camp,o.next);return}
     case 'cubizero':{if(!isOwner())return;if((cubes||0)<0){cubes=0;store.set('cubi',0)}if((ME.cubes||0)<0){ME.cubes=0;NET.savePrefs(ME.uid,{cubes:0}).then(()=>toast('Potere riportato a 0')).catch(()=>toast('Non sono riuscito a salvare il Potere online: riprova'))}else toast('Potere riportato a 0');profileView();return}
     case 'expdeck':{const dk=deckObj(pick);if(!dk)return;const t=deckText(dk);(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Testo del mazzo copiato: incollalo dove vuoi.',3500)).catch(()=>{const m=imodal(`<h3>Testo del mazzo</h3><textarea rows="12" style="width:100%;border-radius:10px;background:#0006;color:var(--ink);border:1px solid var(--line);padding:10px;font:inherit" readonly>${escH(t)}</textarea><div class="row"><button class="btn" data-im="no">Chiudi</button></div>`);m._h=()=>imodal('')});return}
     case 'profile':profileView();scrollTo(0,0);return;
@@ -1863,7 +1865,7 @@ async function netInit(){
     await loadScript(b+'firebase-app-compat.js');await loadScript(b+'firebase-auth-compat.js');await loadScript(b+'firebase-firestore-compat.js');
     const fb=window.firebase;fb.initializeApp(FBCFG);const auth=fb.auth(),db=fb.firestore(),FV=fb.firestore.FieldValue;
     NET={
-      onUser(cb){return auth.onAuthStateChanged(async u=>{if(!u)return cb(null);try{const rm=await db.collection('removed').doc(u.uid).get();if(rm.exists){try{await db.collection('removed').doc(u.uid).delete()}catch(e){}try{await db.collection('users').doc(u.uid).delete()}catch(e){}let gone=false;try{await u.delete();gone=true}catch(e){}if(!gone)try{await auth.signOut()}catch(e){}OL.msg=gone?'Il tuo account è stato eliminato dall’amministratore: puoi registrarti di nuovo con la stessa email.':'Il tuo account è stato rimosso dall’amministratore. Per registrarti di nuovo con la stessa email, chiedigli di eliminarlo anche da Firebase.';OL.removed=true;return cb(null)}}catch(e){}let p={};try{const d=await db.collection('users').doc(u.uid).get();p=d.exists?d.data():{}}catch(e){}cb({uid:u.uid,premiMax:p.premiMax||0,email:u.email||'',avatar:typeof p.avatar==='string'&&p.avatar.startsWith('data:image/')?p.avatar:'',retreats:p.retreats||0,ties:p.ties||0,friends:Array.isArray(p.friends)?p.friends.filter(x=>x&&x.uid):[],campPU:Array.isArray(p.campPU)?p.campPU:null,camps:p.camps||null,name:p.name||u.displayName||(u.email||'').split('@')[0],cubes:p.cubes||0,wins:p.wins||0,losses:p.losses||0,zipUrl:p.zipUrl||'',bfUrl:p.bfUrl||'',expUrls:p.expUrls||null,deck:p.deck||null,decks:p.decks||null,hidden:p.hidden||null,got:p.got||null})})},
+      onUser(cb){return auth.onAuthStateChanged(async u=>{if(!u)return cb(null);try{const rm=await db.collection('removed').doc(u.uid).get();if(rm.exists){try{await db.collection('removed').doc(u.uid).delete()}catch(e){}try{await db.collection('users').doc(u.uid).delete()}catch(e){}let gone=false;try{await u.delete();gone=true}catch(e){}if(!gone)try{await auth.signOut()}catch(e){}OL.msg=gone?'Il tuo account è stato eliminato dall’amministratore: puoi registrarti di nuovo con la stessa email.':'Il tuo account è stato rimosso dall’amministratore. Per registrarti di nuovo con la stessa email, chiedigli di eliminarlo anche da Firebase.';OL.removed=true;return cb(null)}}catch(e){}let p={};try{const d=await db.collection('users').doc(u.uid).get();p=d.exists?d.data():{}}catch(e){}cb({uid:u.uid,premiMax:p.premiMax||0,email:u.email||'',avatar:typeof p.avatar==='string'&&p.avatar.startsWith('data:image/')?p.avatar:'',retreats:p.retreats||0,ties:p.ties||0,camps2:p.camps2||null,friends:Array.isArray(p.friends)?p.friends.filter(x=>x&&x.uid):[],campPU:Array.isArray(p.campPU)?p.campPU:null,camps:p.camps||null,name:p.name||u.displayName||(u.email||'').split('@')[0],cubes:p.cubes||0,wins:p.wins||0,losses:p.losses||0,zipUrl:p.zipUrl||'',bfUrl:p.bfUrl||'',expUrls:p.expUrls||null,deck:p.deck||null,decks:p.decks||null,hidden:p.hidden||null,got:p.got||null})})},
       savePrefs:(uid,data)=>db.collection('users').doc(uid).set(data,{mergeFields:Object.keys(data)}),
       async register(email,pw,name){const c=await auth.createUserWithEmailAndPassword(email,pw);await c.user.updateProfile({displayName:name});await db.collection('users').doc(c.user.uid).set({name,cubes:0,wins:0,losses:0,created:Date.now()},{merge:true});return c.user},
       login:(e,p)=>auth.signInWithEmailAndPassword(e,p),logout:()=>auth.signOut(),reset:e=>auth.sendPasswordResetEmail(e),
@@ -1911,7 +1913,7 @@ async function netInit(){
       pchatSend:(gid,m)=>db.collection('games').doc(gid).collection('pchat').add(m),
       pchatListen:(gid,cb,err)=>db.collection('games').doc(gid).collection('pchat').orderBy('t').limitToLast(80).onSnapshot(q=>cb(q.docs.map(d=>({id:d.id,...d.data()}))),e=>err&&err(e))
     }}
-  NET.onUser(async u=>{ME=u;OL.authReady=true;giftWire(u);friendsWire(u);if(u)setTimeout(()=>mediaPull(u),1200);setTimeout(imgStartup,2500);if(u&&NET.playerSet)NET.playerSet(u.uid,{name:u.name||'',t:Date.now(),seen:Date.now()}).catch(()=>{});if(u){store.set('olseen',1);setTimeout(lbPush,2000);if(u.premiMax>premiMax){premiMax=u.premiMax;store.set('premimax',premiMax)}if(u.campPU){for(const x of u.campPU)if(DEF[x]&&!campPU.includes(x))campPU.push(x);campPU=campPU.filter(x=>DEF[x]);store.set('campPU',campPU)}if(u.camps)for(const [k,v] of Object.entries(u.camps))if(+v>campStep(k))store.set('camp.'+k,+v);setTimeout(premiUpd,2500);
+  NET.onUser(async u=>{ME=u;OL.authReady=true;giftWire(u);friendsWire(u);if(u)setTimeout(()=>mediaPull(u),1200);setTimeout(imgStartup,2500);if(u&&NET.playerSet)NET.playerSet(u.uid,{name:u.name||'',t:Date.now(),seen:Date.now()}).catch(()=>{});if(u){store.set('olseen',1);setTimeout(lbPush,2000);if(u.premiMax>premiMax){premiMax=u.premiMax;store.set('premimax',premiMax)}if(u.campPU){for(const x of u.campPU)if(DEF[x]&&!campPU.includes(x))campPU.push(x);campPU=campPU.filter(x=>DEF[x]);store.set('campPU',campPU)}if(u.camps2)for(const [k,v] of Object.entries(u.camps2)){const cur=store.get('camp2.'+k,null);if(v&&(!cur||(v.ends||[]).length>(cur.ends||[]).length||(v.path||[]).length>(cur.path||[]).length))store.set('camp2.'+k,v)}setTimeout(premiUpd,2500);
     const own=store.get('mazzoOwner',''),other=own&&own!==u.uid;
     if(u.decks&&typeof u.decks==='object'){mine={};for(const [k,v] of Object.entries(u.decks))if(v&&Array.isArray(v.c))mine[k]={n:cleanN(v.n)||'Mazzo',c:v.c.filter(id=>DEF[id]&&!DEF[id].loc).slice(0,12)};store.set('mazzi',mine);store.set('mazzoOwner',u.uid)}
     else if(Array.isArray(u.deck)&&u.deck.length){mine={[newKey()]:{n:'Il mio mazzo',c:u.deck.filter(id=>DEF[id])}};saveMine()}
@@ -2053,93 +2055,202 @@ function onGame(g){
 }
 
 
-/* ---------- CAMPAGNE ---------- */
-/* carte potenziate dalle campagne: ognuna ha il suo potenziamento */
+/* ---------- CAMPAGNE (a bivi) ---------- */
 const PU_DEFS={
  max:b=>({p:b.p+2,t:IDS+' ★ Continuo: le tue altre carte Bauhaus hanno +2 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x!==s&&x.owner===s.owner&&isF(x,'bau')?2:0}),
  valerie:b=>({t:'★ Continuo: le tue Etoiles Mortant hanno +3. Alla rivelazione: −3 alla carta Legione Oscura nemica più forte qui e −2 alla carta nemica più forte in ogni altra fortificazione.',rev:c=>{const t=best(foes(c).filter(x=>isF(x,'leg')));if(t)hurt(c,t,3);for(let i=0;i<3;i++){if(i===c.loc)continue;const e=best(S.locs[i].cards[1-c.owner]);if(e)hurt(c,e,2)}}}),
+ etoiles:b=>({p:b.p+1,imDS:1,t:IDS+' ★ Continuo: +4 se qui c’è una carta Legione Oscura nemica.',aura:self(legHere,4)}),
+ dragoon:b=>({t:'★ Carica: alla rivelazione, +3 se qui non ci sono ancora carte nemiche; altrimenti −1 a tutte le carte nemiche qui.',rev:c=>{const f=foes(c);if(!f.length)boost(c,3);else f.slice().forEach(t=>hurt(c,t,1))}}),
+ razide:b=>({p:b.p+1,t:'★ Furia: continuo, +4 se qui c’è una carta nemica più forte di lui. Alla rivelazione: −1 a tutte le carte nemiche qui. Seguace di Algeroth.',aura:self(s=>foes(s).some(y=>y.def.p+y.mod>s.def.p+s.mod),4),rev:c=>foes(c).slice().forEach(t=>hurt(c,t,1))}),
+ nepalg:b=>({p:b.p+1,t:'Immune all’Arte. ★ Continuo: le tue altre carte Legione Oscura qui hanno +3. Signore della morte: +1 ogni volta che una carta viene distrutta (massimo +6).',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'leg')?3:0,onDeath:(w,t)=>{if(w!==t&&(w.dk||0)<6){w.dk=(w.dk||0)+1;boost(w,1)}}}),
+ templar:b=>({imArt:1,t:'Immune all’Arte. ★ Alla rivelazione: −3 alla carta nemica più forte qui (−5 se è della Fratellanza). Seguace di Ilian.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,isF(t,'fra')?5:3)}}),
+ alakhai:b=>({p:b.p+1,t:'Immune all’Arte. ★ Continuo: le tue altre carte Legione Oscura hanno +1. Alla rivelazione: chiama 2 Legionari Non Morti qui.',rev:c=>summon(c,'tok-leg',2)}),
 };
 const PU_IDS=Object.keys(PU_DEFS);
 for(const id of PU_IDS){const b=D.find(d=>d.id===id);if(!b)continue;const pu=Object.assign({},b,{id:id+'-pu',base:id,pu:1,set:'camp'},PU_DEFS[id](b));D.push(pu);DEF[pu.id]=pu}
 const TOKS={bau:['Fante Bauhaus','hussar'],cap:['Fante Capitol','infantry'],imp:['Fante Imperial','youngguard'],mis:['Ashigaru Mishima','samurai'],cyb:['Drone Cybertronic','machinator'],fra:['Novizio della Fratellanza','keeper'],leg:['Legionario Non Morto','undead']};
 for(const [f,[n,b]] of Object.entries(TOKS)){DEF['tok-'+f]={id:'tok-'+f,n,f,st:[1,1,1,1],c:0,p:1,tok:1,base:b,t:'Pedina evocata da un’altra carta.'}}
 let campPU=store.get('campPU',[]).filter(x=>DEF[x]);store.set('campPU',campPU);
+const BOSS_LEG=['undead','nepalg','templar','necro','centurion','razide','pretorian','ezoghoul','fury','alakhai','dark-fire','dimensional-warp'];
+const BOSS_FRA=['mortificator','archangel','valkyrie','keeper','inquisitor','mystic','laura','crenshaw','majoris','dominic','elemental-bolt','exorcise-dark-influences'];
 const CAMPS=[
- {id:'bau',f:'bau',n:'Bauhaus',title:'La Notte di Graveton',deck:'f-bau',reward:PU_IDS.map(x=>x+'-pu'),steps:[
-  {t:'Prologo · La pioggia di Graveton',x:`Venere. Da sei giorni la pioggia non smette di cadere sulle giungle di Graveton, e da sei giorni il convoglio 17 della Bauhaus non risponde alla radio.
+ {id:'bau',f:'bau',n:'Bauhaus',title:'La Notte di Graveton',deck:'f-bau',start:'p',nodes:{
+  p:{k:'s',t:'Prologo · La pioggia di Graveton',x:`Venere. Da sei giorni la pioggia non smette di cadere sulle giungle di Graveton, e da sei giorni il convoglio 17 della Bauhaus non risponde alla radio.
 
 Trasportava medicinali per le miniere di Heimburg. Nient'altro, dicono i registri. Ma il Duca in persona ha ordinato di ritrovarlo, e i Duchi non si scomodano per delle casse di bende.
 
 Ti affidano due squadre di Hussar e Dragoon, una manciata di Venusian Ranger e un ordine scritto a mano: "Riportate il carico. Non apritelo."
 
-Al tramonto, sul sentiero del fiume, trovate il primo camion rovesciato. I conducenti non ci sono. Al loro posto, impronte che non appartengono a nessun uomo. Poi la giungla si zittisce di colpo, e dagli alberi arrivano i primi colpi.`},
-  {b:{deck:'la',ai:'facile',n:'Imboscata sul fiume',e:'Legione di Algeroth'}},
-  {t:'Capitolo II · Il villaggio muto',x:`I Legionari Non Morti si ritirano nella nebbia, lasciando dietro di sé un odore di carne bruciata. Del carico, nemmeno l'ombra.
+Al tramonto, sul sentiero del fiume, trovate il primo camion rovesciato. I conducenti non ci sono. Al loro posto, impronte che non appartengono a nessun uomo. Poi la giungla si zittisce di colpo, e dagli alberi arrivano i primi colpi.`,next:'b1'},
+  b1:{k:'b',deck:'la',ai:'facile',n:'Imboscata sul fiume',e:'Legione di Algeroth',heim:1,next:'c2'},
+  c2:{k:'s',t:'Capitolo II · Il villaggio muto',x:`I Legionari Non Morti si ritirano nella nebbia, lasciando dietro di sé un odore di carne bruciata. Del carico, nemmeno l'ombra.
 
 Le tracce portano a Kessel, un villaggio di coltivatori di caffè. Nessun cane abbaia, nessuna luce alle finestre. Nella cappella trovate gli abitanti: inginocchiati, immobili, gli occhi rivolti a un simbolo inciso nel legno con le unghie.
 
 Una sola persona parla ancora. È una bambina, e ripete sempre la stessa frase: "La torre nera canta. La torre nera vuole la scatola."
 
-È allora che arriva un messaggio dal comando: Valerie Duval e le sue Etoiles Mortant sono in viaggio per raggiungervi. Ma prima che sorga il sole, il canto della torre si fa sentire anche da voi. I Nephariti sono già qui.`},
-  {b:{deck:'ap',ai:'medio',n:'Il canto dei Nephariti',e:'Gli Apostoli Oscuri'}},
-  {t:'Capitolo III · Ombre a Heimburg',x:`Valerie Duval atterra all'alba, la spada ancora sporca della battaglia precedente. "Il convoglio non è stato preso dalla Legione", dice, gettando sul tavolo un distintivo strappato. "Non solo, almeno."
+Sul fango, fuori dal villaggio, le tracce si dividono. Ruote di camion verso est, verso il porto franco di Heimburg. Impronte scalze verso nord, dove la giungla diventa palude e, all'orizzonte, qualcosa di nero si alza tra gli alberi.`,next:'b2'},
+  b2:{k:'b',deck:'ap',ai:'medio',n:'Il canto dei Nephariti',e:'Gli Apostoli Oscuri',next:'q1'},
+  q1:{k:'q',t:'Il bivio di Kessel',x:`I Nephariti cadono, ma il canto non si ferma. Valerie Duval vi raggiunge con le sue Etoiles Mortant mentre i feriti vengono caricati sui camion.
 
-È un'insegna del Cartello: mercenari di Cybertronic e piloti Imperial, pagati per far sparire le casse prima che arrivassero a Heimburg. Qualcuno, dentro le mura della città, ha venduto la rotta.
+"Le casse non sono ancora alla torre", dice, guardando la mappa. "Qualcuno le sta trasportando. Possiamo seguire i camion fino a Heimburg e scoprire chi ci ha traditi... oppure marciare dritti verso la torre e colpire la Legione prima che il carico arrivi."
 
-Le casse ora sono nell'hangar 9 del porto franco, pronte a essere caricate su un aereo diretto alla torre nera. Il Cartello tratta con l'Oscurità, e non vuole testimoni.
+Max Steiner, via radio, lascia a te la decisione.`,o:[{l:'Segui i camion verso Heimburg',d:'Insegui i traditori con Valerie Duval e le Etoiles Mortant.',next:'h1'},{l:'Marcia verso la torre nera',d:'Attacca la Legione nella palude con i Dragoon di Max Steiner.',next:'t1'}]},
+  h1:{k:'s',t:'Capitolo III · Ombre a Heimburg',x:`Il porto franco di Heimburg puzza di carburante e di bugie. Valerie trova il primo indizio in una bettola: un distintivo strappato con l'insegna del Cartello, mercenari di Cybertronic e piloti Imperial che lavorano per chi paga di più.
 
-Max Steiner vi aspetta all'uscita dell'hangar. "Riprendete il carico", ordina. "Al resto penserà la Bauhaus."`},
-  {b:{deck:'ca',ai:'difficile',n:'L’hangar 9',e:'Il Cartello'}},
-  {t:'Capitolo IV · La Cittadella di Ossa',x:`Nelle casse recuperate non ci sono medicinali. C'è un cristallo nero, freddo come la notte, avvolto in sigilli della Fratellanza. Un frammento della Simmetria Oscura, sottratto a un monastero e destinato a Heimburg per essere studiato. E ora la Legione lo rivuole.
+Qualcuno, dentro le mura, ha venduto la rotta del convoglio. E le casse ora sono nell'hangar 9, pronte a partire per la torre nera.
 
-La torre nera si alza sopra la giungla come una spina conficcata nel cielo. Una Cittadella di Ossa, cresciuta in pochi giorni dove prima c'era una palude. Dentro, un Nefarita di Algeroth attende il cristallo per aprire una porta che non dovrebbe esistere.
+Ma prima dell'hangar c'è il quartiere dei magazzini, e i mercenari del Cartello hanno già capito che siete in città.`,next:'h2'},
+  h2:{k:'b',deck:'f-cyb',ai:'medio',n:'I magazzini del porto',e:'Mercenari Cybertronic',next:'h3'},
+  h3:{k:'s',t:'Capitolo IV · L’hangar 9',x:`Tra i mercenari catturati c'è un pilota Imperial che parla troppo, e troppo in fretta. Il traditore ha un nome: il vicegovernatore del porto, pagato in oro e in promesse dalla Legione.
 
-Max Steiner carica il fucile e guarda i vostri uomini, uno per uno. "Non c'è nessun altro", dice. "Se cadiamo noi, cade Venere."
+L'hangar 9 è aperto. Le casse sono già sulla rampa dell'aereo, e attorno c'è tutto quello che resta del Cartello: Cybertronic e cavalleria aerea Imperial, pronti a difendere il carico fino all'ultimo.
 
-Le porte della Cittadella si aprono da sole. Vi stavano aspettando.`},
-  {b:{deck:['undead','nepalg','templar','necro','centurion','razide','pretorian','ezoghoul','fury','alakhai','dark-fire','dimensional-warp'],ai:'difficile',n:'Il Nefarita di Algeroth',e:'La Cittadella di Ossa',boss:1}},
-  {t:'Epilogo · Il sole su Heimburg',x:`Il Nefarita cade urlando, e con lui crolla la Cittadella: le ossa si sbriciolano in polvere, la torre affonda nella palude e, per la prima volta da giorni, smette di piovere.
+Valerie sguaina la spada. "Nessuno lascia Heimburg con quelle casse."`,next:'h4'},
+  h4:{k:'b',deck:'ca',ai:'difficile',n:'L’hangar 9',e:'Il Cartello',next:'m1'},
+  t1:{k:'s',t:'Capitolo III · La palude dei sussurri',x:`La palude a nord di Kessel non è segnata su nessuna mappa. L'acqua è nera e calda, e sotto la superficie qualcosa si muove al passaggio dei Dragoon.
 
-Il cristallo viene sigillato in una cassa di piombo e consegnato agli Inquisitori della Fratellanza. Nessuno saprà mai chi, dentro Heimburg, aveva venduto la rotta. Ma da quel giorno, al porto franco, i piloti del Cartello non atterrano più.
+Max Steiner guida la colonna di persona. Ogni tanto si ferma, ascolta: il canto della torre arriva da tutte le direzioni.
 
-Il Duca vi riceve nella sala grande. Non dice molto: i Duchi non ne hanno bisogno. Vi consegna un sigillo d'oro, e il diritto di portare in battaglia i suoi due eroi migliori.
+Al terzo giorno di marcia trovate un accampamento abbandonato, pieno di casse vuote con il sigillo della Bauhaus. Il carico è passato di qui. E chi lo trasportava vi ha lasciato un regalo: la palude si apre, e dal fango si alzano i Necromutanti.`,next:'t2'},
+  t2:{k:'b',deck:'la',ai:'medio',n:'La palude dei sussurri',e:'Legione di Algeroth',next:'t3'},
+  t3:{k:'s',t:'Capitolo IV · Le ossa che cantano',x:`Oltre la palude, la terra diventa bianca. Non è sabbia: sono ossa, milioni di ossa, che scricchiolano sotto gli stivali.
 
-Max Steiner, ora alla guida dei veterani di Graveton, e Valerie Duval, che ha giurato di dare la caccia alla Legione su tutta Venere, combatteranno al vostro fianco. Più forti di prima.`,end:1}
- ]},
- {id:'cap',f:'cap',n:'Capitol',soon:1},{id:'imp',f:'imp',n:'Imperial',soon:1},{id:'mis',f:'mis',n:'Mishima',soon:1},{id:'cyb',f:'cyb',n:'Cybertronic',soon:1},{id:'fra',f:'fra',n:'Fratellanza',soon:1},{id:'leg',f:'leg',n:'Oscura Simmetria',soon:1}
+Un Hussar ferito vi raggiunge con una notizia: un drappello del Cartello ha consegnato le casse alla Legione all'alba. Il carico è già dentro la torre.
+
+Max guarda il cielo, dove le nuvole girano attorno alla cima nera come acqua in un gorgo. "Allora andremo a prenderlo là dentro." Ma prima di arrivare alle mura, la Legione manda i suoi Apostoli a fermarvi.`,next:'t4'},
+  t4:{k:'b',deck:'ap',ai:'difficile',n:'Il campo d’ossa',e:'Gli Apostoli Oscuri',next:'m1'},
+  m1:{k:'s',t:'Capitolo V · La Cittadella di Ossa',x:`Le due strade si ricongiungono sotto le mura della torre: Max Steiner e Valerie Duval, di nuovo fianco a fianco, guardano la Cittadella di Ossa crescere sopra la giungla come una spina conficcata nel cielo.
+
+Nelle casse non c'erano medicinali. C'era un cristallo nero, un frammento della Simmetria Oscura sottratto a un monastero della Fratellanza. E dentro la torre, un Nefarita di Algeroth lo sta usando per aprire una porta che non dovrebbe esistere.
+
+Le porte della Cittadella si aprono da sole. Le sentinelle della Legione vi stavano aspettando.`,next:'m2'},
+  m2:{k:'b',deck:'la',ai:'difficile',n:'Le porte della Cittadella',e:'Sentinelle della Legione',next:'m3'},
+  m3:{k:'s',t:'Capitolo VI · Il Nefarita',x:`Il cuore della torre è una sala senza soffitto. Al centro, sospeso nell'aria, il cristallo nero pulsa come un cuore. Sotto di lui, il Nefarita di Algeroth apre le braccia e la sala si riempie di ombre.
+
+Max Steiner carica il fucile e guarda i vostri uomini, uno per uno. "Non c'è nessun altro", dice. "Se cadiamo noi, cade Venere."`,next:'m4'},
+  m4:{k:'b',deck:BOSS_LEG,ai:'difficile',boss:1,n:'Il Nefarita di Algeroth',e:'La Cittadella di Ossa',next:'q2'},
+  q2:{k:'q',t:'Il cristallo nero',x:`Il Nefarita cade urlando, e la Cittadella comincia a tremare. Il cristallo nero è ancora lì, sospeso, caldo come la pelle di un animale.
+
+Valerie tende la mano: "La Fratellanza deve averlo. Solo loro possono sigillarlo per sempre."
+
+Max scuote la testa: "Finché esiste, qualcuno verrà a prenderselo. Distruggiamolo qui, adesso."
+
+La torre sta crollando. Avete il tempo per una sola scelta.`,o:[{l:'Distruggi il cristallo',d:'Max Steiner lo spezza con il calcio del fucile.',next:'eM'},{l:'Consegnalo alla Fratellanza',d:'Valerie Duval lo porta agli Inquisitori.',next:'eV'}]},
+  eM:{k:'e',t:'Epilogo · Il sole su Heimburg',x:`Il cristallo si spezza con un suono che nessuno dimenticherà. La Cittadella crolla nella palude, la torre affonda, e per la prima volta da giorni smette di piovere.
+
+Il Duca riceve Max Steiner nella sala grande e gli consegna il comando dei veterani di Graveton. "Hai scelto la strada più dura", gli dice. "È per questo che ti seguiranno ovunque."
+
+Max Steiner combatterà al vostro fianco, più forte di prima.`},
+  eV:{k:'e',t:'Epilogo · Il sigillo della Fratellanza',x:`Valerie Duval esce dalla torre un attimo prima che crolli, con il cristallo avvolto nel suo mantello. Gli Inquisitori lo sigillano in una cassa di piombo e lo portano via, verso un luogo che nessuno nominerà mai.
+
+Il Duca premia Valerie con il comando delle Etoiles Mortant di tutta Venere. Da quel giorno, la sua spada è benedetta dalla Fratellanza stessa.
+
+Valerie Duval combatterà al vostro fianco, più forte di prima.`}
+ },rewards:{h1:'etoiles-pu',t1:'dragoon-pu',eM:'max-pu',eV:'valerie-pu'}},
+ {id:'leg',f:'leg',n:'Oscura Simmetria',title:'Il Canto di Algeroth',deck:'la',start:'p',nodes:{
+  p:{k:'s',t:'Prologo · Il risveglio',x:`Nella Cittadella di Ferro, sotto la superficie di Marte, il Nefarita di Algeroth apre gli occhi. Ha dormito per cento anni, nutrendosi delle guerre degli uomini. Ora l'Apostolo della Guerra lo chiama.
+
+"Le Corporazioni sono divise", sussurra la voce nella sua testa. "Capitol e Bauhaus si contendono Marte come cani attorno a un osso. Prendi la città di Fort Bastion. Fanne il primo altare della nuova guerra."
+
+Il Nefarita si alza. Le sue legioni si alzano con lui: Legionari Non Morti, Necromutanti, Centurioni. Nella notte marziana, la prima pattuglia Capitol non fa nemmeno in tempo a dare l'allarme.`,next:'b1'},
+  b1:{k:'b',deck:'f-cap',ai:'facile',n:'La pattuglia del deserto rosso',e:'Capitol',next:'c2'},
+  c2:{k:'s',t:'Capitolo II · Le porte di Fort Bastion',x:`Fort Bastion è una città di acciaio e cemento, costruita per resistere a tutto. A tutto, tranne che a quello che viene dall'interno.
+
+Le spie del Nefarita hanno già fatto il loro lavoro: un ufficiale Capitol, affamato di potere, ha aperto una porta di servizio in cambio di una promessa. Ma le mura sono ancora piene di soldati, e la fanteria di Capitol non si arrende facilmente.
+
+Il Nefarita guarda la città dall'alto di una duna. "Che comincino a capire cosa li aspetta."`,next:'b2'},
+  b2:{k:'b',deck:'vm',ai:'medio',n:'Le mura di Fort Bastion',e:'Venere e Marte',next:'q1'},
+  q1:{k:'q',t:'Due sussurri',x:`Fort Bastion brucia. Ma il Nefarita sente due voci nella sua testa, e nessuna delle due tace.
+
+La prima è quella di Algeroth: "Distruggi. Brucia. Fa' sì che i sopravvissuti raccontino quello che hanno visto, e che il terrore corra davanti a te."
+
+La seconda è più fredda, più antica. È Ilian, la Signora del Vuoto: "Perché distruggere ciò che puoi possedere? Corrompi i loro capi. Fa' che si inginocchino da soli."`,o:[{l:'Segui la via della Guerra',d:'Algeroth: forza bruta, Razide e assalti frontali.',next:'g1'},{l:'Segui la via della Corruzione',d:'Ilian: inganno, Templari e potere oscuro.',next:'v1'}]},
+  g1:{k:'s',t:'Capitolo III · Il fuoco della guerra',x:`Il Nefarita sceglie Algeroth, e Algeroth risponde. Dalle fucine sotto Fort Bastion escono i Razidi, giganti di carne e metallo che ridono mentre combattono.
+
+La notizia della caduta della città arriva fino a Luna. L'Imperial manda la sua cavalleria aerea a riprendere il deserto, convinta di trovare dei saccheggiatori.
+
+Trova invece una guerra.`,next:'g2'},
+  g2:{k:'b',deck:'f-imp',ai:'medio',n:'La cavalleria del cielo',e:'Imperial',next:'g3'},
+  g3:{k:'s',t:'Capitolo IV · Il campo di Mishima',x:`I relitti degli aerei Imperial fumano nella sabbia rossa. Ma la guerra chiama altra guerra: dal sud arrivano i Samurai di Mishima, che hanno giurato di vendicare un loro avamposto distrutto anni prima.
+
+Il Nefarita sorride. Algeroth ama i guerrieri d'onore: muoiono meglio degli altri.`,next:'g4'},
+  g4:{k:'b',deck:'f-mis',ai:'difficile',n:'L’onore di Mishima',e:'Mishima',next:'m1'},
+  v1:{k:'s',t:'Capitolo III · Il velo di Ilian',x:`Il Nefarita sceglie Ilian, e la città cambia senza bisogno di un colpo. I capi di Fort Bastion cominciano a sognare. Al mattino, alcuni non ricordano più da che parte stanno.
+
+Un Templare di Ilian arriva dal Vuoto per guidare la corruzione. Ma Cybertronic, che a Fort Bastion aveva i suoi laboratori, non si lascia ingannare: le sue macchine non sognano.
+
+I loro soldati immuni alla Simmetria marciano sulla città.`,next:'v2'},
+  v2:{k:'b',deck:'f-cyb',ai:'medio',n:'Le macchine che non sognano',e:'Cybertronic',next:'v3'},
+  v3:{k:'s',t:'Capitolo IV · Il prezzo dell’oro',x:`Fermata Cybertronic, la corruzione si allarga. Il Cartello, che vende a chiunque paghi, accetta l'oro del Nefarita e gli offre le rotte segrete verso la Cittadella della Fratellanza su Marte.
+
+Ma il Cartello tradisce sempre, e questa volta ha venduto anche voi: all'appuntamento, i suoi mercenari vi aspettano con le armi in pugno.`,next:'v4'},
+  v4:{k:'b',deck:'ca',ai:'difficile',n:'Il tradimento del Cartello',e:'Il Cartello',next:'m1'},
+  m1:{k:'s',t:'Capitolo V · La Cattedrale di Marte',x:`Tutte le strade portano allo stesso luogo: la Cattedrale della Fratellanza, l'ultima luce su Marte. Finché brilla, la Simmetria Oscura non potrà mai coprire il pianeta.
+
+Il Nefarita ascolta il canto di Algeroth crescere nella sua testa, più forte di qualsiasi altra voce. Davanti alla Cattedrale, i Bauhaus hanno mandato le loro truppe migliori per difenderla.`,next:'m2'},
+  m2:{k:'b',deck:'f-bau',ai:'difficile',n:'L’assedio della Cattedrale',e:'Bauhaus',next:'m3'},
+  m3:{k:'s',t:'Capitolo VI · L’ultima luce',x:`Le mura della Cattedrale cadono. Dentro, sotto la grande cupola, il Cardinale Dominic in persona vi aspetta, circondato dai suoi Mistici e dagli Inquisitori.
+
+"La luce non si spegne", dice il Cardinale. "Si passa di mano in mano."
+
+Il Nefarita alza le braccia. "Allora le taglierò tutte."`,next:'m4'},
+  m4:{k:'b',deck:BOSS_FRA,ai:'difficile',boss:1,n:'Il Cardinale Dominic',e:'La Fratellanza',next:'q2'},
+  q2:{k:'q',t:'L’Inquisitore prigioniero',x:`La Cattedrale è vostra. Tra le macerie, un giovane Inquisitore è ancora vivo, ferito e in catene. Ha visto tutto, e trema.
+
+Algeroth chiede sangue: "Sacrificalo sull'altare. Che il suo grido apra la strada alla nuova guerra."
+
+Ilian sussurra: "Spezzalo. Fa' di lui un Templare. Il nemico che diventa tuo è la vittoria più grande."`,o:[{l:'Sacrificalo ad Algeroth',d:'Il suo grido risveglia Alakhai il Furbo.',next:'eA'},{l:'Corrompilo per Ilian',d:'L’Inquisitore diventa un Templare della Legione.',next:'eT'}]},
+  eA:{k:'e',t:'Epilogo · La guerra senza fine',x:`Il grido dell'Inquisitore rimbomba sotto la cupola, e qualcosa di enorme risponde dalle profondità di Marte. Alakhai il Furbo, il grande generale di Algeroth, si alza dalla sabbia rossa con un esercito di Legionari Non Morti al seguito.
+
+Marte non sarà mai più lo stesso. E la guerra, ora, ha un nuovo condottiero.`},
+  eT:{k:'e',t:'Epilogo · Il cavaliere del Vuoto',x:`L'Inquisitore smette di tremare. Quando rialza gli occhi, non c'è più luce dentro di loro. Si alza, si libera delle catene, e si inginocchia davanti al Nefarita.
+
+Un Templare di Ilian è nato dalla Cattedrale della Fratellanza. La più grande vittoria della Legione è un nemico che combatte per lei.`}
+ },rewards:{g1:'razide-pu',v1:'nepalg-pu',eA:'alakhai-pu',eT:'templar-pu'}},
+ {id:'cap',f:'cap',n:'Capitol',soon:1},{id:'imp',f:'imp',n:'Imperial',soon:1},{id:'mis',f:'mis',n:'Mishima',soon:1},{id:'cyb',f:'cyb',n:'Cybertronic',soon:1},{id:'fra',f:'fra',n:'Fratellanza',soon:1}
 ];
-const campStep=id=>store.get('camp.'+id,0);
-function campSave(){store.set('campPU',campPU);if(ME&&NET&&NET.savePrefs)NET.savePrefs(ME.uid,{campPU,camps:Object.fromEntries(CAMPS.filter(c=>!c.soon).map(c=>[c.id,campStep(c.id)]))}).catch(()=>{})}
+const campSt=id=>{const C=CAMPS.find(c=>c.id===id);const st=store.get('camp2.'+id,null);return st&&C&&C.nodes[st.node]?st:{node:C?C.start:'p',path:[],done:false,ends:(st&&st.ends)||[]}};
+const campSet=(id,st)=>{store.set('camp2.'+id,st);campSave()};
+const campStep=id=>campSt(id).path.length;
+function campSave(){store.set('campPU',campPU);if(ME&&NET&&NET.savePrefs)NET.savePrefs(ME.uid,{campPU,camps2:Object.fromEntries(CAMPS.filter(c=>!c.soon).map(c=>[c.id,campSt(c.id)]))}).catch(()=>{})}
+function campRewardsOf(C,path){return Object.entries(C.rewards).filter(([n])=>path.includes(n)).map(([,r])=>r)}
 function campsView(){view='camps';S=null;applyBg(pick);imodal('');campTW&&clearInterval(campTW);if(TTS)speechSynthesis.cancel();
   $('#app').innerHTML=`<section class="prof" style="max-width:1100px"><div class="row" style="justify-content:space-between"><h2 style="font-size:34px;margin:0">⚔ Campagne</h2><button class="btn pri" data-act="menu">← Menu principale</button></div>
-  <p class="meta">Storie da giocare contro il computer: capitoli da leggere e battaglie da vincere. Alla fine, una o due carte potenziate (★ rossa) da usare nei tuoi mazzi.</p>
-  <div class="camps">${CAMPS.map(c=>{const st=c.soon?0:campStep(c.id),tot=c.steps?c.steps.length:0,done=!c.soon&&st>=tot;return `<button class="campb ${c.soon?'soon':''}" style="--fc:${FAC[c.f].c}" ${c.soon?'disabled':`data-camp="${c.id}"`}><span class="e">${emb(c.f)}</span><b>${c.n}</b><span>${c.soon?'In preparazione':escH(c.title)}</span><i>${c.soon?'':done?'Completata ✓':st?`Capitolo ${Math.floor(st/2)+1} di ${Math.ceil(tot/2)}`:'Nuova campagna'}</i></button>`}).join('')}</div></section>`;scrollTo(0,0)}
+  <p class="meta">Storie da giocare contro il computer: capitoli da leggere, battaglie da vincere e scelte da fare. Ogni strada porta a carte potenziate (★ rossa) diverse: rigioca per scoprire gli altri finali.</p>
+  <div class="camps">${CAMPS.map(c=>{if(c.soon)return `<button class="campb soon" style="--fc:${FAC[c.f].c}" disabled><span class="e">${emb(c.f)}</span><b>${c.n}</b><span>In preparazione</span><i></i></button>`;const st=campSt(c.id);const nb=Object.values(c.nodes).filter(n=>n.k==='b').length/2+1|0;
+    return `<button class="campb" style="--fc:${FAC[c.f].c}" data-camp="${c.id}"><span class="e">${emb(c.f)}</span><b>${c.n}</b><span>${escH(c.title)}</span><i>${st.done?`Completata ✓ · finali ${st.ends.length}/2`:st.path.length?`In corso · tappa ${st.path.length+1}`:st.ends.length?`Finali scoperti ${st.ends.length}/2`:'Nuova campagna'}</i></button>`}).join('')}</div></section>`;scrollTo(0,0)}
 let campTW=null;
+function campType(el,full,fin){clearInterval(campTW);let i=0;const show=()=>{el.innerHTML=escH(full.slice(0,i)).replace(/\n/g,'<br>')+(i<full.length?'<span class="caret">▌</span>':'')};
+  const done=()=>{clearInterval(campTW);i=full.length;show();fin()};el._fin=done;
+  if(TTS&&store.get('campvoce',0)){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(full.replace(/\n+/g,' '));u.lang='it-IT';const v=tuVoice();if(v)u.voice=v;u.rate=1;u.pitch=.95;speechSynthesis.speak(u)}
+  campTW=setInterval(()=>{if(!document.getElementById('ctext')){clearInterval(campTW);return}i+=full[i]==='\n'?1:2;if(i>=full.length)return done();show()},store.get('campvoce',0)?55:28);show()}
 function campView(id){const C=CAMPS.find(c=>c.id===id);if(!C||C.soon)return campsView();view='camp';S=null;applyBg('f-'+C.f);imodal('');clearInterval(campTW);if(TTS)speechSynthesis.cancel();
-  let st=campStep(id);if(st>=C.steps.length){return campDone(C)}
-  const step=C.steps[st];const chap=Math.floor(st/2)+1,tot=Math.ceil(C.steps.length/2);
-  if(step.b){const B=step.b;$('#app').innerHTML=`<section class="prof camp" style="max-width:900px"><div class="row" style="justify-content:space-between"><span class="meta">${escH(C.title)} · Battaglia ${Math.ceil(st/2)}</span><button class="btn" data-act="camps">← Campagne</button></div>
-    <h2 style="font-size:36px;margin:6px 0">${B.boss?'☠ ':''}${escH(B.n)}</h2><p>Il tuo mazzo: <b>Bauhaus</b>${campPU.length?' (con le carte potenziate che hai già vinto)':''}. Avversario: <b>${escH(B.e)}</b> · computer ${diffN(B.ai)}.</p><p class="meta">Vinci per proseguire la storia. Se perdi, puoi riprovare quante volte vuoi.</p>
+  const st=campSt(id);if(st.done)return campDone(C,st);const N=C.nodes[st.node];const tap=st.path.length+1;
+  const head=`<div class="row" style="justify-content:space-between"><span class="meta">${escH(C.title)} · tappa ${tap}</span><span class="row"><button class="btn" data-act="campvoice" style="min-height:36px;padding:2px 12px;font-size:14px">${store.get('campvoce',0)?'🔊 Voce sì':'🔈 Voce no'}</button><button class="btn" data-act="camps" style="min-height:36px;padding:2px 12px;font-size:14px">← Campagne</button></span></div>`;
+  if(N.k==='b'){$('#app').innerHTML=`<section class="prof camp" style="max-width:900px">${head}
+    <h2 style="font-size:36px;margin:6px 0">${N.boss?'☠ ':''}${escH(N.n)}</h2><p>Il tuo mazzo: <b>${escH(DECKS.find(d=>d.id===C.deck).n)}</b>${campPU.some(x=>DEF[x].f===C.f)?' (con le carte potenziate che hai già vinto)':''}. Avversario: <b>${escH(N.e)}</b> · computer ${diffN(N.ai)}.</p><p class="meta">Vinci per proseguire la storia. Se perdi, puoi riprovare quante volte vuoi.</p>
     <div class="row"><button class="btn pri" data-act="campfight" data-camp="${id}">⚔ Combatti</button><button class="btn" data-act="campreset" data-camp="${id}">Ricomincia la campagna</button></div></section>`;scrollTo(0,0);return}
-  $('#app').innerHTML=`<section class="prof camp" style="max-width:900px"><div class="row" style="justify-content:space-between"><span class="meta">${escH(C.title)} · ${chap} di ${tot}</span><span class="row"><button class="btn" data-act="campvoice" style="min-height:36px;padding:2px 12px;font-size:14px">${store.get('campvoce',0)?'🔊 Voce sì':'🔈 Voce no'}</button><button class="btn" data-act="camps" style="min-height:36px;padding:2px 12px;font-size:14px">← Campagne</button></span></div>
-   <h2 style="font-size:34px;margin:8px 0">${escH(step.t)}</h2><div id="ctext" class="ctext" data-act="campskip"></div>
-   <div class="row" id="cnext" style="visibility:hidden"><button class="btn pri" data-act="campnext" data-camp="${id}">${step.end?'Ricevi le ricompense':'Continua ▸'}</button></div><p class="meta" id="chint">Tocca il testo per mostrarlo tutto.</p></section>`;scrollTo(0,0);
-  const full=step.x,el=$('#ctext');let i=0;
-  if(TTS&&store.get('campvoce',0)){const u=new SpeechSynthesisUtterance(full.replace(/\n+/g,' '));u.lang='it-IT';const v=tuVoice();if(v)u.voice=v;u.rate=1;u.pitch=.95;speechSynthesis.speak(u)}
-  const show=()=>{el.innerHTML=escH(full.slice(0,i)).replace(/\n/g,'<br>')+(i<full.length?'<span class="caret">▌</span>':'')};
-  const fin=()=>{clearInterval(campTW);i=full.length;show();const n=$('#cnext');if(n)n.style.visibility='visible';const h=$('#chint');if(h)h.remove()};
-  campTW=setInterval(()=>{if(!document.getElementById('ctext')){clearInterval(campTW);return}i+=full[i]==='\n'?1:2;if(i>=full.length)return fin();show()},store.get('campvoce',0)?55:28);
-  el._fin=fin;show()}
-function campDone(C){view='camp';$('#app').innerHTML=`<section class="prof camp" style="max-width:1000px"><div class="row" style="justify-content:space-between"><span class="meta">${escH(C.title)}</span><button class="btn" data-act="camps">← Campagne</button></div>
-  <h2 style="font-size:36px;margin:6px 0">Campagna completata ✓</h2><p>Queste carte potenziate sono tue: le trovi nel creatore di mazzi accanto alle carte normali, con la <b style="color:#e0332b">★ rossa</b>.</p>
-  <div class="pool">${C.reward.map(id=>cardHTML(DEF[id])).join('')}</div>
+  $('#app').innerHTML=`<section class="prof camp" style="max-width:900px">${head}<h2 style="font-size:34px;margin:8px 0">${escH(N.t)}</h2><div id="ctext" class="ctext" data-act="campskip"></div>
+   <div id="cnext" style="visibility:hidden">${N.k==='q'?`<div class="qopts">${N.o.map((o,i)=>`<button class="btn qopt" data-act="campopt" data-camp="${id}" data-i="${i}"><b>${escH(o.l)}</b><span>${escH(o.d)}</span></button>`).join('')}</div>`:`<div class="row"><button class="btn pri" data-act="campnext" data-camp="${id}">${N.k==='e'?'Ricevi le ricompense':'Continua ▸'}</button></div>`}</div><p class="meta" id="chint">Tocca il testo per mostrarlo tutto.</p></section>`;scrollTo(0,0);
+  campType($('#ctext'),N.x,()=>{const n=$('#cnext');if(n)n.style.visibility='visible';const h=$('#chint');if(h)h.remove()})}
+function campGo(id,next){const C=CAMPS.find(c=>c.id===id);const st=campSt(id);st.path.push(st.node);if(next&&C.nodes[next]){st.node=next}campSet(id,st);campView(id)}
+function campEnd(id){const C=CAMPS.find(c=>c.id===id);const st=campSt(id);const path=st.path.concat([st.node]);const rw=campRewardsOf(C,path);for(const r of rw)if(DEF[r]&&!campPU.includes(r)){campPU.push(r);const nc=store.get('newcards',[]);if(!nc.includes(r))nc.push(r);store.set('newcards',nc)}
+  if(!st.ends.includes(st.node))st.ends.push(st.node);st.done=true;st.last=rw;st.path=path;campSet(id,st);campDone(C,st)}
+function campDone(C,st){view='camp';const rw=(st.last||[]).filter(x=>DEF[x]);const all=Object.values(C.rewards);
+  $('#app').innerHTML=`<section class="prof camp" style="max-width:1000px"><div class="row" style="justify-content:space-between"><span class="meta">${escH(C.title)}</span><button class="btn" data-act="camps">← Campagne</button></div>
+  <h2 style="font-size:36px;margin:6px 0">Campagna completata ✓</h2><p>Con le tue scelte hai ottenuto queste carte potenziate: le trovi nel creatore di mazzi accanto alle normali, con la <b style="color:#e0332b">★ rossa</b>.</p>
+  <div class="pool">${rw.map(id=>cardHTML(DEF[id])).join('')}</div>
+  <p class="meta">Carte potenziate di questa campagna sbloccate: ${all.filter(x=>campPU.includes(x)).length}/${all.length} · finali scoperti: ${st.ends.length}/2. Rigiocala e scegli strade diverse per ottenere le altre.</p>
   <div class="row"><button class="btn pri" data-act="menu">Menu principale</button><button class="btn" data-act="campreset" data-camp="${C.id}">Rigioca la campagna</button></div></section>`;scrollTo(0,0)}
-function campFight(id){const C=CAMPS.find(c=>c.id===id);const st=campStep(id),B=C.steps[st]&&C.steps[st].b;if(!B)return campView(id);
+function campFight(id){const C=CAMPS.find(c=>c.id===id);const st=campSt(id),B=C.nodes[st.node];if(!B||B.k!=='b')return campView(id);
   let my=deckOf(C.deck).slice();for(const pu of campPU){const b=DEF[pu]&&DEF[pu].base;const k=my.indexOf(b);if(k>=0)my[k]=pu}
   const ai=Array.isArray(B.deck)?B.deck.slice():DECKS.find(d=>d.id===B.deck).c.slice();
-  view='game';newGame(my,ai);S.camp={id,st};S.aiSel=B.ai;S.ai=B.ai;S.deckId=C.deck;S.bf=battleBg();applyBg(C.deck,S.bf);S.aiName=B.e;
-  if(st<=1){const hb=LOCS.find(l=>l.id==='heimburg');if(hb&&!S.locs.some(L=>L.def===hb))S.locs[2]={def:hb,revealed:false,cards:[[],[]]}}
+  view='game';newGame(my,ai);S.camp={id,node:st.node};S.aiSel=B.ai;S.ai=B.ai;S.deckId=C.deck;S.bf=battleBg();applyBg(C.deck,S.bf);S.aiName=B.e;
+  if(B.heim){const hb=LOCS.find(l=>l.id==='heimburg');if(hb&&!S.locs.some(L=>L.def===hb))S.locs[2]={def:hb,revealed:false,cards:[[],[]]}}
   S.msg=`${B.n}: affronti ${B.e} · computer ${diffN(B.ai)}`;render()}
+function campWin(){if(!S||!S.camp||!S.over||S.camp.done)return;S.camp.done=1;if(S.over.res!==0)return;const C=CAMPS.find(c=>c.id===S.camp.id);const st=campSt(S.camp.id);if(st.node!==S.camp.node)return;const N=C.nodes[st.node];st.path.push(st.node);st.node=N.next;campSet(C.id,st)}
+
 
 /* ---------- AUDIO: musica di sottofondo e effetti, generati dal browser (nessun file esterno) ---------- */
 const AU={ctx:null,mus:null,music:store.get('aumusic',1),sfx:store.get('ausfx',1),vol:store.get('auvol',.6),last:{}};
