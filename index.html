@@ -402,7 +402,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'2.02'};
+const VER={n:'2.03'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -1224,24 +1224,24 @@ async function endTurn(remote){
   S.hands[0]=S.hands[0].filter(c=>!mine.some(p=>p.c===c));
   const w0=wins(0),w1=wins(1);
   const first=w0>w1?0:w1>w0?1:(()=>{const h=R()<.5;if(!S.online)return h?0:1;return h===(S.online.role==='host')?0:1})();
-  S.msg=S.online&&S.online.spec?`${escH(whoN(first))} rivela per primo.`:first===0?'Riveli per primo.':'L’avversario rivela per primo.';render();await sleep(600);
+  S.msg=S.online&&S.online.spec?`${escH(whoN(first))} rivela per primo.`:first===0?'Riveli per primo.':'L’avversario rivela per primo.';render();await sleep(600);if(!S||S.over)return;
   const order=first===0?[...mine.map(p=>({...p,o:0})),...ai.map(p=>({...p,o:1}))]:[...ai.map(p=>({...p,o:1})),...mine.map(p=>({...p,o:0}))];
   for(const p of order){
     const L=S.locs[p.li];
     if(p.o===0)S.staged=S.staged.filter(x=>x.c!==p.c);
     if(p.c.def.sup){const t=allIn().find(x=>x.uid===p.tgt);
       if(!t||(!p.c.def.foe&&t.owner!==p.o)||(p.c.def.foe&&t.owner===p.o)){S.msg=`${whoN(p.o)}: ${p.c.def.n} non ha più un bersaglio`}
-      else{flash=new Set([t.uid]);S.msg=`${whoN(p.o)}: ${p.c.def.n} su ${t.def.n}`;render();await sleep(300);FXQ=[];applySup(p.c,t);await playFX()}
-      render();await sleep(650);continue}
+      else{flash=new Set([t.uid]);S.msg=`${whoN(p.o)}: ${p.c.def.n} su ${t.def.n}`;render();await sleep(300);if(!S||S.over)return;FXQ=[];applySup(p.c,t);await playFX()}
+      render();await sleep(650);if(!S||S.over)return;continue}
     if(L.cards[p.o].length>=capOf(L)){if(S.hands[p.o].length<7)S.hands[p.o].push(p.c);continue}
     p.c.loc=p.li;L.cards[p.o].push(p.c);flash=new Set([p.c.uid]);S.msg=`${whoN(p.o)}: ${p.c.def.n}`;
     S.enterUid=p.c.uid;render();S.enterUid=null;burst(p.c.uid);
     for(const w of L.cards[p.o])if(w!==p.c&&w.def.onPlayHere){w.def.onPlayHere(w,p.c);flash.add(w.uid)}
-    if(p.c.def.rev){await sleep(620);FXQ=[];p.c.def.rev(p.c);await playFX();render();await sleep(380)}
-    else{await sleep(800)}
+    if(p.c.def.rev){await sleep(620);if(!S||S.over)return;FXQ=[];p.c.def.rev(p.c);await playFX();render();await sleep(380);if(!S||S.over)return}
+    else{await sleep(800);if(!S||S.over)return}
   }
   S.staged=[];flash=new Set();
-  {let any=false;for(const w of allIn())if(w.def.eot){w.def.eot(w);any=true}if(any){render();await sleep(S.fast?0:500)}}
+  {let any=false;for(const w of allIn())if(w.def.eot){w.def.eot(w);any=true}if(any){render();await sleep(S.fast?0:500);if(!S||S.over)return}}
   S.busy=false;S.waiting=false;
   if(S.turn>=6)return finish(null);
   if(S.online){nextTurn();if(S.online.spec){S.busy=true;S.online.idle=false}if(S.online.last)onGame(S.online.last);return}
@@ -1261,7 +1261,7 @@ function finish(forced,retreat){setTimeout(()=>{if(S&&S.camp&&S.over&&!S.camp.do
   if(res===0)record.v++;else if(res===1&&retreat)record.r=(record.r||0)+1;else if(res===1)record.s++;else record.p=(record.p||0)+1;store.set('record',record)}
   S.over={res,gain,retreat};render();
 }
-function retreat(){if(S.over)return;if(S.online){NET.update(S.online.gid,{retreat:S.online.role}).catch(()=>{});}finish(1,true)}
+function retreat(){if(S.over)return;S.busy=false;S.waiting=false;if(S.online){NET.update(S.online.gid,{retreat:S.online.role}).catch(()=>{});}finish(1,true)}
 
 /* ---------- rendering ---------- */
 const chip=f=>`<span class="chip" style="background:${FAC[f].c}">${FAC[f].n}</span>`;
@@ -1300,7 +1300,7 @@ function render(){
   <div class="who who-o"><div><b>${SP?escH(S.online.opp):'Avversario'}</b><small>${SP?escH(S.specOpp):escH(S.aiName||'')}${!S.online&&S.aiSel?` · ${diffN(S.aiSel)}`:''}</small></div>${S.online&&okUrl(S.online.oppAv)?`<span class="av pic" style="background-image:url(${S.online.oppAv})"></span>`:`<span class="av">${emb(DEF[(S.aiDeck||[])[0]]?DEF[S.aiDeck[0]].f:'gen')}</span>`}</div>
   <div class="top"><div class="turn">Turno ${S.turn}<span>/6</span></div>
     <div class="stake"><span class="cube"></span> Posta ${S.stake} ${S.snapP&&!SP?'· hai fatto Snap':''}</div>${S.online&&!SP?`<button class="btn gchatbtn" data-act="gchat" aria-label="Chat">💬 Chat${S.online.unread?`<i>${S.online.unread>9?'9+':S.online.unread}</i>`:''}</button>`:''}${S.online&&!SP?`<span class="watchdot ${S.online.watched?'on':''}" title="${S.online.watched?'Qualcuno sta guardando la partita':'Nessuno sta guardando la partita'}" role="status" aria-label="${S.online.watched?'Qualcuno sta guardando la partita':'Nessuno sta guardando la partita'}"><i></i>Visitatori</span>`:''}
-    ${SP?`<div class="row"><span class="spect">👁 Visitatore</span><button class="btn" data-act="specexit">Esci</button></div>`:`<div class="row"><button class="btn brass" data-act="snap" ${S.snapP||S.turn>=6||S.busy?'disabled':''}>Snap!</button><button class="btn" data-act="ret" ${S.busy?'disabled':''}>${S.retArm?'Conferma ritirata':'Ritirati'}</button>${S.online&&zipUrl&&!S.online.shared?`<button class="btn" data-act="share">${S.shareArm?`Conferma: invia a ${escH(S.online.opp)}`:'Invia le mie immagini'}</button>`:''}</div>`}
+    ${SP?`<div class="row"><span class="spect">👁 Visitatore</span><button class="btn" data-act="specexit">Esci</button></div>`:`<div class="row"><button class="btn brass" data-act="snap" ${S.snapP||S.turn>=6||S.busy?'disabled':''}>Snap!</button><button class="btn" data-act="ret">${S.retArm?'Conferma: termina lo scontro':'Termina lo scontro'}</button>${S.online&&zipUrl&&!S.online.shared?`<button class="btn" data-act="share">${S.shareArm?`Conferma: invia a ${escH(S.online.opp)}`:'Invia le mie immagini'}</button>`:''}</div>`}
     ${S.online&&S.online.offer?`<div class="offer"><span><b>${escH(S.online.opp)}</b> ti ha inviato il link alle sue immagini delle carte.</span><div class="row"><button class="btn brass" data-act="offerok">Scarica</button><button class="btn" data-act="offerno">No, grazie</button></div></div>`:''}
     <div class="msg" aria-live="polite">${S.msg||''}</div></div>
   <div class="board">${fronts}</div>
@@ -1355,7 +1355,7 @@ function deckView(){
   <div class="detail" id="dvd" style="--fc:${d?FAC[d.f].c:'var(--line)'}">${d?`${statsHTML(d,artUrl(d.id))}<h3>${d.n}</h3><span class="meta">${d.sup?KIND[d.k]+' · ':''}${FAC[d.f].n} · costo ${d.c}${d.sup?'':` · potere ${d.p}`}</span><p>${d.t}</p>${linkHTML(d)}`:'<span class="meta">Tocca una carta per leggerla.</span>'}</div>
   <div class="pool">${cards.map(x=>cardHTML(x,{cls:dvSel===x.id?'sel':'',extra:`data-dv="${x.id}"`})).join('')}</div>`;
 }
-function menu(){if(document.getElementById('gchat'))gchatStop();
+function menu(){if(ME&&typeof FRPT!=='undefined'&&friends().length&&Date.now()-FRPT>20000)setTimeout(friendsRefresh,0);if(document.getElementById('gchat'))gchatStop();
   if(typeof clearGhosts==='function')clearGhosts();drag=null;
   setTimeout(()=>applyBg(pick),0);
   view='menu';S=null;
@@ -1365,7 +1365,7 @@ function menu(){if(document.getElementById('gchat'))gchatStop();
   const pd=deckObj(pick);const tab=mtab||(pd&&!pd.base?'pers':'base');
   $('#app').innerHTML=`<section class="hero">${ME?`<div class="ubadge"><button class="ubtn" data-act="profile" aria-label="Il tuo profilo">${avHTML(ME.avatar,ME.name,'uav')}<b>${escH(ME.name)}</b></button><button class="btn" data-act="ollogout">Esci</button></div>`:`<div class="ubadge"><b>Senza account</b><button class="btn brass" data-act="tologin">Accedi</button></div>`}<span class="ver">Revisione ${VER.n}</span><h1>Doomtrooper Snap</h1><p>Tre fortificazioni, sei turni, dodici carte. Schiera i Doomtrooper delle Corporazioni o le orde della Legione Oscura e conquista due fortificazioni su tre.</p>
   <div class="row"><span class="cubes"><span class="cube"></span> ${cubes} Potere</span><span style="color:var(--mut)">Vittorie ${record.v} · Sconfitte ${record.s}</span></div></section>
-  <div class="mtop"><div class="row"><button class="btn pri" data-act="play">Combatti offline</button><button class="btn brass" data-act="online">Combatti online</button><button class="btn brass" data-act="camps">⚔ Campagne</button><button class="btn" data-act="newdeck">Crea mazzo</button><button class="btn" data-act="premi">🎁 Premi (${cubiTot()} Potere)</button>${deckObj(pick)?`<button class="btn" data-act="viewdeck">Vedi le carte: ${escH(deckObj(pick).n)}</button>`:''}<button class="btn" data-act="gallery">Immagini carte (${Object.keys(IMG).length}/${D.length})</button><button class="btn tutb" data-act="tutorial">▶ Tutorial</button><button class="btn" data-act="friends">👥 Amici</button>${hidden.length?`<button class="btn" data-act="restore">Ripristina i mazzi base (${hidden.length})</button>`:''}</div>
+  <div class="mtop"><div class="row"><button class="btn pri" data-act="play">Combatti offline</button><button class="btn brass" data-act="online">Combatti online</button><button class="btn brass" data-act="camps">⚔ Campagne</button><button class="btn" data-act="newdeck">Crea mazzo</button><button class="btn" data-act="premi">🎁 Premi (${cubiTot()} Potere)</button>${deckObj(pick)?`<button class="btn" data-act="viewdeck">Vedi le carte: ${escH(deckObj(pick).n)}</button>`:''}<button class="btn" data-act="gallery">Immagini carte (${Object.keys(IMG).length}/${D.length})</button><button class="btn tutb" data-act="tutorial">▶ Tutorial</button><button class="btn" data-act="friends" id="frbtn">${frLabel()}</button>${hidden.length?`<button class="btn" data-act="restore">Ripristina i mazzi base (${hidden.length})</button>`:''}</div>
   <details class="rules"><summary>Come si gioca</summary><ul>
   <li>Ogni partita dura 6 turni. Al turno N hai N energia. Le fortificazioni si rivelano ai turni 1, 2 e 3.</li>
   <li>Tocca una carta per ingrandirla e leggerne gli effetti. Per giocarla trascinala dove vuoi, oppure fai doppio clic (doppio tocco sul telefono) e poi tocca una fortificazione illuminata. Puoi annullare finché non premi “Fine turno”. Massimo 4 carte per lato in ogni fortificazione.</li>
@@ -1494,22 +1494,31 @@ setInterval(()=>{if(document.visibilityState==='visible')beat(true)},60000);
 document.addEventListener('visibilitychange',()=>beat(document.visibilityState==='visible'));
 addEventListener('pagehide',()=>beat(false));
 /* ---------- amici ---------- */
-let INBU=null,FRT=null,FRP={};
+let INBU=null,INVU=null,FRT=null,FRP={},FRPT=0;const frOn=x=>x&&x.seen&&Date.now()-x.seen<150000;
+const frLabel=()=>{const fs=friends();return '👥 Amici'+(ME&&fs.length?` (${fs.filter(f=>frOn(FRP[f.uid])).length}/${fs.length})`:'')};
 const friends=()=>(ME&&Array.isArray(ME.friends))?ME.friends:[];
 const isFriend=uid=>friends().some(f=>f.uid===uid);
-async function friendsWire(u){if(INBU){INBU();INBU=null}if(!u||!NET||!NET.inboxListen)return;
+async function friendsWire(u){if(INBU){INBU();INBU=null}if(INVU){INVU();INVU=null}if(!u||!NET||!NET.inboxListen)return;
+  setTimeout(friendsRefresh,1500);
+  if(NET.invListen)INVU=NET.invListen(u.uid,iv=>{if(!iv||!iv.code||Date.now()-(iv.t||0)>10*60e3||iv.t<=store.get('invseen',0))return;store.set('invseen',iv.t);
+    const ask=()=>{const m=document.getElementById('imodal');if((m&&m.classList.contains('on'))||(view==='game'&&S&&!S.over)){setTimeout(ask,3000);return}
+      const mm=imodal(`<h3>⚔ Sfida!</h3><p><b>${escH(iv.from||'Un amico')}</b> ti sfida a una partita online.<br>Il tuo mazzo: <b>${escH(deckName(pick))}</b>.</p><div class="row"><button class="btn pri" data-im="si">Accetta</button><button class="btn" data-im="no">No, grazie</button></div>`);
+      mm._h=async a=>{imodal('');NET.invDel(u.uid).catch(()=>{});if(a!=='si')return;if(!okDeck(pick)){toast('Il mazzo scelto non è completo: scegline uno da 12 carte e chiedi di nuovo la sfida.',5000);return}
+        try{const g=await NET.findCode(iv.code);if(!g){toast('La sfida non è più disponibile.',4000);return}view='online';olJoin(g)}catch(e){toast(errIt(e),5000)}}};ask()});
   try{const av=await avSmall(u.avatar);NET.presSet(u.uid,{name:u.name||'',seen:Date.now(),av:av||''}).catch(()=>{})}catch(e){}
   INBU=NET.inboxListen(u.uid,list=>{for(const it of list){if(!it||!Array.isArray(it.c)||!validDeck(it.c)){NET.inboxDel(u.uid,it.id).catch(()=>{});continue}NET.inboxDel(u.uid,it.id).catch(()=>{});askDeck(it.from||'Un amico',{n:it.n,c:it.c,t:it.t})}})}
-function friendAdd(uid,name){if(!ME||!uid||uid===ME.uid||isFriend(uid))return;ME.friends=friends().concat([{uid,name:name||''}]);NET.savePrefs(ME.uid,{friends:ME.friends}).then(()=>toast(`${name||'Giocatore'} aggiunto ai tuoi amici.`,3000)).catch(e=>toast(errIt(e),5000))}
+function friendAdd(uid,name){if(!ME||!uid||uid===ME.uid||isFriend(uid))return;ME.friends=friends().concat([{uid,name:name||''}]);NET.savePrefs(ME.uid,{friends:ME.friends}).then(()=>{toast(`${name||'Giocatore'} aggiunto ai tuoi amici.`,3000);friendsRefresh()}).catch(e=>toast(errIt(e),5000))}
 function friendDel(uid){if(!ME)return;ME.friends=friends().filter(f=>f.uid!==uid);NET.savePrefs(ME.uid,{friends:ME.friends}).catch(e=>toast(errIt(e),5000))}
 function friendsView(){view='friends';S=null;applyBg(pick);imodal('');
   if(!ME){$('#app').innerHTML=`<section class="prof" style="max-width:760px"><div class="row" style="justify-content:space-between"><h2 style="font-size:32px;margin:0">👥 Amici</h2><button class="btn pri" data-act="menu">← Menu principale</button></div><p>Per avere la lista degli amici devi accedere con il tuo account.</p><button class="btn brass" data-act="tologin">Accedi</button></section>`;return}
   $('#app').innerHTML=`<section class="prof" style="max-width:760px"><div class="row" style="justify-content:space-between"><h2 style="font-size:32px;margin:0">👥 Amici</h2><button class="btn pri" data-act="menu">← Menu principale</button></div>
-   <p class="meta">Aggiungi un amico dalla stanza di una partita online, con il pulsante “➕ Aggiungi agli amici” accanto al suo nome. Da qui vedi se è nell’app: 🟢 sì, 🔴 no.</p><div id="frlist" class="card2">${friends().length?'Caricamento…':'Non hai ancora amici nella lista.'}</div></section>`;scrollTo(0,0);friendsRender();friendsRefresh();clearInterval(FRT);FRT=setInterval(()=>{if(view!=='friends'){clearInterval(FRT);return}friendsRefresh()},30000)}
-function friendsRefresh(){const ids=friends().map(f=>f.uid);if(!ids.length||!NET||!NET.presGet)return;NET.presGet(ids).then(l=>{for(const x of l)FRP[x.uid]=x;friendsRender()}).catch(()=>{})}
+   <p class="meta">Aggiungi un amico dalla stanza di una partita online, con il pulsante “➕ Aggiungi agli amici” accanto al suo nome. Da qui vedi se è nell’app: 🟢 sì, 🔴 no. Se è online puoi sfidarlo con “⚔ Sfida”: il tuo mazzo è quello scelto nel menu.</p><div id="frlist" class="card2">${friends().length?'Caricamento…':'Non hai ancora amici nella lista.'}</div></section>`;scrollTo(0,0);friendsRender();friendsRefresh();clearInterval(FRT);FRT=setInterval(()=>{if(view!=='friends'){clearInterval(FRT);return}friendsRefresh()},30000)}
+function friendsRefresh(){const ids=friends().map(f=>f.uid);if(!ids.length||!NET||!NET.presGet)return;FRPT=Date.now();NET.presGet(ids).then(l=>{for(const x of l)FRP[x.uid]=x;friendsRender();const b=document.getElementById('frbtn');if(b)b.textContent=frLabel()}).catch(()=>{})}
+setInterval(()=>{if(ME&&view==='menu'&&friends().length&&Date.now()-FRPT>20000)friendsRefresh()},10000);
+async function friendChallenge(uid,name){if(!ME)return;if(!okDeck(pick)){toast('Scegli prima nel menu un mazzo completo da 12 carte.',4000);return}view='online';await olCreate();if(!OL.room||OL.room.role!=='host')return;const g=OL.room.g;NET.invSet(uid,{from:ME.name||'',fromUid:ME.uid,code:g.code,gid:OL.room.id,t:Date.now()}).then(()=>toast(`Sfida inviata a ${name||'il tuo amico'}: aspetta che accetti.`,4000)).catch(e=>toast(errIt(e),5000))}
 function friendsRender(){const el=document.getElementById('frlist');if(!el)return;const fs=friends();if(!fs.length){el.textContent='Non hai ancora amici nella lista.';return}
   const on=x=>x&&x.seen&&Date.now()-x.seen<150000;const l=fs.map(f=>({...f,pr:FRP[f.uid]})).sort((a,b)=>(on(b.pr)?1:0)-(on(a.pr)?1:0)||String(a.name).localeCompare(String(b.name)));
-  el.innerHTML=`<p class="meta" style="margin:0 0 8px">${l.filter(x=>on(x.pr)).length} online su ${l.length}</p>`+l.map(x=>{const nm=(x.pr&&x.pr.name)||x.name||'Giocatore',t=x.pr&&x.pr.seen;return `<div class="row" style="justify-content:space-between;margin:6px 0"><span style="display:flex;align-items:center;gap:8px"><span class="gav">${avHTML(x.pr&&x.pr.av,nm,'uav')}</span><span title="${on(x.pr)?'Nell’app adesso':'Non è nell’app'}" style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${on(x.pr)?'#3ecf6e':'#d9453b'};box-shadow:0 0 6px ${on(x.pr)?'#3ecf6e':'#d9453b'}"></span><b>${escH(nm)}</b><span class="meta" style="font-size:13px">${on(x.pr)?'adesso':t?'ultimo accesso '+new Date(t).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''}</span></span><button class="btn" data-act="frdel" data-uid="${escH(x.uid)}" style="min-height:34px;padding:2px 12px;font-size:14px">Rimuovi</button></div>`}).join('')}
+  el.innerHTML=`<p class="meta" style="margin:0 0 8px">${l.filter(x=>on(x.pr)).length} online su ${l.length}</p>`+l.map(x=>{const nm=(x.pr&&x.pr.name)||x.name||'Giocatore',t=x.pr&&x.pr.seen;return `<div class="row" style="justify-content:space-between;margin:6px 0"><span style="display:flex;align-items:center;gap:8px"><span class="gav">${avHTML(x.pr&&x.pr.av,nm,'uav')}</span><span title="${on(x.pr)?'Nell’app adesso':'Non è nell’app'}" style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${on(x.pr)?'#3ecf6e':'#d9453b'};box-shadow:0 0 6px ${on(x.pr)?'#3ecf6e':'#d9453b'}"></span><b>${escH(nm)}</b><span class="meta" style="font-size:13px">${on(x.pr)?'adesso':t?'ultimo accesso '+new Date(t).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''}</span></span><span class="row" style="gap:6px">${on(x.pr)?`<button class="btn pri" data-act="frchal" data-uid="${escH(x.uid)}" data-name="${escH(nm)}" style="min-height:34px;padding:2px 12px;font-size:14px">⚔ Sfida</button>`:''}<button class="btn" data-act="frdel" data-uid="${escH(x.uid)}" style="min-height:34px;padding:2px 12px;font-size:14px">Rimuovi</button></span></div>`}).join('')}
 function sendDeckUI(){const ed=mine[editKey];if(!ed)return;if(ed.c.length!==12){toast('Il mazzo deve avere 12 carte per inviarlo.',3000);return}if(!ME){toast('Accedi con il tuo account per inviare mazzi.',3000);return}
   const fs=friends();const m=imodal(`<h3>Invia il mazzo a un amico</h3><p class="meta" style="margin:0 0 10px">“${escH(ed.n)}”: lo riceverà appena apre l’app.</p>${fs.length?`<div style="display:grid;gap:8px">${fs.map(f=>`<button class="btn" data-im="u:${escH(f.uid)}">${escH(f.name||'Giocatore')}</button>`).join('')}</div>`:'<p>Non hai ancora amici: aggiungili dalla stanza di una partita online.</p>'}<div class="row" style="margin-top:10px"><button class="btn" data-im="no">Annulla</button></div>`);
   m._h=a=>{if(a==='no'){imodal('');return}if(!a||!a.startsWith('u:'))return;const uid=a.slice(2),f=fs.find(x=>x.uid===uid);imodal('');NET.inboxAdd(uid,{from:ME.name||'',n:cleanN(ed.n),c:ed.c.slice(),t:Date.now()}).then(()=>toast(`Mazzo inviato a ${f?f.name:'il tuo amico'}.`,3000)).catch(e=>toast(errIt(e),5000))}}
@@ -1678,6 +1687,7 @@ $('#app').addEventListener('click',e=>{
     case 'premi':premiView();return;
     case 'camps':campsView();return;
     case 'friends':friendsView();return;
+    case 'frchal':friendChallenge(t.dataset.uid,t.dataset.name);return;
     case 'frdel':{const uid=t.dataset.uid;if(!S0.frArm||S0.frArm!==uid){S0.frArm=uid;t.textContent='Conferma';setTimeout(()=>{if(S0.frArm===uid)S0.frArm=null},4000);return}S0.frArm=null;friendDel(uid);friendsRender();return}
     case 'addfriend':{friendAdd(t.dataset.uid,t.dataset.name);if(view==='room')roomView();return}
     case 'senddeck':sendDeckUI();return;
@@ -1778,6 +1788,9 @@ async function netInit(){
       giftSet:(uid,d)=>db.collection('gifts').doc(uid).set(d),
       presSet:(uid,d)=>db.collection('presence').doc(uid).set(d,{merge:true}),
       presGet:async uids=>{const out=[];for(let i=0;i<uids.length;i+=10){const ch=uids.slice(i,i+10);if(!ch.length)continue;const q=await db.collection('presence').where(firebase.firestore.FieldPath.documentId(),'in',ch).get();q.docs.forEach(d=>out.push({uid:d.id,...d.data()}))}return out},
+      invSet:(uid,d)=>db.collection('invites').doc(uid).set(d),
+      invListen:(uid,cb)=>db.collection('invites').doc(uid).onSnapshot(d=>cb(d.exists?d.data():null),()=>{}),
+      invDel:uid=>db.collection('invites').doc(uid).delete(),
       inboxAdd:(uid,d)=>db.collection('inbox').doc(uid).collection('decks').add(d),
       inboxListen:(uid,cb)=>db.collection('inbox').doc(uid).collection('decks').onSnapshot(q=>cb(q.docs.map(d=>({id:d.id,...d.data()}))),()=>{}),
       inboxDel:(uid,id)=>db.collection('inbox').doc(uid).collection('decks').doc(id).delete(),
