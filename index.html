@@ -390,7 +390,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.87'};
+const VER={n:'1.88'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -1471,7 +1471,22 @@ let ISN=0;async function imgStartup(){if(!NET||!NET.sharedGet)return;if(PROG||vi
   if(Object.keys(IMG).filter(x=>DEF[x]).length<50&&!sessionStorage.getItem('dtsnap.pwask')&&!(zipUrl&&ME&&isOwner())&&!document.getElementById('imodal')?.classList.contains('on')){sessionStorage.setItem('dtsnap.pwask','1');reqUI()}}
 async function pwBump(){const pw=store.get('imgpw','');if(!pw||!ME||!NET||!NET.sharedSet||!zipUrl){toast('Prima salva una parola d’ordine.',3500);return}try{await NET.sharedSet(await pwKey(pw),giftPayload());toast('Aggiornamento inviato: chi ha la parola d’ordine lo riceve alla prossima apertura dell’app.',5000)}catch(e){toast(errIt(e),5000)}}
 function reqSend(){if(!ME||!NET.reqSet)return;NET.reqSet(ME.uid,{name:ME.name||'',t:Date.now()}).then(()=>{store.set('reqsent',Date.now());toast('Richiesta inviata.',3000);if(view==='online')onlineView();else if(view==='menu')menu()}).catch(e=>toast(errIt(e),5000))}
-function giftList(){const el=document.getElementById('giftlist');if(!el||!NET||!NET.lbTop)return;
+/* presenza: ogni minuto, mentre l'app è aperta, segna "online" */
+const beat=on=>{if(ME&&NET&&NET.playerSet)NET.playerSet(ME.uid,{name:ME.name||'',seen:on?Date.now():0}).catch(()=>{})};
+setInterval(()=>{if(document.visibilityState==='visible')beat(true)},60000);
+document.addEventListener('visibilitychange',()=>beat(document.visibilityState==='visible'));
+addEventListener('pagehide',()=>beat(false));
+let PLU=null,PLT=null,PLS={players:[],users:[]};
+function giftRender(){const el=document.getElementById('giftlist');if(!el){if(PLU){PLU();PLU=null}clearInterval(PLT);PLT=null;return}
+  const m=new Map();for(const x of PLS.users)if(x.uid)m.set(x.uid,{uid:x.uid,name:x.name});for(const x of PLS.players)m.set(x.uid,{...(m.get(x.uid)||{}),...x,name:x.name||(m.get(x.uid)||{}).name});
+  const ps=[...m.values()].filter(x=>x.uid!==(ME&&ME.uid));const on=x=>x.seen&&Date.now()-x.seen<150000;
+  ps.sort((a,b)=>(on(b)?1:0)-(on(a)?1:0)||String(a.name||'').localeCompare(String(b.name||'')));
+  el.innerHTML=ps.length?`<p class="meta" style="margin:0 0 6px">${ps.filter(on).length} online su ${ps.length} registrati</p>`+ps.map(x=>`<div class="row" style="justify-content:space-between;margin:4px 0"><span><span title="${on(x)?'Nell’app adesso':'Non è nell’app'}" style="display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:middle;background:${on(x)?'#3ecf6e':'#d9453b'};box-shadow:0 0 6px ${on(x)?'#3ecf6e':'#d9453b'}"></span>${escH(x.name||'Giocatore')}</span><button class="btn" data-act="giftto" data-uid="${escH(x.uid)}" data-name="${escH(x.name||'')}" style="min-height:34px;padding:2px 12px;font-size:14px">Invia</button></div>`).join(''):'Nessun altro giocatore registrato ancora.'}
+function giftList(){if(isOwner()&&NET&&NET.playersListen){const el=document.getElementById('giftlist');if(!el)return;
+    if(PLU)PLU();PLU=NET.playersListen(l=>{PLS.players=l;giftRender()});NET.usersAll().then(l=>{PLS.users=l;giftRender()}).catch(()=>{});
+    clearInterval(PLT);PLT=setInterval(giftRender,30000);return}
+  giftList0()}
+function giftList0(){const el=document.getElementById('giftlist');if(!el||!NET||!NET.lbTop)return;
   (isOwner()&&NET.playersAll?NET.playersAll().catch(()=>NET.lbTop()):NET.lbTop()).then(l=>{l=l.slice().sort((a,b)=>String(a.name||'').localeCompare(String(b.name||'')));const el=document.getElementById('giftlist');if(!el)return;const ps=l.filter(x=>x.uid!==(ME&&ME.uid));
     el.innerHTML=ps.length?ps.map(x=>`<div class="row" style="justify-content:space-between;margin:4px 0"><span>${escH(x.name||'Giocatore')}</span><button class="btn" data-act="giftto" data-uid="${escH(x.uid)}" data-name="${escH(x.name||'')}" style="min-height:34px;padding:2px 12px;font-size:14px">Invia</button></div>`).join(''):(isOwner()?'Nessun altro giocatore registrato ancora.':'Nessun altro giocatore ancora: compariranno qui dopo la loro prima partita online.')}).catch(()=>{const el=document.getElementById('giftlist');if(el)el.textContent='Non riesco a caricare i giocatori.'})}
 function giftWire(u){if(GIFTU){GIFTU();GIFTU=null}if(REQU){REQU();REQU=null}if(!u||!NET||!NET.giftListen)return;
@@ -1600,7 +1615,7 @@ $('#app').addEventListener('click',e=>{
     case 'giftall':{if(!isOwner()||!NET||!NET.playersAll)return;const v=($('#newzip')||{}).value||'';const nu=v.trim();if(!directUrl(nu)){toast('Il link non è valido.',3500);return}
       if(nu.split('#')[0]!==zipUrl.split('#')[0]){zipUrl=nu;store.set('zipurl',zipUrl);store.set('zipsize',0);NET.savePrefs(ME.uid,{zipUrl}).catch(()=>{})}
       t.disabled=true;t.textContent='Invio in corso…';
-      (async()=>{let n=0;try{const ps=(await NET.playersAll()).filter(x=>x.uid!==ME.uid);const pl=giftPayload();for(const x of ps){try{await NET.giftSet(x.uid,pl);n++}catch(e){}}const pw=store.get('imgpw','');if(pw)await NET.sharedSet(await pwKey(pw),pl).catch(()=>{});toast(`Aggiornamento inviato a ${n} giocator${n===1?'e':'i'}: lo ricevono appena aprono l’app.`,5000)}catch(e){toast(errIt(e),5000)}if(view==='profile')profileView()})();return}
+      (async()=>{let n=0;try{const mm=new Map();for(const x of await NET.usersAll().catch(()=>[]))mm.set(x.uid,x);for(const x of await NET.playersAll().catch(()=>[]))mm.set(x.uid,x);const ps=[...mm.values()].filter(x=>x.uid&&x.uid!==ME.uid);const pl=giftPayload();for(const x of ps){try{await NET.giftSet(x.uid,pl);n++}catch(e){}}const pw=store.get('imgpw','');if(pw)await NET.sharedSet(await pwKey(pw),pl).catch(()=>{});toast(`Aggiornamento inviato a ${n} giocator${n===1?'e':'i'}: lo ricevono appena aprono l’app.`,5000)}catch(e){toast(errIt(e),5000)}if(view==='profile')profileView()})();return}
     case 'pwsave':{const i=$('#pwown');if(i)pwSave(i.value);return}
     case 'giftto':{giftSend(t.dataset.uid,t.dataset.name).then(ok=>{if(ok){t.textContent='Inviate ✓';t.disabled=true}});return}
     case 'rreq':{const R=OL.room;if(!R)return;R.reqT=Date.now();NET.update(R.id,{['req_'+R.role]:R.reqT}).catch(e=>{R.reqT=null;toast(errIt(e),5000)});roomView();return}
@@ -1707,6 +1722,8 @@ async function netInit(){
       lbSet:(uid,d)=>db.collection('leaderboard').doc(uid).set(d,{merge:true}),
       giftSet:(uid,d)=>db.collection('gifts').doc(uid).set(d),
       playerSet:(uid,d)=>db.collection('players').doc(uid).set(d,{merge:true}),
+      usersAll:async()=>{const q=await db.collection('users').limit(3000).get();return q.docs.map(d=>({uid:d.id,name:(d.data()||{}).name||''}))},
+      playersListen:cb=>db.collection('players').onSnapshot(q=>cb(q.docs.map(d=>({uid:d.id,...d.data()}))),()=>{}),
       playersAll:async()=>{const q=await db.collection('players').limit(2000).get();return q.docs.map(d=>({uid:d.id,...d.data()}))},
       sharedSet:(k,d)=>db.collection('shared').doc(k).set(d),
       sharedGet:async k=>{const d=await db.collection('shared').doc(k).get();return d.exists?d.data():null},
@@ -1719,7 +1736,7 @@ async function netInit(){
       pchatSend:(gid,m)=>db.collection('games').doc(gid).collection('pchat').add(m),
       pchatListen:(gid,cb,err)=>db.collection('games').doc(gid).collection('pchat').orderBy('t').limitToLast(80).onSnapshot(q=>cb(q.docs.map(d=>({id:d.id,...d.data()}))),e=>err&&err(e))
     }}
-  NET.onUser(async u=>{ME=u;OL.authReady=true;giftWire(u);setTimeout(imgStartup,2500);if(u&&NET.playerSet)NET.playerSet(u.uid,{name:u.name||'',t:Date.now()}).catch(()=>{});if(u){store.set('olseen',1);setTimeout(lbPush,2000);if(u.premiMax>premiMax){premiMax=u.premiMax;store.set('premimax',premiMax)}setTimeout(premiUpd,2500);
+  NET.onUser(async u=>{ME=u;OL.authReady=true;giftWire(u);setTimeout(imgStartup,2500);if(u&&NET.playerSet)NET.playerSet(u.uid,{name:u.name||'',t:Date.now(),seen:Date.now()}).catch(()=>{});if(u){store.set('olseen',1);setTimeout(lbPush,2000);if(u.premiMax>premiMax){premiMax=u.premiMax;store.set('premimax',premiMax)}setTimeout(premiUpd,2500);
     const own=store.get('mazzoOwner',''),other=own&&own!==u.uid;
     if(u.decks&&typeof u.decks==='object'){mine={};for(const [k,v] of Object.entries(u.decks))if(v&&Array.isArray(v.c))mine[k]={n:cleanN(v.n)||'Mazzo',c:v.c.filter(id=>DEF[id]&&!DEF[id].loc).slice(0,12)};store.set('mazzi',mine);store.set('mazzoOwner',u.uid)}
     else if(Array.isArray(u.deck)&&u.deck.length){mine={[newKey()]:{n:'Il mio mazzo',c:u.deck.filter(id=>DEF[id])}};saveMine()}
