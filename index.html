@@ -174,6 +174,7 @@ body .gm .who .av.pic{background:center/cover;clip-path:none;border-radius:50%;b
 @media(max-width:600px){.podium{gap:6px}.pod.p1 .pav2{width:78px;height:78px;font-size:36px}.pod.p2 .pav2{width:60px;height:60px;font-size:28px}.pod.p3 .pav2{width:50px;height:50px;font-size:22px}.pod.p1 .pn{font-size:22px}.pod.p2 .pn{font-size:18px}.pod.p3 .pn{font-size:16px}.pod .ps{font-size:11px}.pod.p1 .step{height:70px}.pod.p2 .step{height:50px}.pod.p3 .step{height:36px}}
 .lbwrap{overflow-x:auto}.lb{width:100%;border-collapse:collapse;font-size:16px}.lb th{text-align:left;color:var(--mut);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.lb td{padding:7px 8px;border-bottom:1px solid #ffffff10;white-space:nowrap}.lb tr.me td{background:#3a302066}.lb .pos{font:900 20px 'Big Shoulders Display';width:40px}.lb .pts{font:900 20px 'Big Shoulders Display';color:var(--brass)}.lbn{display:flex;align-items:center;gap:8px;min-width:0}.lbn b{overflow:hidden;text-overflow:ellipsis;max-width:180px}
 @media(max-width:600px){.lb{font-size:14px}.lb th,.lb td{padding:6px 4px}.lb .pos,.lb .pts{font-size:17px;width:auto}.lb .uav{width:26px;height:26px;font-size:13px}.lbn{gap:5px}.lbn b{max-width:92px}.lb .pc{display:none}.prof>.row:first-child{flex-wrap:wrap;gap:8px}.prof>.row:first-child h2{font-size:26px!important}.prof .card2{padding:12px}}
+.premi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.pr{background:#0005;border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:2px;opacity:.75}.pr b{font:900 24px 'Big Shoulders Display';color:#8fe3ff}.pr span{font-size:13px;color:var(--mut)}.pr i{font-style:normal;font-size:13px}.pr.ok{opacity:1;border-color:#3aa0ff}.pr.ok i{color:#8fe3ff}
 .mtabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}.mtabs button{min-height:48px;padding:6px 18px;border-radius:99px;border:2px solid var(--line);background:var(--pan);color:var(--ink);font:inherit;font-weight:700;font-size:17px;cursor:pointer}.mtabs button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#1b1408}.mtabs small{font-weight:600;opacity:.75;margin-left:4px}
 .star{color:#f2c94c;text-shadow:0 0 8px #f2c94c88;font-size:.9em;flex:none}
 .renf{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.renf input,#bname{min-height:44px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:#0006;color:var(--ink);font-family:inherit;font-weight:700;font-size:22px;max-width:100%;width:320px}
@@ -389,7 +390,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.66'};
+const VER={n:'1.67'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -1111,8 +1112,8 @@ function finish(forced,retreat){
   const bonus=[0,0];if(!retreat){for(const m of S.mis){const t=allIn().find(x=>x.uid===m.uid);const li=t?t.loc:m.li;if(locWin(li)===m.o)bonus[m.o]+=m.n+(t&&stV(t)>=7?1:0)}if(res===0)bonus[0]+=S.cube[0];if(res===1)bonus[1]+=S.cube[1]}
   S.bonus=bonus;
   const gain=(res===0?S.stake:res===1?-S.stake:0)+bonus[0]-bonus[1];
-  if(S.online){if(NET&&ME){const myRet=!!retreat&&res===1;NET.stats(ME.uid,res,gain,myRet).catch(()=>{});ME.cubes+=gain;if(res===0)ME.wins++;if(res===1&&!myRet)ME.losses++;if(myRet)ME.retreats=(ME.retreats||0)+1;if(res===-1)ME.ties=(ME.ties||0)+1;setTimeout(lbPush,800);if(S.online.role==='host')NET.update(S.online.gid,{status:'done'}).catch(()=>{})}if(S.online.unsub)S.online.unsub()}
-  else{cubes+=gain;store.set('cubi',cubes);
+  if(S.online){if(NET&&ME){const myRet=!!retreat&&res===1;NET.stats(ME.uid,res,gain,myRet).catch(()=>{});ME.cubes+=gain;setTimeout(premiUpd,300);if(res===0)ME.wins++;if(res===1&&!myRet)ME.losses++;if(myRet)ME.retreats=(ME.retreats||0)+1;if(res===-1)ME.ties=(ME.ties||0)+1;setTimeout(lbPush,800);if(S.online.role==='host')NET.update(S.online.gid,{status:'done'}).catch(()=>{})}if(S.online.unsub)S.online.unsub()}
+  else{cubes+=gain;store.set('cubi',cubes);setTimeout(premiUpd,300);
   if(res===0)record.v++;else if(res===1&&retreat)record.r=(record.r||0)+1;else if(res===1)record.s++;else record.p=(record.p||0)+1;store.set('record',record)}
   S.over={res,gain,retreat};render();
 }
@@ -1224,7 +1225,7 @@ function menu(){if(document.getElementById('gchat'))gchatStop();
   <h2 style="font-size:28px;margin-top:10px">Scegli il tuo mazzo</h2>
   <div class="mtabs" role="group" aria-label="Tipo di mazzi"><button data-mtab="base" aria-pressed="${tab==='base'}"><span class="star">★</span> Mazzi base<small>${bd.length}</small></button><button data-mtab="pers" aria-pressed="${tab==='pers'}">Mazzi personali<small>${md.length+gd.length}</small></button></div>
   <div class="decks">${tab==='base'?(bd.map(deckCard).join('')||'<p class="meta">Hai eliminato tutti i mazzi base. Puoi ripristinarli con il pulsante qui sotto.</p>'):([...md,...gd].map(deckCard).join('')||'<p class="meta">Non hai ancora mazzi personali. Premi “Crea un nuovo mazzo”: lo troverai qui. Anche i mazzi che ti condividono gli altri giocatori finiscono qui.</p>')}</div>
-  <div class="row"><button class="btn pri" data-act="play">Combatti</button>${deckObj(pick)?`<button class="btn brass" data-act="viewdeck">Vedi le carte: ${escH(deckObj(pick).n)}</button>`:''}<button class="btn" data-act="newdeck">Crea un nuovo mazzo</button><button class="btn" data-act="impdeck">Importa mazzo</button>${hidden.length?`<button class="btn" data-act="restore">Ripristina i mazzi base (${hidden.length})</button>`:''}<button class="btn brass" data-act="online">Gioca online</button><button class="btn" data-act="tutorial">▶ Tutorial</button><button class="btn" data-act="gallery">Immagini carte (${Object.keys(IMG).length}/${D.length})</button></div>
+  <div class="row"><button class="btn pri" data-act="play">Combatti</button>${deckObj(pick)?`<button class="btn brass" data-act="viewdeck">Vedi le carte: ${escH(deckObj(pick).n)}</button>`:''}<button class="btn" data-act="newdeck">Crea un nuovo mazzo</button><button class="btn" data-act="impdeck">Importa mazzo</button><button class="btn" data-act="premi">🎁 Premi (${cubiTot()} cubi)</button>${hidden.length?`<button class="btn" data-act="restore">Ripristina i mazzi base (${hidden.length})</button>`:''}<button class="btn brass" data-act="online">Gioca online</button><button class="btn" data-act="tutorial">▶ Tutorial</button><button class="btn" data-act="gallery">Immagini carte (${Object.keys(IMG).length}/${D.length})</button></div>
   <details class="rules"><summary>Come si gioca</summary><ul>
   <li>Ogni partita dura 6 turni. Al turno N hai N energia. Le fortificazioni si rivelano ai turni 1, 2 e 3.</li>
   <li>Tocca una carta per ingrandirla e leggerne gli effetti. Per giocarla trascinala dove vuoi, oppure fai doppio clic (doppio tocco sul telefono) e poi tocca una fortificazione illuminata. Puoi annullare finché non premi “Fine turno”. Massimo 4 carte per lato in ogni fortificazione.</li>
@@ -1243,7 +1244,7 @@ function builder(){
   const ed=mine[editKey];if(!ed){return menu()}const custom=ed.c;
   view='build';
   const facs=['all',...Object.keys(FAC)];
-  const pool=D.filter(d=>(bf==='all'||d.f===bf)&&kOK(d)).sort((a,b)=>a.c-b.c||a.n.localeCompare(b.n));
+  const pool=D.filter(d=>(bf==='all'||d.f===bf)&&kOK(d)&&!locked(d.id)).sort((a,b)=>a.c-b.c||a.n.localeCompare(b.n));
   const curve=[1,2,3,4,5,6].map(k=>custom.filter(id=>DEF[id].c===k).length);
   $('#app').innerHTML=`<div class="sticky"><div class="row" style="justify-content:space-between"><div class="renf"><input id="bname" maxlength="40" value="${escH(ed.n)}" aria-label="Nome del mazzo"><b style="font-size:22px">${custom.length}/12</b></div><div class="row"><button class="btn" data-act="clear" ${custom.length?'':'disabled'}>Svuota</button><button class="btn pri" data-act="save">${custom.length===12?'Fatto':'Salva e torna al menu'}</button></div></div>
   <div style="color:var(--mut);font-size:15px">Curva: ${curve.map((n,i)=>`${i+1}⚡×${n}`).join(' · ')}${custom.length&&custom.length<12?' · servono 12 carte per giocarlo':''}</div>
@@ -1430,6 +1431,7 @@ $('#app').addEventListener('click',e=>{
     case 'copydeck':{const dk=deckObj(pick);if(dk){const k=newKey();mine[k]={n:cleanN('Copia di '+dk.n),c:dk.c.slice()};saveMine();editKey=k;pick='m:'+k;mtab='pers';store.set('mtab',mtab);store.set('scelta',pick);bf='all';bk='all';builder();scrollTo(0,0)}return}
     case 'tutorial':tutorial();return;
     case 'impdeck':importDeckUI();return;
+    case 'premi':{const m=imodal(premiHTML()+'<div class="row" style="margin-top:10px"><button class="btn" data-im="no">Chiudi</button></div>');m._h=()=>imodal('');return}
     case 'expdeck':{const dk=deckObj(pick);if(!dk)return;const t=deckText(dk);(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Testo del mazzo copiato: incollalo dove vuoi.',3500)).catch(()=>{const m=imodal(`<h3>Testo del mazzo</h3><textarea rows="12" style="width:100%;border-radius:10px;background:#0006;color:var(--ink);border:1px solid var(--line);padding:10px;font:inherit" readonly>${escH(t)}</textarea><div class="row"><button class="btn" data-im="no">Chiudi</button></div>`);m._h=()=>imodal('')});return}
     case 'profile':profileView();scrollTo(0,0);return;
     case 'lb':if(!ME){toast('Accedi con il tuo account per vedere la classifica.',3000);return}lbView();scrollTo(0,0);return;
@@ -1501,7 +1503,7 @@ async function netInit(){
     await loadScript(b+'firebase-app-compat.js');await loadScript(b+'firebase-auth-compat.js');await loadScript(b+'firebase-firestore-compat.js');
     const fb=window.firebase;fb.initializeApp(FBCFG);const auth=fb.auth(),db=fb.firestore(),FV=fb.firestore.FieldValue;
     NET={
-      onUser(cb){return auth.onAuthStateChanged(async u=>{if(!u)return cb(null);let p={};try{const d=await db.collection('users').doc(u.uid).get();p=d.exists?d.data():{}}catch(e){}cb({uid:u.uid,email:u.email||'',avatar:typeof p.avatar==='string'&&p.avatar.startsWith('data:image/')?p.avatar:'',retreats:p.retreats||0,ties:p.ties||0,name:p.name||u.displayName||(u.email||'').split('@')[0],cubes:p.cubes||0,wins:p.wins||0,losses:p.losses||0,zipUrl:p.zipUrl||'',bfUrl:p.bfUrl||'',expUrls:p.expUrls||null,deck:p.deck||null,decks:p.decks||null,hidden:p.hidden||null,got:p.got||null})})},
+      onUser(cb){return auth.onAuthStateChanged(async u=>{if(!u)return cb(null);let p={};try{const d=await db.collection('users').doc(u.uid).get();p=d.exists?d.data():{}}catch(e){}cb({uid:u.uid,premiMax:p.premiMax||0,email:u.email||'',avatar:typeof p.avatar==='string'&&p.avatar.startsWith('data:image/')?p.avatar:'',retreats:p.retreats||0,ties:p.ties||0,name:p.name||u.displayName||(u.email||'').split('@')[0],cubes:p.cubes||0,wins:p.wins||0,losses:p.losses||0,zipUrl:p.zipUrl||'',bfUrl:p.bfUrl||'',expUrls:p.expUrls||null,deck:p.deck||null,decks:p.decks||null,hidden:p.hidden||null,got:p.got||null})})},
       savePrefs:(uid,data)=>db.collection('users').doc(uid).set(data,{mergeFields:Object.keys(data)}),
       async register(email,pw,name){const c=await auth.createUserWithEmailAndPassword(email,pw);await c.user.updateProfile({displayName:name});await db.collection('users').doc(c.user.uid).set({name,cubes:0,wins:0,losses:0,created:Date.now()},{merge:true});return c.user},
       login:(e,p)=>auth.signInWithEmailAndPassword(e,p),logout:()=>auth.signOut(),reset:e=>auth.sendPasswordResetEmail(e),
@@ -1521,7 +1523,7 @@ async function netInit(){
       pchatSend:(gid,m)=>db.collection('games').doc(gid).collection('pchat').add(m),
       pchatListen:(gid,cb,err)=>db.collection('games').doc(gid).collection('pchat').orderBy('t').limitToLast(80).onSnapshot(q=>cb(q.docs.map(d=>({id:d.id,...d.data()}))),e=>err&&err(e))
     }}
-  NET.onUser(async u=>{ME=u;OL.authReady=true;if(u){store.set('olseen',1);setTimeout(lbPush,2000);
+  NET.onUser(async u=>{ME=u;OL.authReady=true;if(u){store.set('olseen',1);setTimeout(lbPush,2000);if(u.premiMax>premiMax){premiMax=u.premiMax;store.set('premimax',premiMax)}setTimeout(premiUpd,2500);
     const own=store.get('mazzoOwner',''),other=own&&own!==u.uid;
     if(u.decks&&typeof u.decks==='object'){mine={};for(const [k,v] of Object.entries(u.decks))if(v&&Array.isArray(v.c))mine[k]={n:cleanN(v.n)||'Mazzo',c:v.c.filter(id=>DEF[id]&&!DEF[id].loc).slice(0,12)};store.set('mazzi',mine);store.set('mazzoOwner',u.uid)}
     else if(Array.isArray(u.deck)&&u.deck.length){mine={[newKey()]:{n:'Il mio mazzo',c:u.deck.filter(id=>DEF[id])}};saveMine()}
@@ -1738,6 +1740,7 @@ function profileView(){if(!ME)return loginView();view='profile';S=null;
   <div class="card2"><h3 style="margin:0 0 4px;font-size:26px">🏆 Albo d’oro</h3><p class="meta" style="color:var(--mut);margin:0 0 12px">Partite online: ${tot} giocate${tot?`, ${pc}% vinte`:''} · cubi ${ME.cubes||0}</p>
     <div class="albo"><div class="w"><b>${w}</b><span>Vinte</span></div><div class="l"><b>${l}</b><span>Perse</span></div><div class="r"><b>${rt}</b><span>Ritirate</span></div><div class="t"><b>${t}</b><span>Pareggi</span></div></div>
     <p class="meta" style="color:var(--mut);margin:14px 0 0;font-size:14px">Contro il computer, su questo dispositivo: ${ai.v||0} vinte, ${ai.s||0} perse, ${ai.r||0} ritirate${ai.p?`, ${ai.p} pareggi`:''}.</p></div>
+  ${premiHTML()}
   <div class="row"><button class="btn brass" data-act="lb">🏆 Classifica online</button><button class="btn" data-act="ollogout">Esci dall’account</button></div></section>`}
 /* ---------- chat in partita (solo giocatori) ---------- */
 function gchatEl(){let c=document.getElementById('gchat');if(!c){c=document.createElement('div');c.id='gchat';c.setAttribute('role','dialog');c.setAttribute('aria-label','Chat della partita');document.body.appendChild(c);
@@ -1824,6 +1827,20 @@ function importDeckUI(){const m=imodal(`<h3>Importa un mazzo</h3><p style="font-
     const k=newKey();mine[k]={n:r.name||'Mazzo importato',c:r.ids};saveMine();pick='m:'+k;store.set('scelta',pick);mtab='pers';store.set('mtab',mtab);imodal('');
     toast(`Mazzo “${mine[k].n}” importato: ${r.ids.length}/12 carte${r.bad.length?`. Non riconosciute: ${r.bad.join(', ')}`:''}${r.extra?`. ${r.extra} carte in più ignorate`:''}.`,7000);
     if(r.ids.length<12){editKey=k;builder()}else menu()}}
+
+/* ---------- premi cubi: carte speciali sbloccabili ---------- */
+// Soglie crescenti: ogni premio costa più del precedente. Le carte (id) si assegnano quando arrivano le espansioni.
+const REWARDS=[{at:10,id:null},{at:25,id:null},{at:45,id:null},{at:70,id:null},{at:100,id:null},{at:140,id:null},{at:190,id:null},{at:250,id:null},{at:320,id:null},{at:400,id:null}];
+let premiMax=store.get('premimax',0);
+const cubiTot=()=>(cubes||0)+(ME&&ME.cubes||0);
+function premiUpd(){const t=cubiTot();if(t>premiMax){const before=REWARDS.filter(r=>r.at<=premiMax).length;premiMax=t;store.set('premimax',premiMax);if(ME&&NET&&NET.savePrefs)NET.savePrefs(ME.uid,{premiMax}).catch(()=>{});
+  const now=REWARDS.filter(r=>r.at<=premiMax);if(now.length>before){const nw=now.slice(before);const named=nw.filter(r=>r.id&&DEF[r.id]);toast(named.length?`Premio sbloccato: ${named.map(r=>DEF[r.id].n).join(', ')}!`:`Hai raggiunto ${nw[nw.length-1].at} cubi: premio sbloccato!`,5000)}}}
+const locked=id=>REWARDS.some(r=>r.id===id&&r.at>premiMax);
+function premiHTML(){premiUpd();const t=cubiTot(),next=REWARDS.find(r=>r.at>premiMax),prev=[...REWARDS].reverse().find(r=>r.at<=premiMax);const from=prev?prev.at:0;
+  const pc=next?Math.max(0,Math.min(100,Math.round((premiMax-from)/(next.at-from)*100))):100;
+  return `<div class="card2"><h3 style="margin:0 0 4px;font-size:26px">🎁 Premi cubi</h3><p class="meta" style="color:var(--mut);margin:0 0 10px;font-size:14px">I cubi vinti contro il computer e online si sommano: ora ne hai <b style="color:var(--ink)">${t}</b> (record ${premiMax}). Ogni traguardo sblocca una carta speciale delle espansioni; i traguardi restano sbloccati anche se poi perdi cubi.</p>
+  ${next?`<div class="ibar" style="height:14px;border-radius:8px;background:#0007;border:1px solid #fff2;overflow:hidden"><i style="display:block;height:100%;width:${pc}%;background:linear-gradient(90deg,#3aa0ff,#8fe3ff)"></i></div><p class="meta" style="margin:6px 0 12px;font-size:14px">Prossimo premio a <b>${next.at}</b> cubi (ne mancano ${Math.max(0,next.at-premiMax)}).</p>`:'<p class="meta">Hai sbloccato tutti i premi!</p>'}
+  <div class="premi">${REWARDS.map(r=>{const ok=r.at<=premiMax,d=r.id&&DEF[r.id];return `<div class="pr ${ok?'ok':''}"><b>${r.at}</b><span>${d?escH(d.n):'Carta speciale in arrivo con le espansioni'}</span><i>${ok?'✔ Sbloccato':'🔒'}</i></div>`}).join('')}</div></div>`}
 
 let SPL=null;
 function splashSet(){const sp=document.querySelector('.splash');if(!sp)return;const ok=okUrl(SPL),pic=sp.querySelector('.sp-pic'),bl=sp.querySelector('.sp-blur');if(ok){pic.src=SPL;pic.hidden=false;bl.style.backgroundImage=`url(${SPL})`}else pic.hidden=true}
