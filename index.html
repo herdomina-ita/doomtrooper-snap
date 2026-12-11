@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Doomtrooper Snap</title>
-<meta name="claude:search" content="Gioco di carte in stile Marvel Snap con i guerrieri del CCG Doomtrooper (Mutant Chronicles). Si gioca contro il computer su tre fortificazioni per sei turni, con mazzi da 12 carte, energia crescente, rivelazione simultanea e cubi da raddoppiare con lo Snap. Include mazzi pronti per fazione e un costruttore di mazzi. Grafica scura dieselpunk con cornici colorate per fazione.">
+<meta name="claude:search" content="Gioco di carte in stile Marvel Snap con i guerrieri del CCG Doomtrooper (Mutant Chronicles). Si gioca contro il computer su tre fortificazioni per sei turni, con mazzi da 12 carte, energia crescente, rivelazione simultanea e Potere da raddoppiare con lo Snap. Include mazzi pronti per fazione e un costruttore di mazzi. Grafica scura dieselpunk con cornici colorate per fazione.">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#13120f"><link rel="icon" href="icon-legione-192.png"><link rel="apple-touch-icon" href="icon-legione-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .olbox{max-width:620px;display:grid;gap:12px;margin-top:12px}
 .olform{display:grid;gap:12px;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:18px}
 .olform label{display:grid;gap:4px;font-weight:600}.olform input{min-height:44px;font-size:16px;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:#0006;color:var(--ink)}
-.olme{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 16px}.olme b{font:900 24px 'Big Shoulders Display'}.olme span{color:var(--mut)}.olme .uav{width:48px;height:48px;font-size:22px}
+.olme{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 16px}.olme b{font:900 24px 'Big Shoulders Display'}.olme span{color:var(--mut)}.olme .uav{width:48px;height:48px;font-size:22px}.mtop{margin:6px 0 14px}.mtop>.row{margin:0 0 10px}
 .pustar{position:absolute;bottom:4px;left:6px;z-index:4;color:#e0332b;font-size:24px;line-height:1;text-shadow:0 0 3px #000,0 0 8px #e0332b88;pointer-events:none}
 .camps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}
 .campb{position:relative;display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;padding:16px;border-radius:14px;border:2px solid var(--fc);background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 30%,#16150f),#16150f);color:var(--ink);cursor:pointer;font:inherit;min-height:130px}
@@ -397,7 +397,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.96'};
+const VER={n:'1.97'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -827,8 +827,8 @@ function fxText(tok,foe){const [k,a,b]=tok.split(':');const n=+a;const nm=id=>(D
   case 'bounce':return foe?'il guerriero nemico torna nella mano del suo proprietario':'il guerriero torna nella tua mano';
   case 'coin':return 'testa: +3 energia il prossimo turno; croce: −2 al guerriero';
   case 'clearMis':return 'annulla tutte le missioni avversarie';
-  case 'mission':return `Missione: se a fine partita vinci questa fortificazione, +${n} ${n>1?'cubi':'cubo'} (+1 se il guerriero ha Valore 7 o più)`;
-  case 'cube':return `se vinci la partita, +${n} ${n>1?'cubi':'cubo'}`;
+  case 'mission':return `Missione: se a fine partita vinci questa fortificazione, +${n} di Potere (+1 se il guerriero ha Valore 7 o più)`;
+  case 'cube':return `se vinci la partita, +${n} di Potere`;
   case 'foe':return '';
  }return tok}
 const RTXT={dt:'solo su un Doomtrooper',leg:'solo su un guerriero della Legione Oscura',fra:'solo su un guerriero della Fratellanza',bau:'solo su un guerriero Bauhaus',cap:'solo su un guerriero Capitol',imp:'solo su un guerriero Imperial',mis:'solo su un guerriero Mishima',cyb:'solo su un guerriero Cybertronic'};
@@ -1329,7 +1329,7 @@ function zoomHTML(){
 }
 function overHTML(){const o=S.over;if(o.spec){const H=S.online.hostName,G=S.online.opp;const t=o.gone?'Partita chiusa':o.res===0?`Vince ${escH(H)}`:o.res===1?`Vince ${escH(G)}`:'Pareggio';const why=o.gone?'I giocatori hanno chiuso la partita.':o.retreat?`${escH(o.res===0?G:H)} si è ritirato.`:`Fortificazioni vinte: ${escH(H)} ${wins(0)}, ${escH(G)} ${wins(1)}.`;
   return `<div class="over"><div><h2>${t}</h2><p>${why}</p><div class="row" style="justify-content:center"><button class="btn pri" data-act="specexit">Esci</button><button class="btn" data-act="look">Guarda il tavolo</button></div></div></div>`}const t=o.res===0?'Vittoria':o.res===1?'Sconfitta':'Pareggio';const why=o.retreat?(o.res===0?'L’avversario si è ritirato.':'Ti sei ritirato.'):`Fortificazioni vinte: tu ${wins(0)}, avversario ${wins(1)}.`+(!S.online&&S.aiSel==='misto'&&S.ai?` Il computer era a livello ${diffN(S.ai)}.`:'');
-return `<div class="over"><div><h2>${t}</h2><p>${why}</p>${S.bonus&&(S.bonus[0]||S.bonus[1])?`<p>Missioni e bonus: tu +${S.bonus[0]}, avversario +${S.bonus[1]}</p>`:''}<p class="cubes"><span class="cube"></span> ${o.gain>=0?'+':''}${o.gain} cubi · totale ${S.online&&ME?ME.cubes+' online':cubes}</p><div class="row" style="justify-content:center">${S.camp?(o.res===0?'<button class="btn pri" data-act="campcont">Continua la storia ▸</button>':'<button class="btn pri" data-act="campfight">Riprova la battaglia</button><button class="btn" data-act="camps">Campagne</button>'):S.online?'<button class="btn pri" data-act="online">Torna alla lobby</button>':'<button class="btn pri" data-act="again">Rivincita</button>'}<button class="btn" data-act="menu">Menu</button><button class="btn" data-act="look">Guarda il tavolo</button></div></div></div>`}
+return `<div class="over"><div><h2>${t}</h2><p>${why}</p>${S.bonus&&(S.bonus[0]||S.bonus[1])?`<p>Missioni e bonus: tu +${S.bonus[0]}, avversario +${S.bonus[1]}</p>`:''}<p class="cubes"><span class="cube"></span> ${o.gain>=0?'+':''}${o.gain} Potere · totale ${S.online&&ME?ME.cubes+' online':cubes}</p><div class="row" style="justify-content:center">${S.camp?(o.res===0?'<button class="btn pri" data-act="campcont">Continua la storia ▸</button>':'<button class="btn pri" data-act="campfight">Riprova la battaglia</button><button class="btn" data-act="camps">Campagne</button>'):S.online?'<button class="btn pri" data-act="online">Torna alla lobby</button>':'<button class="btn pri" data-act="again">Rivincita</button>'}<button class="btn" data-act="menu">Menu</button><button class="btn" data-act="look">Guarda il tavolo</button></div></div></div>`}
 
 /* ---------- menu e deck builder ---------- */
 let view='menu',bf='all',bk='all';
@@ -1359,13 +1359,8 @@ function menu(){if(document.getElementById('gchat'))gchatStop();
   const md=mineList().map(x=>({...x,d:x.ok?'Tuo · '+sm(x.c):`Tuo · ${x.c.length}/12 carte, da completare`})),gd=gotList().map(x=>({...x,d:'Ricevuto · '+sm(x.c)})),bd=DECKS.map(x=>deckObj(x.id)).filter(Boolean);
   const pd=deckObj(pick);const tab=mtab||(pd&&!pd.base?'pers':'base');
   $('#app').innerHTML=`<section class="hero">${ME?`<div class="ubadge"><button class="ubtn" data-act="profile" aria-label="Il tuo profilo">${avHTML(ME.avatar,ME.name,'uav')}<b>${escH(ME.name)}</b></button><button class="btn" data-act="ollogout">Esci</button></div>`:`<div class="ubadge"><b>Senza account</b><button class="btn brass" data-act="tologin">Accedi</button></div>`}<span class="ver">Revisione ${VER.n}</span><h1>Doomtrooper Snap</h1><p>Tre fortificazioni, sei turni, dodici carte. Schiera i Doomtrooper delle Corporazioni o le orde della Legione Oscura e conquista due fortificazioni su tre.</p>
-  <div class="row"><span class="cubes"><span class="cube"></span> ${cubes} cubi</span><span style="color:var(--mut)">Vittorie ${record.v} · Sconfitte ${record.s}</span></div></section>
-  <div class="diffrow" role="group" aria-label="Difficoltà del computer"><span>Computer:</span>${DIFFS.map(([k,n])=>`<button data-diff="${k}" aria-pressed="${aiDiff===k}">${n}</button>`).join('')}</div>
-  ${ME&&Object.keys(IMG).length<50?`<div class="offer" style="margin:10px 0"><span>${store.get('reqsent',0)?'Richiesta di immagini inviata: le riceverai in automatico appena chi le condivide apre l’app.':'Non hai ancora le immagini delle carte.'}</span> <button class="btn brass" data-act="olreq">Richiedi immagini</button></div>`:''}
-  <h2 style="font-size:28px;margin-top:10px">Scegli il tuo mazzo</h2>
-  <div class="mtabs" role="group" aria-label="Tipo di mazzi"><button data-mtab="base" aria-pressed="${tab==='base'}"><span class="star">★</span> Mazzi base<small>${bd.length}</small></button><button data-mtab="pers" aria-pressed="${tab==='pers'}">Mazzi personali<small>${md.length+gd.length}</small></button></div>
-  <div class="decks">${tab==='base'?(bd.map(deckCard).join('')||'<p class="meta">Hai eliminato tutti i mazzi base. Puoi ripristinarli con il pulsante qui sotto.</p>'):([...md,...gd].map(deckCard).join('')||'<p class="meta">Non hai ancora mazzi personali. Premi “Crea un nuovo mazzo”: lo troverai qui. Anche i mazzi che ti condividono gli altri giocatori finiscono qui.</p>')}</div>
-  <div class="row"><button class="btn pri" data-act="play">Combatti offline</button>${deckObj(pick)?`<button class="btn brass" data-act="viewdeck">Vedi le carte: ${escH(deckObj(pick).n)}</button>`:''}<button class="btn" data-act="newdeck">Crea un nuovo mazzo</button><button class="btn" data-act="impdeck">Importa mazzo</button><button class="btn" data-act="premi">🎁 Premi (${cubiTot()} cubi)</button>${hidden.length?`<button class="btn" data-act="restore">Ripristina i mazzi base (${hidden.length})</button>`:''}<button class="btn brass" data-act="camps">⚔ Campagne</button><button class="btn brass" data-act="online">Gioca online</button><button class="btn" data-act="tutorial">▶ Tutorial</button><button class="btn" data-act="gallery">Immagini carte (${Object.keys(IMG).length}/${D.length})</button></div>
+  <div class="row"><span class="cubes"><span class="cube"></span> ${cubes} Potere</span><span style="color:var(--mut)">Vittorie ${record.v} · Sconfitte ${record.s}</span></div></section>
+  <div class="mtop"><div class="row"><button class="btn pri" data-act="play">Combatti offline</button>${deckObj(pick)?`<button class="btn brass" data-act="viewdeck">Vedi le carte: ${escH(deckObj(pick).n)}</button>`:''}<button class="btn" data-act="newdeck">Crea un nuovo mazzo</button><button class="btn" data-act="impdeck">Importa mazzo</button><button class="btn" data-act="premi">🎁 Premi (${cubiTot()} Potere)</button>${hidden.length?`<button class="btn" data-act="restore">Ripristina i mazzi base (${hidden.length})</button>`:''}<button class="btn brass" data-act="camps">⚔ Campagne</button><button class="btn brass" data-act="online">Gioca online</button><button class="btn" data-act="tutorial">▶ Tutorial</button><button class="btn" data-act="gallery">Immagini carte (${Object.keys(IMG).length}/${D.length})</button></div>
   <details class="rules"><summary>Come si gioca</summary><ul>
   <li>Ogni partita dura 6 turni. Al turno N hai N energia. Le fortificazioni si rivelano ai turni 1, 2 e 3.</li>
   <li>Tocca una carta per ingrandirla e leggerne gli effetti. Per giocarla trascinala dove vuoi, oppure fai doppio clic (doppio tocco sul telefono) e poi tocca una fortificazione illuminata. Puoi annullare finché non premi “Fine turno”. Massimo 4 carte per lato in ogni fortificazione.</li>
@@ -1373,11 +1368,17 @@ function menu(){if(document.getElementById('gchat'))gchatStop();
   <li>Vince chi ha più potere in 2 fortificazioni su 3. Se in una fortificazione il potere è pari, la vince chi ha più Valore totale lì (segnata con ★). Se anche le fortificazioni vinte sono pari, conta il potere totale.</li>
   <li>Fortificazioni da <b>mischia</b>: +1 ogni 4 punti di Combattimento. Fortificazioni da <b>scontro a fuoco</b>: +1 ogni 4 punti di Tiro. Le armi aumentano Combattimento o Tiro.</li>
   <li><b>Armatura</b>: ogni malus nemico è ridotto di 1 ogni 6 punti di Armatura; con 9 o più un effetto nemico che distrugge infligge solo −2.</li>
-  <li>Snap raddoppia i cubi in palio; all’ultimo turno raddoppiano comunque. Ritirarsi costa la posta attuale.</li>
+  <li>Snap raddoppia il Potere in palio; all’ultimo turno raddoppiano comunque. Ritirarsi costa la posta attuale.</li>
   <li>Immune alla Simmetria Oscura: le abilità della Legione non la colpiscono. Immune all’Arte: quelle della Fratellanza non la colpiscono.</li>
   <li>Le tre fortificazioni della partita sono estratte a caso tra le 15 del set base: ognuna ha il suo effetto.</li>
-  <li>Equipaggiamenti, Arte, Simmetria Oscura, speciali e missioni si giocano su un guerriero già schierato: tocca la carta in mano, poi il guerriero illuminato. Le missioni danno cubi extra se a fine partita vinci quella fortificazione.</li>
-  <li>Conversione: costo dal Valore della carta originale, potere da Combattimento, Tiro e Armatura; le abilità sono riadattate.</li></ul></details>
+  <li>Equipaggiamenti, Arte, Simmetria Oscura, speciali e missioni si giocano su un guerriero già schierato: tocca la carta in mano, poi il guerriero illuminato. Le missioni danno Potere extra se a fine partita vinci quella fortificazione.</li>
+  <li>Conversione: costo dal Valore della carta originale, potere da Combattimento, Tiro e Armatura; le abilità sono riadattate.</li></ul></details></div>
+  <div class="diffrow" role="group" aria-label="Difficoltà del computer"><span>Computer:</span>${DIFFS.map(([k,n])=>`<button data-diff="${k}" aria-pressed="${aiDiff===k}">${n}</button>`).join('')}</div>
+  ${ME&&Object.keys(IMG).length<50?`<div class="offer" style="margin:10px 0"><span>${store.get('reqsent',0)?'Richiesta di immagini inviata: le riceverai in automatico appena chi le condivide apre l’app.':'Non hai ancora le immagini delle carte.'}</span> <button class="btn brass" data-act="olreq">Richiedi immagini</button></div>`:''}
+  <h2 style="font-size:28px;margin-top:10px">Scegli il tuo mazzo</h2>
+  <div class="mtabs" role="group" aria-label="Tipo di mazzi"><button data-mtab="base" aria-pressed="${tab==='base'}"><span class="star">★</span> Mazzi base<small>${bd.length}</small></button><button data-mtab="pers" aria-pressed="${tab==='pers'}">Mazzi personali<small>${md.length+gd.length}</small></button></div>
+  <div class="decks">${tab==='base'?(bd.map(deckCard).join('')||'<p class="meta">Hai eliminato tutti i mazzi base. Puoi ripristinarli con il pulsante qui sotto.</p>'):([...md,...gd].map(deckCard).join('')||'<p class="meta">Non hai ancora mazzi personali. Premi “Crea un nuovo mazzo”: lo troverai qui. Anche i mazzi che ti condividono gli altri giocatori finiscono qui.</p>')}</div>
+  
   <p class="note">Carte e caratteristiche: tutte le ${D.length+LOCS.length} carte del set base, da <a href="https://doomtrooperdb.com/en/sets/doomtrooper">doomtrooperdb.com</a>. Progetto amatoriale, non ufficiale.</p>`;
 }
 function builder(){
@@ -1656,7 +1657,7 @@ $('#app').addEventListener('click',e=>{
     case 'campskip':{const el=$('#ctext');if(el&&el._fin)el._fin();return}
     case 'campvoice':{store.set('campvoce',store.get('campvoce',0)?0:1);t.textContent=store.get('campvoce',0)?'🔊 Voce sì':'🔈 Voce no';if(!store.get('campvoce',0)&&TTS)speechSynthesis.cancel();return}
     case 'campnext':{const id=a.camp,C=CAMPS.find(c=>c.id===id);if(!C)return;const st=campStep(id),step=C.steps[st];if(TTS)speechSynthesis.cancel();if(step&&step.end){for(const r of C.reward)if(!campPU.includes(r))campPU.push(r)}store.set('camp.'+id,st+1);campSave();campView(id);return}
-    case 'cubizero':{if(!isOwner())return;if((cubes||0)<0){cubes=0;store.set('cubi',0)}if((ME.cubes||0)<0){ME.cubes=0;NET.savePrefs(ME.uid,{cubes:0}).then(()=>toast('Cubi riportati a 0')).catch(()=>toast('Non sono riuscito a salvare i cubi online: riprova'))}else toast('Cubi riportati a 0');profileView();return}
+    case 'cubizero':{if(!isOwner())return;if((cubes||0)<0){cubes=0;store.set('cubi',0)}if((ME.cubes||0)<0){ME.cubes=0;NET.savePrefs(ME.uid,{cubes:0}).then(()=>toast('Potere riportato a 0')).catch(()=>toast('Non sono riuscito a salvare il Potere online: riprova'))}else toast('Potere riportato a 0');profileView();return}
     case 'expdeck':{const dk=deckObj(pick);if(!dk)return;const t=deckText(dk);(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Testo del mazzo copiato: incollalo dove vuoi.',3500)).catch(()=>{const m=imodal(`<h3>Testo del mazzo</h3><textarea rows="12" style="width:100%;border-radius:10px;background:#0006;color:var(--ink);border:1px solid var(--line);padding:10px;font:inherit" readonly>${escH(t)}</textarea><div class="row"><button class="btn" data-im="no">Chiudi</button></div>`);m._h=()=>imodal('')});return}
     case 'profile':profileView();scrollTo(0,0);return;
     case 'lb':if(!ME){toast('Accedi con il tuo account per vedere la classifica.',3000);return}lbView();scrollTo(0,0);return;
@@ -1795,7 +1796,7 @@ function onlineView(){if(document.getElementById('gchat'))gchatStop();
   let body='';
   if(!OL.authReady)body=`<p class="meta">Collegamento a Firebase…</p>`;
   else if(!ME){body=authForm()}
-  else{body=`<div class="olme">${avHTML(ME.avatar,ME.name,'uav')}<div class="olmi"><b>${escH(ME.name)}</b><span>${ME.wins||0} vinte · ${ME.losses||0} perse${ME.retreats?` · ${ME.retreats} ritirate`:''}${ME.ties?` · ${ME.ties} pareggi`:''} · ${ME.cubes||0} cubi</span></div><div class="olbtns"><button class="btn brass" data-act="lb">🏆 Classifica</button><button class="btn" data-act="ollogout">Esci</button></div></div>
+  else{body=`<div class="olme">${avHTML(ME.avatar,ME.name,'uav')}<div class="olmi"><b>${escH(ME.name)}</b><span>${ME.wins||0} vinte · ${ME.losses||0} perse${ME.retreats?` · ${ME.retreats} ritirate`:''}${ME.ties?` · ${ME.ties} pareggi`:''} · ${ME.cubes||0} Potere</span></div><div class="olbtns"><button class="btn brass" data-act="lb">🏆 Classifica</button><button class="btn" data-act="ollogout">Esci</button></div></div>
     <p>Mazzo scelto: <b>${escH(dk)}</b> <span class="meta">(lo cambi dal menu)</span></p>
     <div class="row"><button class="btn pri" data-act="olcreate" ${OL.busy?'disabled':''}>Crea partita</button>
     <form class="row" id="codef"><input id="ocode" placeholder="Codice partita" maxlength="9" aria-label="Codice partita" style="min-height:44px;font-size:16px;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:#0006;color:var(--ink);width:170px;text-transform:uppercase"><button class="btn brass" type="submit">Unisciti</button></form></div>
@@ -2031,9 +2032,9 @@ function tuScenes(){const T=tuData(),w=T.W,e=T.E,d=s=>`animation-delay:${s}s`;
   h:()=>`<div class="tu-row">${cardHTML(w[1]||w[0],{cls:'a-in'})}<div class="tu-stats">${[['C','Combattimento','mischia'],['T','Tiro','scontro a fuoco'],['A','Armatura','protezione'],['V','Valore','parità e missioni']].map((r,i)=>`<div class="a-in" style="${d(.8+i*1.3)}"><b>${r[0]}</b><span>${r[1]} · <small class="meta">${r[2]}</small></span><i>${[8,6,4,5][i]}</i></div>`).join('')}</div></div>`},
  {t:'I supporti',p:'Equipaggiamenti, Arte, Simmetria Oscura, carte speciali e missioni si giocano su un guerriero già schierato: tocca la carta in mano, poi il guerriero illuminato.',dur:9500,
   h:()=>`<div style="display:grid;gap:8px;justify-items:center">${tuBoard({rev:[1,1,0],bot:[tuMini(w[0],'a-glow','animation-delay:1s')+tuSp,'','']})}<div class="tu-row"><div class="a-up" style="${d(2.2)}">${cardHTML(T.SP)}</div><span class="tu-big a-pop" style="${d(3.2)};font-size:46px">+2</span></div></div>`},
- {t:'Snap e ritirata',p:'Sei sicuro di vincere? Premi Snap: i cubi in palio raddoppiano. All’ultimo turno raddoppiano comunque. Se la partita va male puoi ritirarti e perdi solo la posta attuale.',dur:9500,
+ {t:'Snap e ritirata',p:'Sei sicuro di vincere? Premi Snap: il Potere in palio raddoppia. All’ultimo turno raddoppiano comunque. Se la partita va male puoi ritirarti e perdi solo la posta attuale.',dur:9500,
   h:()=>`<div style="display:grid;gap:20px;justify-items:center"><div class="tu-row"><span class="tu-big a-in">1</span><span class="tu-big a-pop" style="${d(1.6)}">→ 2</span><span class="tu-big a-pop" style="${d(3.6)}">→ 4</span></div><div class="tu-stamp a-slam" style="${d(1.2)}">SNAP!</div></div>`},
- {t:'La vittoria',p:'Alla fine del sesto turno vince chi ha conquistato 2 fortificazioni su 3. Le missioni completate danno cubi extra. Buona battaglia, Doomtrooper!',dur:9000,last:1,
+ {t:'La vittoria',p:'Alla fine del sesto turno vince chi ha conquistato 2 fortificazioni su 3. Le missioni completate danno Potere extra. Buona battaglia, Doomtrooper!',dur:9000,last:1,
   h:()=>`${tuBoard({rev:[1,1,1],pw:[[4,9,0],[7,5,1],[6,8,0]],locCls:['a-glow','','a-glow'],locSt:[d(1),'',d(1.6)]})}`}
  ]}
 function tutorial(){TU.i=0;TU.paused=false;let el=document.getElementById('tut');if(!el){el=document.createElement('div');el.id='tut';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Tutorial');document.body.appendChild(el);
@@ -2066,7 +2067,7 @@ function profileView(){if(!ME)return loginView();view='profile';S=null;
     <label>Email<input type="text" value="${escH(ME.email||'')}" readonly aria-readonly="true" style="opacity:.75"></label>
     <label>Nome giocatore<input type="text" id="pname" maxlength="20" value="${escH(ME.name)}" required></label>
     <div class="row"><button class="btn pri" type="submit">Salva il nome</button></div></form>
-  <div class="card2"><h3 style="margin:0 0 4px;font-size:26px">🏆 Albo d’oro</h3><p class="meta" style="color:var(--mut);margin:0 0 12px">Partite online: ${tot} giocate${tot?`, ${pc}% vinte`:''} · cubi ${ME.cubes||0}</p>
+  <div class="card2"><h3 style="margin:0 0 4px;font-size:26px">🏆 Albo d’oro</h3><p class="meta" style="color:var(--mut);margin:0 0 12px">Partite online: ${tot} giocate${tot?`, ${pc}% vinte`:''} · Potere ${ME.cubes||0}</p>
     <div class="albo"><div class="w"><b>${w}</b><span>Vinte</span></div><div class="l"><b>${l}</b><span>Perse</span></div><div class="r"><b>${rt}</b><span>Ritirate</span></div><div class="t"><b>${t}</b><span>Pareggi</span></div></div>
     <p class="meta" style="color:var(--mut);margin:14px 0 0;font-size:14px">Contro il computer, su questo dispositivo: ${ai.v||0} vinte, ${ai.s||0} perse, ${ai.r||0} ritirate${ai.p?`, ${ai.p} pareggi`:''}.</p></div>
   ${premiHTML()}
@@ -2074,7 +2075,7 @@ function profileView(){if(!ME)return loginView();view='profile';S=null;
     <h3 style="margin:14px 0 6px;font-size:20px">Parola d’ordine delle immagini</h3><p class="meta" style="margin:0 0 8px">Dalla ai tuoi amici, oppure manda loro il <b>link d’invito</b>: chi lo apre si trova la parola d’ordine già inserita e le immagini partono da sole, anche se tu non apri l’app.</p><div class="row"><input id="pwown" value="${escH(store.get('imgpw',''))}" placeholder="Es. legione2026" autocomplete="off" style="min-height:40px;font-size:16px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:#0006;color:var(--ink);width:200px"><button class="btn brass" data-act="pwsave" style="min-height:40px">Salva</button>${store.get('imgpw','')?'<button class="btn brass" data-act="invlink" style="min-height:40px">Copia link d’invito</button><button class="btn" data-act="pwbump" style="min-height:40px">Invia aggiornamento a tutti</button>':''}</div><p class="meta" style="margin:6px 0 0">Hai sostituito il RAR su Dropbox lasciando lo stesso link? Premi “Invia aggiornamento a tutti”: chi ha già messo la parola d’ordine lo scarica in automatico alla prossima apertura, senza riscriverla.</p>
     ${isOwner()?`<h3 style="margin:14px 0 6px;font-size:20px">Aggiorna le immagini a tutti</h3><p class="meta" style="margin:0 0 8px">Hai caricato un nuovo RAR su Dropbox? Incolla qui il suo link e premi il pulsante: tutti i giocatori qui sotto ricevono l’aggiornamento appena aprono l’app.</p><div class="row"><input id="newzip" value="${escH(zipUrl.split('#')[0])}" placeholder="Link Dropbox del RAR" autocomplete="off" inputmode="url" style="min-height:40px;font-size:15px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:#0006;color:var(--ink);flex:1;min-width:220px"><button class="btn pri" data-act="giftall" style="min-height:40px">Invia a tutti le modifiche</button></div>`:''}
     <h3 style="margin:14px 0 6px;font-size:20px">${isOwner()?'Giocatori registrati':'Invia le immagini a un amico'}</h3><p class="meta" style="margin:0 0 8px">${isOwner()?'Tutti quelli che hanno fatto l’accesso all’app. “Invia” manda le immagini solo a uno di loro.':'Le riceverà in automatico la prossima volta che apre l’app, anche se tu non ci sei.'}</p><div id="giftlist" class="meta">Caricamento dei giocatori…</div></div>`:''}
-  <div class="row"><button class="btn brass" data-act="lb">🏆 Classifica online</button>${isOwner()&&((cubes||0)<0||(ME.cubes||0)<0)?'<button class="btn" data-act="cubizero">Riporta i cubi negativi a 0</button>':''}<button class="btn" data-act="ollogout">Esci dall’account</button></div></section>`;premiScroll();giftList()}
+  <div class="row"><button class="btn brass" data-act="lb">🏆 Classifica online</button>${isOwner()&&((cubes||0)<0||(ME.cubes||0)<0)?'<button class="btn" data-act="cubizero">Riporta il Potere negativo a 0</button>':''}<button class="btn" data-act="ollogout">Esci dall’account</button></div></section>`;premiScroll();giftList()}
 /* ---------- chat in partita (solo giocatori) ---------- */
 function gchatEl(){let c=document.getElementById('gchat');if(!c){c=document.createElement('div');c.id='gchat';c.setAttribute('role','dialog');c.setAttribute('aria-label','Chat della partita');document.body.appendChild(c);
   c.addEventListener('click',e=>{if(e.target.closest('[data-gc=x]'))gchatToggle(false)});
@@ -2161,27 +2162,27 @@ function importDeckUI(){const m=imodal(`<h3>Importa un mazzo</h3><p style="font-
     toast(`Mazzo “${mine[k].n}” importato: ${r.ids.length}/12 carte${r.bad.length?`. Non riconosciute: ${r.bad.join(', ')}`:''}${r.extra?`. ${r.extra} carte in più ignorate`:''}.`,7000);
     if(r.ids.length<12){editKey=k;builder()}else menu()}}
 
-/* ---------- premi cubi: carte speciali sbloccabili ---------- */
+/* ---------- premi Potere: carte speciali sbloccabili ---------- */
 // Soglie crescenti: ogni premio costa più del precedente. Le carte (id) si assegnano quando arrivano le espansioni.
 const REWARDS=(()=>{const by=(a,b)=>a.c-b.c||a.p-b.p||a.n.localeCompare(b.n);const g=D.filter(d=>d.set==='gol');
   const w=g.filter(d=>!d.sup).sort(by),sp=g.filter(d=>d.sup).sort(by),out=[];
   // guerrieri e carte di supporto alternati, dai più semplici ai più forti
   g.forEach((_,i)=>{const wantW=Math.round((i+1)*w.length/g.length)>out.filter(d=>!d.sup).length;out.push(wantW&&w.length?w.shift():sp.length?sp.shift():w.shift())});
-  // due carte per traguardo; traguardi che crescono piano piano: 5, 11, 16 … fino a circa 245 cubi
+  // due carte per traguardo; traguardi che crescono piano piano: 5, 11, 16 … fino a circa 245 Potere
   return out.map((d,i)=>{const j=Math.floor(i/2)+1;return {at:Math.round(5*j+.15*j*j),id:d.id}})})();
 let premiMax=store.get('premimax',0);
 const isOwner=()=>!!ME&&String(ME.email||'').trim().toLowerCase()==='herdomina@gmail.com';
 const cubiTot=()=>(cubes||0)+(ME&&ME.cubes||0);
 function premiUpd(){const t=cubiTot();if(t>premiMax){const before=REWARDS.filter(r=>r.at<=premiMax).length;premiMax=t;store.set('premimax',premiMax);if(ME&&NET&&NET.savePrefs)NET.savePrefs(ME.uid,{premiMax}).catch(()=>{});
-  const now=REWARDS.filter(r=>r.at<=premiMax);if(now.length>before){const nw=now.slice(before);const named=nw.filter(r=>r.id&&DEF[r.id]);toast(named.length?`Premio sbloccato: ${named.map(r=>DEF[r.id].n).join(', ')}!`:`Hai raggiunto ${nw[nw.length-1].at} cubi: premio sbloccato!`,5000)}}}
+  const now=REWARDS.filter(r=>r.at<=premiMax);if(now.length>before){const nw=now.slice(before);const named=nw.filter(r=>r.id&&DEF[r.id]);toast(named.length?`Premio sbloccato: ${named.map(r=>DEF[r.id].n).join(', ')}!`:`Hai raggiunto ${nw[nw.length-1].at} Potere: premio sbloccato!`,5000)}}}
 const locked=id=>(DEF[id]&&DEF[id].pu&&!campPU.includes(id))||REWARDS.some(r=>r.id===id&&r.at>premiMax);
 function premiView(){view='premi';S=null;applyBg(pick);imodal('');
-  $('#app').innerHTML=`<section class="prof" style="max-width:1200px"><div class="row" style="justify-content:space-between"><h2 style="font-size:32px;margin:0">🎁 Premi cubi</h2><button class="btn pri" data-act="menu">← Menu principale</button></div>${premiHTML(1)}</section>`;scrollTo(0,0);premiScroll()}
+  $('#app').innerHTML=`<section class="prof" style="max-width:1200px"><div class="row" style="justify-content:space-between"><h2 style="font-size:32px;margin:0">🎁 Premi Potere</h2><button class="btn pri" data-act="menu">← Menu principale</button></div>${premiHTML(1)}</section>`;scrollTo(0,0);premiScroll()}
 function premiScroll(){}
 function premiHTML(noH){premiUpd();const t=cubiTot(),next=REWARDS.find(r=>r.at>premiMax),prev=[...REWARDS].reverse().find(r=>r.at<=premiMax);const from=prev?prev.at:0;
   const pc=next?Math.max(0,Math.min(100,Math.round((premiMax-from)/(next.at-from)*100))):100;
-  return `<div class="card2">${noH?'':'<h3 style="margin:0 0 4px;font-size:26px">🎁 Premi cubi</h3>'}<p class="meta" style="color:var(--mut);margin:0 0 10px;font-size:14px">I cubi vinti contro il computer e online si sommano: ora ne hai <b style="color:var(--ink)">${t}</b> (record ${premiMax}). Ogni traguardo sblocca due carte dell’espansione Golgotha; i traguardi restano sbloccati anche se poi perdi cubi.</p>
-  ${next?`<div class="ibar" style="height:14px;border-radius:8px;background:#0007;border:1px solid #fff2;overflow:hidden"><i style="display:block;height:100%;width:${pc}%;background:linear-gradient(90deg,#3aa0ff,#8fe3ff)"></i></div><p class="meta" style="margin:6px 0 12px;font-size:14px">Prossimo premio a <b>${next.at}</b> cubi (ne mancano ${Math.max(0,next.at-premiMax)}).</p>`:'<p class="meta">Hai sbloccato tutti i premi!</p>'}
+  return `<div class="card2">${noH?'':'<h3 style="margin:0 0 4px;font-size:26px">🎁 Premi Potere</h3>'}<p class="meta" style="color:var(--mut);margin:0 0 10px;font-size:14px">Il Potere vinto contro il computer e online si sommano: ora ne hai <b style="color:var(--ink)">${t}</b> (record ${premiMax}). Ogni traguardo sblocca due carte dell’espansione Golgotha; i traguardi restano sbloccati anche se poi perdi Potere.</p>
+  ${next?`<div class="ibar" style="height:14px;border-radius:8px;background:#0007;border:1px solid #fff2;overflow:hidden"><i style="display:block;height:100%;width:${pc}%;background:linear-gradient(90deg,#3aa0ff,#8fe3ff)"></i></div><p class="meta" style="margin:6px 0 12px;font-size:14px">Prossimo premio a <b>${next.at}</b> Potere (ne mancano ${Math.max(0,next.at-premiMax)}).</p>`:'<p class="meta">Hai sbloccato tutti i premi!</p>'}
   <div class="premi">${REWARDS.map(r=>{const ok=r.at<=premiMax,d=r.id&&DEF[r.id];return `<div class="pr ${ok?'ok':''}${next&&r.at===next.at?' next':''}"><b>${r.at}</b><span>${d?escH(d.n):'Carta speciale in arrivo con le espansioni'}</span><i>${ok?'✔ Sbloccato':'🔒'}</i></div>`}).join('')}</div></div>`}
 
 let SPL=null;
