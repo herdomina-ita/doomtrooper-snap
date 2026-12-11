@@ -390,7 +390,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.72'};
+const VER={n:'1.73'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -849,11 +849,11 @@ const GOLW=[
 ];
 for(const w of GOLW){w.set='gol';if(w.imArt)w.imArt=1;D.push(w)}
 const GOLRAW=`behemoth-armor|eq|leg|1|p:2,pIf:pretorian-behemoth:4
-carcass-suit|eq|leg|2|p:3
+carcass-suit|eq|leg|2|dbl
 golgothas-mirror|eq|leg|1|p:1,energy:1
 infrared-goggles|eq|gen|1|p:2
-scrambling-device|eq|gen|1|p:1,imAll
-banishment|art|fra|2|foe,bounce
+scrambling-device|eq|gen|1|p:1,oppDis:1
+banishment|art|fra|2|killFac:leg
 changeling-power|ds|leg|1|p:3
 yahoo|mi|gen|2|kill:2,mission:1
 honor-the-emperor|mi|mis|2|mission:2|mis
@@ -869,7 +869,7 @@ economic-collapse|sp|gen|2|oppE:2
 extortion|sp|gen|1|oppE:1
 leveled-field|sp|gen|2|foe,strip
 rescue-mission|sp|gen|1|raise
-cliffhanger|sp|gen|2|raise
+cliffhanger|sp|gen|2|draw:1,p:2
 surplus|sp|gen|1|energy:1
 double-time|sp|gen|1|draw:2
 fortify-warzone|sp|gen|2|shieldHere
@@ -1096,18 +1096,18 @@ function nextTurn(){
   if(S.turn<=3){const L=S.locs[S.turn-1];L.revealed=true;S.msg=`Rivelata: ${L.def.n}`;if(L.def.onReveal)L.def.onReveal()}
   draw(0);draw(1);
   if(S.turn===6){S.stake=Math.min(8,S.stake*2);S.msg='Ultimo turno: la posta raddoppia!'}
-  else if(!S.online&&!S.snapA&&S.ai!=='facile'&&S.turn>=3&&wins(1)>=2&&Math.random()<(S.ai==='difficile'?.8:.45)){S.snapA=true;S.stake=Math.min(8,S.stake*2);S.msg='L’avversario ha fatto SNAP! La posta raddoppia.'}
+  else if(!S.online&&!S.snapA&&S.ai!=='facile'&&S.turn>=3&&(S.ai==='difficile'?aiScore([])>(S.turn>=5?.62:.7):wins(1)>=2&&Math.random()<.45)){S.snapA=true;S.stake=Math.min(8,S.stake*2);S.msg='L’avversario ha fatto SNAP! La posta raddoppia.'}
   render();
 }
-function aiPlan(){
-  const lv=S.ai||'medio',NZ=lv==='facile'?9:lv==='difficile'?.4:2.5;
+function aiGreedy(lvX,nzX,skip){
+  const lv=lvX||S.ai||'medio',NZ=nzX!=null?nzX:lv==='facile'?9:lv==='difficile'?.4:2.5;
   let e=S.en[1];const plan=[];
   const hand=S.hands[1].slice().sort((a,b)=>lv==='difficile'?(b.def.p/Math.max(1,b.def.c)-a.def.p/Math.max(1,a.def.c))||b.def.c-a.def.c:b.def.c-a.def.c||b.def.p-a.def.p);
   if(lv==='difficile')hand.sort((a,b)=>b.def.c-a.def.c);
   const gap=i=>locPow(i,1)+plan.filter(p=>p.li===i).reduce((a,p)=>a+p.c.def.p,0)-locPow(i,0);
   const lost=lv==='difficile'&&S.turn>=4?[0,1,2].filter(i=>gap(i)<-9).sort((a,b)=>gap(a)-gap(b))[0]:null;
   for(const c of hand){
-    if(c.def.sup||c.def.c>e)continue;if(lv==='facile'&&Math.random()<.3)continue;let bi=null,bs=-1e9;
+    if(c.def.sup||c.def.c>e)continue;if(skip&&Math.random()<skip)continue;if(lv==='facile'&&Math.random()<.3)continue;let bi=null,bs=-1e9;
     S.locs.forEach((L,i)=>{
       if(!canStage(c,i,1,plan))return;
       const my=locPow(i,1)+plan.filter(p=>p.li===i).reduce((a,p)=>a+p.c.def.p,0),op=locPow(i,0),d=my-op;
@@ -1123,7 +1123,7 @@ function aiPlan(){
   }
   const sups=S.hands[1].filter(c=>c.def.sup&&!plan.some(p=>p.c===c)).sort((a,b)=>b.def.c-a.def.c);
   for(const c of sups){
-    if(c.def.c>e)continue;if(lv==='facile'&&Math.random()<.6)continue;const ts=targets(c,1);if(!ts.length)continue;const d=c.def;
+    if(c.def.c>e)continue;if(skip&&Math.random()<skip)continue;if(lv==='facile'&&Math.random()<.6)continue;const ts=targets(c,1);if(!ts.length)continue;const d=c.def;
     const needFoe=d.fx.some(t=>/^(deb|kill|move|debA|debLeg|debApo|killFac|killNeph|debFac)/.test(t));
     let bt=null,bs=-1e9;
     for(const t of ts){const i=t.loc,diff=locPow(i,1)-locPow(i,0);let s=0;
@@ -1135,6 +1135,32 @@ function aiPlan(){
   return plan;
 
 }
+/* IA Difficile: prova molti piani e sceglie quello con più probabilità di vincere 2 fortificazioni su 3 */
+function aiSupEst(c,t,add){const d=c.def,i=t.loc;for(const tok of d.fx){const [k,a,b]=tok.split(':'),n=+a;const op=S.locs[i].cards[0];
+  if(k==='p'){if(d.foe)add[i][0]+=Math.min(pow(t),-n)*-1;else add[i][1]+=n}
+  else if(k==='deb'||k==='debFac'||k==='debLeg')add[i][0]-=Math.min(op.length?Math.max(...op.map(pow)):0,k==='debFac'?+b:n);
+  else if(k==='debA')add[i][0]-=n*op.length;
+  else if(k==='debEvery')for(let j=0;j<3;j++)add[j][0]-=n*S.locs[j].cards[0].length;
+  else if(k==='buffHere')add[i][1]+=n*(S.locs[i].cards[1].length+1);
+  else if(k==='kill'||k==='killFac'){const v=op.filter(x=>pow(x)<=(k==='kill'?n:6)&&(k==='kill'||isF(x,a)));if(v.length)add[i][0]-=Math.max(...v.map(pow))}
+  else if(k==='dbl')add[i][1]+=Math.min(5,t.def.p);
+  else if(k==='fs'&&!op.length)add[i][1]+=n;
+  else if(k==='pIf'&&t.def.id===a)add[i][1]+=+b;
+  else if(k==='mission')add[i][1]+=1;
+  else if(k==='energy'||k==='draw')add[i][1]+=.8*n;
+  else if(k==='oppE'||k==='oppDis')add[i][0]-=.8*n;
+}}
+function aiScore(plan){const add=[[0,0],[0,0],[0,0]];
+  for(const p of plan){if(p.c.def.sup){const t=allIn().find(x=>x.uid===p.tgt);if(t)aiSupEst(p.c,t,add);continue}
+    const L=S.locs[p.li];add[p.li][1]+=p.c.def.p+(L.def.bonus?L.def.bonus({def:p.c.def}):0);if(p.c.def.needFoe&&L.cards[0].length)add[p.li][0]-=2}
+  const AIK={a:4,b:3,g:60};const left=6-S.turn,sc=AIK.a+left*AIK.b,used=plan.reduce((a,p)=>a+p.c.def.c,0);
+  const pr=[0,1,2].map(i=>{const d=locPow(i,1)+add[i][1]-(locPow(i,0)+add[i][0]);const room=capOf(S.locs[i])-S.locs[i].cards[1].length-plan.filter(p=>p.li===i&&!p.c.def.sup).length;return 1/(1+Math.exp(-(d+(room<=0?-1.5:0))/sc))});
+  const [a,b,c]=pr;return a*b+a*c+b*c-2*a*b*c+used*.004}
+function aiPlan(){const lv=S.ai||'medio';if(lv!=='difficile')return aiGreedy();
+  let best=aiGreedy('difficile',.4),bs=aiScore(best);
+  const AIK={a:4,b:3,g:60};for(let k=0;k<AIK.g;k++){const p=k<30?aiGreedy('difficile',3+k*.2,.15):aiGreedy('medio',4,.25);const s=aiScore(p);if(s>bs){bs=s;best=p}}
+  return best}
+
 const whoN=o=>S&&S.online&&S.online.spec?(o?S.online.opp:S.online.hostName):(o?'Avversario':'Tu');
 async function endTurn(remote){
   if(S.online&&!remote){if(S.waiting||S.busy||S.over)return;S.waiting=true;S.busy=true;S.sel=null;S.msg=`In attesa di ${S.online.opp}…`;render();
@@ -1164,7 +1190,7 @@ async function endTurn(remote){
   S.staged=[];flash=new Set();S.busy=false;S.waiting=false;
   if(S.turn>=6)return finish(null);
   if(S.online){nextTurn();if(S.online.spec){S.busy=true;S.online.idle=false}if(S.online.last)onGame(S.online.last);return}
-  if(S.turn>=4&&S.stake>=4&&wins(1)===0&&Math.random()<.6){S.msg='L’avversario si ritira!';return finish(0,true)}
+  if(S.ai==='difficile'?(S.turn>=4&&S.stake>=2&&aiScore([])<(S.stake>=4?.25:.15)):(S.turn>=4&&S.stake>=4&&wins(1)===0&&Math.random()<.6)){S.msg='L’avversario si ritira!';return finish(0,true)}
   nextTurn();
 }
 function finish(forced,retreat){
@@ -1898,8 +1924,8 @@ const REWARDS=(()=>{const by=(a,b)=>a.c-b.c||a.p-b.p||a.n.localeCompare(b.n);con
   const w=g.filter(d=>!d.sup).sort(by),sp=g.filter(d=>d.sup).sort(by),out=[];
   // guerrieri e carte di supporto alternati, dai più semplici ai più forti
   g.forEach((_,i)=>{const wantW=Math.round((i+1)*w.length/g.length)>out.filter(d=>!d.sup).length;out.push(wantW&&w.length?w.shift():sp.length?sp.shift():w.shift())});
-  // traguardi che crescono piano piano: 5, 10, 16, 22 … fino a circa 600 cubi per l'ultima carta
-  return out.map((d,i)=>({at:Math.round(5*(i+1)+.12*(i+1)*(i+1)),id:d.id}))})();
+  // due carte per traguardo; traguardi che crescono piano piano: 5, 11, 16 … fino a circa 245 cubi
+  return out.map((d,i)=>{const j=Math.floor(i/2)+1;return {at:Math.round(5*j+.15*j*j),id:d.id}})})();
 let premiMax=store.get('premimax',0);
 const isOwner=()=>!!ME&&/herdomina/i.test((ME.email||'')+' '+(ME.name||''));
 const cubiTot=()=>(cubes||0)+(ME&&ME.cubes||0);
@@ -1911,9 +1937,9 @@ function premiView(){view='premi';S=null;applyBg(pick);imodal('');
 function premiScroll(){}
 function premiHTML(noH){premiUpd();const t=cubiTot(),next=REWARDS.find(r=>r.at>premiMax),prev=[...REWARDS].reverse().find(r=>r.at<=premiMax);const from=prev?prev.at:0;
   const pc=next?Math.max(0,Math.min(100,Math.round((premiMax-from)/(next.at-from)*100))):100;
-  return `<div class="card2">${noH?'':'<h3 style="margin:0 0 4px;font-size:26px">🎁 Premi cubi</h3>'}<p class="meta" style="color:var(--mut);margin:0 0 10px;font-size:14px">I cubi vinti contro il computer e online si sommano: ora ne hai <b style="color:var(--ink)">${t}</b> (record ${premiMax}). Ogni traguardo sblocca una carta dell’espansione Golgotha; i traguardi restano sbloccati anche se poi perdi cubi.</p>
+  return `<div class="card2">${noH?'':'<h3 style="margin:0 0 4px;font-size:26px">🎁 Premi cubi</h3>'}<p class="meta" style="color:var(--mut);margin:0 0 10px;font-size:14px">I cubi vinti contro il computer e online si sommano: ora ne hai <b style="color:var(--ink)">${t}</b> (record ${premiMax}). Ogni traguardo sblocca due carte dell’espansione Golgotha; i traguardi restano sbloccati anche se poi perdi cubi.</p>
   ${next?`<div class="ibar" style="height:14px;border-radius:8px;background:#0007;border:1px solid #fff2;overflow:hidden"><i style="display:block;height:100%;width:${pc}%;background:linear-gradient(90deg,#3aa0ff,#8fe3ff)"></i></div><p class="meta" style="margin:6px 0 12px;font-size:14px">Prossimo premio a <b>${next.at}</b> cubi (ne mancano ${Math.max(0,next.at-premiMax)}).</p>`:'<p class="meta">Hai sbloccato tutti i premi!</p>'}
-  <div class="premi">${REWARDS.map(r=>{const ok=r.at<=premiMax,d=r.id&&DEF[r.id];return `<div class="pr ${ok?'ok':''}${r===next?' next':''}"><b>${r.at}</b><span>${d?escH(d.n):'Carta speciale in arrivo con le espansioni'}</span><i>${ok?'✔ Sbloccato':'🔒'}</i></div>`}).join('')}</div></div>`}
+  <div class="premi">${REWARDS.map(r=>{const ok=r.at<=premiMax,d=r.id&&DEF[r.id];return `<div class="pr ${ok?'ok':''}${next&&r.at===next.at?' next':''}"><b>${r.at}</b><span>${d?escH(d.n):'Carta speciale in arrivo con le espansioni'}</span><i>${ok?'✔ Sbloccato':'🔒'}</i></div>`}).join('')}</div></div>`}
 
 let SPL=null;
 function splashSet(){const sp=document.querySelector('.splash');if(!sp)return;const ok=okUrl(SPL),pic=sp.querySelector('.sp-pic'),bl=sp.querySelector('.sp-blur');if(ok){pic.src=SPL;pic.hidden=false;bl.style.backgroundImage=`url(${SPL})`}else pic.hidden=true}
