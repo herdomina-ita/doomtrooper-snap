@@ -390,7 +390,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.67'};
+const VER={n:'1.68'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -768,7 +768,7 @@ suicide-mission|mi|gen|2|p:3,mission:1
 traitor-discovered|mi|bau|2|killFac:bau,mission:1|bau
 well-rounded-squad|mi|gen|2|mission:2|dt
 whispers-of-heresy|mi|leg|2|killFac:fra,mission:1|leg`;
-const NAMEFIX={'ac-40-justifier':'AC-40 "Justifier"','ah-uh-19-grapeshot-guardian':'AH/UH-19 Grapeshot Guardian','cap-7000p':'CAP 7000P','fukimura-no-12-kamikaze':'Fukimura No. 12 "Kamikaze"','hmg-mk-xixb-charger':'HMG Mk. XIXb "Charger"','landa-plasma-carbine':'L&A Plasma Carbine','sherman-74-model-13-bolter':'Sherman .74 Model 13 "Bolter"','smg-mk-iii-interceptor':'SMG Mk. III "Interceptor"','t-32-wolfclaw-jbt':'T-32 "Wolfclaw" JBT','bamboozled':'Bamboozled!','chasm':'Chasm!','framed':'Framed!','malfunction':'Malfunction!','narrow-escape':'Narrow Escape!','reinforcements':'Reinforcements!','retreat':'Retreat!','sabotage':'Sabotage!','surprise-invasion':'Surprise Invasion!','tainted':'Tainted!','the-hq':'The HQ','secret-hq':'Secret HQ'};
+const NAMEFIX={'golgothas-mirror':'Golgotha’s Mirror','touched-by-the-light':'Touched by the Light','yahoo':'Yahoo!','ac-40-justifier':'AC-40 "Justifier"','ah-uh-19-grapeshot-guardian':'AH/UH-19 Grapeshot Guardian','cap-7000p':'CAP 7000P','fukimura-no-12-kamikaze':'Fukimura No. 12 "Kamikaze"','hmg-mk-xixb-charger':'HMG Mk. XIXb "Charger"','landa-plasma-carbine':'L&A Plasma Carbine','sherman-74-model-13-bolter':'Sherman .74 Model 13 "Bolter"','smg-mk-iii-interceptor':'SMG Mk. III "Interceptor"','t-32-wolfclaw-jbt':'T-32 "Wolfclaw" JBT','bamboozled':'Bamboozled!','chasm':'Chasm!','framed':'Framed!','malfunction':'Malfunction!','narrow-escape':'Narrow Escape!','reinforcements':'Reinforcements!','retreat':'Retreat!','sabotage':'Sabotage!','surprise-invasion':'Surprise Invasion!','tainted':'Tainted!','the-hq':'The HQ','secret-hq':'Secret HQ'};
 const WTAG={'capitol-sword-of-honor':'F1','clansman-claymore':'F1','curator-sword':'F2','cybernetic-power-arm':'F6','mortis-sword':'F1','punisher-blade':'F1','reverberating-sharpener':'F1','scalper':'F1','vassht':'F2','violator-sword':'F2','bayonet':'F1','elemental-ball':'F2','dark-fire':'F1','powerful-blow':'F2','martial-training':'F2',
 'deathlockdrum':'S3','gehenna-puker':'S6','grenade-launcher':'S3','hmg-mk-xixb-charger':'S5','imperial-southpaw':'S4','kratach':'S3','landa-plasma-carbine':'S3','nimrod-autocannon':'S3','shrieketh':'S1','smg-mk-iii-interceptor':'S2','telescopic-sight':'S1','elemental-bolt':'S2','strike':'S2','lucky-shot':'S2','sharpshooter':'S2',
 'ac-40-justifier':'F3S3','punisher-handgun':'F1S1','scythe-of-semai':'F4S4','sherman-74-model-13-bolter':'F2S2','hand-of-death':'F2S2','mind-melt':'F2S2','take-aim':'F1S1','cybernetic-retinas':'F3S3','explosion':'F5S5','levitation':'F1S1A1','ticker':'F2S2A2',
@@ -817,7 +817,7 @@ function fxText(tok,foe){const [k,a,b]=tok.split(':');const n=+a;const nm=id=>(D
   case 'nullLoc':return 'annulla l’effetto di questa fortificazione';
   case 'as':return foe?`la carta nemica conta anche come ${FAC[a].n}`:`il guerriero conta anche come ${FAC[a].n}`;
   case 'dbl':return 'raddoppia il potere base del guerriero (massimo +5)';
-  case 'bounce':return 'il guerriero torna nella tua mano';
+  case 'bounce':return foe?'il guerriero nemico torna nella mano del suo proprietario':'il guerriero torna nella tua mano';
   case 'coin':return 'testa: +3 energia il prossimo turno; croce: −2 al guerriero';
   case 'clearMis':return 'annulla tutte le missioni avversarie';
   case 'mission':return `Missione: se a fine partita vinci questa fortificazione, +${n} ${n>1?'cubi':'cubo'} (+1 se il guerriero ha Valore 7 o più)`;
@@ -825,7 +825,67 @@ function fxText(tok,foe){const [k,a,b]=tok.split(':');const n=+a;const nm=id=>(D
   case 'foe':return '';
  }return tok}
 const RTXT={dt:'solo su un Doomtrooper',leg:'solo su un guerriero della Legione Oscura',fra:'solo su un guerriero della Fratellanza',bau:'solo su un guerriero Bauhaus',cap:'solo su un guerriero Capitol',imp:'solo su un guerriero Imperial',mis:'solo su un guerriero Mishima',cyb:'solo su un guerriero Cybertronic'};
-for(const line of SUPRAW.split('\n')){const [id,k,f,c,fx,r0]=line.split('|');const toks=fx.split(',');const foe=toks.includes('foe');
+/* ---------- espansione GOLGOTHA (dati da doomtrooperdb.com/en/sets/golgotha) ---------- */
+const own=f=>(s,x)=>x!==s&&x.owner===s.owner&&f(x);
+const GOLW=[
+{id:'chris-jackson',n:'Chris Jackson',f:'cap',st:[4,8,8,7],c:4,p:5,t:'Continuo: i tuoi Sea Lion hanno +3.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='sealion'?3:0},
+{id:'atilla-iii',n:'Atilla III',f:'cyb',st:[8,7,8,9],c:5,p:7,imDS:1,needFoe:1,t:IDS+' Continuo: i tuoi Cuirassier hanno +2. Alla rivelazione: −3 alla carta nemica più forte qui.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='cuirassier'?2:0,rev:c=>{const t=best(foes(c));if(t)hurt(c,t,3)}},
+{id:'callistonian-sundancer',n:'Callistonian Sundancer',f:'leg',st:[12,4,7,9],c:5,p:7,needFoe:1,t:'Alla rivelazione: −4 alla carta Legione Oscura nemica più forte qui.',rev:c=>{const t=best(foes(c).filter(x=>isF(x,'leg')));if(t)hurt(c,t,4)}},
+{id:'toshiro',n:'Toshiro',f:'mis',st:[10,2,7,7],c:4,p:5,needFoe:1,t:'Alla rivelazione: −2 alla carta nemica più forte qui.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,2)}},
+{id:'timothy-macguire',n:'Timothy MacGuire',f:'imp',st:[4,10,7,7],c:4,p:5,t:'Continuo: i tuoi Golden Lion hanno +4.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='lion'?4:0},
+{id:'golgotha-mistress-of-symmetry',n:'Golgotha, Mistress of Symmetry',f:'leg',st:['-','-','-',10],c:5,p:3,t:'Non combatte. Continuo: tutte le tue altre carte Legione Oscura hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&isF(x,'leg')?1:0},
+{id:'yuichiro',n:'Yuichiro',f:'mis',st:[7,7,9,9],c:5,p:7,imDS:1,t:IDS+' Continuo: i tuoi Samurai hanno +3.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='samurai'?3:0},
+{id:'pretorian-behemoth',n:'Pretorian Behemoth',f:'leg',st:[13,7,9,10],c:6,p:9,imArt:1,t:'Immune all’Arte.'},
+{id:'fury-elite-guard',n:'Fury Elite Guard',f:'fra',st:[5,6,7,7],c:4,p:5,t:'Continuo: le tue altre carte della Fratellanza qui hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'fra')?1:0},
+{id:'shinobi',n:'Shinobi',f:'mis',st:[5,9,8,8],c:5,p:6,t:'Continuo: i tuoi Hatamoto hanno +4.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='hatamoto'?4:0},
+{id:'coral-beach',n:'Coral Beach',f:'cyb',st:[7,8,7,8],c:5,p:6,imDS:1,t:IDS+' Continuo: i tuoi Chasseur hanno +3.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='chasseur'?3:0},
+{id:'saladin',n:'Saladin',f:'leg',st:[12,8,10,11],c:6,p:10,imArt:1,t:'Immune all’Arte.'},
+{id:'inquisitor-simon',n:'Inquisitor Simon',f:'fra',st:[5,10,8,9],c:5,p:7,needFoe:1,t:'Alla rivelazione: −3 alla carta Legione Oscura nemica più forte qui.',rev:c=>{const t=best(foes(c).filter(x=>isF(x,'leg')));if(t)hurt(c,t,3)}},
+{id:'desert-scorpion',n:'Desert Scorpion',f:'cap',st:[3,6,4,5],c:2,p:3,t:'Nessuna abilità.'},
+{id:'sergeant-carter',n:'Sergeant Carter',f:'cap',st:[2,6,8,7],c:4,p:4,t:'Continuo: le tue Infantry hanno +4.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='infantry'?4:0},
+{id:'doomsday-proclaimer',n:'Doomsday Proclaimer',f:'leg',st:[3,7,7,5],c:2,p:3,imArt:1,t:'Immune all’Arte.'},
+{id:'last-ritesman',n:'Last Ritesman',f:'leg',st:[3,7,8,7],c:3,p:4,t:'Nessuna abilità.'},
+{id:'infantry-sniper',n:'Infantry Sniper',f:'cap',st:[3,9,5,9],c:5,p:6,needFoe:1,t:'Alla rivelazione: −2 alla carta nemica più forte qui.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,2)}},
+];
+for(const w of GOLW){w.set='gol';if(w.imArt)w.imArt=1;D.push(w)}
+const GOLRAW=`behemoth-armor|eq|leg|1|p:2,pIf:pretorian-behemoth:4
+carcass-suit|eq|leg|2|p:3
+golgothas-mirror|eq|leg|1|p:1,energy:1
+infrared-goggles|eq|gen|1|p:2
+scrambling-device|eq|gen|1|p:1,imAll
+banishment|art|fra|2|foe,bounce
+changeling-power|ds|leg|1|p:3
+yahoo|mi|gen|2|kill:2,mission:1
+honor-the-emperor|mi|mis|2|mission:2|mis
+symmetry-failure|sp|fra|1|imDSAll
+impale|sp|leg|2|kill:3|leg
+festering-wounds|sp|gen|2|debEvery:1
+combat-fatigue|sp|gen|2|debA:2
+leashed|sp|gen|1|foe,p:-3
+missing-in-action|sp|gen|2|foe,bounce
+martyr|sp|gen|2|buffHere:2
+total-eclipse|sp|gen|2|nullLoc
+economic-collapse|sp|gen|2|oppE:2
+extortion|sp|gen|1|oppE:1
+leveled-field|sp|gen|2|foe,strip
+rescue-mission|sp|gen|1|raise
+cliffhanger|sp|gen|2|raise
+surplus|sp|gen|1|energy:1
+double-time|sp|gen|1|draw:2
+fortify-warzone|sp|gen|2|shieldHere
+territorial-advantage|sp|gen|1|p:3
+change-in-momentum|sp|gen|1|coin
+stolen-paperwork|sp|gen|1|oppDis:1
+tucked-away|sp|gen|2|oppDis:2
+undying-loyalty|sp|gen|1|imAll
+inquisition|sp|fra|2|killHer
+tax-refund|sp|gen|1|energy:2
+second-thoughts|sp|gen|1|bounce
+touched-by-the-light|sp|fra|1|foe,p:-2,debLeg:1
+out-of-fuel|sp|gen|1|killAir`;
+const GOLSUP=new Set(GOLRAW.split('\n').map(l=>l.split('|')[0]));
+
+for(const line of (SUPRAW+'\n'+GOLRAW).split('\n')){const [id,k,f,c,fx,r0]=line.split('|');const toks=fx.split(',');const foe=toks.includes('foe');
   const r=r0||(k==='art'?'art':k==='ds'?'leg':(f!=='gen'&&!foe&&k!=='sp'&&k!=='mi'?f:''));
   const parts=toks.filter(t=>t!=='foe').map(t=>fxText(t,foe)).filter(Boolean);
   const head=foe?'Si gioca su una carta nemica.':`Si gioca su un tuo guerriero${r==='art'?' (Arte: serve un guerriero della Fratellanza nella stessa fortificazione)':r?' ('+RTXT[r]+')':''}.`;
@@ -834,6 +894,8 @@ for(const line of SUPRAW.split('\n')){const [id,k,f,c,fx,r0]=line.split('|');con
   D.push({id,n:slugName(id),f,k,c:+c,p:0,fx:toks.filter(t=>t!=='foe'),foe,r,wt,t:head+' '+txt,sup:1});
 }
 
+for(const d of D)if(GOLSUP.has(d.id))d.set='gol';
+const SETS=[['base','Set base'],['gol','Golgotha']];
 const DEF=Object.fromEntries(D.map(d=>[d.id,d]));
 let IMG={};
 const idb={db:null,
@@ -847,6 +909,7 @@ const statsHTML=(d,a,c)=>{const th=a?`<span class="thumb" style="background-imag
 const linkHTML=d=>`<a class="olink" href="${dtUrl(d)}" target="_blank" rel="noopener">↗ Vedi la carta originale</a>`;
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 const byLen=D.slice().sort((a,b)=>norm(b.n).length-norm(a.n).length);
+function matchGol(n){n=norm(n);if(!n)return null;const g=D.filter(d=>d.set==='gol');return g.find(d=>norm(d.n)===n||norm(d.id)===n)||g.slice().sort((a,b)=>norm(b.n).length-norm(a.n).length).find(d=>n.includes(norm(d.n))||n.includes(norm(d.id)))||null}
 function matchCard(fname){const n=norm(fname.replace(/\.[^.]+$/,''));if(!n)return null;const all=allCards();return all.find(d=>norm(d.n)===n||norm(d.id)===n)||all.slice().sort((a,b)=>norm(b.n).length-norm(a.n).length).find(d=>n.includes(norm(d.n)))||null}
 const allCards=()=>D.concat(LOCS.map(L=>DEF[L.id]));
 function keepOrig(file){const ext=(file.name.match(/\.(jpe?g|png|webp)$/i)||[])[1],ty=file.type&&/^image\/(jpeg|png|webp)$/.test(file.type)?file.type:ext?'image/'+ext.toLowerCase().replace('jpg','jpeg'):'';return file.size<6e6&&ty?new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const b=new Uint8Array(fr.result);let bin='';for(let i=0;i<b.length;i+=32768)bin+=String.fromCharCode.apply(null,b.subarray(i,i+32768));r(`data:${ty};base64,`+btoa(bin))};fr.onerror=()=>r(null);fr.readAsArrayBuffer(file)}):shrink(file,2560)}
@@ -1362,7 +1425,7 @@ async function expand(files,depth=0){const out=[];for(const f of files){const pa
 async function importFiles(files,forId,silent){
   if(!forId)files=await expand(files);
   let ok=0,okB=0,okF=0,okX=0,ix=0;const miss=[];
-  for(const f of files){ix++;if(PROG&&!forId&&(ix%3===0||ix===files.length))PROG.step(`Abbinamento delle immagini… ${ix}/${files.length}`,.62+.38*ix/files.length);else if(silent&&!PROG&&ix%10===0)toast(`Abbinamento delle immagini… ${ix}/${files.length}`);if(!forId){const segs=String(f.dtPath||'').split('/').slice(0,-1).map(norm);const has=re=>segs.some(x=>re.test(x));const xs=EXPS.find(([k])=>segs.includes(norm(k)));let nb=norm(f.name.replace(/(\.(jpe?g|png|webp|gif|bmp|avif))+$/i,'').replace(/\.[^.]+$/,''));if(IMPK==='campi'&&(/^image\//.test(f.type||'')||/\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(f.name))&&!/^(campo|intro|apertura|splash|sfondo)/.test(nb))nb='campo'+nb;if(xs){const u=await shrink(f);if(u){await idb.put('x:'+xs[0]+':'+nb,u);okX++;continue}}
+  for(const f of files){ix++;if(PROG&&!forId&&(ix%3===0||ix===files.length))PROG.step(`Abbinamento delle immagini… ${ix}/${files.length}`,.62+.38*ix/files.length);else if(silent&&!PROG&&ix%10===0)toast(`Abbinamento delle immagini… ${ix}/${files.length}`);if(!forId){const segs=String(f.dtPath||'').split('/').slice(0,-1).map(norm);const has=re=>segs.some(x=>re.test(x));const xs=EXPS.find(([k])=>segs.includes(norm(k)));let nb=norm(f.name.replace(/(\.(jpe?g|png|webp|gif|bmp|avif))+$/i,'').replace(/\.[^.]+$/,''));if(IMPK==='campi'&&(/^image\//.test(f.type||'')||/\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(f.name))&&!/^(campo|intro|apertura|splash|sfondo)/.test(nb))nb='campo'+nb;if(xs&&xs[0]==='golgotha'){const gd=matchGol(nb);if(gd){const url=await shrink(f);if(url){IMG[gd.id]=url;await idb.put(gd.id,url);await cropOne(gd.id);ok++;continue}}}if(xs){const u=await shrink(f);if(u){await idb.put('x:'+xs[0]+':'+nb,u);okX++;continue}}
 if(has(/^(campi|campo|campidibattaglia|battaglia|battlefields?|mappe|battlemaps?)$/)&&!/^(campo|intro|apertura|splash|sfondo)/.test(nb))nb='campo'+nb;
 if(has(/^(sfondi|sfondimazzi|sfondideimazzi)$/)&&!nb.startsWith('sfondo'))nb='sfondo'+nb;
 if(has(/^(intro|apertura)$/)&&!/^(intro|apertura|splash)/.test(nb))nb='intro'+nb;
@@ -1830,7 +1893,7 @@ function importDeckUI(){const m=imodal(`<h3>Importa un mazzo</h3><p style="font-
 
 /* ---------- premi cubi: carte speciali sbloccabili ---------- */
 // Soglie crescenti: ogni premio costa più del precedente. Le carte (id) si assegnano quando arrivano le espansioni.
-const REWARDS=[{at:10,id:null},{at:25,id:null},{at:45,id:null},{at:70,id:null},{at:100,id:null},{at:140,id:null},{at:190,id:null},{at:250,id:null},{at:320,id:null},{at:400,id:null}];
+const REWARDS=[{at:10,id:'desert-scorpion'},{at:25,id:'doomsday-proclaimer'},{at:45,id:'sergeant-carter'},{at:70,id:'fury-elite-guard'},{at:100,id:'shinobi'},{at:140,id:'coral-beach'},{at:190,id:'inquisitor-simon'},{at:250,id:'atilla-iii'},{at:320,id:'pretorian-behemoth'},{at:400,id:'saladin'}];
 let premiMax=store.get('premimax',0);
 const cubiTot=()=>(cubes||0)+(ME&&ME.cubes||0);
 function premiUpd(){const t=cubiTot();if(t>premiMax){const before=REWARDS.filter(r=>r.at<=premiMax).length;premiMax=t;store.set('premimax',premiMax);if(ME&&NET&&NET.savePrefs)NET.savePrefs(ME.uid,{premiMax}).catch(()=>{});
@@ -1865,7 +1928,7 @@ window.addEventListener('popstate',()=>{if(document.getElementById('tut')){tuClo
   goMenu()});
 boot();
 try{if('serviceWorker' in navigator&&window.top===window&&/github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-const imgReady=idb.open().then(()=>idb.all()).then(async o=>{o=o||{};IMG={};BG={};for(const k in o){if(k==='splash'){SPL=o[k];splashSet();continue}if(k.startsWith('bg:'))BG[k.slice(3)]=o[k];else if(k.startsWith('bf:'))BFS[k.slice(3)]=o[k];else if(DEF[k])IMG[k]=o[k]}applyBg(view==='game'&&S?S.deckId:pick,view==='game'&&S?S.bf:null);await cropAll();if(view==='menu')menu();else if(view==='imgs')gallery()});
+const imgReady=idb.open().then(()=>idb.all()).then(async o=>{o=o||{};IMG={};BG={};for(const k in o){if(k==='splash'){SPL=o[k];splashSet();continue}if(k.startsWith('bg:'))BG[k.slice(3)]=o[k];else if(k.startsWith('bf:'))BFS[k.slice(3)]=o[k];else if(DEF[k])IMG[k]=o[k];else if(k.startsWith('x:golgotha:')){const gd=matchGol(k.slice(11));if(gd&&!o[gd.id]){IMG[gd.id]=o[k];idb.put(gd.id,o[k])}}}applyBg(view==='game'&&S?S.deckId:pick,view==='game'&&S?S.bf:null);await cropAll();if(view==='menu')menu();else if(view==='imgs')gallery()});
 }
 </script>
 </body></html>
