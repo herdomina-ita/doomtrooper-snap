@@ -426,7 +426,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'2.12'};
+const VER={n:'2.13'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -2090,43 +2090,73 @@ Le tracce portano a Kessel, un villaggio di coltivatori di caffè. Nessun cane a
 Una sola persona parla ancora. È una bambina, e ripete sempre la stessa frase: "La torre nera canta. La torre nera vuole la scatola."
 
 Sul fango, fuori dal villaggio, le tracce si dividono. Ruote di camion verso est, verso il porto franco di Heimburg. Impronte scalze verso nord, dove la giungla diventa palude e, all'orizzonte, qualcosa di nero si alza tra gli alberi.`,next:'b2'},
-  b2:{k:'b',deck:'ap',ai:'medio',n:'Il canto dei Nephariti',e:'Gli Apostoli Oscuri',next:'q1'},
-  q1:{k:'q',t:'Il bivio di Kessel',x:`I Nephariti cadono, ma il canto non si ferma. Valerie Duval vi raggiunge con le sue Etoiles Mortant mentre i feriti vengono caricati sui camion.
+  b2:{k:'b',deck:'ap',ai:'medio',n:'Il canto dei Nephariti',e:'Gli Apostoli Oscuri',next:'c3'},
+  c3:{k:'s',t:'Capitolo III · L’avamposto di Ostberg',x:`Il canto si spegne con l'ultimo Nefarita, ma la bambina di Kessel non smette di tremare. La portate con voi fino all'avamposto di Ostberg, l'ultima base Bauhaus prima della palude.
+
+Ostberg però non è più vostra. Sulle torrette sventola la bandiera di Capitol: una pattuglia di Sea Lion ha occupato la base "per proteggerla", dicono, e non ha nessuna intenzione di andarsene.
+
+Il loro capitano è cortese, ma tiene la mano sulla pistola. Anche lui cerca il convoglio 17. E qualcuno gli ha detto che chi lo trova per primo potrà tenersi il carico.`,next:'b3'},
+  b3:{k:'b',deck:'f-cap',ai:'medio',n:'Lo scontro di Ostberg',e:'Capitol',next:'q1'},
+  q1:{k:'q',t:'Il bivio di Ostberg',x:`I Sea Lion si ritirano verso le loro navi, e il capitano Capitol vi lascia un ultimo avvertimento: "Non siamo i soli a cercarlo." Valerie Duval vi raggiunge a Ostberg con le sue Etoiles Mortant mentre i feriti vengono caricati sui camion.
 
 "Le casse non sono ancora alla torre", dice, guardando la mappa. "Qualcuno le sta trasportando. Possiamo seguire i camion fino a Heimburg e scoprire chi ci ha traditi... oppure marciare dritti verso la torre e colpire la Legione prima che il carico arrivi."
 
 Max Steiner, via radio, lascia a te la decisione.`,o:[{l:'Segui i camion verso Heimburg',d:'Insegui i traditori con Valerie Duval e le Etoiles Mortant.',next:'h1'},{l:'Marcia verso la torre nera',d:'Attacca la Legione nella palude con i Dragoon di Max Steiner.',next:'t1'}]},
-  h1:{k:'s',t:'Capitolo III · Ombre a Heimburg',x:`Il porto franco di Heimburg puzza di carburante e di bugie. Valerie trova il primo indizio in una bettola: un distintivo strappato con l'insegna del Cartello, mercenari di Cybertronic e piloti Imperial che lavorano per chi paga di più.
+  h1:{k:'s',t:'Capitolo IV · Ombre a Heimburg',x:`Il porto franco di Heimburg puzza di carburante e di bugie. Valerie trova il primo indizio in una bettola: un distintivo strappato con l'insegna del Cartello, mercenari di Cybertronic e piloti Imperial che lavorano per chi paga di più.
 
 Qualcuno, dentro le mura, ha venduto la rotta del convoglio. E le casse ora sono nell'hangar 9, pronte a partire per la torre nera.
 
 Ma prima dell'hangar c'è il quartiere dei magazzini, e i mercenari del Cartello hanno già capito che siete in città.`,next:'h2'},
   h2:{k:'b',deck:'f-cyb',ai:'medio',n:'I magazzini del porto',e:'Mercenari Cybertronic',next:'h3'},
-  h3:{k:'s',t:'Capitolo IV · L’hangar 9',x:`Tra i mercenari catturati c'è un pilota Imperial che parla troppo, e troppo in fretta. Il traditore ha un nome: il vicegovernatore del porto, pagato in oro e in promesse dalla Legione.
+  h3:{k:'s',t:'Capitolo V · L’hangar 9',x:`Tra i mercenari catturati c'è un pilota Imperial che parla troppo, e troppo in fretta. Il traditore ha un nome: il vicegovernatore del porto, pagato in oro e in promesse dalla Legione.
 
 L'hangar 9 è aperto. Le casse sono già sulla rampa dell'aereo, e attorno c'è tutto quello che resta del Cartello: Cybertronic e cavalleria aerea Imperial, pronti a difendere il carico fino all'ultimo.
 
 Valerie sguaina la spada. "Nessuno lascia Heimburg con quelle casse."`,next:'h4'},
-  h4:{k:'b',deck:'ca',ai:'difficile',n:'L’hangar 9',e:'Il Cartello',next:'m1'},
-  t1:{k:'s',t:'Capitolo III · La palude dei sussurri',x:`La palude a nord di Kessel non è segnata su nessuna mappa. L'acqua è nera e calda, e sotto la superficie qualcosa si muove al passaggio dei Dragoon.
+  h4:{k:'b',deck:'ca',ai:'difficile',n:'L’hangar 9',e:'Il Cartello',next:'h5'},
+  h5:{k:'s',t:'Capitolo VI · Il vicegovernatore',x:`Le casse sono vostre, ma il traditore no. Il vicegovernatore del porto è già in volo: un velivolo Imperial lo sta portando verso la palude, dove la Legione gli ha promesso un posto al suo fianco.
+
+Valerie non perde un secondo. Requisisce due Dragoon e si lancia all'inseguimento lungo il fiume, sotto la pioggia che torna a cadere.
+
+Alla foce, l'aereo atterra su una piattaforma di fango. Ad aspettare il vicegovernatore c'è la sua scorta: la cavalleria aerea dell'Imperial, pagata fino all'ultimo colpo.`,next:'h6'},
+  h6:{k:'b',deck:'f-imp',ai:'difficile',n:'La fuga del traditore',e:'Imperial',next:'m1'},
+  t1:{k:'s',t:'Capitolo IV · La palude dei sussurri',x:`La palude a nord di Kessel non è segnata su nessuna mappa. L'acqua è nera e calda, e sotto la superficie qualcosa si muove al passaggio dei Dragoon.
 
 Max Steiner guida la colonna di persona. Ogni tanto si ferma, ascolta: il canto della torre arriva da tutte le direzioni.
 
 Al terzo giorno di marcia trovate un accampamento abbandonato, pieno di casse vuote con il sigillo della Bauhaus. Il carico è passato di qui. E chi lo trasportava vi ha lasciato un regalo: la palude si apre, e dal fango si alzano i Necromutanti.`,next:'t2'},
   t2:{k:'b',deck:'la',ai:'medio',n:'La palude dei sussurri',e:'Legione di Algeroth',next:'t3'},
-  t3:{k:'s',t:'Capitolo IV · Le ossa che cantano',x:`Oltre la palude, la terra diventa bianca. Non è sabbia: sono ossa, milioni di ossa, che scricchiolano sotto gli stivali.
+  t3:{k:'s',t:'Capitolo V · Le ossa che cantano',x:`Oltre la palude, la terra diventa bianca. Non è sabbia: sono ossa, milioni di ossa, che scricchiolano sotto gli stivali.
 
 Un Hussar ferito vi raggiunge con una notizia: un drappello del Cartello ha consegnato le casse alla Legione all'alba. Il carico è già dentro la torre.
 
 Max guarda il cielo, dove le nuvole girano attorno alla cima nera come acqua in un gorgo. "Allora andremo a prenderlo là dentro." Ma prima di arrivare alle mura, la Legione manda i suoi Apostoli a fermarvi.`,next:'t4'},
-  t4:{k:'b',deck:'ap',ai:'difficile',n:'Il campo d’ossa',e:'Gli Apostoli Oscuri',next:'m1'},
-  m1:{k:'s',t:'Capitolo V · La Cittadella di Ossa',x:`Le due strade si ricongiungono sotto le mura della torre: Max Steiner e Valerie Duval, di nuovo fianco a fianco, guardano la Cittadella di Ossa crescere sopra la giungla come una spina conficcata nel cielo.
+  t4:{k:'b',deck:'ap',ai:'difficile',n:'Il campo d’ossa',e:'Gli Apostoli Oscuri',next:'t5'},
+  t5:{k:'s',t:'Capitolo VI · I rinnegati della palude',x:`Ai piedi della torre c'è un villaggio di palafitte. Gli abitanti erano coloni Bauhaus, anni fa. Ora portano il simbolo della Legione inciso sulla fronte e cantano lo stesso canto della bambina di Kessel.
+
+Max Steiner li guarda a lungo. "Erano dei nostri", dice piano. Poi si volta verso i suoi uomini. "Ora non lo sono più."
+
+I rinnegati prendono le armi. Dietro di loro, dalle acque nere, si alzano i Necromutanti che li proteggono.`,next:'t6'},
+  t6:{k:'b',deck:'la',ai:'difficile',n:'I rinnegati della palude',e:'Legione di Algeroth',next:'m1'},
+  m1:{k:'s',t:'Capitolo VII · La Cittadella di Ossa',x:`Le due strade si ricongiungono sotto le mura della torre: Max Steiner e Valerie Duval, di nuovo fianco a fianco, guardano la Cittadella di Ossa crescere sopra la giungla come una spina conficcata nel cielo.
 
 Nelle casse non c'erano medicinali. C'era un cristallo nero, un frammento della Simmetria Oscura sottratto a un monastero della Fratellanza. E dentro la torre, un Nefarita di Algeroth lo sta usando per aprire una porta che non dovrebbe esistere.
 
 Le porte della Cittadella si aprono da sole. Le sentinelle della Legione vi stavano aspettando.`,next:'m2'},
-  m2:{k:'b',deck:'la',ai:'difficile',n:'Le porte della Cittadella',e:'Sentinelle della Legione',next:'m3'},
-  m3:{k:'s',t:'Capitolo VI · Il Nefarita',x:`Il cuore della torre è una sala senza soffitto. Al centro, sospeso nell'aria, il cristallo nero pulsa come un cuore. Sotto di lui, il Nefarita di Algeroth apre le braccia e la sala si riempie di ombre.
+  m2:{k:'b',deck:'la',ai:'difficile',n:'Le porte della Cittadella',e:'Sentinelle della Legione',next:'m5'},
+  m5:{k:'s',t:'Capitolo VIII · Le cripte',x:`Oltre le porte, la Cittadella scende sotto terra invece di salire. Corridoi di vertebre, scale di costole, e in fondo una cripta dove gli Apostoli tengono i loro altari.
+
+Su ogni altare c'è un soldato Bauhaus del convoglio 17. Sono vivi, ma dormono un sonno da cui non si svegliano. Valerie si inginocchia accanto al primo: "Possiamo ancora salvarli, se fermiamo il rito."
+
+Dalle ombre delle cripte escono i sacerdoti degli Apostoli.`,next:'m6'},
+  m6:{k:'b',deck:'ap',ai:'difficile',n:'Le cripte degli Apostoli',e:'Gli Apostoli Oscuri',next:'m7'},
+  m7:{k:'s',t:'Capitolo IX · Il ponte sul baratro',x:`I soldati del convoglio si risvegliano uno dopo l'altro, confusi, deboli, ma vivi. Max li manda indietro con una scorta. "Voi avete già combattuto abbastanza."
+
+Per arrivare al cuore della torre resta un solo passaggio: un ponte di ossa sospeso su un baratro senza fondo. Dall'altra parte, immobili come statue, vi aspettano i Pretoriani, la guardia scelta del Nefarita.
+
+Nessuno di loro si muove finché non mettete piede sul ponte.`,next:'m8'},
+  m8:{k:'b',deck:['pretorian','pretorian-behemoth','razide','centurion','necro','fury','undead','ezoghoul','templar','callisto','dark-fire','dimensional-warp'],ai:'difficile',n:'I Pretoriani del ponte',e:'Guardia del Nefarita',next:'m3'},
+  m3:{k:'s',t:'Capitolo X · Il Nefarita',x:`Il cuore della torre è una sala senza soffitto. Al centro, sospeso nell'aria, il cristallo nero pulsa come un cuore. Sotto di lui, il Nefarita di Algeroth apre le braccia e la sala si riempie di ombre.
 
 Max Steiner carica il fucile e guarda i vostri uomini, uno per uno. "Non c'è nessun altro", dice. "Se cadiamo noi, cade Venere."`,next:'m4'},
   m4:{k:'b',deck:BOSS_LEG,ai:'difficile',boss:1,n:'Il Nefarita di Algeroth',e:'La Cittadella di Ossa',next:'q2'},
@@ -2160,37 +2190,67 @@ Il Nefarita si alza. Le sue legioni si alzano con lui: Legionari Non Morti, Necr
 Le spie del Nefarita hanno già fatto il loro lavoro: un ufficiale Capitol, affamato di potere, ha aperto una porta di servizio in cambio di una promessa. Ma le mura sono ancora piene di soldati, e la fanteria di Capitol non si arrende facilmente.
 
 Il Nefarita guarda la città dall'alto di una duna. "Che comincino a capire cosa li aspetta."`,next:'b2'},
-  b2:{k:'b',deck:'vm',ai:'medio',n:'Le mura di Fort Bastion',e:'Venere e Marte',next:'q1'},
+  b2:{k:'b',deck:'vm',ai:'medio',n:'Le mura di Fort Bastion',e:'Venere e Marte',next:'c3'},
+  c3:{k:'s',t:'Capitolo III · I missionari',x:`Fort Bastion è caduta, ma la notizia corre più veloce delle legioni. Prima ancora che il fumo si diradi, una carovana della Fratellanza arriva dal deserto: missionari, Mistici e qualche Inquisitore, venuti a "purificare" la città.
+
+Il Nefarita li osserva dalle mura annerite. Sono pochi, ma la loro luce brucia gli occhi dei Legionari Non Morti.
+
+"Sono solo l'avanguardia", ringhia un Centurione. Il Nefarita annuisce. "Allora che la loro sconfitta sia un messaggio per la Cattedrale."`,next:'b3'},
+  b3:{k:'b',deck:'fr',ai:'medio',n:'I missionari del deserto',e:'La Fratellanza',next:'q1'},
   q1:{k:'q',t:'Due sussurri',x:`Fort Bastion brucia. Ma il Nefarita sente due voci nella sua testa, e nessuna delle due tace.
 
 La prima è quella di Algeroth: "Distruggi. Brucia. Fa' sì che i sopravvissuti raccontino quello che hanno visto, e che il terrore corra davanti a te."
 
 La seconda è più fredda, più antica. È Ilian, la Signora del Vuoto: "Perché distruggere ciò che puoi possedere? Corrompi i loro capi. Fa' che si inginocchino da soli."`,o:[{l:'Segui la via della Guerra',d:'Algeroth: forza bruta, Razide e assalti frontali.',next:'g1'},{l:'Segui la via della Corruzione',d:'Ilian: inganno, Templari e potere oscuro.',next:'v1'}]},
-  g1:{k:'s',t:'Capitolo III · Il fuoco della guerra',x:`Il Nefarita sceglie Algeroth, e Algeroth risponde. Dalle fucine sotto Fort Bastion escono i Razidi, giganti di carne e metallo che ridono mentre combattono.
+  g1:{k:'s',t:'Capitolo IV · Il fuoco della guerra',x:`Il Nefarita sceglie Algeroth, e Algeroth risponde. Dalle fucine sotto Fort Bastion escono i Razidi, giganti di carne e metallo che ridono mentre combattono.
 
 La notizia della caduta della città arriva fino a Luna. L'Imperial manda la sua cavalleria aerea a riprendere il deserto, convinta di trovare dei saccheggiatori.
 
 Trova invece una guerra.`,next:'g2'},
   g2:{k:'b',deck:'f-imp',ai:'medio',n:'La cavalleria del cielo',e:'Imperial',next:'g3'},
-  g3:{k:'s',t:'Capitolo IV · Il campo di Mishima',x:`I relitti degli aerei Imperial fumano nella sabbia rossa. Ma la guerra chiama altra guerra: dal sud arrivano i Samurai di Mishima, che hanno giurato di vendicare un loro avamposto distrutto anni prima.
+  g3:{k:'s',t:'Capitolo V · Il campo di Mishima',x:`I relitti degli aerei Imperial fumano nella sabbia rossa. Ma la guerra chiama altra guerra: dal sud arrivano i Samurai di Mishima, che hanno giurato di vendicare un loro avamposto distrutto anni prima.
 
 Il Nefarita sorride. Algeroth ama i guerrieri d'onore: muoiono meglio degli altri.`,next:'g4'},
-  g4:{k:'b',deck:'f-mis',ai:'difficile',n:'L’onore di Mishima',e:'Mishima',next:'m1'},
-  v1:{k:'s',t:'Capitolo III · Il velo di Ilian',x:`Il Nefarita sceglie Ilian, e la città cambia senza bisogno di un colpo. I capi di Fort Bastion cominciano a sognare. Al mattino, alcuni non ricordano più da che parte stanno.
+  g4:{k:'b',deck:'f-mis',ai:'difficile',n:'L’onore di Mishima',e:'Mishima',next:'g5'},
+  g5:{k:'s',t:'Capitolo VI · Le fucine di Algeroth',x:`Sotto Fort Bastion, le vecchie fonderie di Capitol tornano a bruciare. Ma ora non forgiano più carri armati: forgiano Necromutanti, Razidi, armi che urlano quando colpiscono.
+
+Algeroth è soddisfatto, e la sua voce si fa più forte. Ma le Corporazioni hanno capito che da sole non basteranno. Imperial e Mishima, nemici da secoli, firmano un patto d'onore nel deserto rosso: marceranno insieme contro le fucine.
+
+Il Nefarita ride. "Due nemici insieme. Due volte il sangue."`,next:'g6'},
+  g6:{k:'b',deck:'cs',ai:'difficile',n:'Il patto d’onore',e:'Clan e Samurai',next:'m1'},
+  v1:{k:'s',t:'Capitolo IV · Il velo di Ilian',x:`Il Nefarita sceglie Ilian, e la città cambia senza bisogno di un colpo. I capi di Fort Bastion cominciano a sognare. Al mattino, alcuni non ricordano più da che parte stanno.
 
 Un Templare di Ilian arriva dal Vuoto per guidare la corruzione. Ma Cybertronic, che a Fort Bastion aveva i suoi laboratori, non si lascia ingannare: le sue macchine non sognano.
 
 I loro soldati immuni alla Simmetria marciano sulla città.`,next:'v2'},
   v2:{k:'b',deck:'f-cyb',ai:'medio',n:'Le macchine che non sognano',e:'Cybertronic',next:'v3'},
-  v3:{k:'s',t:'Capitolo IV · Il prezzo dell’oro',x:`Fermata Cybertronic, la corruzione si allarga. Il Cartello, che vende a chiunque paghi, accetta l'oro del Nefarita e gli offre le rotte segrete verso la Cittadella della Fratellanza su Marte.
+  v3:{k:'s',t:'Capitolo V · Il prezzo dell’oro',x:`Fermata Cybertronic, la corruzione si allarga. Il Cartello, che vende a chiunque paghi, accetta l'oro del Nefarita e gli offre le rotte segrete verso la Cittadella della Fratellanza su Marte.
 
 Ma il Cartello tradisce sempre, e questa volta ha venduto anche voi: all'appuntamento, i suoi mercenari vi aspettano con le armi in pugno.`,next:'v4'},
-  v4:{k:'b',deck:'ca',ai:'difficile',n:'Il tradimento del Cartello',e:'Il Cartello',next:'m1'},
-  m1:{k:'s',t:'Capitolo V · La Cattedrale di Marte',x:`Tutte le strade portano allo stesso luogo: la Cattedrale della Fratellanza, l'ultima luce su Marte. Finché brilla, la Simmetria Oscura non potrà mai coprire il pianeta.
+  v4:{k:'b',deck:'ca',ai:'difficile',n:'Il tradimento del Cartello',e:'Il Cartello',next:'v5'},
+  v5:{k:'s',t:'Capitolo VI · La corte dei sogni',x:`Il Cartello è in ginocchio, e chi è in ginocchio è facile da comprare. Ora i sogni di Ilian raggiungono anche i palazzi di Capitol sulla superficie: generali che non dormono più, senatori che parlano con voci che non sono le loro.
+
+Ma non tutti si lasciano sognare. Un colonnello di Capitol, uomo duro e senza fantasia, capisce cosa sta succedendo e raduna i suoi Free Marine per un'ultima carica contro Fort Bastion.
+
+"Lasciatelo venire", sussurra Ilian. "I più testardi sono quelli che cadono più in basso."`,next:'v6'},
+  v6:{k:'b',deck:'f-cap',ai:'difficile',n:'La carica del colonnello',e:'Capitol',next:'m1'},
+  m1:{k:'s',t:'Capitolo VII · La Cattedrale di Marte',x:`Tutte le strade portano allo stesso luogo: la Cattedrale della Fratellanza, l'ultima luce su Marte. Finché brilla, la Simmetria Oscura non potrà mai coprire il pianeta.
 
 Il Nefarita ascolta il canto di Algeroth crescere nella sua testa, più forte di qualsiasi altra voce. Davanti alla Cattedrale, i Bauhaus hanno mandato le loro truppe migliori per difenderla.`,next:'m2'},
-  m2:{k:'b',deck:'f-bau',ai:'difficile',n:'L’assedio della Cattedrale',e:'Bauhaus',next:'m3'},
-  m3:{k:'s',t:'Capitolo VI · L’ultima luce',x:`Le mura della Cattedrale cadono. Dentro, sotto la grande cupola, il Cardinale Dominic in persona vi aspetta, circondato dai suoi Mistici e dagli Inquisitori.
+  m2:{k:'b',deck:'f-bau',ai:'difficile',n:'L’assedio della Cattedrale',e:'Bauhaus',next:'m5'},
+  m5:{k:'s',t:'Capitolo VIII · Le catacombe',x:`Le mura esterne della Cattedrale sono cadute, ma la Fratellanza non combatte solo in superficie. Sotto la Cattedrale c'è una città di catacombe, piena di reliquie e di guerrieri che hanno giurato di non vedere mai più il sole.
+
+Sono i Mortificatori, gli assassini silenziosi della Fratellanza. Si muovono nel buio meglio dei Non Morti, e sanno esattamente dove colpire un Nefarita.
+
+Le torce si spengono una dopo l'altra.`,next:'m6'},
+  m6:{k:'b',deck:'fr',ai:'difficile',n:'I Mortificatori delle catacombe',e:'La Fratellanza',next:'m7'},
+  m7:{k:'s',t:'Capitolo IX · La cupola',x:`Dalle catacombe, una scala a spirale sale fino al cuore della Cattedrale. In cima, sotto la grande cupola di vetro, la luce è così forte che i Legionari Non Morti si coprono gli occhi.
+
+Ma a difendere l'ultima porta non c'è la Fratellanza. Ci sono gli ultimi soldati di Bauhaus e Capitol, sopravvissuti di tutte le battaglie perse su Marte, che hanno scelto di morire qui piuttosto che fuggire.
+
+Il Nefarita li guarda con qualcosa che somiglia al rispetto. Poi alza la mano, e la Legione avanza.`,next:'m8'},
+  m8:{k:'b',deck:'vm',ai:'difficile',n:'Gli ultimi difensori',e:'Venere e Marte',next:'m3'},
+  m3:{k:'s',t:'Capitolo X · L’ultima luce',x:`Le mura della Cattedrale cadono. Dentro, sotto la grande cupola, il Cardinale Dominic in persona vi aspetta, circondato dai suoi Mistici e dagli Inquisitori.
 
 "La luce non si spegne", dice il Cardinale. "Si passa di mano in mano."
 
