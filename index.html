@@ -397,7 +397,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.98'};
+const VER={n:'1.99'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -1577,14 +1577,14 @@ if(nb.startsWith('intro')||nb.startsWith('apertura')||nb.startsWith('splash')){c
 $('#app').addEventListener('change',async e=>{const t=e.target;if(t.id==='autoshp'){store.set('autoshare',t.checked);giftWire(ME);toast(t.checked?'Le immagini verranno inviate a chi le richiede.':'Ti verrà chiesto ogni volta.',3000);return}if(t.id==='avf'&&t.files.length&&ME){const a=await avSrcFromFile(t.files[0]);t.value='';if(!a){toast('Non riesco a leggere questa immagine.',4000);return}try{await idb.put('avsrc:'+ME.uid,a)}catch(e){}avEditor(a);return}if(t.id==='splf'&&t.files.length){const u=await keepOrig(t.files[0]);if(u){SPL=u;await idb.put('splash',u)}const y=scrollY;gallery();const d=$('#spld');if(d)d.open=true;scrollTo(0,y);return}if(t.id==='bname'){const ed=mine[editKey];if(ed){ed.n=cleanN(t.value)||ed.n;t.value=ed.n;saveMine()}return}if(t.id==='bff'&&t.files.length){let i=0;for(const f of t.files){const u=await shrink(f,2560);if(u){const k='campo'+Date.now()+'_'+(i++);BFS[k]=u;await idb.put('bf:'+k,u)}}const y=scrollY;gallery();const d=$('#bfd');if(d)d.open=true;scrollTo(0,y);return}if(t.id==='bgf'&&t.files.length){const u=await shrink(t.files[0],1600);if(u){BG[pick]=u;await idb.put('bg:'+pick,u);applyBg(pick);deckView()}return}if(t.id==='imp'&&t.files.length){impMsg='';$('#gd').innerHTML='<span class="meta">Importazione in corso…</span>';importFiles([...t.files],null)}else if(t.id==='one'&&t.files.length&&gSel)importFiles([t.files[0]],gSel)});
 
 /* ---------- eventi ---------- */
-let retTimer;
+let retTimer;let LASTDK={};
 $('#app').addEventListener('click',e=>{
   if(e.target.closest('a,label,input'))return;const t=e.target.closest('[data-camp]:not([data-act]),[data-act],[data-hand],[data-loc],[data-insp],[data-deck],[data-pool],[data-bf],[data-bk],[data-gf],[data-gimg],[data-unst],[data-dv],[data-cset],[data-join],[data-rdeck],[data-mtab],[data-spec],[data-diff],[data-act=zclose]');if(!t)return;
   const a=t.dataset;
   if(a.camp&&!a.act){campView(a.camp);return}
   if(a.diff){aiDiff=a.diff;store.set('aidiff',aiDiff);menu();return}
   if(a.mtab){mtab=a.mtab;store.set('mtab',mtab);menu();return}
-  if(a.deck){pick=a.deck;store.set('scelta',pick);menu();return}
+  if(a.deck){const now=Date.now(),dbl=LASTDK.id===a.deck&&now-LASTDK.t<450;LASTDK={id:a.deck,t:now};pick=a.deck;store.set('scelta',pick);if(dbl&&a.deck.startsWith('m:')&&mine[a.deck.slice(2)]){LASTDK={};editKey=a.deck.slice(2);bf='all';bk='all';builder();scrollTo(0,0);return}menu();return}
   if(a.bf){bf=a.bf;builder();return}
   if(a.dv){dvSel=a.dv;const y=scrollY;deckView();scrollTo(0,y);const g=$('#dvd');if(g&&(g.getBoundingClientRect().top<0||g.getBoundingClientRect().bottom>innerHeight))g.scrollIntoView({block:'start'});return}
   if(a.rdeck){const R=OL.room;if(!R||!okDeck(a.rdeck))return;const me=R.role;pick=a.rdeck;store.set('scelta',pick);NET.update(R.id,{[me+'Deck']:deckOf(a.rdeck),[me+'DeckId']:a.rdeck,[me+'DeckName']:deckName(a.rdeck),[me+'Ready']:false}).catch(e=>toast(errIt(e),5000));return}
