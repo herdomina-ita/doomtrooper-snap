@@ -59,7 +59,11 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .card.in{box-shadow:0 0 0 3px #e0332b,0 4px 10px #000a!important}
 .card.newc{box-shadow:0 0 0 3px #3ecf6e,0 0 14px #3ecf6e99!important}
 .card.in.newc{box-shadow:0 0 0 3px #e0332b,0 0 0 6px #3ecf6e!important}
-.dghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-60%) rotate(-4deg) scale(.9);opacity:.92;width:120px}
+.dghost{position:fixed!important;z-index:1000;pointer-events:none;transform:translate(-50%,-60%) rotate(-5deg) scale(1.02);opacity:.95;width:120px;box-shadow:0 18px 40px #000c,0 0 0 3px #e0b04a!important;transition:none}
+.dsrc{opacity:.35;filter:grayscale(.6)}
+body.drag-pool #deckzone{border-color:#e0b04a;background:#e0b04a1a}
+#deckzone.dover{border-style:solid;border-color:#3ecf6e;background:#3ecf6e22;box-shadow:0 0 22px #3ecf6e66 inset}
+#poolzone.dover{outline:3px dashed #e0332b;outline-offset:6px;background:#e0332b14}
 body.dragging{user-select:none;-webkit-user-select:none}
 [data-bc]{touch-action:manipulation;-webkit-user-drag:none}
 .cinfo{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;text-align:left}.cinfo .cbig .card{width:170px;pointer-events:none}
@@ -414,7 +418,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'2.05'};
+const VER={n:'2.06'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -1408,14 +1412,16 @@ function menu(){if(ME&&typeof FRPT!=='undefined'&&friends().length&&Date.now()-F
 }
 const NEWC=()=>store.get('newcards',[]);
 function poolSort(a,b){const A=a.base?DEF[a.base]:a,B=b.base?DEF[b.base]:b;return A.c-B.c||A.n.localeCompare(B.n)||(a.pu?1:0)-(b.pu?1:0)}
+let BSNAP=null,BUNDO=[];
 function builder(){
   const ed=mine[editKey];if(!ed){return menu()}const custom=ed.c;
+  if(!BSNAP||BSNAP.key!==editKey){BSNAP={key:editKey,c:ed.c.slice(),n:ed.n,isNew:!ed.c.length};BUNDO=[]}
   view='build';
   const facs=['all',...Object.keys(FAC)];const nc=NEWC();
   const pool=D.filter(d=>(bf==='all'||d.f===bf||(d.base&&DEF[d.base].f===bf))&&kOK(d)&&!locked(d.id)).sort(poolSort);
   const curve=[1,2,3,4,5,6].map(k=>custom.filter(id=>DEF[id].c===k).length);
   const dk=custom.map(id=>DEF[id]).filter(Boolean).sort(poolSort);
-  $('#app').innerHTML=`<div class="sticky"><div class="row" style="justify-content:space-between"><div class="renf"><input id="bname" maxlength="40" value="${escH(ed.n)}" aria-label="Nome del mazzo"><b style="font-size:22px">${custom.length}/12</b></div><div class="row"><button class="btn" data-act="bimp">Importa mazzo</button><button class="btn brass" data-act="senddeck" ${custom.length===12?'':'disabled'}>Invia a un amico</button><button class="btn" data-act="clear" ${custom.length?'':'disabled'}>Svuota</button><button class="btn pri" data-act="save">${custom.length===12?'Fatto':'Salva e torna al menu'}</button></div></div>
+  $('#app').innerHTML=`<div class="sticky"><div class="row" style="justify-content:space-between"><div class="renf"><input id="bname" maxlength="40" value="${escH(ed.n)}" aria-label="Nome del mazzo"><b style="font-size:22px">${custom.length}/12</b></div><div class="row"><button class="btn" data-act="bback" title="Esci senza salvare le modifiche">← Indietro</button><button class="btn" data-act="bundo" ${BUNDO.length?'':'disabled'} title="Annulla l’ultima modifica">↶ Annulla</button><button class="btn" data-act="bimp">Importa mazzo</button><button class="btn brass" data-act="senddeck" ${custom.length===12?'':'disabled'}>Invia a un amico</button><button class="btn" data-act="clear" ${custom.length?'':'disabled'}>Svuota</button><button class="btn pri" data-act="save">${custom.length===12?'Fatto':'Salva e torna al menu'}</button></div></div>
   <div style="color:var(--mut);font-size:15px">Curva: ${curve.map((n,i)=>`${i+1}⚡×${n}`).join(' · ')}${custom.length&&custom.length<12?' · servono 12 carte per giocarlo':''}</div></div>
   <h3 style="margin:10px 0 4px">Il tuo mazzo <span class="meta" style="font-size:14px">· tocco: statistiche · doppio tocco o trascina giù: togli</span></h3>
   <div class="deckzone" id="deckzone">${dk.length?dk.map(d=>cardHTML(d,{extra:`data-bc="${d.id}" data-from="deck"`})).join(''):'<span class="meta">Trascina qui le carte, oppure fai doppio tocco su una carta qui sotto.</span>'}</div>
@@ -1423,7 +1429,7 @@ function builder(){
   <div class="sticky2"><div class="filters">${facs.map(f=>`<button data-bf="${f}" aria-pressed="${bf===f}">${f==='all'?'Tutte':FAC[f].n}</button>`).join('')}</div>${kfHTML()}</div>
   <div class="pool" id="poolzone">${pool.map(d=>cardHTML(d,{cls:(custom.includes(d.id)?'in ':'')+(nc.includes(d.id)?'newc':''),extra:`data-bc="${d.id}" data-from="pool"`})).join('')}</div>`;
 }
-function bToggle(id,from){const ed=mine[editKey];if(!ed||!DEF[id])return;if(ed.c.includes(id)){if(from==='pool'||from==='deck'){ed.c=ed.c.filter(x=>x!==id)}}else if(from==='pool'){if(ed.c.length>=12){toast('Il mazzo ha già 12 carte.',2500);return}ed.c.push(id)}saveMine();const y=scrollY;builder();scrollTo(0,y)}
+function bToggle(id,from){const ed=mine[editKey];if(!ed||!DEF[id])return;BUNDO.push(ed.c.slice());if(BUNDO.length>50)BUNDO.shift();if(ed.c.includes(id)){if(from==='pool'||from==='deck'){ed.c=ed.c.filter(x=>x!==id)}}else if(from==='pool'){if(ed.c.length>=12){toast('Il mazzo ha già 12 carte.',2500);return}ed.c.push(id)}saveMine();const y=scrollY;builder();scrollTo(0,y)}
 function cardInfo(id,inB){const d=DEF[id];if(!d)return;const nc=NEWC();if(nc.includes(id)){store.set('newcards',nc.filter(x=>x!==id));document.querySelectorAll(`[data-bc="${id}"],[data-zoomc="${id}"] .card`).forEach(e=>e.classList.remove('newc'))}
   const ed=inB?mine[editKey]:null,has=ed&&ed.c.includes(id);
   const m=imodal(`<div class="cinfo" style="--fc:${FAC[d.f].c}"><div class="cbig">${cardHTML(d)}</div><div>${statsHTML(d,artUrl(d.id))}<h3 style="margin:6px 0">${escH(d.n)}${d.pu?' <span style="color:#e0332b">★</span>':''}</h3><span class="meta">${d.sup?KIND[d.k]+' · ':''}${FAC[d.f].n} · costo ${d.c}${d.sup?'':' · potere '+d.p}</span><p>${d.t}</p>${linkHTML(d)}</div></div><div class="row" style="margin-top:10px">${ed?(has?'<button class="btn" data-im="rm">Togli dal mazzo</button>':'<button class="btn brass" data-im="add">Aggiungi al mazzo</button>'):''}<button class="btn" data-im="no">Chiudi</button></div>`);
@@ -1431,15 +1437,16 @@ function cardInfo(id,inB){const d=DEF[id];if(!d)return;const nc=NEWC();if(nc.inc
 /* clic, doppio clic e trascinamento nel creatore di mazzi */
 {let tmr=null,last=null,drag=null;
  const zoneAt=(x,y)=>{const el=document.elementFromPoint(x,y);return el?(el.closest('#deckzone')?'deck':el.closest('#poolzone')?'pool':null):null};
- const endDrag=(ok,x,y)=>{if(!drag)return;const g=drag.ghost;if(g)g.remove();const dz=drag.started?zoneAt(x,y):null;const {id,from}=drag;drag=null;document.body.classList.remove('dragging');
+ const endDrag=(ok,x,y)=>{if(!drag)return;const g=drag.ghost;if(g)g.remove();const dz=drag.started?zoneAt(x,y):null;const {id,from}=drag;if(drag.el)drag.el.classList.remove('dsrc');drag=null;document.body.classList.remove('dragging','drag-pool','drag-deck');document.querySelectorAll('.dover').forEach(x=>x.classList.remove('dover'));
    if(ok&&dz&&dz!==from){if(from==='pool'&&dz==='deck')bToggle(id,'pool');else if(from==='deck'&&dz==='pool')bToggle(id,'deck')}};
  document.addEventListener('pointerdown',e=>{if(view!=='build')return;const c=e.target.closest('[data-bc]');if(!c||e.button>0)return;
    drag={id:c.dataset.bc,from:c.dataset.from,x:e.clientX,y:e.clientY,el:c,started:false,touch:e.pointerType!=='mouse',t0:Date.now(),pid:e.pointerId};
    if(drag.touch){const dd=drag;dd.lp=setTimeout(()=>{if(drag===dd&&!dd.moved){dd.started=true;startGhost(dd,dd.x,dd.y);navigator.vibrate&&navigator.vibrate(15)}},380)}});
- const startGhost=(dd,x,y)=>{const g=dd.el.cloneNode(true);g.classList.add('dghost');g.style.left=x+'px';g.style.top=y+'px';document.body.appendChild(g);dd.ghost=g;document.body.classList.add('dragging')};
+ const startGhost=(dd,x,y)=>{const g=dd.el.cloneNode(true);g.classList.add('dghost');g.removeAttribute('data-bc');g.style.left=x+'px';g.style.top=y+'px';document.body.appendChild(g);dd.ghost=g;dd.el.classList.add('dsrc');document.body.classList.add('dragging','drag-'+dd.from)};
  document.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.pid)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
    if(!drag.started){if(Math.hypot(dx,dy)>10){drag.moved=true;if(drag.touch){clearTimeout(drag.lp);drag=null;return}drag.started=true;startGhost(drag,e.clientX,e.clientY)}else return}
-   e.preventDefault();if(drag.ghost){drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px'}},{passive:false});
+   e.preventDefault();if(drag.ghost){drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px'}const z=zoneAt(e.clientX,e.clientY);const dzel=$('#deckzone'),pzel=$('#poolzone');if(dzel)dzel.classList.toggle('dover',z==='deck'&&drag.from==='pool');if(pzel)pzel.classList.toggle('dover',z==='pool'&&drag.from==='deck');
+   const m=60;if(e.clientY<m)scrollBy(0,-14);else if(e.clientY>innerHeight-m)scrollBy(0,14)},{passive:false});
  document.addEventListener('touchmove',e=>{if(drag&&drag.started)e.preventDefault()},{passive:false});
  document.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.pid)return;clearTimeout(drag.lp);if(drag.started){drag.wasDrag=true;const d=drag;endDrag(true,e.clientX,e.clientY);BKDRAG=Date.now();return}drag=null});
  document.addEventListener('pointercancel',()=>{if(drag){clearTimeout(drag.lp);endDrag(false)}});
@@ -1769,8 +1776,10 @@ $('#app').addEventListener('click',e=>{
     case 'gallery':gSel=null;impMsg='';bf='all';bk='all';gallery();scrollTo(0,0);return;
     case 'delimg':if(gSel){delete IMG[gSel];delete IMGC[gSel];idb.del(gSel);const y=scrollY;gallery();scrollTo(0,y)}return;
     case 'clearimg':if(S0.clrArm){S0.clrArm=false;IMG={};IMGC={};BG={};BFS={};applyBg(null);idb.clear();gSel=null;gallery()}else{S0.clrArm=true;gallery();setTimeout(()=>{S0.clrArm=false;if(view==='imgs')gallery()},3000)}return;
-    case 'clear':if(mine[editKey]){mine[editKey].c=[];saveMine()}builder();return;
-    case 'save':pick='m:'+editKey;store.set('scelta',pick);menu();return;
+    case 'clear':if(mine[editKey]){BUNDO.push(mine[editKey].c.slice());mine[editKey].c=[];saveMine()}builder();return;
+    case 'bundo':{const ed=mine[editKey];if(!ed||!BUNDO.length)return;ed.c=BUNDO.pop();saveMine();const y=scrollY;builder();scrollTo(0,y);return}
+    case 'bback':{const sn=BSNAP;BSNAP=null;BUNDO=[];if(sn&&mine[sn.key]){if(sn.isNew&&!sn.c.length)delete mine[sn.key];else{mine[sn.key].c=sn.c;mine[sn.key].n=sn.n}saveMine()}if(!mine[(pick||'').slice(2)]&&String(pick).startsWith('m:')){pick=DECKS[0].id;store.set('scelta',pick)}menu();return}
+    case 'save':BSNAP=null;BUNDO=[];pick='m:'+editKey;store.set('scelta',pick);menu();return;
     case 'menu':if(OL.room){const R=OL.room;OL.room=null;if(typeof R.unsub==='function')R.unsub();if(R.role==='host')NET.remove(R.id).catch(()=>{});else NET.update(R.id,{guest:null,guestName:null,guestDeck:null,guestDeckId:null,guestReady:false,hostReady:false,status:'open'}).catch(()=>{})}if(S&&S.online&&typeof S.online.unsub==='function')S.online.unsub();if(OL.wait){const w=OL.wait;OL.wait=null;if(typeof w.unsub==='function')w.unsub();NET.remove(w.id).catch(()=>{})}menu();return;
     case 'again':{view='game';const an=S.aiName,di=S.deckId,sel=S.aiSel||aiDiff,lv=S.ai;newGame(S.myDeck,S.aiDeck);S.aiName=an;S.aiSel=sel;S.ai=sel==='misto'?rnd(['facile','medio','difficile']):lv||sel;S.deckId=di;S.bf=battleBg();applyBg(di,S.bf);S.msg=`Rivincita contro: ${an}`;render();return}
     case 'look':S.over=null;S.busy=true;S.msg='Partita finita. Torna al menu dal pulsante qui sotto.';render();($('[data-act=end]')||{}).outerHTML='<button class="btn pri" data-act="menu">Menu</button>';return;
