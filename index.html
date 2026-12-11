@@ -389,7 +389,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.65'};
+const VER={n:'1.66'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -1204,7 +1204,7 @@ function deckView(){
   const cards=dk.c.map(id=>DEF[id]).sort((a,b)=>a.c-b.c||a.n.localeCompare(b.n));
   const nW=cards.filter(d=>!d.sup).length,curve=[1,2,3,4,5,6].map(k=>cards.filter(d=>d.c===k).length);
   const d=dvSel?DEF[dvSel]:null;
-  $('#app').innerHTML=`<div class="gtop"><div class="row" style="justify-content:space-between">${S0.ren?`<form class="renf" id="renf"><input id="renin" maxlength="40" value="${escH(dk.n)}" aria-label="Nome del mazzo"><button class="btn brass" type="submit">Salva nome</button><button class="btn" type="button" data-act="renno">Annulla</button></form>`:`<h2 style="font-size:30px;display:flex;gap:10px;align-items:center">${dk.base?'<span class="star" title="Mazzo base">★</span>':''}${escH(dk.n)}</h2>`}<div class="row"><button class="btn pri" data-act="play">${dk.ok?'Combatti':'Completa il mazzo'}</button>${dk.mine?'<button class="btn" data-act="editdeck">Modifica carte</button>':'<button class="btn" data-act="copydeck">Copia e modifica</button>'}${dk.base?'':'<button class="btn" data-act="ren">Rinomina</button>'}<button class="btn" data-act="deldeck">${S0.delArm?'Conferma: elimina':'Elimina mazzo'}</button><button class="btn" data-act="menu">Menu</button></div></div>
+  $('#app').innerHTML=`<div class="gtop"><div class="row" style="justify-content:space-between">${S0.ren?`<form class="renf" id="renf"><input id="renin" maxlength="40" value="${escH(dk.n)}" aria-label="Nome del mazzo"><button class="btn brass" type="submit">Salva nome</button><button class="btn" type="button" data-act="renno">Annulla</button></form>`:`<h2 style="font-size:30px;display:flex;gap:10px;align-items:center">${dk.base?'<span class="star" title="Mazzo base">★</span>':''}${escH(dk.n)}</h2>`}<div class="row"><button class="btn pri" data-act="play">${dk.ok?'Combatti':'Completa il mazzo'}</button>${dk.mine?'<button class="btn" data-act="editdeck">Modifica carte</button>':'<button class="btn" data-act="copydeck">Copia e modifica</button>'}${dk.base?'':'<button class="btn" data-act="ren">Rinomina</button>'}<button class="btn" data-act="expdeck">Copia come testo</button><button class="btn" data-act="deldeck">${S0.delArm?'Conferma: elimina':'Elimina mazzo'}</button><button class="btn" data-act="menu">Menu</button></div></div>
   <div style="color:var(--mut);font-size:15px">${cards.length} carte · ${nW} guerrieri, ${cards.length-nW} supporti · curva: ${curve.map((n,i)=>`${i+1}⚡×${n}`).join(' · ')}</div></div>
   <div class="bgrow">${okUrl(BG[pick])?`<span class="bgth" style="background-image:url(${BG[pick]})"></span>`:''}<div><b>Sfondo del mazzo</b><div class="meta" style="color:var(--mut);font-size:14px">${okUrl(BG[pick])?'Compare nel menu quando scegli questo mazzo e durante le sue partite.':'Scegli un’immagine dal dispositivo. Resta salvata solo in questo browser.'}</div><div class="dbtns" style="margin-top:6px"><label class="btn brass filebtn">${okUrl(BG[pick])?'Cambia sfondo':'Scegli sfondo'}<input type="file" accept="image/*" id="bgf"></label>${okUrl(BG[pick])?'<button class="btn" data-act="delbg">Togli sfondo</button>':''}</div></div></div>
   <div class="detail" id="dvd" style="--fc:${d?FAC[d.f].c:'var(--line)'}">${d?`${statsHTML(d,artUrl(d.id))}<h3>${d.n}</h3><span class="meta">${d.sup?KIND[d.k]+' · ':''}${FAC[d.f].n} · costo ${d.c}${d.sup?'':` · potere ${d.p}`}</span><p>${d.t}</p>${linkHTML(d)}`:'<span class="meta">Tocca una carta per leggerla.</span>'}</div>
@@ -1224,7 +1224,7 @@ function menu(){if(document.getElementById('gchat'))gchatStop();
   <h2 style="font-size:28px;margin-top:10px">Scegli il tuo mazzo</h2>
   <div class="mtabs" role="group" aria-label="Tipo di mazzi"><button data-mtab="base" aria-pressed="${tab==='base'}"><span class="star">★</span> Mazzi base<small>${bd.length}</small></button><button data-mtab="pers" aria-pressed="${tab==='pers'}">Mazzi personali<small>${md.length+gd.length}</small></button></div>
   <div class="decks">${tab==='base'?(bd.map(deckCard).join('')||'<p class="meta">Hai eliminato tutti i mazzi base. Puoi ripristinarli con il pulsante qui sotto.</p>'):([...md,...gd].map(deckCard).join('')||'<p class="meta">Non hai ancora mazzi personali. Premi “Crea un nuovo mazzo”: lo troverai qui. Anche i mazzi che ti condividono gli altri giocatori finiscono qui.</p>')}</div>
-  <div class="row"><button class="btn pri" data-act="play">Combatti</button>${deckObj(pick)?`<button class="btn brass" data-act="viewdeck">Vedi le carte: ${escH(deckObj(pick).n)}</button>`:''}<button class="btn" data-act="newdeck">Crea un nuovo mazzo</button>${hidden.length?`<button class="btn" data-act="restore">Ripristina i mazzi base (${hidden.length})</button>`:''}<button class="btn brass" data-act="online">Gioca online</button><button class="btn" data-act="tutorial">▶ Tutorial</button><button class="btn" data-act="gallery">Immagini carte (${Object.keys(IMG).length}/${D.length})</button></div>
+  <div class="row"><button class="btn pri" data-act="play">Combatti</button>${deckObj(pick)?`<button class="btn brass" data-act="viewdeck">Vedi le carte: ${escH(deckObj(pick).n)}</button>`:''}<button class="btn" data-act="newdeck">Crea un nuovo mazzo</button><button class="btn" data-act="impdeck">Importa mazzo</button>${hidden.length?`<button class="btn" data-act="restore">Ripristina i mazzi base (${hidden.length})</button>`:''}<button class="btn brass" data-act="online">Gioca online</button><button class="btn" data-act="tutorial">▶ Tutorial</button><button class="btn" data-act="gallery">Immagini carte (${Object.keys(IMG).length}/${D.length})</button></div>
   <details class="rules"><summary>Come si gioca</summary><ul>
   <li>Ogni partita dura 6 turni. Al turno N hai N energia. Le fortificazioni si rivelano ai turni 1, 2 e 3.</li>
   <li>Tocca una carta per ingrandirla e leggerne gli effetti. Per giocarla trascinala dove vuoi, oppure fai doppio clic (doppio tocco sul telefono) e poi tocca una fortificazione illuminata. Puoi annullare finché non premi “Fine turno”. Massimo 4 carte per lato in ogni fortificazione.</li>
@@ -1429,6 +1429,8 @@ $('#app').addEventListener('click',e=>{
     case 'viewdeck':dvSel=null;deckView();scrollTo(0,0);return;
     case 'copydeck':{const dk=deckObj(pick);if(dk){const k=newKey();mine[k]={n:cleanN('Copia di '+dk.n),c:dk.c.slice()};saveMine();editKey=k;pick='m:'+k;mtab='pers';store.set('mtab',mtab);store.set('scelta',pick);bf='all';bk='all';builder();scrollTo(0,0)}return}
     case 'tutorial':tutorial();return;
+    case 'impdeck':importDeckUI();return;
+    case 'expdeck':{const dk=deckObj(pick);if(!dk)return;const t=deckText(dk);(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Testo del mazzo copiato: incollalo dove vuoi.',3500)).catch(()=>{const m=imodal(`<h3>Testo del mazzo</h3><textarea rows="12" style="width:100%;border-radius:10px;background:#0006;color:var(--ink);border:1px solid var(--line);padding:10px;font:inherit" readonly>${escH(t)}</textarea><div class="row"><button class="btn" data-im="no">Chiudi</button></div>`);m._h=()=>imodal('')});return}
     case 'profile':profileView();scrollTo(0,0);return;
     case 'lb':if(!ME){toast('Accedi con il tuo account per vedere la classifica.',3000);return}lbView();scrollTo(0,0);return;
     case 'avadj':if(ME){(async()=>{let src='';try{src=await idb.get('avsrc:'+ME.uid)}catch(e){}avEditor(okUrl(src)?src:ME.avatar)})()}return;
@@ -1801,6 +1803,27 @@ async function lbView(){view='lb';S=null;applyBg(pick);
   ${rest.length?`<div class="lbwrap"><table class="lb"><thead><tr><th>#</th><th>Giocatore</th><th>Punti</th><th title="Vinte">V</th><th title="Pareggi">P</th><th title="Perse">S</th><th title="Ritirate">R</th><th class="pc">% vinte</th></tr></thead><tbody>
   ${rest.map(r=>`<tr class="${ME&&r.uid===ME.uid?'me':''}"><td class="pos">${r.pos}</td><td><span class="lbn">${avHTML(r.avatar,r.name,'uav')}<b>${escH(r.name||'?')}</b></span></td><td class="pts">${r.points}</td><td>${r.wins||0}</td><td>${r.ties||0}</td><td>${r.losses||0}</td><td>${r.retreats||0}</td><td class="pc">${Math.round(r.pc*100)}%</td></tr>`).join('')}</tbody></table></div>`:''}`
   :'<p class="meta">Ancora nessuna partita online conclusa. Gioca contro un amico per entrare in classifica!</p>'}
+
+/* ---------- importa / esporta mazzo come testo ---------- */
+function deckText(dk){return `Mazzo: ${dk.n}\n`+dk.c.map(id=>DEF[id].n).join('\n')}
+function parseDeckText(txt){const byN={};for(const d of D){if(d.loc)continue;byN[norm(d.n)]=byN[norm(d.n)]||d.id;byN[norm(d.id)]=byN[norm(d.id)]||d.id}
+  let name='',ids=[],bad=[];
+  for(let raw of String(txt||'').split(/\r?\n|;/)){let l=raw.trim();if(!l)continue;
+    const mn=l.match(/^(?:#|mazzo\s*:|nome\s*:|deck\s*:)\s*(.+)$/i);if(mn){name=cleanN(mn[1]);continue}
+    let q=1;const mq=l.match(/^(\d+)\s*[x×]?\s+(.+)$/i)||l.match(/^(.+?)\s+[x×]\s*(\d+)$/i);if(mq){if(/^\d/.test(mq[1])){q=+mq[1];l=mq[2]}else{l=mq[1];q=+mq[2]}}
+    l=l.replace(/^[-•*·]\s*/,'').replace(/\s*\(.*\)\s*$/,'');const id=byN[norm(l)];
+    if(!id){bad.push(l);continue}for(let k=0;k<Math.max(1,q);k++)if(!ids.includes(id))ids.push(id)}
+  return {name,ids:ids.slice(0,12),extra:Math.max(0,ids.length-12),bad}}
+function importDeckUI(){const m=imodal(`<h3>Importa un mazzo</h3><p style="font-size:14px;color:var(--mut);margin:0 0 8px;text-align:left">Incolla il testo del mazzo: una carta per riga, con il nome della carta (in inglese, come nel gioco). Facoltativa una riga <b>Mazzo: nome</b>. Vanno bene anche “2x Nome carta” o elenchi con il trattino.</p>
+  <textarea id="imptxt" rows="10" style="width:100%;min-height:200px;border-radius:10px;border:1px solid var(--line);background:#0006;color:var(--ink);font:inherit;padding:10px" placeholder="Mazzo: Il mio Capitol&#10;Mitch Hunter&#10;Max Steiner&#10;…"></textarea>
+  <p id="impmsg" class="ipct" style="text-align:left;min-height:20px"></p>
+  <div class="row"><button class="btn brass" data-im="ok">Importa</button><button class="btn" data-im="no">Annulla</button></div>`);
+  setTimeout(()=>{const t=m.querySelector('#imptxt');if(t)t.focus()},50);
+  m._h=a=>{if(a==='no'){imodal('');return}if(a!=='ok')return;const r=parseDeckText(m.querySelector('#imptxt').value);const msg=m.querySelector('#impmsg');
+    if(!r.ids.length){msg.textContent=r.bad.length?`Nessuna carta riconosciuta. Controlla i nomi: ${r.bad.slice(0,4).join(', ')}…`:'Incolla prima il testo del mazzo.';return}
+    const k=newKey();mine[k]={n:r.name||'Mazzo importato',c:r.ids};saveMine();pick='m:'+k;store.set('scelta',pick);mtab='pers';store.set('mtab',mtab);imodal('');
+    toast(`Mazzo “${mine[k].n}” importato: ${r.ids.length}/12 carte${r.bad.length?`. Non riconosciute: ${r.bad.join(', ')}`:''}${r.extra?`. ${r.extra} carte in più ignorate`:''}.`,7000);
+    if(r.ids.length<12){editKey=k;builder()}else menu()}}
 
 let SPL=null;
 function splashSet(){const sp=document.querySelector('.splash');if(!sp)return;const ok=okUrl(SPL),pic=sp.querySelector('.sp-pic'),bl=sp.querySelector('.sp-blur');if(ok){pic.src=SPL;pic.hidden=false;bl.style.backgroundImage=`url(${SPL})`}else pic.hidden=true}
