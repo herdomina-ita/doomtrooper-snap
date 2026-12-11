@@ -376,10 +376,10 @@ body .gm .loc.locart{justify-content:space-between}
 .olink{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border:1px solid var(--brass);border-radius:6px;color:var(--brass);text-decoration:none;font-weight:600;font-size:15px;width:max-content;margin-top:6px}
 .dbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .crop .cropwrap{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:start;margin-top:10px}
-.cprev{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line)}.cprev img{display:block;width:100%}
+.cprev{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.cprev:active{cursor:grabbing}.cprev img{pointer-events:none;-webkit-user-drag:none}.cprev img{display:block;width:100%}
 .cbox{position:absolute;border:2px solid var(--brass);box-shadow:0 0 0 9999px #000a;pointer-events:none}
 .csl{display:grid;gap:8px}.crl{display:grid;gap:2px;font-weight:600}.crl input[type=range]{width:100%;min-height:32px;accent-color:#d2a74a}.crl.chk{display:flex;gap:8px;align-items:center;min-height:40px}.crl.chk input{width:22px;height:22px;accent-color:#d2a74a}
-@media(max-width:600px){.crop .cropwrap{grid-template-columns:minmax(0,1fr)}.cprev{max-width:170px;margin:0 auto}.csl{grid-template-columns:1fr 1fr;gap:6px 14px}.csl p{grid-column:1/-1}}
+@media(max-width:600px){.crop .cropwrap{grid-template-columns:minmax(0,1fr)}.cprev{max-width:240px;margin:0 auto}.csl{grid-template-columns:1fr 1fr;gap:6px 14px}.csl p{grid-column:1/-1}}
 .urlrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.urlrow input{flex:1 1 260px;min-height:44px;font:16px inherit;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:#0006;color:var(--ink)}
 .filebtn{position:relative;overflow:hidden}.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
 @media(max-width:600px){.card .art{height:76px}.card.hasart{padding-top:80px}}
@@ -390,7 +390,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'1.80'};
+const VER={n:'1.81'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -1394,10 +1394,24 @@ function cropHTML(){const K=CS();const ids=Object.keys(IMG).filter(k=>DEF[k]&&(c
  <label class="crl chk"><input type="checkbox" id="cropon" ${CROP.on?'checked':''}> Usa il ritaglio (nasconde il testo originale stampato sulla carta)</label>
  <div class="filters" style="margin:6px 0"><button data-cset="c" aria-pressed="${cset==='c'}">Carte</button><button data-cset="f" aria-pressed="${cset==='f'}">Fortificazioni</button></div>
  <div class="cropwrap">${full?`<div class="cprev"><img src="${full}" alt="Anteprima carta intera"><span class="cbox" id="cbox" style="left:${K.l}%;top:${K.t}%;width:${Math.min(K.w,100-K.l)}%;height:${Math.min(K.h,100-K.t)}%"></span></div>`:`<p class="meta">Carica almeno un’immagine ${cset==='f'?'di una fortificazione':'di una carta'} per vedere l’anteprima.</p>`}
- <div class="csl">${sl('t','Dall’alto',90)}${sl('h','Altezza',100)}${sl('l','Da sinistra',90)}${sl('w','Larghezza',100)}<p class="meta">${cset==='f'?'Questo ritaglio vale per le 15 fortificazioni: è l’immagine che si vede sul campo di battaglia.':'Questo ritaglio vale per guerrieri e carte di supporto.'} L’originale resta salvato: puoi cambiarlo quando vuoi.</p></div></div></details>`}
+ <div class="csl">${sl('t','Dall’alto',90)}${sl('h','Altezza',100)}${sl('l','Da sinistra',90)}${sl('w','Larghezza',100)}<p class="meta">${cset==='f'?'Questo ritaglio vale per le 15 fortificazioni: è l’immagine che si vede sul campo di battaglia.':'Questo ritaglio vale per guerrieri e carte di supporto.'} L’originale resta salvato: puoi cambiarlo quando vuoi.</p><p class="meta">Sull’anteprima: trascina per spostare il riquadro; rotellina del mouse (o due dita sul telefono) per ingrandirlo o ridurlo.</p></div></div></details>`}
 let cropT;
 function cropChanged(){CROP.saved=1;store.set('crop',CROP);store.set('cropf',CROPF);clearTimeout(cropT);cropT=setTimeout(async()=>{await cropAll();const g=$('#gpool');if(g){const pool=allCards().filter(d=>(bf==='all'||d.f===bf)&&kOK(d)).sort((a,b)=>a.f.localeCompare(b.f)||(a.c||0)-(b.c||0));g.innerHTML=poolG(pool)}},350)}
 $('#app').addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.crop;if(!k)return;const K=CS();K[k]=+e.target.value;const v=$('#cv-'+k);if(v)v.textContent=K[k]+'%';const b=$('#cbox');if(b){b.style.left=K.l+'%';b.style.top=K.t+'%';b.style.width=Math.min(K.w,100-K.l)+'%';b.style.height=Math.min(K.h,100-K.t)+'%'}cropChanged()});
+/* ritaglio: trascina per spostare, rotellina o due dita per ingrandire/ridurre */
+function cropSync(){const K=CS();for(const k of ['t','h','l','w']){K[k]=Math.round(K[k]);const r=document.querySelector(`[data-crop="${k}"]`);if(r)r.value=K[k];const v=$('#cv-'+k);if(v)v.textContent=K[k]+'%'}const b=$('#cbox');if(b){b.style.left=K.l+'%';b.style.top=K.t+'%';b.style.width=Math.min(K.w,100-K.l)+'%';b.style.height=Math.min(K.h,100-K.t)+'%'}cropChanged()}
+function cropClamp(K){K.w=Math.max(10,Math.min(100,K.w));K.h=Math.max(10,Math.min(100,K.h));K.l=Math.max(0,Math.min(100-K.w,K.l));K.t=Math.max(0,Math.min(100-K.h,K.t))}
+function cropScale(f){const K=CS();const cx=K.l+K.w/2,cy=K.t+K.h/2;let w=K.w*f,h=K.h*f;const m=Math.max(w,h);if(m>100){w=w*100/m;h=h*100/m}K.w=w;K.h=h;K.l=cx-w/2;K.t=cy-h/2;cropClamp(K)}
+{const P=new Map();let g0=null;
+ $('#app').addEventListener('pointerdown',e=>{const pv=e.target.closest('.cprev');if(!pv)return;e.preventDefault();pv.setPointerCapture&&pv.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});g0=null});
+ $('#app').addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const pv=document.querySelector('.cprev');if(!pv)return;const r=pv.getBoundingClientRect();const prev=P.get(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});const K=CS();
+   if(P.size===1){K.l+=(e.clientX-prev.x)/r.width*100;K.t+=(e.clientY-prev.y)/r.height*100;cropClamp(K)}
+   else{const [a,b]=[...P.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(g0){cropScale(g0/d)}g0=d}
+   cropSync()});
+ const up=e=>{P.delete(e.pointerId);g0=null};
+ $('#app').addEventListener('pointerup',up);$('#app').addEventListener('pointercancel',up);
+ $('#app').addEventListener('wheel',e=>{if(!e.target.closest('.cprev'))return;e.preventDefault();cropScale(e.deltaY>0?1.06:1/1.06);cropSync()},{passive:false});
+}
 $('#app').addEventListener('change',e=>{if(e.target.id==='cropon'){CROP.on=e.target.checked?1:0;cropChanged()}});
 function gallery(){
   view='imgs';const n=Object.keys(IMG).length;
@@ -1407,7 +1421,7 @@ function gallery(){
   <form class="urlrow" id="urlf"><input type="url" id="zipurl" placeholder="Link Dropbox al file ZIP o RAR" value="${zipUrl.replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';')}" aria-label="Link al file ZIP"><button class="btn brass" type="submit">${zipUrl?'Aggiorna dal link':'Importa da link'}</button></form></details>
   <div class="filters">${['all',...Object.keys(FAC)].map(f=>`<button data-gf="${f}" aria-pressed="${bf===f}">${f==='all'?'Tutte':FAC[f].n}</button>`).join('')}</div>${kfHTML()}</div>
   ${cropHTML()}
-  <details class="rules" id="spld"><summary>Immagine di apertura${okUrl(SPL)?' (1)':''}</summary>
+  ${isOwner()?`<details class="rules" id="spld"><summary>Immagine di apertura${okUrl(SPL)?' (1)':''}</summary>
   <p style="color:var(--mut);font-size:15px;margin:6px 0">Compare ogni volta che apri l’app, con la scritta Doomtrooper Snap che appare piano piano. Nello ZIP o RAR basta chiamare il file <b>intro.jpg</b> (o <b>apertura.jpg</b>).</p>
   <div class="dbtns"><label class="btn brass filebtn">${okUrl(SPL)?'Cambia immagine':'Scegli immagine'}<input type="file" accept="image/*" id="splf"></label>${okUrl(SPL)?'<button class="btn" data-act="clearspl">Togli immagine</button><button class="btn" data-act="splprev">Guarda l’apertura</button>':''}</div>
   ${okUrl(SPL)?`<div class="bfgrid"><span class="bgth" style="background-image:url(${SPL})"></span></div>`:''}</details>
@@ -1419,7 +1433,7 @@ function gallery(){
   <form class="urlrow" id="bfurlf" style="margin:8px 0"><input type="url" id="bfurl" placeholder="Link Dropbox a uno ZIP o RAR con i campi" value="${escH(bfUrl)}" aria-label="Link Dropbox dei campi di battaglia"><button class="btn brass" type="submit">Scarica dal link</button></form>
   <p style="color:var(--mut);font-size:14px;margin:0 0 8px">Con questo link separato ogni immagine dell’archivio diventa un campo di battaglia, qualunque nome abbia. Il link resta nel tuo profilo e lo puoi mandare agli amici insieme alle immagini delle carte.</p>
   <div class="dbtns"><label class="btn brass filebtn">Aggiungi sfondi<input type="file" accept="image/*" multiple id="bff"></label>${Object.keys(BFS).length?'<button class="btn" data-act="clearbf">Togli tutti gli sfondi del campo</button>':''}</div>
-  ${Object.keys(BFS).length?`<div class="bfgrid">${Object.keys(BFS).filter(k=>okUrl(BFS[k])).map(k=>`<span class="bgth" style="background-image:url(${BFS[k]})"></span>`).join('')}</div>`:''}</details>
+  ${Object.keys(BFS).length?`<div class="bfgrid">${Object.keys(BFS).filter(k=>okUrl(BFS[k])).map(k=>`<span class="bgth" style="background-image:url(${BFS[k]})"></span>`).join('')}</div>`:''}</details>`:''}
   <div class="detail" id="gd" style="--fc:${gSel?FAC[DEF[gSel].f].c:'var(--line)'}">${galDetail()}</div>
   <div class="pool" id="gpool">${poolG(pool)}</div>`;
 }
