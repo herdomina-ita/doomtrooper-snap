@@ -448,7 +448,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'2.18'};
+const VER={n:'2.19'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -495,11 +495,11 @@ const D=[
 // Bauhaus
 {id:'max',n:'Max Steiner',f:'bau',st:[4,7,9,8],c:5,p:7,imDS:1,t:IDS+' Continuo: le tue altre carte Bauhaus hanno +1 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x!==s&&x.owner===s.owner&&isF(x,'bau')?1:0,grant:(s,x)=>x.owner===s.owner&&isF(x,'bau')},
 {id:'valerie',n:'Valerie Duval',f:'bau',st:[8,4,8,8],c:5,p:7,needFoe:1,t:'Continuo: le tue Etoiles Mortant hanno +3. Alla rivelazione: −3 alla carta Legione Oscura nemica più forte qui.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='etoiles'?3:0,rev:c=>{const t=best(foes(c).filter(x=>isF(x,'leg')));if(t)hurt(c,t,3)}},
-{id:'blitzer',n:'Bauhaus Blitzer',f:'bau',st:[3,3,3,3],c:1,p:1,needFoe:1,t:'Alla rivelazione: −2 alla carta nemica più forte qui.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,2)}},
+{id:'blitzer',n:'Bauhaus Blitzer',f:'bau',st:[3,3,3,3],c:1,p:2,needFoe:1,t:'Alla rivelazione: −2 alla carta nemica più forte qui.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,2)}},
 {id:'dragoon',n:'Dragoon',f:'bau',st:[1,3,5,3],c:1,p:2,t:'Carica: alla rivelazione, +2 se qui non ci sono ancora carte nemiche.',rev:c=>{if(!foes(c).length)boost(c,2)}},
-{id:'etoiles',n:'Etoiles Mortant',f:'bau',st:[4,2,6,4],c:2,p:2,t:'Continuo: +3 se qui c’è una carta Legione Oscura nemica.',aura:self(legHere,3)},
+{id:'etoiles',n:'Etoiles Mortant',f:'bau',st:[4,2,6,4],c:2,p:3,t:'Continuo: +3 se qui c’è una carta Legione Oscura nemica.',aura:self(legHere,3)},
 {id:'hussar',n:'Hussar',f:'bau',st:[2,2,3,2],c:1,p:2,t:'Continuo: +2 se hai un Dragoon o un altro Hussar in gioco. Manovra: alla fine del turno dopo quello in cui è giocato, si sposta nella fortificazione dove stai perdendo di più.',aura:self(s=>inPlay(s.owner).some(y=>y!==s&&['dragoon','hussar'].includes(y.def.id)),2),eot:c=>maneuver(c)},
-{id:'ranger',n:'Venusian Ranger',f:'bau',st:[4,3,4,4],c:2,p:2,imDS:1,t:IDS+' Agguato nella giungla: fine del turno, +2 se qui non ci sono carte nemiche.',eot:c=>{if(!foes(c).length)boost(c,2)}},
+{id:'ranger',n:'Venusian Ranger',f:'bau',st:[4,3,4,4],c:2,p:3,imDS:1,t:IDS+' Agguato nella giungla: fine del turno, +2 se qui non ci sono carte nemiche.',eot:c=>{if(!foes(c).length)boost(c,2)}},
 // Capitol
 {id:'hunter',n:'Mitch Hunter',f:'cap',st:[4,7,7,7],c:4,p:5,imDS:1,t:IDS+' Continuo: le tue altre carte Capitol qui hanno +1 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'cap')?1:0,grant:(s,x)=>x.owner===s.owner&&x.loc===s.loc&&isF(x,'cap')},
 {id:'lane',n:'Lane Chung',f:'cap',st:[3,6,4,4],c:2,p:2,t:'Continuo: +4 se hai Pam Afton in gioco.',aura:self(s=>inPlay(s.owner).some(y=>y.def.id==='pam'),4)},
@@ -577,7 +577,7 @@ const D=[
 {id:'zenith',n:'Zenithian Soulslayer',f:'leg',st:[7,2,6,6],c:4,p:6,t:'Follia: alla rivelazione, −1 a tutte le carte nemiche in gioco. Seguace di Muawijhe.',rev:c=>inPlay(1-c.owner).slice().forEach(t=>hurt(c,t,1))},
 {id:'murdoch',n:'Edward S. Murdoch',f:'imp',st:[7,4,7,7],c:4,p:5,imDS:1,t:IDS+' Continuo: i tuoi Golden Lion hanno +2 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='lion'?2:0,grant:(s,x)=>x.owner===s.owner&&x.def.id==='lion'},
 {id:'mcbride',n:'Sgt. McBride',f:'imp',st:[5,5,4,5],c:3,p:4,t:'Continuo: i tuoi Blood Beret hanno +2.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='beret'?2:0},
-{id:'ex-bauhaus-freelancer',n:'Ex-Bauhaus Freelancer',f:'bau',st:[2,2,4,1],c:1,p:2,free:1,t:'Freelancer. Continuo: +1 se hai un’altra carta Bauhaus qui.',aura:self(s=>mates(s).some(y=>isF(y,'bau')),1)},
+{id:'ex-bauhaus-freelancer',n:'Ex-Bauhaus Freelancer',f:'bau',st:[2,2,4,1],c:1,p:2,free:1,t:'Freelancer. Continuo: +2 se hai un’altra carta Bauhaus qui.',aura:self(s=>mates(s).some(y=>isF(y,'bau')),2)},
 {id:'ex-capitol-freelancer',n:'Ex-Capitol Freelancer',f:'cap',st:[2,4,2,1],c:1,p:2,free:1,t:'Freelancer. Continuo: +1 se hai un’altra carta Capitol qui.',aura:self(s=>mates(s).some(y=>isF(y,'cap')),1)},
 {id:'ex-cybertronic-freelancer',n:'Ex-Cybertronic Freelancer',f:'cyb',st:[2,2,4,1],c:1,p:3,free:1,t:'Freelancer. Continuo: +2 se hai un’altra carta Cybertronic qui.',aura:self(s=>mates(s).some(y=>isF(y,'cyb')),2)},
 {id:'ex-imperial-freelancer',n:'Ex-Imperial Freelancer',f:'imp',st:[4,2,2,1],c:1,p:2,free:1,t:'Freelancer. Continuo: +1 se hai un’altra carta Imperial qui.',aura:self(s=>mates(s).some(y=>isF(y,'imp')),1)},
