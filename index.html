@@ -53,6 +53,17 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .olform{display:grid;gap:12px;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:18px}
 .olform label{display:grid;gap:4px;font-weight:600}.olform input{min-height:44px;font-size:16px;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:#0006;color:var(--ink)}
 .olme{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 16px}.olme b{font:900 24px 'Big Shoulders Display'}.olme span{color:var(--mut)}.olme .uav{width:48px;height:48px;font-size:22px}.mtop{margin:6px 0 14px}
+.fbk{justify-self:start;padding:7px 14px;border-radius:999px;border:1px solid var(--brass);background:#2a1d0899;color:var(--brass);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}.fbk:hover,.fbk:focus-visible{background:#3a2a0c}
+.fbstars{display:flex;gap:6px;justify-content:center;margin:6px 0 12px}.fbstars button{font-size:38px;line-height:1;background:none;border:0;cursor:pointer;color:#5a5040;padding:2px}.fbstars button.on{color:#f2c94c;text-shadow:0 0 10px #f2c94c88}
+.fbtxt{width:100%;min-height:130px;box-sizing:border-box;font:inherit;font-size:16px;padding:10px;border-radius:8px;border:1px solid var(--line);background:#0008;color:var(--ink);resize:vertical}
+.fbitem{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#0006}.fbitem .st{color:#f2c94c;font-size:18px;letter-spacing:2px}.fbitem p{margin:6px 0 0;white-space:pre-wrap}.fbavg{font-size:22px}.fbavg b{color:#f2c94c}
+.hero p.tag{margin:0;color:var(--mut);font-size:17px}
+.mmain{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mmain .btn{min-height:58px;font-size:19px}
+.mtiles{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+.mtile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:#0007;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-align:center;line-height:1.15}
+.mtile:hover,.mtile:focus-visible{border-color:var(--brass);background:#1a120688}
+.mtile.tutb{background:linear-gradient(135deg,#8fd0ff,#2f6fb0);color:#06203a;border-color:#bfe6ff;font-weight:700}.mtile i{font-style:normal;font-size:22px}.mtile small{font-size:11.5px;color:var(--mut)}.mtile.tutb small{color:#06203a}
+@media (max-width:700px){.mmain{grid-template-columns:1fr}.mmain .btn{min-height:52px}.mtiles{grid-template-columns:repeat(3,1fr)}}
 #auctl{position:fixed;left:10px;bottom:10px;z-index:90;display:flex;gap:6px}#auctl button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#16150fdd;color:var(--ink);font-size:18px;cursor:pointer;opacity:.55}#auctl button.on{opacity:1;border-color:#e0b04a}.frrow{cursor:pointer;padding:6px 8px;border-radius:10px}.frrow:hover{background:#ffffff0d}
 .deckzone{display:flex;flex-wrap:wrap;gap:8px;min-height:120px;padding:10px;border:2px dashed #e0b04a66;border-radius:14px;background:#0005}
 .deckzone .card{width:112px}
@@ -427,7 +438,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'2.15'};
+const VER={n:'2.16'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -482,11 +493,11 @@ const D=[
 // Capitol
 {id:'hunter',n:'Mitch Hunter',f:'cap',st:[4,7,7,7],c:4,p:5,imDS:1,t:IDS+' Continuo: le tue altre carte Capitol qui hanno +1 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'cap')?1:0,grant:(s,x)=>x.owner===s.owner&&x.loc===s.loc&&isF(x,'cap')},
 {id:'lane',n:'Lane Chung',f:'cap',st:[3,6,4,4],c:2,p:2,t:'Continuo: +4 se hai Pam Afton in gioco.',aura:self(s=>inPlay(s.owner).some(y=>y.def.id==='pam'),4)},
-{id:'pam',n:'Pam Afton',f:'cap',st:[2,5,4,4],c:2,p:3,t:'Alla rivelazione: se Lane Chung è nel tuo mazzo, mettilo in mano.',rev:c=>tutor(c.owner,'lane')},
+{id:'pam',n:'Pam Afton',f:'cap',st:[2,5,4,4],c:2,p:4,t:'Alla rivelazione: se Lane Chung è nel tuo mazzo, mettilo in mano.',rev:c=>tutor(c.owner,'lane')},
 {id:'bob',n:'Big Bob Watts',f:'cap',st:[5,8,7,7],c:4,p:6,imDS:1,t:IDS+' Continuo: i tuoi Free Marine e Infantry hanno +1.',aura:(s,x)=>x.owner===s.owner&&['marine','infantry'].includes(x.def.id)?1:0},
 {id:'marine',n:'Free Marine',f:'cap',st:[4,6,4,5],c:3,p:4,imAll:1,t:'Le carte nemiche non possono colpirlo con le loro abilità.'},
 {id:'infantry',n:'Infantry',f:'cap',st:[2,3,2,2],c:1,p:1,rev:fs,fsx:1,t:FS},
-{id:'banshee',n:'Martian Banshee',f:'cap',st:[1,5,3,3],c:1,p:1,rev:fs,fsx:1,t:FS},
+{id:'banshee',n:'Martian Banshee',f:'cap',st:[1,5,3,3],c:1,p:2,rev:fs,fsx:1,t:FS},
 {id:'sealion',n:'Sea Lion',f:'cap',st:[3,4,4,4],c:2,p:2,needFoe:1,rev:slay(2),t:'Sterminatore: alla rivelazione, distruggi una carta nemica qui con potere 2 o meno. Dopo che giochi un’altra carta qui, +1.',onPlayHere:(w,c)=>boost(w,1)},
 {id:'sunset',n:'Sunset Striker',f:'cap',st:[3,3,3,3],c:1,p:1,t:'Continuo: +1 per ogni altra tua carta Capitol qui (massimo +3).',aura:(s,x)=>x===s?Math.min(3,mates(s).filter(y=>isF(y,'cap')).length):0},
 // Imperial
@@ -494,7 +505,7 @@ const D=[
 {id:'beret',n:'Blood Beret',f:'imp',st:[4,4,3,4],c:2,p:3,imDS:1,needFoe:1,t:IDS+' Commando: alla rivelazione, attacca la carta nemica più forte qui con potere uguale o minore del suo e la distrugge, ma perde 1 potere.',rev:c=>attack(c,1)},
 {id:'clansman',n:'Clansman',f:'imp',st:[4,2,3,3],c:1,p:2,t:'Continuo: +2 se qui c’è una carta Legione Oscura nemica.',aura:self(legHere,2)},
 {id:'lion',n:'Golden Lion',f:'imp',st:[3,3,3,3],c:1,p:1,t:'Continuo: +1 per ogni altra tua carta Imperial qui.',aura:(s,x)=>x===s?mates(s).filter(y=>isF(y,'imp')).length:0},
-{id:'rams',n:'Rams Air Cavalry',f:'imp',st:['–',4,6,5],c:3,p:4,t:'Aviotrasportata: alla rivelazione, −1 alla carta nemica più forte in ognuna delle altre fortificazioni.',rev:c=>S.locs.forEach((L,i)=>{if(i!==c.loc){const t=best(L.cards[1-c.owner]);if(t)hurt(c,t,1)}})},
+{id:'rams',n:'Rams Air Cavalry',f:'imp',st:['–',4,6,5],c:3,p:3,t:'Aviotrasportata: alla rivelazione, −1 alla carta nemica più forte in ognuna delle altre fortificazioni.',rev:c=>S.locs.forEach((L,i)=>{if(i!==c.loc){const t=best(L.cards[1-c.owner]);if(t)hurt(c,t,1)}})},
 {id:'trevor',n:'Airman Trevor Bartholomew',f:'imp',st:['–',6,8,7],c:4,p:5,needFoe:1,t:'Continuo: le tue Rams Air Cavalry hanno +3. Alla rivelazione: −1 alla carta nemica più forte qui.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='rams'?3:0,rev:c=>{const t=best(foes(c));if(t)hurt(c,t,1)}},
 {id:'rogue',n:'Rogue',f:'imp',st:[5,3,4,4],c:2,p:2,t:'Continuo: +2 se è la tua unica carta Imperial qui.',aura:self(s=>!mates(s).some(y=>isF(y,'imp')),2)},
 {id:'trencher',n:'Trencher',f:'imp',st:[3,2,2,3],c:1,p:1,t:'Continuo: +3 se è la tua unica carta qui (si è scavato una buca).',aura:self(s=>!mates(s).length,3)},
@@ -506,26 +517,26 @@ const D=[
 {id:'samurai',n:'Samurai',f:'mis',st:[3,3,3,3],c:1,p:2,rev:fs,fsx:1,t:FS},
 {id:'suicide',n:'Suicide Warhead',f:'mis',st:[10,0,0,3],c:3,p:0,imDS:1,needFoe:1,t:IDS+' Kamikaze: alla rivelazione, distrugge la carta nemica più forte qui con potere 7 o meno, poi si distrugge.',rev:c=>{slay(7)(c);kill(c,c)}},
 {id:'yojimbo',n:'Yojimbo',f:'mis',st:[7,5,7,7],c:4,p:5,t:'Continuo: le tue altre carte Mishima qui hanno +2; i tuoi Hatamoto ovunque hanno +2.',aura:(s,x)=>x!==s&&x.owner===s.owner?((x.loc===s.loc&&isF(x,'mis')?2:0)+(x.def.id==='hatamoto'?2:0)):0},
-{id:'warhead',n:'Combat Warhead',f:'mis',st:[4,4,3,4],c:2,p:3,imDS:1,t:IDS+' Continuo: +1 per ogni altra tua carta Mishima qui.',aura:(s,x)=>x===s?mates(s).filter(y=>isF(y,'mis')).length:0},
+{id:'warhead',n:'Combat Warhead',f:'mis',st:[4,4,3,4],c:2,p:4,imDS:1,t:IDS+' Continuo: +1 per ogni altra tua carta Mishima qui.',aura:(s,x)=>x===s?mates(s).filter(y=>isF(y,'mis')).length:0},
 // Cybertronic
 {id:'chasseur',n:'Chasseur',f:'cyb',st:[4,3,4,4],c:2,p:3,imDS:1,t:IDS+' Tattiche di squadra: continuo, +2 se qui hai un’altra carta Cybertronic.',aura:self(s=>mates(s).some(y=>isF(y,'cyb')),2)},
 {id:'chemiman',n:'Chemiman',f:'cyb',st:[4,4,4,4],c:2,p:4,imDS:1,copier:1,t:IDS+' Imitazione: alla rivelazione, copia l’effetto alla rivelazione dell’ultima altra tua carta giocata qui.',rev:c=>copyRev(c)},
 {id:'cuirassier',n:'Cuirassier',f:'cyb',st:[5,2,4,5],c:3,p:5,imDS:1,needFoe:1,t:IDS+' Assalto corazzato: alla rivelazione, −2 alla carta nemica più forte qui.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,2)}},
 {id:'machinator',n:'Machinator',f:'cyb',st:[3,3,3,3],c:1,p:2,imDS:1,t:IDS+' Alla rivelazione: +1 a ogni altra tua carta Cybertronic qui.',rev:c=>mates(c).filter(y=>isF(y,'cyb')).forEach(t=>boost(t,1))},
 {id:'twitcher',n:'Twitcher',f:'cyb',st:[2,2,2,2],c:1,p:3,t:'Alla rivelazione: se qui hai un’altra carta Cybertronic, pesca una carta.',rev:c=>{if(mates(c).some(y=>isF(y,'cyb')))draw(c.owner)}},
-{id:'mp',n:'Cybercurity MP',f:'cyb',st:[3,3,4,3],c:1,p:1,imDS:1,t:IDS+' Alla rivelazione: +1 a tutte le tue altre carte qui.',rev:c=>mates(c).forEach(t=>boost(t,1))},
+{id:'mp',n:'Cybercurity MP',f:'cyb',st:[3,3,4,3],c:1,p:3,imDS:1,t:IDS+' Alla rivelazione: +1 a tutte le tue altre carte qui.',rev:c=>mates(c).forEach(t=>boost(t,1))},
 {id:'fayklaus',n:'Fay & Klaus',f:'cyb',st:[3,3,3,5],c:3,p:4,imDS:1,t:IDS+' Continuo: +2 per ogni altra tua carta Cybertronic qui.',aura:(s,x)=>x===s?2*mates(s).filter(y=>isF(y,'cyb')).length:0},
 // Fratellanza
-{id:'archangel',n:'Archangel',f:'fra',st:[3,3,3,3],c:1,p:1,t:'Alla rivelazione: +2 a un’altra tua carta qui.',rev:c=>{const t=rnd(mates(c));if(t)boost(t,2)}},
+{id:'archangel',n:'Archangel',f:'fra',st:[3,3,3,3],c:1,p:1,t:'Alla rivelazione: +3 a un’altra tua carta qui.',rev:c=>{const t=rnd(mates(c));if(t)boost(t,3)}},
 {id:'nikodemus',n:'Archinquisitor Nikodemus',f:'fra',st:[8,8,8,9],c:6,p:8,imDS:1,t:IDS+' Continuo: le tue altre carte qui hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc?1:0},
 {id:'laura',n:'Blessed Vestal Laura',f:'fra',st:[4,4,4,5],c:3,p:4,t:'Continuo: le tue Valkyrie hanno +3; le tue altre carte della Fratellanza qui sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='valkyrie'?3:0,grant:(s,x)=>x.owner===s.owner&&x.loc===s.loc&&isF(x,'fra')},
 {id:'dominic',n:'Cardinal Dominic',f:'fra',st:[10,7,10,10],c:6,p:9,imDS:1,needFoe:1,t:IDS+' Alla rivelazione: distrugge la carta Legione Oscura nemica più forte qui.',rev:c=>{const t=best(foes(c).filter(x=>isF(x,'leg')&&!immune(x,c)));if(t)kill(c,t)}},
 {id:'crenshaw',n:'Crenshaw the Mortificator',f:'fra',st:[3,7,8,7],c:4,p:4,needFoe:1,t:'Continuo: i tuoi Mortificator hanno +2. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='mortificator'?2:0,rev:slay(3)},
-{id:'inquisitor',n:'Inquisitor',f:'fra',st:[4,4,4,4],c:2,p:3,needFoe:1,t:'Esorcismo: alla rivelazione, −3 alla carta Legione Oscura nemica più forte qui.',rev:c=>{const t=best(foes(c).filter(x=>isF(x,'leg')));if(t)hurt(c,t,3)}},
-{id:'majoris',n:'Inquisitor Majoris',f:'fra',st:[7,7,7,8],c:5,p:6,needFoe:1,t:'Alla rivelazione: −2 a ogni carta Legione Oscura nemica qui.',rev:c=>foes(c).filter(x=>isF(x,'leg')).forEach(t=>hurt(c,t,2))},
+{id:'inquisitor',n:'Inquisitor',f:'fra',st:[4,4,4,4],c:2,p:3,needFoe:1,t:'Esorcismo: alla rivelazione, −3 alla carta Legione Oscura nemica più forte qui; se non ce ne sono, −2 alla carta nemica più forte qui.',rev:c=>{const t=best(foes(c).filter(x=>isF(x,'leg')));if(t)hurt(c,t,3);else{const u=best(foes(c));if(u)hurt(c,u,2)}}},
+{id:'majoris',n:'Inquisitor Majoris',f:'fra',st:[7,7,7,8],c:5,p:6,needFoe:1,t:'Alla rivelazione: −2 a ogni carta Legione Oscura nemica qui e −1 a ogni altra carta nemica qui.',rev:c=>foes(c).slice().forEach(t=>hurt(c,t,isF(t,'leg')?2:1))},
 {id:'keeper',n:'Keeper of the Art',f:'fra',st:[3,3,5,4],c:2,p:3,t:'Continuo: le tue altre carte della Fratellanza qui hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'fra')?1:0},
 {id:'mortificator',n:'Mortificator',f:'fra',st:[3,3,3,3],c:1,p:1,needFoe:1,rev:slay(2),t:'Alla rivelazione: distruggi una carta nemica qui con potere 2 o meno.'},
-{id:'mystic',n:'Mystic',f:'fra',st:[4,4,4,5],c:3,p:3,t:'Alla rivelazione: +1 a tutte le tue altre carte qui. Fine del turno: se stai vincendo qui peschi una carta, altrimenti +1.',rev:c=>mates(c).forEach(t=>boost(t,1)),eot:c=>{if(locWin(c.loc)===c.owner)draw(c.owner);else boost(c,1)}},
+{id:'mystic',n:'Mystic',f:'fra',st:[4,4,4,5],c:3,p:4,t:'Alla rivelazione: +1 a tutte le tue altre carte qui. Fine del turno: se stai vincendo qui peschi una carta, altrimenti +1.',rev:c=>mates(c).forEach(t=>boost(t,1)),eot:c=>{if(locWin(c.loc)===c.owner)draw(c.owner);else boost(c,1)}},
 {id:'revisor',n:'Revisor',f:'fra',st:[3,3,3,3],c:1,p:1,needFoe:1,t:'Manipolazione: alla rivelazione, sposta la carta nemica più forte di qui in un’altra fortificazione.',rev:c=>{const t=best(foes(c).filter(x=>!immune(x,c)));if(t)move(c,t)}},
 {id:'sacred',n:'Sacred Warrior',f:'fra',st:[3,3,3,3],c:1,p:1,t:'Alla rivelazione: +1 a tutte le tue altre carte qui.',rev:c=>mates(c).forEach(t=>boost(t,1))},
 {id:'valkyrie',n:'Valkyrie',f:'fra',st:[3,3,3,3],c:1,p:1,t:'Premonizione: alla rivelazione, pesca una carta.',rev:c=>draw(c.owner)},
@@ -534,9 +545,9 @@ const D=[
 {id:'necro',n:'Necromutant',f:'leg',st:[4,4,4,4],c:2,p:3,t:'Contagio: a fine turno, se qui c’è spazio, si moltiplica (al massimo 2 copie). Seguace di Algeroth.',eot:c=>multiply(c,2)},
 {id:'razide',n:'Razide',f:'leg',st:[9,2,7,7],c:4,p:6,t:'Furia: continuo, +3 se qui c’è una carta nemica più forte di lui. Seguace di Algeroth.',aura:self(s=>foes(s).some(y=>y.def.p+y.mod>s.def.p+s.mod),3)},
 {id:'billy',n:'Billy',f:'leg',st:[4,4,4,5],c:3,p:3,needFoe:1,t:'Eretico: alla rivelazione, −2 a una carta nemica casuale qui.',rev:c=>{const t=rnd(foes(c));if(t)hurt(c,t,2)}},
-{id:'blessedleg',n:'Blessed Legionnaire',f:'leg',st:[2,2,1,3],c:1,p:2,needFoe:1,rev:slay(2),t:'Alla rivelazione: distruggi una carta nemica qui con potere 2 o meno.'},
+{id:'blessedleg',n:'Blessed Legionnaire',f:'leg',st:[2,2,1,3],c:1,p:3,needFoe:1,rev:slay(2),t:'Alla rivelazione: distruggi una carta nemica qui con potere 2 o meno.'},
 {id:'cairath',n:'Cairath',f:'leg',st:[8,2,6,6],c:4,p:5,needFoe:1,rev:slay(4),t:'Alla rivelazione: distruggi una carta nemica qui con potere 4 o meno. Fine del turno: +1.',eot:c=>boost(c,1)},
-{id:'callisto',n:'Callistonian Intruder',f:'leg',st:[4,4,6,6],c:4,p:5,regen:1,t:'Rigenerazione: quando viene distrutta, torna nella tua mano. Infiltrato: fine del turno, +2 se qui non ci sono carte nemiche.',eot:c=>{if(!foes(c).length)boost(c,2)}},
+{id:'callisto',n:'Callistonian Intruder',f:'leg',st:[4,4,6,6],c:4,p:6,regen:1,t:'Rigenerazione: quando viene distrutta, torna nella tua mano. Infiltrato: fine del turno, +2 se qui non ci sono carte nemiche.',eot:c=>{if(!foes(c).length)boost(c,2)}},
 {id:'centurion',n:'Centurion',f:'leg',st:[4,4,4,5],c:3,p:3,t:'Alla rivelazione: chiama qui 1 Legionario Non Morto (potere 1). Continuo: le tue altre carte Legione Oscura qui hanno +1.',rev:c=>summon(c,'tok-leg',1),aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'leg')?1:0},
 {id:'child',n:'Child of Ilian',f:'leg',st:[1,3,2,2],c:1,p:2,t:'Vuoto: alla rivelazione, elimina le prime 2 carte dal mazzo avversario. Seguace di Ilian.',rev:c=>mill(1-c.owner,2)},
 {id:'curator',n:'Curator',f:'leg',st:[3,4,3,4],c:2,p:3,needFoe:1,t:'Contagio: alla rivelazione, −1 a tutte le carte nemiche qui. Seguace di Demnogonis.',rev:c=>foes(c).slice().forEach(t=>hurt(c,t,1))},
@@ -545,12 +556,12 @@ const D=[
 {id:'fury',n:'Immaculate Fury',f:'leg',st:[5,12,7,8],c:5,p:8,needFoe:1,t:'Massacro: alla rivelazione, distrugge tutte le carte nemiche di costo 1 qui. Seguace di Algeroth.',rev:c=>{for(const t of foes(c).filter(x=>x.def.c===1))kill(c,t)}},
 {id:'legsemai',n:'Legionnaire of Semai',f:'leg',st:[1,2,3,2],c:1,p:2,t:'Rancore: continuo, +2 se una tua carta è già stata distrutta. Seguace di Semai.',aura:self(s=>S.grave[s.owner].length>0,2)},
 {id:'nepalg',n:'Nepharite of Algeroth',f:'leg',st:[11,5,6,8],c:5,p:6,imArt:1,t:'Immune all’Arte. Continuo: le tue altre carte Legione Oscura qui hanno +2. Signore della morte: +1 ogni volta che una carta viene distrutta (massimo +4).',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'leg')?2:0,onDeath:(w,t)=>{if(w!==t&&(w.dk||0)<4){w.dk=(w.dk||0)+1;boost(w,1)}}},
-{id:'nepdem',n:'Nepharite of Demnogonis',f:'leg',st:[4,5,2,5],c:3,p:4,imArt:1,regen:1,needFoe:1,t:'Immune all’Arte. Rigenerazione. Alla rivelazione: −1 a tutte le carte nemiche qui.',rev:c=>foes(c).slice().forEach(t=>hurt(c,t,1))},
+{id:'nepdem',n:'Nepharite of Demnogonis',f:'leg',st:[4,5,2,5],c:3,p:5,imArt:1,regen:1,needFoe:1,t:'Immune all’Arte. Rigenerazione. Alla rivelazione: −1 a tutte le carte nemiche qui.',rev:c=>foes(c).slice().forEach(t=>hurt(c,t,1))},
 {id:'nepili',n:'Nepharite of Ilian',f:'leg',st:[8,5,4,7],c:3,p:5,imArt:1,needFoe:1,rev:slay(4),t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 4 o meno.'},
 {id:'nepmua',n:'Nepharite of Muawijhe',f:'leg',st:[6,8,3,7],c:3,p:5,imArt:1,needFoe:1,t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno; se ci riesci, aggiungi uno Screaming Legionnaire alla tua mano.',rev:c=>{if(slay(3)(c))give(c.owner,'screaming')}},
 {id:'nepsem',n:'Nepharite of Semai',f:'leg',st:[5,4,5,6],c:3,p:5,imArt:1,needFoe:1,t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno; se ci riesci, aggiungi uno Screaming Legionnaire alla tua mano.',rev:c=>{if(slay(3)(c))give(c.owner,'screaming')}},
-{id:'pretorian',n:'Pretorian Stalker',f:'leg',st:[12,3,8,7],c:4,p:6,imAll:1,t:'Predatore invisibile: le carte nemiche non possono colpirlo con le loro abilità. Seguace di Algeroth.'},
-{id:'screaming',n:'Screaming Legionnaire',f:'leg',st:[3,2,1,3],c:1,p:2,t:'Vento di Follia: alla rivelazione, −1 a tutte le altre carte qui, anche alle tue.',rev:c=>{mates(c).forEach(t=>hurt(c,t,1));foes(c).slice().forEach(t=>hurt(c,t,1))}},
+{id:'pretorian',n:'Pretorian Stalker',f:'leg',st:[12,3,8,7],c:4,p:5,imAll:1,t:'Predatore invisibile: le carte nemiche non possono colpirlo con le loro abilità. Seguace di Algeroth.'},
+{id:'screaming',n:'Screaming Legionnaire',f:'leg',st:[3,2,1,3],c:1,p:3,t:'Vento di Follia: alla rivelazione, −1 a tutte le altre carte qui, anche alle tue.',rev:c=>{mates(c).forEach(t=>hurt(c,t,1));foes(c).slice().forEach(t=>hurt(c,t,1))}},
 {id:'templar',n:'Templar',f:'leg',st:[4,7,5,6],c:4,p:6,needFoe:1,t:'Alla rivelazione: −2 alla carta nemica più forte qui (−4 se è della Fratellanza). Seguace di Ilian.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,isF(t,'fra')?4:2)}},
 {id:'undead',n:'Undead Legionnaire',f:'leg',st:[3,1,2,2],c:1,p:2,regen:1,regenX2:1,t:'Non muore mai: quando viene distrutta, torna nella tua mano; le prime 2 volte col potere raddoppiato (massimo 8). Seguace di Algeroth.'},
 {id:'zenith',n:'Zenithian Soulslayer',f:'leg',st:[7,2,6,6],c:4,p:6,t:'Follia: alla rivelazione, −1 a tutte le carte nemiche in gioco. Seguace di Muawijhe.',rev:c=>inPlay(1-c.owner).slice().forEach(t=>hurt(c,t,1))},
@@ -558,9 +569,9 @@ const D=[
 {id:'mcbride',n:'Sgt. McBride',f:'imp',st:[5,5,4,5],c:3,p:4,t:'Continuo: i tuoi Blood Beret hanno +2.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='beret'?2:0},
 {id:'ex-bauhaus-freelancer',n:'Ex-Bauhaus Freelancer',f:'bau',st:[2,2,4,1],c:1,p:2,free:1,t:'Freelancer. Continuo: +1 se hai un’altra carta Bauhaus qui.',aura:self(s=>mates(s).some(y=>isF(y,'bau')),1)},
 {id:'ex-capitol-freelancer',n:'Ex-Capitol Freelancer',f:'cap',st:[2,4,2,1],c:1,p:2,free:1,t:'Freelancer. Continuo: +1 se hai un’altra carta Capitol qui.',aura:self(s=>mates(s).some(y=>isF(y,'cap')),1)},
-{id:'ex-cybertronic-freelancer',n:'Ex-Cybertronic Freelancer',f:'cyb',st:[2,2,4,1],c:1,p:2,free:1,t:'Freelancer. Continuo: +1 se hai un’altra carta Cybertronic qui.',aura:self(s=>mates(s).some(y=>isF(y,'cyb')),1)},
+{id:'ex-cybertronic-freelancer',n:'Ex-Cybertronic Freelancer',f:'cyb',st:[2,2,4,1],c:1,p:3,free:1,t:'Freelancer. Continuo: +2 se hai un’altra carta Cybertronic qui.',aura:self(s=>mates(s).some(y=>isF(y,'cyb')),2)},
 {id:'ex-imperial-freelancer',n:'Ex-Imperial Freelancer',f:'imp',st:[4,2,2,1],c:1,p:2,free:1,t:'Freelancer. Continuo: +1 se hai un’altra carta Imperial qui.',aura:self(s=>mates(s).some(y=>isF(y,'imp')),1)},
-{id:'ex-mishima-freelancer',n:'Ex-Mishima Freelancer',f:'mis',st:[3,3,3,1],c:1,p:2,free:1,t:'Freelancer. Continuo: +1 se hai un’altra carta Mishima qui.',aura:self(s=>mates(s).some(y=>isF(y,'mis')),1)},
+{id:'ex-mishima-freelancer',n:'Ex-Mishima Freelancer',f:'mis',st:[3,3,3,1],c:1,p:2,free:1,t:'Freelancer. Continuo: +2 se hai un’altra carta Mishima qui.',aura:self(s=>mates(s).some(y=>isF(y,'mis')),2)},
 // Cartello
 {id:'nick',n:'Agent Nick Michaels',f:'car',st:[4,4,4,4],c:2,p:2,t:'Alla rivelazione: pesca una carta.',rev:c=>draw(c.owner)}
 ];
@@ -1003,8 +1014,8 @@ for(const L of LOCS){DEF[L.id]={id:L.id,n:L.n,f:L.f,k:'fo',c:'',p:0,sup:1,loc:1,
 
 
 const DECKS=[
-{id:'vm',n:'Venere e Marte',d:'Bauhaus e Capitol: fanteria, cecchini, Max Steiner e Mitch Hunter, con le armi d’ordinanza.',c:['hussar','infantry','banshee','sunset','ranger','etoiles','pam','lane','hunter','max','violator-sword','sherman-74-model-13-bolter']},
-{id:'cs',n:'Clan e Samurai',d:'Imperial e Mishima: mischia, kamikaze e leader, con claymore e scalper.',c:['samurai','clansman','lion','beret','rogue','hatamoto','suicide','tatsu','yojimbo','gallagher','clansman-claymore','scalper']},
+{id:'vm',n:'Venere e Marte',d:'Bauhaus e Capitol: Hussar e Dragoon, Sea Lion, Free Marine, Max Steiner e Mitch Hunter, con le armi d’ordinanza.',c:['hussar','dragoon','sunset','ranger','etoiles','sealion','pam','marine','hunter','max','violator-sword','sherman-74-model-13-bolter']},
+{id:'cs',n:'Clan e Samurai',d:'Imperial e Mishima: mischia, kamikaze, Blood Beret con il sergente McBride, Tatsu e Yojimbo, con claymore e scalper.',c:['samurai','clansman','lion','beret','rogue','hatamoto','suicide','tatsu','yojimbo','mcbride','clansman-claymore','scalper']},
 {id:'fr',n:'La Fratellanza',d:'L’Arte: potenziamenti, esorcismi e il Cardinale Dominic.',c:['mortificator','archangel','valkyrie','keeper','inquisitor','mystic','laura','crenshaw','majoris','dominic','elemental-bolt','exorcise-dark-influences']},
 {id:'la',n:'Legione di Algeroth',d:'Forza bruta e doni oscuri: Necromutant, Razide, Immaculate Fury e Alakhai.',c:['undead','heretic','child','necro','centurion','razide','pretorian','ezoghoul','fury','alakhai','dark-fire','dimensional-warp']},
 {id:'ap',n:'Gli Apostoli Oscuri',d:'Simmetria Oscura: Nephariti che uccidono, corrompono e rigenerano.',c:['blessedleg','screaming','nepdem','cairath','callisto','templar','nepili','nepmua','nepsem','nepalg','insane-dance','infection']},
@@ -1012,7 +1023,7 @@ const DECKS=[
 {id:'f-bau',n:'Bauhaus',d:'Solo Bauhaus: Venusian Ranger e Etoiles Mortant guidati da Max Steiner e Valerie Duval, con il carro Wolfclaw.',c:['hussar','dragoon','blitzer','ex-bauhaus-freelancer','ranger','etoiles','valerie','max','violator-sword','composite-armor','bauhaus-great-infurior','t-32-wolfclaw-jbt']},
 {id:'f-cap',n:'Capitol',d:'Solo Capitol: fanteria, Sunset Striker, Free Marine e Big Bob Watts, con il velivolo Purple Shark.',c:['infantry','banshee','sunset','ex-capitol-freelancer','sealion','lane','pam','marine','hunter','bob','sherman-74-model-13-bolter','purple-shark']},
 {id:'f-imp',n:'Imperial',d:'Solo Imperial: Clansman, Golden Lion e Blood Beret con Gallagher, Murdoch e McBride, più la cavalleria aerea.',c:['clansman','lion','rogue','beret','wolfbane','rams','mcbride','trevor','murdoch','gallagher','clansman-claymore','hmg-mk-xixb-charger']},
-{id:'f-mis',n:'Mishima',d:'Solo Mishima: Samurai, Hatamoto e Suicide Warhead con Tatsu e Yojimbo, più l’aereo Kamikaze.',c:['samurai','ex-mishima-freelancer','hatamoto','warhead','suicide','tatsu','yojimbo','scalper','lucky-shot','sworn-vengeance','exonerated-ronin','fukimura-no-12-kamikaze']},
+{id:'f-mis',n:'Mishima',d:'Solo Mishima: due Samurai, Hatamoto e Suicide Warhead con Tatsu e Yojimbo, più l’aereo Kamikaze.',c:['samurai','ex-mishima-freelancer','hatamoto','warhead','suicide','tatsu','yojimbo','scalper','lucky-shot','sworn-vengeance','samurai','fukimura-no-12-kamikaze']},
 {id:'f-cyb',n:'Cybertronic',d:'Solo Cybertronic: guerrieri immuni alla Simmetria Oscura, Fay & Klaus, il Ticker e l’aereo CAP 7000P.',c:['twitcher','machinator','mp','ex-cybertronic-freelancer','chasseur','chemiman','cuirassier','fayklaus','punisher-blade','ticker','cybernetic-power-arm','cap-7000p']}
 ];
 
@@ -1399,10 +1410,12 @@ function menu(){if(ME&&typeof FRPT!=='undefined'&&friends().length&&Date.now()-F
   if(!deckObj(pick)){pick=firstOk();store.set('scelta',pick)}
   const md=mineList().map(x=>({...x,d:x.ok?'Tuo · '+sm(x.c):`Tuo · ${x.c.length}/12 carte, da completare`})),gd=gotList().map(x=>({...x,d:'Ricevuto · '+sm(x.c)})),bd=DECKS.map(x=>deckObj(x.id)).filter(Boolean);
   const pd=deckObj(pick);const tab=mtab||(pd&&!pd.base?'pers':'base');
-  $('#app').innerHTML=`<section class="hero">${ME?`<div class="ubadge"><button class="ubtn" data-act="profile" aria-label="Il tuo profilo">${avHTML(ME.avatar,ME.name,'uav')}<b>${escH(ME.name)}</b></button><button class="btn" data-act="ollogout">Esci</button></div>`:`<div class="ubadge"><b>Senza account</b><button class="btn brass" data-act="tologin">Accedi</button></div>`}<span class="ver">Revisione ${VER.n}</span><h1>Doomtrooper Snap</h1><p>Tre fortificazioni, sei turni, dodici carte. Schiera i Doomtrooper delle Corporazioni o le orde della Legione Oscura e conquista due fortificazioni su tre.</p>
+  $('#app').innerHTML=`<section class="hero">${ME?`<div class="ubadge"><button class="ubtn" data-act="profile" aria-label="Il tuo profilo">${avHTML(ME.avatar,ME.name,'uav')}<b>${escH(ME.name)}</b></button><button class="btn" data-act="ollogout">Esci</button></div>`:`<div class="ubadge"><b>Senza account</b><button class="btn brass" data-act="tologin">Accedi</button></div>`}<span class="ver">Revisione ${VER.n}</span><button class="fbk" data-act="feedback">⭐ Aiutaci a migliorare</button><h1>Doomtrooper Snap</h1><p class="tag">Tre fortificazioni, sei turni, dodici carte: conquistane due su tre.</p>
   <div class="row"><span class="cubes"><span class="cube"></span> ${cubes} Potere</span><span style="color:var(--mut)">Vittorie ${record.v} · Sconfitte ${record.s}</span></div></section>
-  <div class="mtop"><div class="row"><button class="btn pri" data-act="play">Combatti offline</button><button class="btn brass" data-act="online">Combatti online</button><button class="btn brass" data-act="camps">⚔ Campagne</button><button class="btn" data-act="newdeck">Crea mazzo</button><button class="btn" data-act="premi">🎁 Premi (${cubiTot()} Potere)</button>${deckObj(pick)?`<button class="btn" data-act="viewdeck">Vedi le carte: ${escH(deckObj(pick).n)}</button>`:''}<button class="btn" data-act="gallery">Immagini carte (${Object.keys(IMG).length}/${D.length})</button><button class="btn tutb" data-act="tutorial">▶ Tutorial</button><button class="btn" data-act="friends" id="frbtn">${frLabel()}</button>${hidden.length?`<button class="btn" data-act="restore">Ripristina i mazzi base (${hidden.length})</button>`:''}</div>
-  <details class="rules"><summary>Come si gioca</summary><ul>
+  <div class="mtop"><div class="mmain"><button class="btn pri" data-act="play">⚔ Combatti offline</button><button class="btn brass" data-act="online">🌐 Combatti online</button><button class="btn brass" data-act="camps">📜 Campagne</button></div>
+  <div class="mtiles"><button class="mtile" data-act="newdeck"><i>🛠</i>Crea mazzo</button><button class="mtile" data-act="premi"><i>🎁</i>Premi<small>${cubiTot()} Potere</small></button>${deckObj(pick)?`<button class="mtile" data-act="viewdeck"><i>🔍</i>Carte del mazzo</button>`:''}<button class="mtile" data-act="gallery"><i>🖼</i>Immagini<small>${Object.keys(IMG).length}/${D.length}</small></button><button class="mtile" data-act="friends" id="frbtn">${frTile()}</button><button class="mtile tutb" data-act="tutorial"><i>▶</i>Tutorial</button></div>
+  ${hidden.length?`<div class="row" style="margin-top:8px"><button class="btn" data-act="restore" style="min-height:36px;font-size:14px">Ripristina i mazzi base (${hidden.length})</button></div>`:''}
+  <details class="rules"><summary>📖 Come si gioca</summary><ul>
   <li>Ogni partita dura 6 turni. Al turno N hai N energia. Le fortificazioni si rivelano ai turni 1, 2 e 3.</li>
   <li>Tocca una carta per ingrandirla e leggerne gli effetti. Per giocarla trascinala dove vuoi, oppure fai doppio clic (doppio tocco sul telefono) e poi tocca una fortificazione illuminata. Puoi annullare finché non premi “Fine turno”. Massimo 4 carte per lato in ogni fortificazione.</li>
   <li>Le carte si rivelano insieme: prima chi sta vincendo più fortificazioni. Gli effetti “Alla rivelazione” scattano in quel momento, i “Continuo” valgono sempre.</li>
@@ -1565,6 +1578,7 @@ setTimeout(auUI,0);
 /* ---------- amici ---------- */
 let INBU=null,INVU=null,FRQU=null,FRSENT=new Set(),FRT=null,FRP={},FRPT=0;const frOn=x=>x&&x.seen&&Date.now()-x.seen<150000;
 const frLabel=()=>{const fs=friends();return '👥 Amici'+(ME&&fs.length?` (${fs.filter(f=>frOn(FRP[f.uid])).length}/${fs.length})`:'')};
+const frTile=()=>{const fs=friends();return '<i>👥</i>Amici'+(ME&&fs.length?`<small>${fs.filter(f=>frOn(FRP[f.uid])).length}/${fs.length} online</small>`:'')};
 const friends=()=>(ME&&Array.isArray(ME.friends))?ME.friends:[];
 const isFriend=uid=>friends().some(f=>f.uid===uid);
 async function friendsWire(u){if(INBU){INBU();INBU=null}if(INVU){INVU();INVU=null}if(FRQU){FRQU();FRQU=null}if(!u||!NET||!NET.inboxListen)return;
@@ -1606,14 +1620,14 @@ async function friendByName(v){const out=document.getElementById('frmsg');const 
   if(!d){try{const l=(await NET.usersAll()).filter(x=>unameKey(x.name)===unameKey(v));if(l.length===1)d={uid:l[0].uid,name:l[0].name}}catch(e){}}
   if(!d)return say(`Utente “${v}” non trovato. Controlla il nome.`);if(d.uid===ME.uid)return say('Quello sei tu!');if(isFriend(d.uid))return say(`${d.name} è già tra i tuoi amici.`);
   try{await NET.frqSet(d.uid,ME.uid,{kind:'req',name:ME.name||'',t:Date.now()});FRSENT.add(d.uid);say(`Richiesta di amicizia inviata a ${d.name}: la riceverà appena apre l’app.`);const i=document.getElementById('frname');if(i)i.value=''}catch(e){say(errIt(e))}}
-function friendAddSilent(uid,name){if(!ME||!uid||uid===ME.uid||isFriend(uid))return;ME.friends=friends().concat([{uid,name:name||''}]);NET.savePrefs(ME.uid,{friends:ME.friends}).then(()=>{friendsRefresh();if(view==='friends')friendsView();if(view==='room')roomView();const b=document.getElementById('frbtn');if(b)b.textContent=frLabel()}).catch(()=>{})}
+function friendAddSilent(uid,name){if(!ME||!uid||uid===ME.uid||isFriend(uid))return;ME.friends=friends().concat([{uid,name:name||''}]);NET.savePrefs(ME.uid,{friends:ME.friends}).then(()=>{friendsRefresh();if(view==='friends')friendsView();if(view==='room')roomView();const b=document.getElementById('frbtn');if(b)b.innerHTML=frTile()}).catch(()=>{})}
 function friendAdd(uid,name){if(!ME||!uid||uid===ME.uid||isFriend(uid))return;NET.frqSet(uid,ME.uid,{kind:'req',name:ME.name||'',t:Date.now()}).then(()=>{FRSENT.add(uid);toast(`Richiesta di amicizia inviata a ${name||'il giocatore'}.`,3000);if(view==='room')roomView()}).catch(e=>toast(errIt(e),5000))}
 function friendDel(uid){if(!ME)return;ME.friends=friends().filter(f=>f.uid!==uid);NET.savePrefs(ME.uid,{friends:ME.friends}).catch(e=>toast(errIt(e),5000))}
 function friendsView(){view='friends';S=null;applyBg(pick);imodal('');
   if(!ME){$('#app').innerHTML=`<section class="prof" style="max-width:760px"><div class="row" style="justify-content:space-between"><h2 style="font-size:32px;margin:0">👥 Amici</h2><button class="btn pri" data-act="menu">← Menu principale</button></div><p>Per avere la lista degli amici devi accedere con il tuo account.</p><button class="btn brass" data-act="tologin">Accedi</button></section>`;return}
   $('#app').innerHTML=`<section class="prof" style="max-width:760px"><div class="row" style="justify-content:space-between"><h2 style="font-size:32px;margin:0">👥 Amici</h2><button class="btn pri" data-act="menu">← Menu principale</button></div>
    <p class="meta">Aggiungi un amico scrivendo qui sotto il suo nome giocatore, oppure dalla stanza di una partita online con “➕ Aggiungi agli amici”: lui riceve la richiesta appena apre l’app e, se la conferma, diventate amici tutti e due. 🟢 è nell’app, 🔴 no. Tocca un amico per sfidarlo (“⚔ Combatti!”, con il mazzo scelto nel menu) o per eliminarlo.</p><form id="frf" class="row" style="margin:6px 0 4px" autocomplete="off"><input id="frname" maxlength="20" placeholder="Nome giocatore" aria-label="Nome del giocatore da aggiungere" style="min-height:44px;font-size:16px;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:#0006;color:var(--ink);flex:1;min-width:160px"><button class="btn brass" type="submit">➕ Invia richiesta</button></form><p id="frmsg" class="meta" aria-live="polite" style="min-height:1.2em;margin:0 0 10px"></p><div id="frlist" class="card2">${friends().length?'Caricamento…':'Non hai ancora amici nella lista.'}</div></section>`;scrollTo(0,0);friendsRender();friendsRefresh();clearInterval(FRT);FRT=setInterval(()=>{if(view!=='friends'){clearInterval(FRT);return}friendsRefresh()},30000)}
-function friendsRefresh(){const ids=friends().map(f=>f.uid);if(!ids.length||!NET||!NET.presGet)return;FRPT=Date.now();NET.presGet(ids).then(l=>{for(const x of l)FRP[x.uid]=x;friendsRender();const b=document.getElementById('frbtn');if(b)b.textContent=frLabel()}).catch(()=>{})}
+function friendsRefresh(){const ids=friends().map(f=>f.uid);if(!ids.length||!NET||!NET.presGet)return;FRPT=Date.now();NET.presGet(ids).then(l=>{for(const x of l)FRP[x.uid]=x;friendsRender();const b=document.getElementById('frbtn');if(b)b.innerHTML=frTile()}).catch(()=>{})}
 setInterval(()=>{if(ME&&view==='menu'&&friends().length&&Date.now()-FRPT>20000)friendsRefresh()},10000);
 async function friendChallenge(uid,name){if(!ME)return;if(!okDeck(pick)){toast('Scegli prima nel menu un mazzo completo da 12 carte.',4000);return}view='online';await olCreate();if(!OL.room||OL.room.role!=='host')return;const g=OL.room.g;NET.invSet(uid,{from:ME.name||'',fromUid:ME.uid,code:g.code,gid:OL.room.id,t:Date.now()}).then(()=>toast(`Sfida inviata a ${name||'il tuo amico'}: aspetta che accetti.`,4000)).catch(e=>toast(errIt(e),5000))}
 function friendsRender(){const el=document.getElementById('frlist');if(!el)return;const fs=friends();if(!fs.length){el.textContent='Non hai ancora amici nella lista.';return}
@@ -1776,6 +1790,9 @@ $('#app').addEventListener('click',e=>{
     case 'rreq':{const R=OL.room;if(!R)return;R.reqT=Date.now();NET.update(R.id,{['req_'+R.role]:R.reqT}).catch(e=>{R.reqT=null;toast(errIt(e),5000)});roomView();return}
     case 'roffno':if(OL.room){OL.room.offerDone=true;roomView()}return;
     case 'olrematch':{olRematch();return}
+    case 'feedback':{fbOpen();return}
+    case 'fbboard':{fbBoard();return}
+    case 'fbdel':{fbDelete(t.dataset.id);return}
     case 'roomleave':{const R=OL.room;OL.room=null;if(R){if(typeof R.unsub==='function')R.unsub();if(R.g&&R.g.rematch&&R.role==='guest')NET.update(R.id,{left_guest:true}).catch(()=>{});if(R.role==='host')NET.remove(R.id).catch(()=>{});else NET.update(R.id,{guest:null,guestName:null,guestDeck:null,guestDeckId:null,guestReady:false,hostReady:false,status:'open'}).catch(()=>{})}onlineView();olRefresh();return}
     case 'share':if(!S||!S.online)return;if(!S.shareArm){S.shareArm=true;render();setTimeout(()=>{if(S&&S.shareArm){S.shareArm=false;render()}},5000);return}
       S.shareArm=false;NET.update(S.online.gid,{[`share_${S.online.role}`]:zipUrl}).then(()=>{S.online.shared=true;S.msg=`Link alle immagini inviato a ${S.online.opp}.`;render()}).catch(e=>{S.msg=errIt(e);render()});return;
@@ -1793,7 +1810,7 @@ $('#app').addEventListener('click',e=>{
     case 'friends':friendsView();return;
     case 'msync':mediaSyncNow();return;
     case 'frmenu':{const uid=t.dataset.uid,nm=t.dataset.name,onl=t.dataset.on==='1';const m=imodal(`<h3>${escH(nm)}</h3><p class="meta">${onl?'🟢 È nell’app adesso.':'🔴 Non è nell’app: potrai sfidarlo quando sarà online.'}</p><div style="display:grid;gap:10px">${onl?'<button class="btn pri" data-im="fight" style="font-size:20px">⚔ Combatti!</button>':''}<button class="btn" data-im="del" style="border-color:#d9453b;color:#ff8a80">Elimina amico</button><button class="btn" data-im="no">Chiudi</button></div>`);
-      m._h=a=>{if(a==='no'){imodal('');return}if(a==='fight'){imodal('');friendChallenge(uid,nm);return}if(a==='del'){const b=m.querySelector('[data-im=del]');if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Conferma: elimina '+nm;return}imodal('');friendDel(uid);friendsRender();const fb=document.getElementById('frbtn');if(fb)fb.textContent=frLabel();toast(nm+' eliminato dagli amici.',3000)}};return}
+      m._h=a=>{if(a==='no'){imodal('');return}if(a==='fight'){imodal('');friendChallenge(uid,nm);return}if(a==='del'){const b=m.querySelector('[data-im=del]');if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Conferma: elimina '+nm;return}imodal('');friendDel(uid);friendsRender();const fb=document.getElementById('frbtn');if(fb)fb.innerHTML=frTile();toast(nm+' eliminato dagli amici.',3000)}};return}
     case 'frchal':friendChallenge(t.dataset.uid,t.dataset.name);return;
     case 'frdel':{const uid=t.dataset.uid;if(!S0.frArm||S0.frArm!==uid){S0.frArm=uid;t.textContent='Conferma';setTimeout(()=>{if(S0.frArm===uid)S0.frArm=null},4000);return}S0.frArm=null;friendDel(uid);friendsRender();return}
     case 'addfriend':{friendAdd(t.dataset.uid,t.dataset.name);if(view==='room')roomView();return}
@@ -1927,6 +1944,10 @@ async function netInit(){
       unameGet:async k=>{const d=await db.collection('usernames').doc(k).get();return d.exists?d.data():null},
       unameClaim:async(k,name,uid,oldK)=>{const ref=db.collection('usernames').doc(k);await db.runTransaction(async t=>{const d=await t.get(ref);if(d.exists&&d.data().uid!==uid)throw new Error('uname-taken');t.set(ref,{uid,name,t:Date.now()})});if(oldK&&oldK!==k){try{const o=await db.collection('usernames').doc(oldK).get();if(o.exists&&o.data().uid===uid)await o.ref.delete()}catch(e){}}},
       rematch:async(nid,base,role,ver)=>{const ref=db.collection('games').doc(nid);await db.runTransaction(async t=>{const d=await t.get(ref);if(d.exists)t.update(ref,{['back_'+role]:true,[role+'Ver']:ver});else t.set(ref,{...base,['back_'+role]:true,[role+'Ver']:ver})});const d=await ref.get();return d.exists?{id:nid,...d.data()}:null},
+      fbAdd:d=>db.collection('feedback').add(d),
+      fbAll:async()=>{const q=await db.collection('feedback').orderBy('t','desc').limit(500).get();return q.docs.map(d=>({id:d.id,...d.data()}))},
+      fbDel:async(id,st)=>{await db.collection('feedstats').doc('all').set({sum:FV.increment(st||0),n:FV.increment(st?1:0)},{merge:true});await db.collection('feedback').doc(id).delete()},
+      fbStats:async()=>{const d=await db.collection('feedstats').doc('all').get();return d.exists?d.data():{sum:0,n:0}},
       pchatSend:(gid,m)=>db.collection('games').doc(gid).collection('pchat').add(m),
       pchatListen:(gid,cb,err)=>db.collection('games').doc(gid).collection('pchat').orderBy('t').limitToLast(80).onSnapshot(q=>cb(q.docs.map(d=>({id:d.id,...d.data()}))),e=>err&&err(e))
     }}
@@ -2040,6 +2061,19 @@ async function olRematch(){const o=S&&S.online;if(!o||!NET||!NET.rematch)return;
   const base={code:newCode(),host:z(g.host),hostName:z(g.hostName),hostAv:z(g.hostAv),hostDeck:z(g.hostDeck),hostDeckId:z(g.hostDeckId),hostDeckName:z(g.hostDeckName),hostReady:false,hostVer:z(g.hostVer),guest:z(g.guest),guestName:z(g.guestName),guestAv:z(g.guestAv),guestDeck:z(g.guestDeck),guestDeckId:z(g.guestDeckId),guestDeckName:z(g.guestDeckName),guestReady:false,guestVer:z(g.guestVer),status:'room',rematch:1,prev:o.gid,seed:Math.random().toString(36).slice(2)+Date.now(),created:Date.now(),plays:{}};
   if(o.rmU){o.rmU();o.rmU=null}o.rmDone=1;
   try{const ng=await NET.rematch(nid,base,role,VER.n);if(!ng){toast('La stanza non esiste più.',4000);return}S=null;if(ng[role+'DeckId']&&deckObj(ng[role+'DeckId']))pick=ng[role+'DeckId'];enterRoom(ng,role)}catch(e){o.rmDone=0;toast(errIt(e),5000)}}
+function fbOpen(){let st=0;const stars=()=>[1,2,3,4,5].map(i=>`<button type="button" data-fbs="${i}" class="${i<=st?'on':''}" aria-label="${i} stell${i===1?'a':'e'}" aria-pressed="${i<=st}">★</button>`).join('');
+  imodal(`<h3>⭐ Aiutaci a migliorare</h3><p class="meta" style="margin:0">Quanto ti piace Doomtrooper Snap?</p><div class="fbstars" id="fbstars">${stars()}</div><label class="meta" for="fbtxt">Cosa ti piace, cosa non va e cosa miglioreresti:</label><textarea id="fbtxt" class="fbtxt" maxlength="1500" placeholder="Scrivi qui…"></textarea><p id="fbmsg" class="olmsg" aria-live="polite" style="min-height:1.2em"></p><div class="row"><button class="btn pri" id="fbsend">Invia</button><button class="btn" data-im="no">Annulla</button></div>`);
+  const box=document.getElementById('fbstars');box.onclick=e=>{const b=e.target.closest('[data-fbs]');if(!b)return;st=+b.dataset.fbs;box.innerHTML=stars();document.getElementById('fbmsg').textContent=''};
+  document.getElementById('fbsend').onclick=async()=>{const x=document.getElementById('fbtxt').value.trim().slice(0,1500),m=document.getElementById('fbmsg');if(!st){m.textContent='Scegli un voto da 1 a 5 stelle.';return}
+    try{if(!NET||!NET.fbAdd)await netInit();await NET.fbAdd({stars:st,text:x,name:ME?ME.name||'':'Senza account',uid:ME?ME.uid:null,ver:VER.n,t:Date.now()});imodal('');toast('Grazie! Il tuo messaggio è arrivato.',3500)}catch(e){m.textContent=errIt(e)}}}
+let FB={list:[],arch:{sum:0,n:0}};
+async function fbBoard(){if(!isOwner())return;view='fbboard';S=null;applyBg(pick);imodal('');$('#app').innerHTML=`<section class="prof" style="max-width:860px"><div class="row" style="justify-content:space-between"><h2 style="font-size:32px;margin:0">📬 Bacheca dei suggerimenti</h2><button class="btn pri" data-act="profile">← Profilo</button></div><div id="fbb"><p class="meta">Caricamento…</p></div></section>`;scrollTo(0,0);
+  try{const [l,a]=await Promise.all([NET.fbAll(),NET.fbStats()]);FB.list=l;FB.arch={sum:a.sum||0,n:a.n||0}}catch(e){const b=document.getElementById('fbb');if(b)b.innerHTML=`<p class="olmsg">${escH(errIt(e))}</p>`;return}fbRender()}
+function fbRender(){const b=document.getElementById('fbb');if(!b)return;const l=FB.list,sum=FB.arch.sum+l.reduce((a,x)=>a+(+x.stars||0),0),n=FB.arch.n+l.length;
+  const st=k=>'★'.repeat(k)+'☆'.repeat(5-k);
+  b.innerHTML=`<p class="fbavg">Voto medio: <b>${n?(sum/n).toFixed(1).replace('.',','):'–'}</b> ${n?`<span class="meta">su ${n} vot${n===1?'o':'i'}${FB.arch.n?`, di cui ${FB.arch.n} da messaggi eliminati`:''}</span>`:''}</p><p class="meta" style="margin-top:-6px">La media la vedi solo tu.</p>`+(l.length?l.map(x=>`<div class="fbitem"><div class="row" style="justify-content:space-between"><span><span class="st" aria-label="${x.stars} stelle su 5">${st(+x.stars||0)}</span> <b>${escH(x.name||'Giocatore')}</b> <span class="meta" style="font-size:13px">${new Date(x.t||0).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}${x.ver?' · rev. '+escH(x.ver):''}</span></span><button class="btn" data-act="fbdel" data-id="${escH(x.id)}" style="min-height:34px;padding:2px 12px;font-size:14px">${FB.arm===x.id?'Conferma eliminazione':'🗑 Elimina'}</button></div>${x.text?`<p>${escH(x.text)}</p>`:'<p class="meta">(nessun testo)</p>'}</div>`).join(''):'<p class="meta">Nessun messaggio, per ora.</p>')}
+async function fbDelete(id){const x=FB.list.find(y=>y.id===id);if(!x)return;if(FB.arm!==id){FB.arm=id;fbRender();setTimeout(()=>{if(FB.arm===id){FB.arm=null;fbRender()}},3000);return}FB.arm=null;
+  try{await NET.fbDel(id,+x.stars||0);FB.arch.sum+=+x.stars||0;FB.arch.n++;FB.list=FB.list.filter(y=>y.id!==id);fbRender();toast('Messaggio eliminato. Il suo voto resta nella media.',3000)}catch(e){toast(errIt(e),5000)}}
 function startOnline(g,role){
   const iH=role==='host';OL.msg='';
   view='game';newGame(iH?g.hostDeck:g.guestDeck,iH?g.guestDeck:g.hostDeck,{seed:g.seed,role});
@@ -2846,6 +2880,7 @@ function profileView(){if(!ME)return loginView();view='profile';S=null;
   const w=ME.wins||0,l=ME.losses||0,rt=ME.retreats||0,t=ME.ties||0,tot=w+l+rt+t,pc=tot?Math.round(w/tot*100):0,ai=record||{v:0,s:0};
   $('#app').innerHTML=`<section class="prof">
   <div class="row" style="justify-content:space-between"><h2 style="font-size:32px;margin:0">Il tuo profilo</h2><button class="btn" data-act="menu">Torna al menu</button></div>
+  ${isOwner()?'<div class="row" style="margin:4px 0 12px"><button class="btn brass" data-act="fbboard">📬 Bacheca dei suggerimenti</button></div>':''}
   <div class="card2 phead">${avHTML(ME.avatar,ME.name,'pav')}
     <div style="display:grid;gap:8px"><div class="row"><label class="btn brass filebtn">${okUrl(ME.avatar)?'Cambia immagine':'Scegli immagine profilo'}<input type="file" accept="image/*" id="avf"></label>${okUrl(ME.avatar)?'<button class="btn" data-act="avadj">Regola</button><button class="btn" data-act="avdel">Togli</button>':''}</div><span class="meta" style="color:var(--mut);font-size:14px">Dopo averla scelta puoi spostarla e ingrandirla. La vede anche il tuo avversario nelle partite online.</span></div></div>
   <form class="card2" id="namef" style="display:grid;gap:12px">
