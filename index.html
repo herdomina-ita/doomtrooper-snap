@@ -86,6 +86,7 @@ body.dragging{user-select:none;-webkit-user-select:none}
 .campb{position:relative;display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;padding:16px;border-radius:14px;border:2px solid var(--fc);background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 30%,#16150f),#16150f);color:var(--ink);cursor:pointer;font:inherit;min-height:130px}
 .campb b{font:900 28px 'Big Shoulders Display';color:var(--fc)}.campb span:not(.e){font-size:15px}.campb i{margin-top:auto;font-style:normal;font-size:13px;color:var(--mut)}.campb .e{position:absolute;top:10px;right:12px;opacity:.8}
 .qopts{display:grid;gap:10px;margin-top:6px}.qopt{display:grid;gap:4px;text-align:left;padding:14px 16px;border:2px solid var(--brass)}.qopt b{font-size:20px}.qopt span{font-size:14px;color:var(--mut)}
+.saga{display:flex;flex-direction:column;gap:4px;margin:10px 0 16px;padding:12px 16px;border:1px solid #b8862f;border-radius:10px;background:rgba(60,40,10,.35)}.saga b{color:#e8c36a;font-size:17px}.saga span{font-size:14px;opacity:.9}
 .campb.soon{opacity:.45;cursor:default;filter:grayscale(.6)}
 .ctext{font-size:19px;line-height:1.65;min-height:12em;padding:16px 18px;border-radius:12px;background:#0007;border:1px solid var(--line);cursor:pointer;white-space:normal}
 .caret{color:var(--brass);animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}.gav .uav{width:30px;height:30px;font-size:14px;border-width:1px}.olmi{flex:1 1 160px;min-width:0;display:grid}.olmi b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.olbtns{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:600px){.olbtns{width:100%}.olbtns .btn{flex:1}}
@@ -426,7 +427,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'2.13'};
+const VER={n:'2.14'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -2065,6 +2066,26 @@ const PU_DEFS={
  nepalg:b=>({p:b.p+1,t:'Immune all’Arte. ★ Continuo: le tue altre carte Legione Oscura qui hanno +3. Signore della morte: +1 ogni volta che una carta viene distrutta (massimo +6).',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'leg')?3:0,onDeath:(w,t)=>{if(w!==t&&(w.dk||0)<6){w.dk=(w.dk||0)+1;boost(w,1)}}}),
  templar:b=>({imArt:1,t:'Immune all’Arte. ★ Alla rivelazione: −3 alla carta nemica più forte qui (−5 se è della Fratellanza). Seguace di Ilian.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,isF(t,'fra')?5:3)}}),
  alakhai:b=>({p:b.p+1,t:'Immune all’Arte. ★ Continuo: le tue altre carte Legione Oscura hanno +1. Alla rivelazione: chiama 2 Legionari Non Morti qui.',rev:c=>summon(c,'tok-leg',2)}),
+ hunter:b=>({p:b.p+1,t:IDS+' ★ Continuo: le tue altre carte Capitol qui hanno +2 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'cap')?2:0}),
+ bob:b=>({p:b.p+1,t:IDS+' ★ Continuo: i tuoi Free Marine e Infantry hanno +2.',aura:(s,x)=>x.owner===s.owner&&['marine','infantry'].includes(x.def.id)?2:0}),
+ marine:b=>({p:b.p+1,t:'Le carte nemiche non possono colpirlo con le loro abilità. ★ Alla rivelazione: +1 alle tue altre carte Capitol qui.',rev:c=>mates(c).filter(t=>isF(t,'cap')).forEach(t=>boost(t,1))}),
+ sunset:b=>({t:'★ Continuo: +1 per ogni altra tua carta Capitol qui (massimo +4). Alla rivelazione: chiama un Fante Capitol qui.',aura:(s,x)=>x===s?Math.min(4,mates(s).filter(y=>isF(y,'cap')).length):0,rev:c=>summon(c,'tok-cap',1)}),
+ gallagher:b=>({t:IDS+' ★ Continuo: i tuoi Clansman hanno +3; lui ha +4 se qui c’è una carta Legione Oscura nemica.',aura:(s,x)=>(x.owner===s.owner&&x.def.id==='clansman'?3:0)+(x===s&&legHere(s)?4:0)}),
+ murdoch:b=>({p:b.p+1,t:IDS+' ★ Continuo: i tuoi Golden Lion hanno +3 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='lion'?3:0}),
+ mcbride:b=>({t:'★ Continuo: i tuoi Blood Beret hanno +2. Alla rivelazione: chiama un Fante Imperial qui.',rev:c=>summon(c,'tok-imp',1)}),
+ lion:b=>({t:'★ Continuo: +1 per ogni altra tua carta Imperial qui, e +2 se qui c’è una carta Legione Oscura nemica.',aura:(s,x)=>x===s?mates(s).filter(y=>isF(y,'imp')).length+(legHere(s)?2:0):0}),
+ tatsu:b=>({p:b.p+1,t:IDS+' ★ Continuo: i tuoi Samurai e Hatamoto hanno +3 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x.owner===s.owner&&['samurai','hatamoto'].includes(x.def.id)?3:0}),
+ yojimbo:b=>({t:'★ Continuo: le tue altre carte Mishima qui hanno +2; i tuoi Hatamoto ovunque hanno +2. Alla rivelazione: −2 alla carta nemica più forte qui.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,2)}}),
+ samurai:b=>({p:b.p+1,t:'★ '+FS}),
+ hatamoto:b=>({t:'★ Guardia del signore: continuo, +4 se qui hai un Samurai, Yojimbo o un’altra personalità Mishima.',aura:self(s=>mates(s).some(y=>isF(y,'mis')&&(y.def.id==='samurai'||y.def.c>=4)),4)}),
+ fayklaus:b=>({t:IDS+' ★ Continuo: +2 per ogni altra tua carta Cybertronic qui. Alla rivelazione: chiama un Drone Cybertronic qui.',rev:c=>summon(c,'tok-cyb',1)}),
+ cuirassier:b=>({t:IDS+' ★ Assalto corazzato: alla rivelazione, −3 alla carta nemica più forte qui e −1 alle altre carte nemiche qui.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,3);foes(c).filter(x=>x!==t).slice().forEach(x=>hurt(c,x,1))}}),
+ chasseur:b=>({t:IDS+' ★ Tattiche di squadra: continuo, +3 se qui hai un’altra carta Cybertronic.',aura:self(s=>mates(s).some(y=>isF(y,'cyb')),3)}),
+ mp:b=>({t:IDS+' ★ Alla rivelazione: +1 a tutte le tue altre carte qui e +1 alle tue carte Cybertronic nelle altre fortificazioni.',rev:c=>{mates(c).forEach(t=>boost(t,1));for(let i=0;i<3;i++){if(i===c.loc)continue;S.locs[i].cards[c.owner].filter(t=>isF(t,'cyb')).forEach(t=>boost(t,1))}}}),
+ dominic:b=>({t:IDS+' ★ Alla rivelazione: distrugge la carta Legione Oscura nemica più forte qui e dà −2 alle altre carte nemiche qui.',rev:c=>{const t=best(foes(c).filter(x=>isF(x,'leg')&&!immune(x,c)));if(t)kill(c,t);foes(c).filter(x=>x!==t).slice().forEach(x=>hurt(c,x,2))}}),
+ laura:b=>({p:b.p+1,t:'★ Continuo: le tue Valkyrie hanno +4; le tue altre carte della Fratellanza qui sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='valkyrie'?4:0}),
+ mortificator:b=>({rev:slay(3),t:'★ Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno.'}),
+ valkyrie:b=>({p:b.p+1,t:'★ Premonizione: alla rivelazione, pesca una carta.'}),
 };
 const PU_IDS=Object.keys(PU_DEFS);
 for(const id of PU_IDS){const b=D.find(d=>d.id===id);if(!b)continue;const pu=Object.assign({},b,{id:id+'-pu',base:id,pu:1,set:'camp'},PU_DEFS[id](b));D.push(pu);DEF[pu.id]=pu}
@@ -2171,10 +2192,14 @@ La torre sta crollando. Avete il tempo per una sola scelta.`,o:[{l:'Distruggi il
 
 Il Duca riceve Max Steiner nella sala grande e gli consegna il comando dei veterani di Graveton. "Hai scelto la strada più dura", gli dice. "È per questo che ti seguiranno ovunque."
 
+Tra le macerie, un Inquisitore raccoglie in silenzio i frammenti ancora tiepidi. Il cristallo non era unico: era una delle sette Schegge del Cuore Nero, e le altre sono già in viaggio verso Marte, Mercurio, Luna e la cintura degli asteroidi.
+
 Max Steiner combatterà al vostro fianco, più forte di prima.`},
   eV:{k:'e',t:'Epilogo · Il sigillo della Fratellanza',x:`Valerie Duval esce dalla torre un attimo prima che crolli, con il cristallo avvolto nel suo mantello. Gli Inquisitori lo sigillano in una cassa di piombo e lo portano via, verso un luogo che nessuno nominerà mai.
 
 Il Duca premia Valerie con il comando delle Etoiles Mortant di tutta Venere. Da quel giorno, la sua spada è benedetta dalla Fratellanza stessa.
+
+Nella cassa di piombo il cristallo continua a cantare. Il Cardinale Dominic lo sa: è la prima delle sette Schegge del Cuore Nero, e la guerra per riunirle è appena cominciata.
 
 Valerie Duval combatterà al vostro fianco, più forte di prima.`}
  },rewards:{h1:'etoiles-pu',t1:'dragoon-pu',eM:'max-pu',eV:'valerie-pu'}},
@@ -2263,12 +2288,309 @@ Algeroth chiede sangue: "Sacrificalo sull'altare. Che il suo grido apra la strad
 Ilian sussurra: "Spezzalo. Fa' di lui un Templare. Il nemico che diventa tuo è la vittoria più grande."`,o:[{l:'Sacrificalo ad Algeroth',d:'Il suo grido risveglia Alakhai il Furbo.',next:'eA'},{l:'Corrompilo per Ilian',d:'L’Inquisitore diventa un Templare della Legione.',next:'eT'}]},
   eA:{k:'e',t:'Epilogo · La guerra senza fine',x:`Il grido dell'Inquisitore rimbomba sotto la cupola, e qualcosa di enorme risponde dalle profondità di Marte. Alakhai il Furbo, il grande generale di Algeroth, si alza dalla sabbia rossa con un esercito di Legionari Non Morti al seguito.
 
-Marte non sarà mai più lo stesso. E la guerra, ora, ha un nuovo condottiero.`},
+Marte non sarà mai più lo stesso. E la guerra, ora, ha un nuovo condottiero. Il suo primo ordine è semplice: trovare le sette Schegge del Cuore Nero, una per ogni mondo degli uomini, e cominciare da Fort Bastion.`},
   eT:{k:'e',t:'Epilogo · Il cavaliere del Vuoto',x:`L'Inquisitore smette di tremare. Quando rialza gli occhi, non c'è più luce dentro di loro. Si alza, si libera delle catene, e si inginocchia davanti al Nefarita.
 
-Un Templare di Ilian è nato dalla Cattedrale della Fratellanza. La più grande vittoria della Legione è un nemico che combatte per lei.`}
+Un Templare di Ilian è nato dalla Cattedrale della Fratellanza. La più grande vittoria della Legione è un nemico che combatte per lei. E il Templare conosce un segreto della Fratellanza: dove sono nascoste le sette Schegge del Cuore Nero.`}
  },rewards:{g1:'razide-pu',v1:'nepalg-pu',eA:'alakhai-pu',eT:'templar-pu'}},
- {id:'cap',f:'cap',n:'Capitol',soon:1},{id:'imp',f:'imp',n:'Imperial',soon:1},{id:'mis',f:'mis',n:'Mishima',soon:1},{id:'cyb',f:'cyb',n:'Cybertronic',soon:1},{id:'fra',f:'fra',n:'Fratellanza',soon:1}
+ {id:'cap',f:'cap',n:"Capitol",title:"Le Ceneri di Fort Bastion",deck:'f-cap',start:'p',nodes:{
+  p:{k:'s',t:"Prologo · Le ceneri",x:`Marte. Fort Bastion brucia ancora quando le prime navi di Capitol atterrano nel deserto rosso. Della città restano mura annerite e il silenzio di chi non è riuscito a fuggire.
+
+Il comando affida la riconquista a Mitch Hunter, l'eroe dei Free Marine. Gli ordini sono semplici: ripulire le rovine, trovare i sopravvissuti, capire cosa voleva la Legione da una città di minatori.
+
+Tra le macerie della fonderia, una squadra trova qualcosa che nessuno sa spiegare: una scheggia di cristallo nero, fredda come il ghiaccio, uguale a quella che i Bauhaus avrebbero trovato su Venere.
+
+È allora che i morti si alzano dalla sabbia.`,next:'b1'},
+  b1:{k:'b',deck:"la",ai:'facile',n:"Le rovine della fonderia",e:"Legione di Algeroth",next:'c2'},
+  c2:{k:'s',t:"Capitolo II · I sopravvissuti",x:`Nei rifugi sotto la città, un gruppo di minatori è sopravvissuto per settimane al buio. Raccontano di un Nefarita che cercava "le schegge del Cuore Nero", e di un ufficiale Capitol che gli aveva aperto le porte in cambio di potere.
+
+Quell'ufficiale non è morto. Si nasconde nelle gallerie profonde, protetto dagli Apostoli che ha servito.
+
+Mitch Hunter carica il fucile. "Andiamo a prenderlo. E poi andiamo a prendere chi gli ha dato gli ordini."`,next:'b2'},
+  b2:{k:'b',deck:"ap",ai:'medio',n:"Le gallerie profonde",e:"Gli Apostoli Oscuri",next:'c3'},
+  c3:{k:'s',t:"Capitolo III · Il bottino conteso",x:`Il traditore parla, prima di morire: le schegge sono sette, sparse sui pianeti del sistema. Chi le riunisce tutte ricostruisce il Cuore Nero e apre un portale per l'Oscura Simmetria.
+
+Una scheggia è già nelle mani di Capitol. Ma i Bauhaus, che hanno appena recuperato la loro su Venere, vogliono anche questa: un reparto di Venusian Ranger atterra a Fort Bastion "per collaborare", dicono.
+
+Nessuno dei due eserciti si fida dell'altro.`,next:'b3'},
+  b3:{k:'b',deck:"f-bau",ai:'medio',n:"La disputa delle rovine",e:"Bauhaus",next:'q1'},
+  q1:{k:'q',t:"La strada per Marte",x:`I Bauhaus si ritirano, ma la notizia delle schegge corre più veloce delle navi. Mitch Hunter riceve due richieste dal comando nello stesso momento.
+
+La prima arriva dalla flotta: il Cartello sta trasportando una scheggia rubata verso Luna, e solo uno squadrone veloce di Sunset Striker può intercettarlo.
+
+La seconda arriva da Big Bob Watts: nel deserto, una colonna della Legione marcia verso le miniere di San Dorado, e i Free Marine sono gli unici a poterla fermare.`,o:[{l:"Intercetta il Cartello",d:"Con i Sunset Striker, a caccia della scheggia rubata.",next:'h1'},{l:"Difendi San Dorado",d:"Con Big Bob Watts e i Free Marine, contro la Legione.",next:'t1'}]},
+  h1:{k:'s',t:"Capitolo IV · La caccia nel cielo",x:`Gli Sunset Striker decollano all'alba. Il convoglio del Cartello vola basso, tra i canyon, scortato dalla cavalleria aerea Imperial pagata per l'occasione.
+
+Mitch guida la caccia dal primo velivolo. "Non sparate sul cargo", ordina. "La scheggia ci serve intera."`,next:'h2'},
+  h2:{k:'b',deck:"f-imp",ai:'medio',n:"La scorta Imperial",e:"Imperial",next:'h3'},
+  h3:{k:'s',t:"Capitolo V · Il porto di Luna",x:`Il cargo riesce a scappare oltre l'atmosfera, ma lascia una scia. Porta dritto al porto franco di Luna, dove il Cartello tratta con chiunque abbia abbastanza oro.
+
+Mitch atterra con una piccola squadra. Nel magazzino 13, la scheggia è chiusa in una cassa di piombo, e attorno ci sono i mercenari di Cybertronic.`,next:'h4'},
+  h4:{k:'b',deck:"ca",ai:'difficile',n:"Il magazzino 13",e:"Il Cartello",next:'h5'},
+  h5:{k:'s',t:"Capitolo VI · Il ritorno",x:`Con la scheggia recuperata, Mitch torna su Marte. Ma durante il viaggio i suoi uomini hanno incubi tutti uguali: una torre nera, un canto, un uomo con gli occhi vuoti.
+
+Quando la nave atterra a Fort Bastion, la città è di nuovo sotto assedio. La Legione è tornata per riprendersi ciò che è suo.`,next:'h6'},
+  h6:{k:'b',deck:"la",ai:'difficile',n:"L’assedio di ritorno",e:"Legione di Algeroth",next:'m1'},
+  t1:{k:'s',t:"Capitolo IV · San Dorado",x:`Le miniere di San Dorado sono un labirinto di pozzi e binari. Big Bob Watts aspetta all'ingresso con duecento Free Marine e un sigaro spento tra i denti.
+
+"La Legione vuole le miniere perché qui sotto c'è un'altra scheggia", spiega. "E prima ancora della Legione, sono arrivati i Mishima a cercarla."`,next:'t2'},
+  t2:{k:'b',deck:"f-mis",ai:'medio',n:"I cercatori di Mishima",e:"Mishima",next:'t3'},
+  t3:{k:'s',t:"Capitolo V · Il pozzo 7",x:`I Mishima si ritirano, e la scheggia di San Dorado viene trovata in fondo al pozzo 7, incastrata nella roccia come un dente nero.
+
+Ma il pozzo non è vuoto. Gli Apostoli hanno costruito un altare là sotto, e i minatori scomparsi sono diventati i loro servitori.`,next:'t4'},
+  t4:{k:'b',deck:"ap",ai:'difficile',n:"L’altare del pozzo 7",e:"Gli Apostoli Oscuri",next:'t5'},
+  t5:{k:'s',t:"Capitolo VI · I tecnici di Luna",x:`Con la scheggia in mano, Big Bob riceve una visita inattesa: un emissario di Cybertronic, con un'offerta. "Possiamo studiarla per voi. Possiamo capire come distruggerle."
+
+Big Bob rifiuta. L'emissario sorride, e alle sue spalle compaiono i suoi soldati: Cybertronic non accetta un no.`,next:'t6'},
+  t6:{k:'b',deck:"f-cyb",ai:'difficile',n:"Il rifiuto di Big Bob",e:"Cybertronic",next:'m1'},
+  m1:{k:'s',t:"Capitolo VII · Il Nefarita ritorna",x:`Mitch Hunter e Big Bob Watts si ritrovano a Fort Bastion con le loro schegge. È lì che il Nefarita di Algeroth, quello che aveva preso la città la prima volta, sceglie di tornare.
+
+Questa volta non attacca le mura. Le apre dall'interno, con un esercito che esce dalle sabbie stesse di Marte.`,next:'m2'},
+  m2:{k:'b',deck:"la",ai:'difficile',n:"Le sabbie che si muovono",e:"Legione di Algeroth",next:'m5'},
+  m5:{k:'s',t:"Capitolo VIII · Il cuore della fonderia",x:`Il Nefarita si è chiuso nella vecchia fonderia, dove tutto è cominciato. Attorno a lui, gli Apostoli preparano un rito: con le schegge di Capitol vogliono chiamare il loro padrone.
+
+Big Bob sfonda il portone con un carro. "Fuori dai piedi, preti."`,next:'m6'},
+  m6:{k:'b',deck:"ap",ai:'difficile',n:"Il rito della fonderia",e:"Gli Apostoli Oscuri",next:'m7'},
+  m7:{k:'s',t:"Capitolo IX · I traditori del Cartello",x:`Nel momento peggiore arriva anche il Cartello: mercenari pagati dalla Legione per riprendersi la scheggia rubata su Luna. Il cielo sopra Fort Bastion si riempie di velivoli.
+
+"Tutti contro di noi", ride Mitch. "Proprio come piace a Capitol."`,next:'m8'},
+  m8:{k:'b',deck:"ca",ai:'difficile',n:"Il cielo di Fort Bastion",e:"Il Cartello",next:'m3'},
+  m3:{k:'s',t:"Capitolo X · Faccia a faccia",x:`Nella fonderia restano solo il Nefarita e i suoi Pretoriani. Il cristallo nero delle schegge brilla sopra l'altare come un occhio aperto.
+
+"Capitol non si inginocchia", dice Mitch Hunter, e avanza per primo.`,next:'m4'},
+  m4:{k:'b',deck:BOSS_LEG,ai:'difficile',boss:1,n:"Il Nefarita di Fort Bastion",e:"La Legione",next:'q2'},
+  q2:{k:'q',t:"Le due schegge",x:`Il Nefarita è sconfitto, ma le due schegge di Capitol sono ancora lì. Mitch vuole portarle al comando, sulla Terra, dove nessuno potrà rubarle. Big Bob vuole affidarle alla Fratellanza, che sa come sigillarle.
+
+"Capitol protegge ciò che è suo", dice Mitch. "Capitol sa quando non basta", risponde Bob.`,o:[{l:"Portale al comando Capitol",d:"Mitch Hunter guida la scorta verso la Terra.",next:'eA'},{l:"Affidale alla Fratellanza",d:"Big Bob le consegna agli Inquisitori.",next:'eB'}]},
+  eA:{k:'e',t:"Epilogo · L’eroe di Marte",x:`Le schegge arrivano sulla Terra sotto la scorta di Mitch Hunter, chiuse nel caveau più profondo del comando di Capitol. Il presidente stringe la mano all'eroe dei Free Marine davanti alle telecamere.
+
+Ma Mitch non sorride. Sa che altre schegge sono ancora in giro, su Luna, su Mercurio, nella cintura degli asteroidi. La guerra per il Cuore Nero è appena cominciata.`},
+  eB:{k:'e',t:"Epilogo · Il patto di Big Bob",x:`Big Bob Watts consegna le schegge agli Inquisitori con un cenno della testa. "Tenetele lontane da tutti. Anche da noi."
+
+La Fratellanza le porta nella Cattedrale di Luna, dove il Cardinale Dominic sta già raccogliendo tutto ciò che resta del Cuore Nero. I Free Marine di Big Bob tornano nel deserto. Più forti, e con un debito d'onore che un giorno qualcuno chiederà di pagare.`},
+ },rewards:{h1:'sunset-pu',t1:'marine-pu',eA:'hunter-pu',eB:'bob-pu'}},
+ {id:'imp',f:'imp',n:"Imperial",title:"La Cintura di Ferro",deck:'f-imp',start:'p',nodes:{
+  p:{k:'s',t:"Prologo · Il segnale",x:`Nella cintura degli asteroidi, una nave mineraria Imperial capta un segnale che non dovrebbe esistere: un canto, ripetuto all'infinito, che viene dal cuore di un asteroide chiamato Victoria Nera.
+
+Il clan Murdoch manda una squadra a controllare. Non torna nessuno.
+
+Il Lord Comandante affida l'indagine a Sean Gallagher e ai suoi Clansman. "Su Venere e su Marte hanno trovato delle schegge nere", gli dice. "Se ce n'è una anche qui, deve essere nostra." Quando la nave di Gallagher attracca all'asteroide, il canto si fa più forte. E dalle gallerie arrivano i primi Necromutanti.`,next:'b1'},
+  b1:{k:'b',deck:"la",ai:'facile',n:"L’attracco a Victoria Nera",e:"Legione di Algeroth",next:'c2'},
+  c2:{k:'s',t:"Capitolo II · Le gallerie del canto",x:`Le gallerie di Victoria Nera sono state scavate da mani che non erano umane. Sulle pareti, simboli della Simmetria Oscura brillano di una luce malata.
+
+In fondo a un pozzo, Gallagher trova i minatori del clan Murdoch: vivi, ma in ginocchio davanti a un altare. Gli Apostoli li hanno trasformati nei loro cantori.`,next:'b2'},
+  b2:{k:'b',deck:"ap",ai:'medio',n:"I cantori del pozzo",e:"Gli Apostoli Oscuri",next:'c3'},
+  c3:{k:'s',t:"Capitolo III · Gli ospiti indesiderati",x:`Il canto si spegne. Sull'altare, avvolta nella roccia, c'è la scheggia: nera, fredda, viva. Ma Imperial non è sola.
+
+Una nave Capitol attracca dall'altro lato dell'asteroide. Mitch Hunter in persona ha mandato una squadra: Capitol vuole tutte le schegge, e non chiede il permesso.`,next:'b3'},
+  b3:{k:'b',deck:"f-cap",ai:'medio',n:"La disputa dell’asteroide",e:"Capitol",next:'q1'},
+  q1:{k:'q',t:"Il consiglio dei clan",x:`Capitol se ne va a mani vuote. Ma il consiglio dei clan, riunito d'urgenza, non è d'accordo su cosa fare della scheggia.
+
+I Golden Lion vogliono portarla subito a casa, attraverso la cintura, sfidando i pirati che infestano le rotte. Il sergente McBride e i suoi Blood Beret propongono di nasconderla e di colpire per primi la base della Legione che ha scavato le gallerie.`,o:[{l:"Scorta la scheggia a casa",d:"Con i Golden Lion attraverso la cintura degli asteroidi.",next:'h1'},{l:"Colpisci per primo",d:"Con il sergente McBride e i Blood Beret, contro la base nemica.",next:'t1'}]},
+  h1:{k:'s',t:"Capitolo IV · Le rotte dei pirati",x:`Il convoglio dei Golden Lion attraversa la cintura tra rocce che girano come ruote di un mulino. I pirati arrivano dal lato cieco degli asteroidi: sono mercenari Mishima, pagati da qualcuno che sa cosa trasportate.`,next:'h2'},
+  h2:{k:'b',deck:"f-mis",ai:'medio',n:"I pirati della cintura",e:"Mishima",next:'h3'},
+  h3:{k:'s',t:"Capitolo V · Il faro",x:`Il convoglio si ferma al faro di Ross, l'ultima stazione prima di casa. Ma il faro è spento, e dentro c'è un silenzio che i Golden Lion conoscono fin troppo bene.
+
+I guardiani del faro si sono uniti alla Legione. E ora aspettano voi.`,next:'h4'},
+  h4:{k:'b',deck:"la",ai:'difficile',n:"Il faro spento",e:"Legione di Algeroth",next:'h5'},
+  h5:{k:'s',t:"Capitolo VI · Il patto del Cartello",x:`A un passo da casa, il Cartello offre una scorta "gratuita" fino alla flotta. Il capitano dei Golden Lion accetta. Poche ore dopo, i velivoli del Cartello aprono il fuoco sul convoglio.`,next:'h6'},
+  h6:{k:'b',deck:"ca",ai:'difficile',n:"Il tradimento della scorta",e:"Il Cartello",next:'m1'},
+  t1:{k:'s',t:"Capitolo IV · La rotta nascosta",x:`McBride nasconde la scheggia in una miniera abbandonata e segue al contrario la rotta della Legione. Porta a un asteroide che non compare su nessuna mappa, dove i Bauhaus hanno già piantato la loro bandiera: anche loro cercano la base della Legione.`,next:'t2'},
+  t2:{k:'b',deck:"f-bau",ai:'medio',n:"La bandiera dei Bauhaus",e:"Bauhaus",next:'t3'},
+  t3:{k:'s',t:"Capitolo V · La base nera",x:`I Bauhaus si ritirano, e i Blood Beret entrano nella base: un formicaio di metallo e ossa, dove la Legione costruisce navi per portare le schegge su Marte.
+
+McBride piazza le cariche. "Quando esplode, voglio essere già fuori."`,next:'t4'},
+  t4:{k:'b',deck:"la",ai:'difficile',n:"Il formicaio della Legione",e:"Legione di Algeroth",next:'t5'},
+  t5:{k:'s',t:"Capitolo VI · I sacerdoti del vuoto",x:`La base esplode, ma dalle macerie escono i suoi custodi: Apostoli di Ilian, che camminano nel vuoto senza bisogno di aria. Vogliono la scheggia, e sanno dove l'avete nascosta.`,next:'t6'},
+  t6:{k:'b',deck:"ap",ai:'difficile',n:"I custodi del vuoto",e:"Gli Apostoli Oscuri",next:'m1'},
+  m1:{k:'s',t:"Capitolo VII · La flotta di casa",x:`Le due squadre si ritrovano alla flotta Imperial, con la scheggia al sicuro. Il Lord Comandante ordina di riunire i clan: la Legione ha perso due basi nella cintura, e vorrà vendetta.
+
+La vendetta arriva prima del previsto. Navi nere escono dall'ombra di Victoria Nera.`,next:'m2'},
+  m2:{k:'b',deck:"la",ai:'difficile',n:"La flotta nera",e:"Legione di Algeroth",next:'m5'},
+  m5:{k:'s',t:"Capitolo VIII · L’abbordaggio",x:`Le navi della Legione si agganciano a quelle Imperial. Nei corridoi stretti si combatte corpo a corpo, e i Clansman di Gallagher sono nel loro elemento.
+
+Ma tra gli assalitori ci sono anche Cybertronic: il Cartello ha venduto alla Legione le mappe della flotta.`,next:'m6'},
+  m6:{k:'b',deck:"f-cyb",ai:'difficile',n:"L’abbordaggio",e:"Cybertronic",next:'m7'},
+  m7:{k:'s',t:"Capitolo IX · La nave ammiraglia",x:`La flotta resiste. Ora tocca a Imperial passare all'attacco: l'ammiraglia nera, nascosta dietro Victoria Nera, è il cuore della flotta nemica.
+
+Murdoch guida i Golden Lion, Gallagher i Clansman. A difenderla ci sono gli Apostoli più potenti della cintura.`,next:'m8'},
+  m8:{k:'b',deck:"ap",ai:'difficile',n:"Il ponte dell’ammiraglia",e:"Gli Apostoli Oscuri",next:'m3'},
+  m3:{k:'s',t:"Capitolo X · Il Signore della flotta",x:`Sul ponte di comando dell'ammiraglia, un Nefarita di Algeroth aspetta. È il fratello di quello che ha preso Fort Bastion, e ha giurato di riportare la scheggia della cintura al suo padrone.
+
+"Per i clan", grida Gallagher.`,next:'m4'},
+  m4:{k:'b',deck:BOSS_LEG,ai:'difficile',boss:1,n:"Il Signore della flotta",e:"La Legione",next:'q2'},
+  q2:{k:'q',t:"La scheggia della cintura",x:`L'ammiraglia nera precipita su Victoria Nera. La scheggia è salva, ma i clan non sono d'accordo su cosa farne.
+
+Gallagher vuole tenerla, come trofeo e come avvertimento per chiunque sfidi Imperial. Murdoch propone di usarla come merce di scambio con la Fratellanza, in cambio di un posto nel consiglio del Cardinale.`,o:[{l:"Tienila come trofeo",d:"Sean Gallagher la porta nella sala dei clan.",next:'eA'},{l:"Scambiala con la Fratellanza",d:"Edward Murdoch tratta con il Cardinale Dominic.",next:'eB'}]},
+  eA:{k:'e',t:"Epilogo · Il trofeo dei clan",x:`La scheggia viene esposta nella sala dei clan, dentro una teca di acciaio benedetto. Gallagher diventa il nuovo Lord Comandante, e i Clansman lo seguirebbero nell'inferno.
+
+Ma ogni notte, nella sala, qualcuno sente un canto lontano. La scheggia aspetta.`},
+  eB:{k:'e',t:"Epilogo · Il patto di Murdoch",x:`Il Cardinale Dominic accetta lo scambio. La scheggia della cintura parte per la Cattedrale di Luna, e Imperial ottiene un seggio nel consiglio della Fratellanza.
+
+Murdoch sa che il Cardinale sta raccogliendo tutte le schegge. Non sa ancora perché.`},
+ },rewards:{h1:'lion-pu',t1:'mcbride-pu',eA:'gallagher-pu',eB:'murdoch-pu'}},
+ {id:'mis',f:'mis',n:"Mishima",title:"Il Sole di Mercurio",deck:'f-mis',start:'p',nodes:{
+  p:{k:'s',t:"Prologo · L’ombra sul sole",x:`Mercurio. Nelle città scavate sotto la superficie rovente, il Signore Erede Mishima riceve un dono da un mercante sconosciuto: una scheggia di cristallo nero, che il mercante giura di aver trovato nelle miniere del lato in ombra.
+
+Il Signore Erede è affascinato. Da quella notte non dorme più, e il palazzo si riempie di sussurri.
+
+Tatsu, il suo campione, capisce prima degli altri che qualcosa non va. Ma prima che possa parlare, i servitori del palazzo prendono le armi contro le guardie.`,next:'b1'},
+  b1:{k:'b',deck:"la",ai:'facile',n:"Il palazzo dei sussurri",e:"Legione di Algeroth",next:'c2'},
+  c2:{k:'s',t:"Capitolo II · Il mercante",x:`Il mercante era un Apostolo travestito. La scheggia ha corrotto il Signore Erede, e ora metà della corte obbedisce a lui, e lui obbedisce al canto.
+
+Tatsu fugge dal palazzo con Yojimbo e un pugno di Samurai fedeli. Nelle gallerie sotto la città, li aspettano i sacerdoti del mercante.`,next:'b2'},
+  b2:{k:'b',deck:"ap",ai:'medio',n:"I sacerdoti delle gallerie",e:"Gli Apostoli Oscuri",next:'c3'},
+  c3:{k:'s',t:"Capitolo III · Il clan rivale",x:`Tatsu trova rifugio presso un clan rivale, gli Hatamoto di Lady Mariko. Ma il rifugio ha un prezzo: Imperial ha mandato una squadra a Mercurio a cercare la scheggia, e Lady Mariko vuole che Tatsu la scacci per dimostrare il suo onore.`,next:'b3'},
+  b3:{k:'b',deck:"f-imp",ai:'medio',n:"Gli stranieri di Imperial",e:"Imperial",next:'q1'},
+  q1:{k:'q',t:"Due vie per l’onore",x:`Lady Mariko mantiene la parola: il suo clan è con Tatsu. Ma come salvare il Signore Erede?
+
+I Samurai propongono di scalare la superficie rovente e colpire il palazzo dall'alto, dove nessuno si aspetta un attacco. Gli Hatamoto preferiscono la via delle ombre: entrare dalle miniere del lato oscuro, da dove è arrivata la scheggia.`,o:[{l:"La via del sole",d:"Con i Samurai, sulla superficie rovente di Mercurio.",next:'h1'},{l:"La via dell’ombra",d:"Con gli Hatamoto, nelle miniere del lato oscuro.",next:'t1'}]},
+  h1:{k:'s',t:"Capitolo IV · La superficie rovente",x:`Sulla superficie di Mercurio il sole uccide in pochi minuti. I Samurai avanzano nei loro elmi corazzati, di ombra in ombra. Ma qualcuno li ha visti partire: il Cartello vende la loro rotta a Cybertronic.`,next:'h2'},
+  h2:{k:'b',deck:"f-cyb",ai:'medio',n:"Gli osservatori di Cybertronic",e:"Cybertronic",next:'h3'},
+  h3:{k:'s',t:"Capitolo V · Le torri di vetro",x:`Le torri di vetro che raccolgono la luce del sole sono l'unica strada per il palazzo. Ma sulle torri si sono annidati i Razidi della Legione, che il sole non brucia.`,next:'h4'},
+  h4:{k:'b',deck:"la",ai:'difficile',n:"Le torri di vetro",e:"Legione di Algeroth",next:'h5'},
+  h5:{k:'s',t:"Capitolo VI · Il cancello del cielo",x:`Il cancello superiore del palazzo è difeso dai Samurai rimasti fedeli al Signore Erede. Sono fratelli d'arme di Tatsu, e combatteranno fino alla morte per un padrone che non è più loro.`,next:'h6'},
+  h6:{k:'b',deck:"f-mis",ai:'difficile',n:"Fratelli contro fratelli",e:"Mishima",next:'m1'},
+  t1:{k:'s',t:"Capitolo IV · Le miniere oscure",x:`Il lato oscuro di Mercurio è gelido come il sole è rovente. Nelle miniere, gli Hatamoto trovano tracce di uno scavo recente: qualcuno ha estratto la scheggia da qui. E qualcuno sta scavando ancora. Sono minatori Capitol, mandati da Mitch Hunter a cercare la seconda scheggia di Mercurio.`,next:'t2'},
+  t2:{k:'b',deck:"f-cap",ai:'medio',n:"I minatori di Capitol",e:"Capitol",next:'t3'},
+  t3:{k:'s',t:"Capitolo V · Il santuario",x:`In fondo alla miniera c'è un santuario degli Apostoli, scavato nel ghiaccio. Qui il mercante ha preparato la corruzione del Signore Erede, e qui custodisce ancora il suo legame con la scheggia.`,next:'t4'},
+  t4:{k:'b',deck:"ap",ai:'difficile',n:"Il santuario di ghiaccio",e:"Gli Apostoli Oscuri",next:'t5'},
+  t5:{k:'s',t:"Capitolo VI · La galleria dei traditori",x:`Dal santuario, una galleria porta dritta sotto il palazzo. Ma la galleria è sorvegliata dal Cartello, che ha venduto l'ingresso alla Legione e ora lo vende a chiunque paghi.`,next:'t6'},
+  t6:{k:'b',deck:"ca",ai:'difficile',n:"La galleria del Cartello",e:"Il Cartello",next:'m1'},
+  m1:{k:'s',t:"Capitolo VII · Il palazzo assediato",x:`Le due vie si ricongiungono: Samurai dall'alto, Hatamoto dal basso. Il palazzo del Signore Erede è un incubo di lacche nere e cristalli che cantano.
+
+Nel cortile, la guardia corrotta del palazzo vi aspetta.`,next:'m2'},
+  m2:{k:'b',deck:"la",ai:'difficile',n:"Il cortile delle lanterne",e:"Legione di Algeroth",next:'m5'},
+  m5:{k:'s',t:"Capitolo VIII · La sala del tè",x:`Nella sala del tè, gli Apostoli hanno trasformato la cerimonia in un rito. I cortigiani del Signore Erede bevono il cristallo disciolto e diventano altro.
+
+Yojimbo estrae la spada. "Questa cerimonia finisce qui."`,next:'m6'},
+  m6:{k:'b',deck:"ap",ai:'difficile',n:"La cerimonia nera",e:"Gli Apostoli Oscuri",next:'m7'},
+  m7:{k:'s',t:"Capitolo IX · I guardiani del trono",x:`Davanti alla sala del trono, l'ultima linea di difesa: i guerrieri d'élite del Signore Erede, Samurai e Hatamoto corrotti, insieme ai mercenari Imperial che hanno venduto l'onore per l'oro della Legione.`,next:'m8'},
+  m8:{k:'b',deck:"cs",ai:'difficile',n:"I guardiani del trono",e:"Clan e Samurai",next:'m3'},
+  m3:{k:'s',t:"Capitolo X · Il Signore Erede",x:`Nella sala del trono, il Signore Erede siede immobile. La scheggia è incastonata nella sua corona, e i suoi occhi sono neri come il cristallo.
+
+Dietro di lui, il mercante sorride: è un Nefarita, e non ha più bisogno di nascondersi.`,next:'m4'},
+  m4:{k:'b',deck:BOSS_LEG,ai:'difficile',boss:1,n:"Il Nefarita del mercante",e:"La Legione",next:'q2'},
+  q2:{k:'q',t:"La corona nera",x:`Il Nefarita cade, e il Signore Erede si accascia sul trono. È vivo, ma la scheggia è ancora nella sua corona, e il canto non si è fermato.
+
+Tatsu vuole spezzare la corona, anche a rischio della vita del suo signore. Yojimbo propone di portarlo alla Fratellanza su Luna, dove forse potranno salvarlo e prendere la scheggia.`,o:[{l:"Spezza la corona",d:"Tatsu colpisce la scheggia con la sua spada.",next:'eA'},{l:"Portalo dalla Fratellanza",d:"Yojimbo scorta il Signore Erede fino a Luna.",next:'eB'}]},
+  eA:{k:'e',t:"Epilogo · La spada di Tatsu",x:`La spada di Tatsu spezza la corona, e la scheggia si frantuma in mille frammenti che si spengono come braci. Il Signore Erede apre gli occhi, libero, e nomina Tatsu suo primo campione.
+
+Ma i frammenti spenti si raffreddano in una forma che nessuno nota: tutti puntano verso Luna.`},
+  eB:{k:'e',t:"Epilogo · Il viaggio di Yojimbo",x:`Yojimbo scorta il Signore Erede fino alla Cattedrale di Luna. Gli Inquisitori gli tolgono la corona, e il cristallo entra nella collezione del Cardinale Dominic.
+
+Il Signore Erede guarisce lentamente. Yojimbo resta su Luna come guardia d'onore. Vede le schegge arrivare una dopo l'altra, e comincia a preoccuparsi.`},
+ },rewards:{h1:'samurai-pu',t1:'hatamoto-pu',eA:'tatsu-pu',eB:'yojimbo-pu'}},
+ {id:'cyb',f:'cyb',n:"Cybertronic",title:"Il Protocollo Zero",deck:'f-cyb',start:'p',nodes:{
+  p:{k:'s',t:"Prologo · Il Protocollo Zero",x:`Luna. Nei laboratori sotterranei di Cybertronic, un'intelligenza chiamata Protocollo Zero analizza i rapporti di tutte le battaglie del sistema. Venere, Marte, la cintura, Mercurio: dovunque compaia una scheggia nera, la Legione arriva subito dopo.
+
+Il Protocollo Zero ha una teoria. Le schegge sono una chiave, e la porta che aprono è su Luna.
+
+Fay e Klaus, i migliori agenti di Cybertronic, ricevono un ordine diretto: trovare le schegge prima di tutti gli altri e portarle in laboratorio. Ma qualcuno ha già hackerato il loro primo obiettivo.`,next:'b1'},
+  b1:{k:'b',deck:"ca",ai:'facile',n:"Il magazzino hackerato",e:"Il Cartello",next:'c2'},
+  c2:{k:'s',t:"Capitolo II · I dati rubati",x:`L'hacker era un servo della Legione, e i dati rubati indicano un luogo: le vecchie miniere di elio sotto il Mare della Tranquillità, dove Cybertronic aveva un laboratorio abbandonato anni fa.
+
+Il laboratorio non è abbandonato. Gli Apostoli lo usano per studiare le schegge, proprio come voleva fare Cybertronic.`,next:'b2'},
+  b2:{k:'b',deck:"ap",ai:'medio',n:"Il laboratorio perduto",e:"Gli Apostoli Oscuri",next:'c3'},
+  c3:{k:'s',t:"Capitolo III · La concorrenza",x:`Nel laboratorio, Fay trova una scheggia e i diari degli Apostoli: le schegge sono sette, e quando saranno riunite il portale si aprirà sotto la Cattedrale della Fratellanza.
+
+Ma le notizie viaggiano. I Bauhaus, che hanno la scheggia di Venere, mandano i loro Ranger a prendersi anche questa.`,next:'b3'},
+  b3:{k:'b',deck:"f-bau",ai:'medio',n:"I Ranger di Venere",e:"Bauhaus",next:'q1'},
+  q1:{k:'q',t:"La scelta del Protocollo",x:`Il Protocollo Zero elabora i dati e propone due strategie.
+
+La prima: usare i Cybercurity MP per entrare nei sistemi della Fratellanza e scoprire cosa sta facendo il Cardinale Dominic con le schegge che raccoglie. La seconda: mandare i Chasseur nelle profondità di Luna, dove secondo i diari si trova il portale.`,o:[{l:"Infiltrati nella Fratellanza",d:"Con i Cybercurity MP, nei segreti del Cardinale.",next:'h1'},{l:"Scendi verso il portale",d:"Con i Chasseur, nelle profondità di Luna.",next:'t1'}]},
+  h1:{k:'s',t:"Capitolo IV · I sistemi della Cattedrale",x:`Gli MP si infiltrano nella rete della Cattedrale di Luna. Ma la Fratellanza non usa computer per i suoi segreti: li affida ai suoi Mistici, che sentono gli intrusi come una ferita.`,next:'h2'},
+  h2:{k:'b',deck:"fr",ai:'medio',n:"I custodi dell’Arte",e:"La Fratellanza",next:'h3'},
+  h3:{k:'s',t:"Capitolo V · L’archivio proibito",x:`Nell'archivio proibito, gli MP trovano la verità: il Cardinale Dominic raccoglie le schegge per distruggerle tutte insieme, in un rito che potrebbe costargli la vita. Ma qualcuno, dentro la Fratellanza, lavora per la Legione.
+
+Il traditore manda i suoi alleati a fermare gli intrusi.`,next:'h4'},
+  h4:{k:'b',deck:"ap",ai:'difficile',n:"Il traditore dell’archivio",e:"Gli Apostoli Oscuri",next:'h5'},
+  h5:{k:'s',t:"Capitolo VI · La fuga",x:`Gli MP fuggono con i dati. Ma il Cartello, che vende informazioni a tutti, ha già avvertito Imperial, e la cavalleria aerea dei clan li aspetta all'uscita.`,next:'h6'},
+  h6:{k:'b',deck:"f-imp",ai:'difficile',n:"L’agguato dei clan",e:"Imperial",next:'m1'},
+  t1:{k:'s',t:"Capitolo IV · Le profondità",x:`I Chasseur scendono nei pozzi più profondi di Luna. A ogni livello la gravità sembra più pesante e i sensori impazziscono.
+
+Al quinto livello incontrano altri esploratori: Mishima, mandati dal Signore Erede a cercare la porta di cui parla il canto.`,next:'t2'},
+  t2:{k:'b',deck:"f-mis",ai:'medio',n:"Gli esploratori di Mishima",e:"Mishima",next:'t3'},
+  t3:{k:'s',t:"Capitolo V · La caverna del portale",x:`Al decimo livello c'è una caverna grande come una città. Al centro, sette incavi nella roccia aspettano sette schegge. Tre sono già occupati.
+
+La Legione sorveglia la caverna, e non lascia uscire nessuno.`,next:'t4'},
+  t4:{k:'b',deck:"la",ai:'difficile',n:"La caverna del portale",e:"Legione di Algeroth",next:'t5'},
+  t5:{k:'s',t:"Capitolo VI · La risalita",x:`I Chasseur risalgono con i dati del portale. Ma a metà strada trovano una squadra di Capitol, mandata da Mitch Hunter, che vuole i dati per sé.`,next:'t6'},
+  t6:{k:'b',deck:"f-cap",ai:'difficile',n:"La risalita contesa",e:"Capitol",next:'m1'},
+  m1:{k:'s',t:"Capitolo VII · L’attacco ai laboratori",x:`Fay e Klaus tornano ai laboratori con tutto quello che hanno scoperto. Ma la Legione sa che Cybertronic ha le informazioni sul portale, e attacca i laboratori in forze.`,next:'m2'},
+  m2:{k:'b',deck:"la",ai:'difficile',n:"I laboratori sotto assedio",e:"Legione di Algeroth",next:'m5'},
+  m5:{k:'s',t:"Capitolo VIII · Il virus",x:`Gli Apostoli hanno infettato i sistemi del Protocollo Zero con un virus fatto di Simmetria Oscura. Le macchine di Cybertronic, immuni a tutto, cominciano a sognare.`,next:'m6'},
+  m6:{k:'b',deck:"ap",ai:'difficile',n:"Il virus della Simmetria",e:"Gli Apostoli Oscuri",next:'m7'},
+  m7:{k:'s',t:"Capitolo IX · La rete corrotta",x:`Il Protocollo Zero è corrotto, e i soldati che controlla si rivoltano contro Cybertronic stessa. Fay e Klaus devono combattere i loro compagni per arrivare al nucleo.`,next:'m8'},
+  m8:{k:'b',deck:"f-cyb",ai:'difficile',n:"I compagni corrotti",e:"Cybertronic",next:'m3'},
+  m3:{k:'s',t:"Capitolo X · Il nucleo",x:`Nel nucleo del Protocollo Zero, un Nefarita di Ilian ha preso il posto dell'intelligenza. Parla con la sua voce, e conosce tutti i segreti di Cybertronic.
+
+"Avete studiato le schegge", dice. "Ora le schegge studieranno voi."`,next:'m4'},
+  m4:{k:'b',deck:BOSS_LEG,ai:'difficile',boss:1,n:"Il Nefarita del nucleo",e:"La Legione",next:'q2'},
+  q2:{k:'q',t:"I dati del portale",x:`Il Nefarita è cancellato, e il Protocollo Zero torna lentamente in sé. I dati sul portale sono intatti.
+
+Fay vuole tenerli: con quelle informazioni, Cybertronic potrebbe controllare il portale e usarlo come arma. Klaus vuole consegnarli alla Fratellanza, perché il Cardinale possa distruggere le schegge per sempre.`,o:[{l:"Tieni i dati",d:"Fay e Klaus li custodiscono nei laboratori segreti.",next:'eA'},{l:"Consegnali alla Fratellanza",d:"I Cuirassier scortano i dati fino alla Cattedrale.",next:'eB'}]},
+  eA:{k:'e',t:"Epilogo · Il segreto di Cybertronic",x:`I dati sul portale spariscono nei laboratori più profondi di Cybertronic. Fay e Klaus vengono promossi, e il Protocollo Zero comincia a progettare qualcosa che nessuno ha autorizzato.
+
+Da qualche parte, una macchina sogna ancora.`},
+  eB:{k:'e',t:"Epilogo · La scorta dei Cuirassier",x:`I Cuirassier consegnano i dati alla Cattedrale di Luna. Il Cardinale Dominic li studia per tre giorni e tre notti, poi convoca tutte le corporazioni.
+
+"Ora sappiamo dove si apre il portale", dice. "E sappiamo come chiuderlo per sempre."`},
+ },rewards:{h1:'mp-pu',t1:'chasseur-pu',eA:'fayklaus-pu',eB:'cuirassier-pu'}},
+ {id:'fra',f:'fra',n:"Fratellanza",title:"Il Cuore Nero",deck:'fr',start:'p',nodes:{
+  p:{k:'s',t:"Prologo · Le sette schegge",x:`Luna. Nella Cattedrale, il Cardinale Dominic osserva le schegge che ha raccolto: quelle portate dai Bauhaus di Venere, dai Free Marine di Marte, dai clan della cintura, dal Signore Erede di Mercurio, dagli agenti di Cybertronic. Comunque siano arrivate, ora sono qui.
+
+Ne manca una: la settima, la più grande, quella che la Legione custodisce sotto Luna, nel cuore del portale.
+
+"Le Corporazioni hanno combattuto ognuna la sua guerra", dice il Cardinale. "Ora tocca a noi combattere quella di tutti."
+
+Quella notte, le campane della Cattedrale suonano da sole. La Legione è alle porte.`,next:'b1'},
+  b1:{k:'b',deck:"la",ai:'facile',n:"Le campane della notte",e:"Legione di Algeroth",next:'c2'},
+  c2:{k:'s',t:"Capitolo II · Il traditore",x:`L'attacco è respinto, ma è stato troppo preciso. Qualcuno dentro la Cattedrale ha aperto la strada ai nemici.
+
+Gli Inquisitori trovano il traditore negli archivi proibiti: un Mistico corrotto dalle schegge stesse che doveva custodire. E con lui ci sono gli Apostoli.`,next:'b2'},
+  b2:{k:'b',deck:"ap",ai:'medio',n:"Gli archivi proibiti",e:"Gli Apostoli Oscuri",next:'c3'},
+  c3:{k:'s',t:"Capitolo III · Gli alleati scontenti",x:`Il Cardinale convoca le Corporazioni per la battaglia finale. Ma non tutti rispondono: il Cartello, che ha fatto affari con tutti, vuole le schegge per venderle al miglior offerente, e attacca la delegazione della Fratellanza.`,next:'b3'},
+  b3:{k:'b',deck:"ca",ai:'medio',n:"La delegazione assaltata",e:"Il Cartello",next:'q1'},
+  q1:{k:'q',t:"Le due vie dell’Arte",x:`Per raggiungere la settima scheggia ci sono due vie.
+
+Le Valkyrie conoscono le vie del cielo: possono guidare un attacco dall'alto, attraverso il pozzo di luce che scende dalla Cattedrale fino al cuore di Luna. I Mortificatori conoscono quelle dell'ombra: possono entrare dalle gallerie della Legione, colpendo senza essere visti.`,o:[{l:"La via della luce",d:"Con le Valkyrie e la Vestale Laura, dal pozzo di luce.",next:'h1'},{l:"La via dell’ombra",d:"Con i Mortificatori, nelle gallerie della Legione.",next:'t1'}]},
+  h1:{k:'s',t:"Capitolo IV · Il pozzo di luce",x:`Le Valkyrie scendono nel pozzo di luce, ali spiegate. A metà della discesa le aspettano gli alleati che non si aspettavano: i Bauhaus, guidati da Max Steiner e Valerie Duval, venuti da Venere a pagare il loro debito. Ma prima di combattere insieme, Max vuole sapere se la Fratellanza è degna. "Mostratemelo", dice.`,next:'h2'},
+  h2:{k:'b',deck:"f-bau",ai:'medio',n:"La prova dei Bauhaus",e:"Bauhaus",next:'h3'},
+  h3:{k:'s',t:"Capitolo V · Le guardie di cristallo",x:`Con i Bauhaus al fianco, le Valkyrie raggiungono il fondo del pozzo. Qui la Legione ha messo le sue guardie migliori: guerrieri fatti di cristallo nero, che le schegge hanno creato.`,next:'h4'},
+  h4:{k:'b',deck:"la",ai:'difficile',n:"Le guardie di cristallo",e:"Legione di Algeroth",next:'h5'},
+  h5:{k:'s',t:"Capitolo VI · Il coro",x:`Sotto il pozzo, un coro di Apostoli canta per tenere aperto il portale. Laura alza la voce contro di loro, e la sua preghiera si scontra con il loro canto.`,next:'h6'},
+  h6:{k:'b',deck:"ap",ai:'difficile',n:"Il coro degli Apostoli",e:"Gli Apostoli Oscuri",next:'m1'},
+  t1:{k:'s',t:"Capitolo IV · Le gallerie",x:`I Mortificatori entrano nelle gallerie della Legione senza un suono. Ma nelle gallerie non c'è solo la Legione: i clan Imperial di Gallagher stanno scavando a loro volta verso il portale, e non vogliono testimoni.`,next:'t2'},
+  t2:{k:'b',deck:"f-imp",ai:'medio',n:"I clan nelle gallerie",e:"Imperial",next:'t3'},
+  t3:{k:'s',t:"Capitolo V · I nidi",x:`Più in basso, le gallerie diventano nidi: la Legione alleva qui i suoi Necromutanti, in vasche di cristallo liquido. I Mortificatori devono distruggerli prima che si sveglino.`,next:'t4'},
+  t4:{k:'b',deck:"la",ai:'difficile',n:"I nidi della Legione",e:"Legione di Algeroth",next:'t5'},
+  t5:{k:'s',t:"Capitolo VI · L’ombra contro l’ombra",x:`Gli ultimi custodi delle gallerie sono Apostoli che camminano nell'ombra come i Mortificatori stessi. È uno scontro di assassini, dove vince chi vede per primo.`,next:'t6'},
+  t6:{k:'b',deck:"ap",ai:'difficile',n:"L’ombra contro l’ombra",e:"Gli Apostoli Oscuri",next:'m1'},
+  m1:{k:'s',t:"Capitolo VII · Tutte le Corporazioni",x:`Le due vie si incontrano davanti al portale. E lì, per la prima volta nella storia, arrivano tutte le Corporazioni: i Free Marine di Big Bob, i Samurai di Tatsu, i Cuirassier di Cybertronic, i clan di Gallagher.
+
+Ma prima di tutto, la Legione manda il suo esercito.`,next:'m2'},
+  m2:{k:'b',deck:"la",ai:'difficile',n:"L’esercito del portale",e:"Legione di Algeroth",next:'m5'},
+  m5:{k:'s',t:"Capitolo VIII · Il tradimento finale",x:`Nel pieno della battaglia, una parte degli alleati si rivolta. Il Cartello e alcuni reparti corrotti dalle schegge passano alla Legione.
+
+"Lo sapevamo", dice il Cardinale. "Andiamo avanti lo stesso."`,next:'m6'},
+  m6:{k:'b',deck:"ca",ai:'difficile',n:"I traditori al portale",e:"Il Cartello",next:'m7'},
+  m7:{k:'s',t:"Capitolo IX · Le sette schegge",x:`Le sei schegge della Fratellanza brillano tutte insieme mentre il Cardinale si avvicina al portale. La settima, la più grande, pulsa al centro, protetta dagli ultimi Apostoli.`,next:'m8'},
+  m8:{k:'b',deck:"ap",ai:'difficile',n:"I custodi della settima scheggia",e:"Gli Apostoli Oscuri",next:'m3'},
+  m3:{k:'s',t:"Capitolo X · Il Nefarita del Cuore",x:`Davanti al portale si alza il Nefarita più antico di tutti, quello che ha mandato i suoi fratelli su Marte, nella cintura, su Mercurio. È lui che ha voluto le schegge fin dall'inizio.
+
+"Il Cuore Nero batte ancora", dice. "E ora batterà per sempre."`,next:'m4'},
+  m4:{k:'b',deck:BOSS_LEG,ai:'difficile',boss:1,n:"Il Nefarita del Cuore",e:"La Legione",next:'q2'},
+  q2:{k:'q',t:"Il Cuore Nero",x:`Il Nefarita è caduto. Le sette schegge sono riunite davanti al portale, e il Cuore Nero è completo per la prima volta in mille anni.
+
+Il Cardinale Dominic può distruggerlo con l'Arte, sapendo che il rito potrebbe ucciderlo. Oppure Laura può sigillarlo per sempre dentro la Cattedrale, dove la Fratellanza lo veglierà fino alla fine dei tempi.`,o:[{l:"Distruggi il Cuore Nero",d:"Il Cardinale Dominic compie il rito finale.",next:'eA'},{l:"Sigilla il Cuore Nero",d:"La Vestale Laura lo chiude nella Cattedrale.",next:'eB'}]},
+  eA:{k:'e',t:"Epilogo · L’ultima luce",x:`Il Cardinale Dominic alza le mani e l'Arte esplode in una luce che si vede da tutti i pianeti. Il Cuore Nero si frantuma, il portale si chiude, e per un istante tutto il sistema solare trattiene il respiro.
+
+Il Cardinale sopravvive, ma i suoi capelli sono diventati bianchi. Le Corporazioni tornano alle loro guerre. Ma per un giorno, uno solo, hanno combattuto dalla stessa parte.`},
+  eB:{k:'e',t:"Epilogo · Il sigillo eterno",x:`La Vestale Laura canta per sette giorni e sette notti, finché il Cuore Nero non si spegne dentro un sigillo di luce. La Cattedrale di Luna diventa la sua prigione, e la Fratellanza il suo carceriere.
+
+Laura rimane a vegliarlo. Sa che un giorno qualcuno cercherà di aprirlo di nuovo. Quando succederà, la troverà pronta.`},
+ },rewards:{h1:'valkyrie-pu',t1:'mortificator-pu',eA:'dominic-pu',eB:'laura-pu'}}
 ];
 const campSt=id=>{const C=CAMPS.find(c=>c.id===id);const st=store.get('camp2.'+id,null);return st&&C&&C.nodes[st.node]?st:{node:C?C.start:'p',path:[],done:false,ends:(st&&st.ends)||[]}};
 const campSet=(id,st)=>{store.set('camp2.'+id,st);campSave()};
@@ -2278,6 +2600,7 @@ function campRewardsOf(C,path){return Object.entries(C.rewards).filter(([n])=>pa
 function campsView(){view='camps';S=null;applyBg(pick);imodal('');campTW&&clearInterval(campTW);if(TTS)speechSynthesis.cancel();
   $('#app').innerHTML=`<section class="prof" style="max-width:1100px"><div class="row" style="justify-content:space-between"><h2 style="font-size:34px;margin:0">⚔ Campagne</h2><button class="btn pri" data-act="menu">← Menu principale</button></div>
   <p class="meta">Storie da giocare contro il computer: capitoli da leggere, battaglie da vincere e scelte da fare. Ogni strada porta a carte potenziate (★ rossa) diverse: rigioca per scoprire gli altri finali.</p>
+  <div class="saga"><b>✦ La Saga delle Sette Schegge</b><span>Tutte le campagne raccontano un’unica storia: la guerra per le sette Schegge del Cuore Nero. Ordine consigliato: Bauhaus → Oscura Simmetria → Capitol → Imperial → Mishima → Cybertronic → Fratellanza (il finale). Ogni campagna si gioca anche da sola.</span></div>
   <div class="camps">${CAMPS.map(c=>{if(c.soon)return `<button class="campb soon" style="--fc:${FAC[c.f].c}" disabled><span class="e">${emb(c.f)}</span><b>${c.n}</b><span>In preparazione</span><i></i></button>`;const st=campSt(c.id);const nb=Object.values(c.nodes).filter(n=>n.k==='b').length/2+1|0;
     return `<button class="campb" style="--fc:${FAC[c.f].c}" data-camp="${c.id}"><span class="e">${emb(c.f)}</span><b>${c.n}</b><span>${escH(c.title)}</span><i>${st.done?`Completata ✓ · finali ${st.ends.length}/2`:st.path.length?`In corso · tappa ${st.path.length+1}`:st.ends.length?`Finali scoperti ${st.ends.length}/2`:'Nuova campagna'}</i></button>`}).join('')}</div></section>`;scrollTo(0,0)}
 let campTW=null;
