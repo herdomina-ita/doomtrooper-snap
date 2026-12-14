@@ -61,11 +61,21 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);out
 .fbitem{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#0006}.fbitem .st{color:#f2c94c;font-size:18px;letter-spacing:2px}.fbitem p{margin:6px 0 0;white-space:pre-wrap}.fbavg{font-size:22px}.fbavg b{color:#f2c94c}
 .hero p.tag{margin:0;color:var(--mut);font-size:17px}
 .mmain{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mmain .btn{min-height:58px;font-size:19px}
-.mtiles{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+.mtiles{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:10px}
 .mtile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:#0007;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-align:center;line-height:1.15}
 .mtile:hover,.mtile:focus-visible{border-color:var(--brass);background:#1a120688}
 .mtile.tutb{background:linear-gradient(135deg,#8fd0ff,#2f6fb0);color:#06203a;border-color:#bfe6ff;font-weight:700}.mtile i{font-style:normal;font-size:22px}.mtile small{font-size:11.5px;color:var(--mut)}.mtile.tutb small{color:#06203a}
-@media (max-width:700px){.mmain{grid-template-columns:1fr}.mmain .btn{min-height:52px}.mtiles{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:860px){.mtiles{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:700px){.mmain{grid-template-columns:1fr}.mmain .btn{min-height:52px}.mtile{font-size:13px}}
+.rkb{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;border:1px solid #b8862f;color:#e8c36a;font-size:14px;font-weight:700;background:#2a1d0866}
+.dst{display:block;margin-top:4px;font-size:12.5px;color:#e8c36a}
+.mvtabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.misr{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#0006}.misr.ok{border-color:#3ecf6e;box-shadow:0 0 12px #3ecf6e33}.misr.got{opacity:.6}.misr .mtx{flex:1;min-width:0}.misr small{color:var(--mut);font-size:13px}.mdone{color:#3ecf6e;font-weight:700;white-space:nowrap}
+.mbar{height:8px;border-radius:6px;background:#ffffff1a;margin:6px 0 3px;overflow:hidden}.mbar i{display:block;height:100%;background:linear-gradient(90deg,#c8a24a,#f2c94c);border-radius:6px}
+.rkbig{display:flex;gap:14px;align-items:center;border:1px solid #b8862f;border-radius:12px;padding:14px;background:#2a1d0866}.rkbig>span{font-size:44px}.rkbig>div{flex:1}.rkbig b{font-size:26px;color:#e8c36a;display:block}.rkbig small{color:var(--mut)}
+.rklist{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}.rklist li{display:flex;flex-direction:column;gap:2px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;opacity:.55}.rklist li.on{opacity:1;border-color:#b8862f}.rklist span{color:var(--mut);font-size:13px}
+.trog{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.tro{display:flex;flex-direction:column;gap:2px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#0006;opacity:.55}.tro.on{opacity:1;border-color:#e8c36a;background:#2a1d0866}.tro>span{font-size:26px}.tro small{color:var(--mut);font-size:13px}.tro em{font-size:12px;color:#e8c36a;font-style:normal}
+.cdiff{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}.cdiff .btn{min-height:34px;padding:2px 12px;font-size:14px}.cjump{margin:14px 0;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#0005}.cjump summary{cursor:pointer;font-weight:700}.cjump ol{margin:8px 0;padding-left:22px}.cjump li{margin:4px 0}.cjump li .btn{min-height:30px;padding:0 10px;font-size:13px;margin-left:8px}
 #auctl{position:fixed;left:10px;bottom:10px;z-index:90;display:flex;gap:6px}#auctl button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#16150fdd;color:var(--ink);font-size:18px;cursor:pointer;opacity:.55}#auctl button.on{opacity:1;border-color:#e0b04a}.frrow{cursor:pointer;padding:6px 8px;border-radius:10px}.frrow:hover{background:#ffffff0d}
 .deckzone{display:flex;flex-wrap:wrap;gap:8px;min-height:120px;padding:10px;border:2px dashed #e0b04a66;border-radius:14px;background:#0005}
 .deckzone .card{width:112px}
@@ -448,7 +458,7 @@ body .gm .loc.locart{justify-content:space-between}
 
 <script>
 {
-const VER={n:'2.19'};
+const VER={n:'2.20'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -532,7 +542,7 @@ const D=[
 {id:'chasseur',n:'Chasseur',f:'cyb',st:[4,3,4,4],c:2,p:3,imDS:1,t:IDS+' Tattiche di squadra: continuo, +2 se qui hai un’altra carta Cybertronic.',aura:self(s=>mates(s).some(y=>isF(y,'cyb')),2)},
 {id:'chemiman',n:'Chemiman',f:'cyb',st:[4,4,4,4],c:2,p:4,imDS:1,copier:1,t:IDS+' Imitazione: alla rivelazione, copia l’effetto alla rivelazione dell’ultima altra tua carta giocata qui.',rev:c=>copyRev(c)},
 {id:'cuirassier',n:'Cuirassier',f:'cyb',st:[5,2,4,5],c:3,p:5,imDS:1,needFoe:1,t:IDS+' Assalto corazzato: alla rivelazione, −2 alla carta nemica più forte qui.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,2)}},
-{id:'machinator',n:'Machinator',f:'cyb',st:[3,3,3,3],c:1,p:2,imDS:1,t:IDS+' Alla rivelazione: +1 a ogni altra tua carta Cybertronic qui.',rev:c=>mates(c).filter(y=>isF(y,'cyb')).forEach(t=>boost(t,1))},
+{id:'machinator',n:'Machinator',f:'cyb',st:[3,3,3,3],c:1,p:2,imDS:1,t:IDS+' Alla rivelazione: +2 a ogni altra tua carta Cybertronic qui.',rev:c=>mates(c).filter(y=>isF(y,'cyb')).forEach(t=>boost(t,2))},
 {id:'twitcher',n:'Twitcher',f:'cyb',st:[2,2,2,2],c:1,p:3,t:'Alla rivelazione: se qui hai un’altra carta Cybertronic, pesca una carta.',rev:c=>{if(mates(c).some(y=>isF(y,'cyb')))draw(c.owner)}},
 {id:'mp',n:'Cybercurity MP',f:'cyb',st:[3,3,4,3],c:1,p:3,imDS:1,t:IDS+' Alla rivelazione: +1 a tutte le tue altre carte qui.',rev:c=>mates(c).forEach(t=>boost(t,1))},
 {id:'fayklaus',n:'Fay & Klaus',f:'cyb',st:[3,3,3,5],c:3,p:4,imDS:1,t:IDS+' Continuo: +2 per ogni altra tua carta Cybertronic qui.',aura:(s,x)=>x===s?2*mates(s).filter(y=>isF(y,'cyb')).length:0},
@@ -541,7 +551,7 @@ const D=[
 {id:'nikodemus',n:'Archinquisitor Nikodemus',f:'fra',st:[8,8,8,9],c:6,p:8,imDS:1,t:IDS+' Continuo: le tue altre carte qui hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc?1:0},
 {id:'laura',n:'Blessed Vestal Laura',f:'fra',st:[4,4,4,5],c:3,p:4,t:'Continuo: le tue Valkyrie hanno +3; le tue altre carte della Fratellanza qui sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='valkyrie'?3:0,grant:(s,x)=>x.owner===s.owner&&x.loc===s.loc&&isF(x,'fra')},
 {id:'dominic',n:'Cardinal Dominic',f:'fra',st:[10,7,10,10],c:6,p:9,imDS:1,needFoe:1,t:IDS+' Alla rivelazione: distrugge la carta Legione Oscura nemica più forte qui.',rev:c=>{const t=best(foes(c).filter(x=>isF(x,'leg')&&!immune(x,c)));if(t)kill(c,t)}},
-{id:'crenshaw',n:'Crenshaw the Mortificator',f:'fra',st:[3,7,8,7],c:4,p:4,needFoe:1,t:'Continuo: i tuoi Mortificator hanno +2. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='mortificator'?2:0,rev:slay(3)},
+{id:'crenshaw',n:'Crenshaw the Mortificator',f:'fra',st:[3,7,8,7],c:4,p:5,needFoe:1,t:'Continuo: i tuoi Mortificator hanno +2. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='mortificator'?2:0,rev:slay(3)},
 {id:'inquisitor',n:'Inquisitor',f:'fra',st:[4,4,4,4],c:2,p:3,needFoe:1,t:'Esorcismo: alla rivelazione, −3 alla carta Legione Oscura nemica più forte qui; se non ce ne sono, −2 alla carta nemica più forte qui.',rev:c=>{const t=best(foes(c).filter(x=>isF(x,'leg')));if(t)hurt(c,t,3);else{const u=best(foes(c));if(u)hurt(c,u,2)}}},
 {id:'majoris',n:'Inquisitor Majoris',f:'fra',st:[7,7,7,8],c:5,p:6,needFoe:1,t:'Alla rivelazione: −2 a ogni carta Legione Oscura nemica qui e −1 a ogni altra carta nemica qui.',rev:c=>foes(c).slice().forEach(t=>hurt(c,t,isF(t,'leg')?2:1))},
 {id:'keeper',n:'Keeper of the Art',f:'fra',st:[3,3,5,4],c:2,p:3,t:'Continuo: le tue altre carte della Fratellanza qui hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'fra')?1:0},
@@ -549,14 +559,14 @@ const D=[
 {id:'mystic',n:'Mystic',f:'fra',st:[4,4,4,5],c:3,p:4,t:'Alla rivelazione: +1 a tutte le tue altre carte qui. Fine del turno: se stai vincendo qui peschi una carta, altrimenti +1.',rev:c=>mates(c).forEach(t=>boost(t,1)),eot:c=>{if(locWin(c.loc)===c.owner)draw(c.owner);else boost(c,1)}},
 {id:'revisor',n:'Revisor',f:'fra',st:[3,3,3,3],c:1,p:1,needFoe:1,t:'Manipolazione: alla rivelazione, sposta la carta nemica più forte di qui in un’altra fortificazione.',rev:c=>{const t=best(foes(c).filter(x=>!immune(x,c)));if(t)move(c,t)}},
 {id:'sacred',n:'Sacred Warrior',f:'fra',st:[3,3,3,3],c:1,p:1,t:'Alla rivelazione: +1 a tutte le tue altre carte qui.',rev:c=>mates(c).forEach(t=>boost(t,1))},
-{id:'valkyrie',n:'Valkyrie',f:'fra',st:[3,3,3,3],c:1,p:1,t:'Premonizione: alla rivelazione, pesca una carta.',rev:c=>draw(c.owner)},
+{id:'valkyrie',n:'Valkyrie',f:'fra',st:[3,3,3,3],c:1,p:2,t:'Premonizione: alla rivelazione, pesca una carta.',rev:c=>draw(c.owner)},
 // Legione Oscura
 {id:'alakhai',n:'Alakhai the Cunning',f:'leg',st:[9,9,12,12],c:6,p:8,imArt:1,t:'Immune all’Arte. Continuo: le tue altre carte Legione Oscura hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&isF(x,'leg')?1:0},
 {id:'necro',n:'Necromutant',f:'leg',st:[4,4,4,4],c:2,p:3,t:'Contagio: a fine turno, se qui c’è spazio, si moltiplica (al massimo 2 copie). Seguace di Algeroth.',eot:c=>multiply(c,2)},
 {id:'razide',n:'Razide',f:'leg',st:[9,2,7,7],c:4,p:6,t:'Furia: continuo, +3 se qui c’è una carta nemica più forte di lui. Seguace di Algeroth.',aura:self(s=>foes(s).some(y=>y.def.p+y.mod>s.def.p+s.mod),3)},
 {id:'billy',n:'Billy',f:'leg',st:[4,4,4,5],c:3,p:3,needFoe:1,t:'Eretico: alla rivelazione, −2 a una carta nemica casuale qui.',rev:c=>{const t=rnd(foes(c));if(t)hurt(c,t,2)}},
 {id:'blessedleg',n:'Blessed Legionnaire',f:'leg',st:[2,2,1,3],c:1,p:3,needFoe:1,rev:slay(2),t:'Alla rivelazione: distruggi una carta nemica qui con potere 2 o meno.'},
-{id:'cairath',n:'Cairath',f:'leg',st:[8,2,6,6],c:4,p:5,needFoe:1,rev:slay(4),t:'Alla rivelazione: distruggi una carta nemica qui con potere 4 o meno. Fine del turno: +1.',eot:c=>boost(c,1)},
+{id:'cairath',n:'Cairath',f:'leg',st:[8,2,6,6],c:4,p:6,needFoe:1,rev:slay(4),t:'Alla rivelazione: distruggi una carta nemica qui con potere 4 o meno. Fine del turno: +1.',eot:c=>boost(c,1)},
 {id:'callisto',n:'Callistonian Intruder',f:'leg',st:[4,4,6,6],c:4,p:6,regen:1,t:'Rigenerazione: quando viene distrutta, torna nella tua mano. Infiltrato: fine del turno, +2 se qui non ci sono carte nemiche.',eot:c=>{if(!foes(c).length)boost(c,2)}},
 {id:'centurion',n:'Centurion',f:'leg',st:[4,4,4,5],c:3,p:3,t:'Alla rivelazione: chiama qui 1 Legionario Non Morto (potere 1). Continuo: le tue altre carte Legione Oscura qui hanno +1.',rev:c=>summon(c,'tok-leg',1),aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'leg')?1:0},
 {id:'child',n:'Child of Ilian',f:'leg',st:[1,3,2,2],c:1,p:2,t:'Vuoto: alla rivelazione, elimina le prime 2 carte dal mazzo avversario. Seguace di Ilian.',rev:c=>mill(1-c.owner,2)},
@@ -1316,6 +1326,7 @@ function finish(forced,retreat){setTimeout(()=>{if(S&&S.over&&!S.fast&&!S.sndDon
   if(S.online){if(NET&&ME){const myRet=!!retreat&&res===1;NET.stats(ME.uid,res,gain,myRet).catch(()=>{});ME.cubes+=gain;setTimeout(premiUpd,300);if(res===0)ME.wins++;if(res===1&&!myRet)ME.losses++;if(myRet)ME.retreats=(ME.retreats||0)+1;if(res===-1)ME.ties=(ME.ties||0)+1;setTimeout(lbPush,800);if(S.online.role==='host')NET.update(S.online.gid,{status:'done'}).catch(()=>{})}if(S.online.unsub)S.online.unsub();rmWatch()}
   else{cubes+=gain;store.set('cubi',cubes);setTimeout(premiUpd,300);
   if(res===0)record.v++;else if(res===1&&retreat)record.r=(record.r||0)+1;else if(res===1)record.s++;else record.p=(record.p||0)+1;store.set('record',record)}
+  try{progGame(res,retreat)}catch(e){}
   S.over={res,gain,retreat};render();
 }
 function retreat(){if(S.over)return;S.busy=false;S.waiting=false;if(S.online){NET.update(S.online.gid,{retreat:S.online.role}).catch(()=>{});}finish(1,true)}
@@ -1398,7 +1409,7 @@ let view='menu',bf='all',bk='all';
 const KF=[['all','Tutti i tipi'],['war','Guerrieri'],['eq','Equipaggiamenti'],['art','Arte'],['ds','Simmetria Oscura'],['sp','Speciali'],['mi','Missioni'],['fo','Fortificazioni']];
 const kOK=d=>bk==='all'||(bk==='war'?!d.sup:d.k===bk);
 const kfHTML=()=>`<div class="filters">${KF.map(([k,n])=>`<button data-bk="${k}" aria-pressed="${bk===k}">${n}</button>`).join('')}</div>`;
-function deckCard(d){const fs=[...new Set(d.c.map(id=>DEF[id].f))];if(!d.d)d={...d,d:''};const on=pick===d.id;return `<div class="deckw ${on?'on':''}"><button class="deck ${okUrl(BG[d.id])?'hasbg':''}" data-deck="${d.id}" aria-pressed="${on}" ${okUrl(BG[d.id])?`style="background-image:linear-gradient(180deg,rgba(19,18,15,.88),rgba(19,18,15,.35) 55%,rgba(19,18,15,.85)),url(${BG[d.id]})"`:''}><h3>${d.base?'<span class="star" title="Mazzo base" aria-label="Mazzo base">★</span>':''}${escH(d.n)}</h3><div class="chips">${fs.map(chip).join('')}</div><small>${d.d}</small></button></div>`}
+function deckCard(d){const fs=[...new Set(d.c.map(id=>DEF[id].f))];if(!d.d)d={...d,d:''};const on=pick===d.id;return `<div class="deckw ${on?'on':''}"><button class="deck ${okUrl(BG[d.id])?'hasbg':''}" data-deck="${d.id}" aria-pressed="${on}" ${okUrl(BG[d.id])?`style="background-image:linear-gradient(180deg,rgba(19,18,15,.88),rgba(19,18,15,.35) 55%,rgba(19,18,15,.85)),url(${BG[d.id]})"`:''}><h3>${d.base?'<span class="star" title="Mazzo base" aria-label="Mazzo base">★</span>':''}${escH(d.n)}</h3><div class="chips">${fs.map(chip).join('')}</div><small>${d.d}</small>${deckStat(d.id)}</button></div>`}
 let dvSel=null;
 function deckView(){
   applyBg(pick);
@@ -1421,9 +1432,9 @@ function menu(){if(ME&&typeof FRPT!=='undefined'&&friends().length&&Date.now()-F
   const md=mineList().map(x=>({...x,d:x.ok?'Tuo · '+sm(x.c):`Tuo · ${x.c.length}/12 carte, da completare`})),gd=gotList().map(x=>({...x,d:'Ricevuto · '+sm(x.c)})),bd=DECKS.map(x=>deckObj(x.id)).filter(Boolean);
   const pd=deckObj(pick);const tab=mtab||(pd&&!pd.base?'pers':'base');
   $('#app').innerHTML=`<section class="hero">${ME?`<div class="ubadge"><button class="ubtn" data-act="profile" aria-label="Il tuo profilo">${avHTML(ME.avatar,ME.name,'uav')}<b>${escH(ME.name)}</b></button><button class="btn" data-act="ollogout">Esci</button></div>`:`<div class="ubadge"><b>Senza account</b><button class="btn brass" data-act="tologin">Accedi</button></div>`}<span class="ver">Revisione ${VER.n}</span><button class="fbk" data-act="feedback">⭐ Aiutaci a migliorare</button><h1>Doomtrooper Snap</h1><p class="tag">Tre fortificazioni, sei turni, dodici carte: conquistane due su tre.</p>
-  <div class="row"><span class="cubes"><span class="cube"></span> ${cubes} Potere</span><span style="color:var(--mut)">Vittorie ${record.v} · Sconfitte ${record.s}</span></div></section>
+  <div class="row"><span class="cubes"><span class="cube"></span> ${cubes} Potere</span><span style="color:var(--mut)">Vittorie ${record.v} · Sconfitte ${record.s}</span>${rankBadge(rankOf().i)}</div></section>
   <div class="mtop"><div class="mmain"><button class="btn pri" data-act="play">⚔ Combatti offline</button><button class="btn brass" data-act="online">🌐 Combatti online</button><button class="btn brass" data-act="camps">📜 Campagne</button></div>
-  <div class="mtiles"><button class="mtile" data-act="newdeck"><i>🛠</i>Crea mazzo</button><button class="mtile" data-act="premi"><i>🎁</i>Premi<small>${cubiTot()} Potere</small></button>${deckObj(pick)?`<button class="mtile" data-act="viewdeck"><i>🔍</i>Carte del mazzo</button>`:''}<button class="mtile" data-act="gallery"><i>🖼</i>Immagini<small>${Object.keys(IMG).length}/${D.length}</small></button><button class="mtile" data-act="friends" id="frbtn">${frTile()}</button><button class="mtile tutb" data-act="tutorial"><i>▶</i>Tutorial</button></div>
+  <div class="mtiles"><button class="mtile" data-act="newdeck"><i>🛠</i>Crea mazzo</button><button class="mtile" data-act="missioni"><i>🎯</i>Missioni<small>${misReady()?`${misReady()} da riscuotere`:"e trofei"}</small></button><button class="mtile" data-act="premi"><i>🎁</i>Premi<small>${cubiTot()} Potere</small></button>${deckObj(pick)?`<button class="mtile" data-act="viewdeck"><i>🔍</i>Carte del mazzo</button>`:''}<button class="mtile" data-act="gallery"><i>🖼</i>Immagini<small>${Object.keys(IMG).length}/${D.length}</small></button><button class="mtile" data-act="friends" id="frbtn">${frTile()}</button><button class="mtile tutb" data-act="tutorial"><i>▶</i>Tutorial</button></div>
   ${hidden.length?`<div class="row" style="margin-top:8px"><button class="btn" data-act="restore" style="min-height:36px;font-size:14px">Ripristina i mazzi base (${hidden.length})</button></div>`:''}
   <details class="rules"><summary>📖 Come si gioca</summary><ul>
   <li>Ogni partita dura 6 turni. Al turno N hai N energia. Le fortificazioni si rivelano ai turni 1, 2 e 3.</li>
@@ -1580,7 +1591,7 @@ let ISN=0;async function imgStartup(){if(!NET||!NET.sharedGet)return;if(PROG||vi
 async function pwBump(){const pw=store.get('imgpw','');if(!pw||!ME||!NET||!NET.sharedSet||!zipUrl){toast('Prima salva una parola d’ordine.',3500);return}try{await NET.sharedSet(await pwKey(pw),giftPayload());toast('Aggiornamento inviato: chi ha la parola d’ordine lo riceve alla prossima apertura dell’app.',5000)}catch(e){toast(errIt(e),5000)}}
 function reqSend(){if(!ME||!NET.reqSet)return;NET.reqSet(ME.uid,{name:ME.name||'',t:Date.now()}).then(()=>{store.set('reqsent',Date.now());toast('Richiesta inviata.',3000);if(view==='online')onlineView();else if(view==='menu')menu()}).catch(e=>toast(errIt(e),5000))}
 /* presenza: ogni minuto, mentre l'app è aperta, segna "online" */
-const beat=on=>{if(ME&&NET&&NET.playerSet)NET.playerSet(ME.uid,{name:ME.name||'',seen:on?Date.now():0}).catch(()=>{});if(ME&&NET&&NET.presSet)NET.presSet(ME.uid,{name:ME.name||'',seen:on?Date.now():0}).catch(()=>{})};
+const beat=on=>{if(ME&&NET&&NET.playerSet)NET.playerSet(ME.uid,{name:ME.name||'',seen:on?Date.now():0}).catch(()=>{});if(ME&&NET&&NET.presSet)NET.presSet(ME.uid,{name:ME.name||'',seen:on?Date.now():0,rk:rankOf().i}).catch(()=>{})};
 setInterval(()=>{if(document.visibilityState==='visible')beat(true)},60000);
 document.addEventListener('visibilitychange',()=>beat(document.visibilityState==='visible'));
 addEventListener('pagehide',()=>beat(false));
@@ -1642,7 +1653,7 @@ setInterval(()=>{if(ME&&view==='menu'&&friends().length&&Date.now()-FRPT>20000)f
 async function friendChallenge(uid,name){if(!ME)return;if(!okDeck(pick)){toast('Scegli prima nel menu un mazzo completo da 12 carte.',4000);return}view='online';await olCreate();if(!OL.room||OL.room.role!=='host')return;const g=OL.room.g;NET.invSet(uid,{from:ME.name||'',fromUid:ME.uid,code:g.code,gid:OL.room.id,t:Date.now()}).then(()=>toast(`Sfida inviata a ${name||'il tuo amico'}: aspetta che accetti.`,4000)).catch(e=>toast(errIt(e),5000))}
 function friendsRender(){const el=document.getElementById('frlist');if(!el)return;const fs=friends();if(!fs.length){el.textContent='Non hai ancora amici nella lista.';return}
   const on=x=>x&&x.seen&&Date.now()-x.seen<150000;const l=fs.map(f=>({...f,pr:FRP[f.uid]})).sort((a,b)=>(on(b.pr)?1:0)-(on(a.pr)?1:0)||String(a.name).localeCompare(String(b.name)));
-  el.innerHTML=`<p class="meta" style="margin:0 0 8px">${l.filter(x=>on(x.pr)).length} online su ${l.length}</p>`+l.map(x=>{const nm=(x.pr&&x.pr.name)||x.name||'Giocatore',t=x.pr&&x.pr.seen;return `<div class="row frrow" data-act="frmenu" data-uid="${escH(x.uid)}" data-name="${escH(nm)}" data-on="${on(x.pr)?1:0}" style="justify-content:space-between;margin:6px 0"><span style="display:flex;align-items:center;gap:8px"><span class="gav">${avHTML(x.pr&&x.pr.av,nm,'uav')}</span><span title="${on(x.pr)?'Nell’app adesso':'Non è nell’app'}" style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${on(x.pr)?'#3ecf6e':'#d9453b'};box-shadow:0 0 6px ${on(x.pr)?'#3ecf6e':'#d9453b'}"></span><b>${escH(nm)}</b><span class="meta" style="font-size:13px">${on(x.pr)?'adesso':t?'ultimo accesso '+new Date(t).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''}</span></span><span class="meta" style="font-size:20px">›</span></div>`}).join('')}
+  el.innerHTML=`<p class="meta" style="margin:0 0 8px">${l.filter(x=>on(x.pr)).length} online su ${l.length}</p>`+l.map(x=>{const nm=(x.pr&&x.pr.name)||x.name||'Giocatore',t=x.pr&&x.pr.seen;return `<div class="row frrow" data-act="frmenu" data-uid="${escH(x.uid)}" data-name="${escH(nm)}" data-on="${on(x.pr)?1:0}" style="justify-content:space-between;margin:6px 0"><span style="display:flex;align-items:center;gap:8px"><span class="gav">${avHTML(x.pr&&x.pr.av,nm,'uav')}</span><span title="${on(x.pr)?'Nell’app adesso':'Non è nell’app'}" style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${on(x.pr)?'#3ecf6e':'#d9453b'};box-shadow:0 0 6px ${on(x.pr)?'#3ecf6e':'#d9453b'}"></span><b>${escH(nm)}</b>${x.pr&&x.pr.rk!=null&&RANKS[x.pr.rk]?` <small class="rkb" style="font-size:12px;padding:0 7px">🎖 ${escH(RANKS[x.pr.rk][1])}</small>`:''}<span class="meta" style="font-size:13px">${on(x.pr)?'adesso':t?'ultimo accesso '+new Date(t).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''}</span></span><span class="meta" style="font-size:20px">›</span></div>`}).join('')}
 function sendDeckUI(){const ed=mine[editKey];if(!ed)return;if(ed.c.length!==12){toast('Il mazzo deve avere 12 carte per inviarlo.',3000);return}if(!ME){toast('Accedi con il tuo account per inviare mazzi.',3000);return}
   const fs=friends();const m=imodal(`<h3>Invia il mazzo a un amico</h3><p class="meta" style="margin:0 0 10px">“${escH(ed.n)}”: lo riceverà appena apre l’app.</p>${fs.length?`<div style="display:grid;gap:8px">${fs.map(f=>`<button class="btn" data-im="u:${escH(f.uid)}">${escH(f.name||'Giocatore')}</button>`).join('')}</div>`:'<p>Non hai ancora amici: aggiungili dalla stanza di una partita online.</p>'}<div class="row" style="margin-top:10px"><button class="btn" data-im="no">Annulla</button></div>`);
   m._h=a=>{if(a==='no'){imodal('');return}if(!a||!a.startsWith('u:'))return;const uid=a.slice(2),f=fs.find(x=>x.uid===uid);imodal('');NET.inboxAdd(uid,{from:ME.name||'',n:cleanN(ed.n),c:ed.c.slice(),t:Date.now()}).then(()=>toast(`Mazzo inviato a ${f?f.name:'il tuo amico'}.`,3000)).catch(e=>toast(errIt(e),5000))}}
@@ -1800,6 +1811,11 @@ $('#app').addEventListener('click',e=>{
     case 'rreq':{const R=OL.room;if(!R)return;R.reqT=Date.now();NET.update(R.id,{['req_'+R.role]:R.reqT}).catch(e=>{R.reqT=null;toast(errIt(e),5000)});roomView();return}
     case 'roffno':if(OL.room){OL.room.offerDone=true;roomView()}return;
     case 'olrematch':{olRematch();return}
+    case 'missioni':{mvTab='m';misView();return}
+    case 'mvtab':{mvTab=a.t||'m';misView(true);return}
+    case 'misclaim':{misClaim(a.id,a.s);return}
+    case 'campdiff':{const st=campSt(a.camp);st.diff=a.v;campSet(a.camp,st);campView(a.camp);return}
+    case 'campjump':{campJump(a.camp,+a.i);return}
     case 'feedback':{fbOpen();return}
     case 'fbboard':{fbBoard();return}
     case 'fbdel':{fbDelete(t.dataset.id);return}
@@ -1827,7 +1843,7 @@ $('#app').addEventListener('click',e=>{
     case 'senddeck':sendDeckUI();return;
     case 'campfight':campFight(a.camp||(S&&S.camp&&S.camp.id));return;
     case 'campcont':{const id=S&&S.camp&&S.camp.id;if(id)campView(id);return}
-    case 'campreset':{if(!S0.crArm){S0.crArm=true;t.textContent='Conferma: ricomincia';setTimeout(()=>{S0.crArm=false},4000);return}S0.crArm=false;const C=CAMPS.find(c=>c.id===a.camp);const o=campSt(a.camp);campSet(a.camp,{node:C.start,path:[],done:false,ends:o.ends||[]});campView(a.camp);return}
+    case 'campreset':{if(!S0.crArm){S0.crArm=true;t.textContent='Conferma: ricomincia';setTimeout(()=>{S0.crArm=false},4000);return}S0.crArm=false;const C=CAMPS.find(c=>c.id===a.camp);const o=campSt(a.camp);campSet(a.camp,{node:C.start,path:[],done:false,ends:o.ends||[],diff:o.diff||'n'});campView(a.camp);return}
     case 'campskip':{const el=$('#ctext');if(el&&el._fin)el._fin();return}
     case 'campvoice':{store.set('campvoce',store.get('campvoce',0)?0:1);t.textContent=store.get('campvoce',0)?'🔊 Voce sì':'🔈 Voce no';if(!store.get('campvoce',0)&&TTS)speechSynthesis.cancel();return}
     case 'campnext':{const C=CAMPS.find(c=>c.id===a.camp);if(!C)return;if(TTS)speechSynthesis.cancel();const st=campSt(a.camp),N=C.nodes[st.node];if(N.k==='e')campEnd(a.camp);else campGo(a.camp,N.next);return}
@@ -1961,7 +1977,7 @@ async function netInit(){
       pchatSend:(gid,m)=>db.collection('games').doc(gid).collection('pchat').add(m),
       pchatListen:(gid,cb,err)=>db.collection('games').doc(gid).collection('pchat').orderBy('t').limitToLast(80).onSnapshot(q=>cb(q.docs.map(d=>({id:d.id,...d.data()}))),e=>err&&err(e))
     }}
-  NET.onUser(async u=>{ME=u;OL.authReady=true;if(u)setTimeout(()=>unameEnsure(u),1800);giftWire(u);friendsWire(u);if(u)setTimeout(()=>mediaPull(u),1200);setTimeout(imgStartup,2500);if(u&&NET.playerSet)NET.playerSet(u.uid,{name:u.name||'',t:Date.now(),seen:Date.now()}).catch(()=>{});if(u){store.set('olseen',1);setTimeout(lbPush,2000);if(u.premiMax>premiMax){premiMax=u.premiMax;store.set('premimax',premiMax)}if(u.campPU){for(const x of u.campPU)if(DEF[x]&&!campPU.includes(x))campPU.push(x);campPU=campPU.filter(x=>DEF[x]);store.set('campPU',campPU)}if(u.camps2)for(const [k,v] of Object.entries(u.camps2)){const cur=store.get('camp2.'+k,null);if(v&&(!cur||(v.ends||[]).length>(cur.ends||[]).length||(v.path||[]).length>(cur.path||[]).length))store.set('camp2.'+k,v)}setTimeout(premiUpd,2500);
+  NET.onUser(async u=>{ME=u;OL.authReady=true;if(u)setTimeout(()=>unameEnsure(u),1800);giftWire(u);friendsWire(u);if(u)setTimeout(()=>mediaPull(u),1200);setTimeout(imgStartup,2500);if(u&&NET.playerSet)NET.playerSet(u.uid,{name:u.name||'',t:Date.now(),seen:Date.now()}).catch(()=>{});if(u){store.set('olseen',1);setTimeout(lbPush,2000);if(u.premiMax>premiMax){premiMax=u.premiMax;store.set('premimax',premiMax)}if(u.campPU){for(const x of u.campPU)if(DEF[x]&&!campPU.includes(x))campPU.push(x);campPU=campPU.filter(x=>DEF[x]);store.set('campPU',campPU)}if(u.prog){try{progMerge(u.prog)}catch(e){}}if(u.camps2)for(const [k,v] of Object.entries(u.camps2)){const cur=store.get('camp2.'+k,null);if(v&&(!cur||(v.ends||[]).length>(cur.ends||[]).length||(v.path||[]).length>(cur.path||[]).length))store.set('camp2.'+k,v)}setTimeout(premiUpd,2500);
     const own=store.get('mazzoOwner',''),other=own&&own!==u.uid;
     if(u.decks&&typeof u.decks==='object'){mine={};for(const [k,v] of Object.entries(u.decks))if(v&&Array.isArray(v.c))mine[k]={n:cleanN(v.n)||'Mazzo',c:v.c.filter(id=>DEF[id]&&!DEF[id].loc).slice(0,12)};store.set('mazzi',mine);store.set('mazzoOwner',u.uid)}
     else if(Array.isArray(u.deck)&&u.deck.length){mine={[newKey()]:{n:'Il mio mazzo',c:u.deck.filter(id=>DEF[id])}};saveMine()}
@@ -2668,6 +2684,12 @@ Laura rimane a vegliarlo. Sa che un giorno qualcuno cercherà di aprirlo di nuov
 const campSt=id=>{const C=CAMPS.find(c=>c.id===id);const st=store.get('camp2.'+id,null);return st&&C&&C.nodes[st.node]?st:{node:C?C.start:'p',path:[],done:false,ends:(st&&st.ends)||[]}};
 const campSet=(id,st)=>{store.set('camp2.'+id,st);campSave()};
 const campStep=id=>campSt(id).path.length;
+const CDIFF=[['f','Facile'],['n','Normale'],['d','Difficile']];
+function campAi(ai,d){const L=['facile','medio','difficile'];let i=L.indexOf(ai);if(i<0)i=1;i+=d==='f'?-1:d==='d'?1:0;return L[Math.max(0,Math.min(2,i))]}
+function campDiffHTML(id,st){return `<div class="cdiff"><span class="meta">Difficoltà:</span>${CDIFF.map(([k,l])=>`<button class="btn ${(st.diff||'n')===k?'brass':''}" aria-pressed="${(st.diff||'n')===k}" data-act="campdiff" data-camp="${id}" data-v="${k}">${l}</button>`).join('')}</div>`}
+function campLbl(N){return !N?'':N.k==='b'?(N.boss?'☠ ':'⚔ ')+N.n:N.k==='q'?'⑂ '+N.t:N.k==='e'?'✦ '+N.t:N.t}
+function campJumpHTML(C,st){const full=st.done?st.path:st.path;if(!full.length)return '';return `<details class="cjump"><summary>📜 Torna a un capitolo già giocato</summary><p class="meta" style="margin:6px 0">Riparti da qui senza ricominciare tutto: le carte ★ già vinte restano tue. Dai bivi ⑂ puoi scegliere l’altra strada.</p><ol>${full.map((n,i)=>C.nodes[n]&&C.nodes[n].k!=='e'?`<li>${escH(campLbl(C.nodes[n]))}<button class="btn" data-act="campjump" data-camp="${C.id}" data-i="${i}">Riparti da qui</button></li>`:'').join('')}</ol></details>`}
+function campJump(id,i){const C=CAMPS.find(c=>c.id===id);const st=campSt(id);const n=st.path[i];if(!C||!n||!C.nodes[n])return;st.node=n;st.path=st.path.slice(0,i);st.done=false;st.last=null;campSet(id,st);campView(id)}
 function campSave(){store.set('campPU',campPU);if(ME&&NET&&NET.savePrefs)NET.savePrefs(ME.uid,{campPU,camps2:Object.fromEntries(CAMPS.filter(c=>!c.soon).map(c=>[c.id,campSt(c.id)]))}).catch(()=>{})}
 function campRewardsOf(C,path){return Object.entries(C.rewards).filter(([n])=>path.includes(n)).map(([,r])=>r)}
 function campsView(){view='camps';S=null;applyBg(pick);imodal('');campTW&&clearInterval(campTW);if(TTS)speechSynthesis.cancel();
@@ -2685,27 +2707,98 @@ function campView(id){const C=CAMPS.find(c=>c.id===id);if(!C||C.soon)return camp
   const st=campSt(id);if(st.done)return campDone(C,st);const N=C.nodes[st.node];const tap=st.path.length+1;
   const head=`<div class="row" style="justify-content:space-between"><span class="meta">${escH(C.title)} · tappa ${tap}</span><span class="row"><button class="btn" data-act="campvoice" style="min-height:36px;padding:2px 12px;font-size:14px">${store.get('campvoce',0)?'🔊 Voce sì':'🔈 Voce no'}</button><button class="btn" data-act="camps" style="min-height:36px;padding:2px 12px;font-size:14px">← Campagne</button></span></div>`;
   if(N.k==='b'){$('#app').innerHTML=`<section class="prof camp" style="max-width:900px">${head}
-    <h2 style="font-size:36px;margin:6px 0">${N.boss?'☠ ':''}${escH(N.n)}</h2><p>Il tuo mazzo: <b>${escH(DECKS.find(d=>d.id===C.deck).n)}</b>${campPU.some(x=>DEF[x].f===C.f)?' (con le carte potenziate che hai già vinto)':''}. Avversario: <b>${escH(N.e)}</b> · computer ${diffN(N.ai)}.</p><p class="meta">Vinci per proseguire la storia. Se perdi, puoi riprovare quante volte vuoi.</p>
-    <div class="row"><button class="btn pri" data-act="campfight" data-camp="${id}">⚔ Combatti</button><button class="btn" data-act="campreset" data-camp="${id}">Ricomincia la campagna</button></div></section>`;scrollTo(0,0);return}
+    <h2 style="font-size:36px;margin:6px 0">${N.boss?'☠ ':''}${escH(N.n)}</h2><p>Il tuo mazzo: <b>${escH(DECKS.find(d=>d.id===C.deck).n)}</b>${campPU.some(x=>DEF[x].f===C.f)?' (con le carte potenziate che hai già vinto)':''}. Avversario: <b>${escH(N.e)}</b> · computer ${diffN(campAi(N.ai,st.diff))}.</p><p class="meta">Vinci per proseguire la storia. Se perdi, puoi riprovare quante volte vuoi.</p>${campDiffHTML(id,st)}
+    <div class="row"><button class="btn pri" data-act="campfight" data-camp="${id}">⚔ Combatti</button><button class="btn" data-act="campreset" data-camp="${id}">Ricomincia la campagna</button></div>${campJumpHTML(C,st)}</section>`;scrollTo(0,0);return}
   $('#app').innerHTML=`<section class="prof camp" style="max-width:900px">${head}<h2 style="font-size:34px;margin:8px 0">${escH(N.t)}</h2><div id="ctext" class="ctext" data-act="campskip"></div>
-   <div id="cnext" style="visibility:hidden">${N.k==='q'?`<div class="qopts">${N.o.map((o,i)=>`<button class="btn qopt" data-act="campopt" data-camp="${id}" data-i="${i}"><b>${escH(o.l)}</b><span>${escH(o.d)}</span></button>`).join('')}</div>`:`<div class="row"><button class="btn pri" data-act="campnext" data-camp="${id}">${N.k==='e'?'Ricevi le ricompense':'Continua ▸'}</button></div>`}</div><p class="meta" id="chint">Tocca il testo per mostrarlo tutto.</p></section>`;scrollTo(0,0);
+   <div id="cnext" style="visibility:hidden">${N.k==='q'?`<div class="qopts">${N.o.map((o,i)=>`<button class="btn qopt" data-act="campopt" data-camp="${id}" data-i="${i}"><b>${escH(o.l)}</b><span>${escH(o.d)}</span></button>`).join('')}</div>`:`<div class="row"><button class="btn pri" data-act="campnext" data-camp="${id}">${N.k==='e'?'Ricevi le ricompense':'Continua ▸'}</button></div>`}</div><p class="meta" id="chint">Tocca il testo per mostrarlo tutto.</p>${st.path.length?'':campDiffHTML(id,st)}${campJumpHTML(C,st)}</section>`;scrollTo(0,0);
   campType($('#ctext'),N.x,()=>{const n=$('#cnext');if(n)n.style.visibility='visible';const h=$('#chint');if(h)h.remove()})}
 function campGo(id,next){const C=CAMPS.find(c=>c.id===id);const st=campSt(id);st.path.push(st.node);if(next&&C.nodes[next]){st.node=next}campSet(id,st);campView(id)}
 function campEnd(id){const C=CAMPS.find(c=>c.id===id);const st=campSt(id);const path=st.path.concat([st.node]);const rw=campRewardsOf(C,path);for(const r of rw)if(DEF[r]&&!campPU.includes(r)){campPU.push(r);const nc=store.get('newcards',[]);if(!nc.includes(r))nc.push(r);store.set('newcards',nc)}
-  if(!st.ends.includes(st.node))st.ends.push(st.node);st.done=true;st.last=rw;st.path=path;campSet(id,st);campDone(C,st)}
+  if(!st.ends.includes(st.node))st.ends.push(st.node);st.done=true;st.last=rw;st.path=path;campSet(id,st);campDone(C,st);troCheck(800)}
 function campDone(C,st){view='camp';const rw=(st.last||[]).filter(x=>DEF[x]);const all=Object.values(C.rewards);
   $('#app').innerHTML=`<section class="prof camp" style="max-width:1000px"><div class="row" style="justify-content:space-between"><span class="meta">${escH(C.title)}</span><button class="btn" data-act="camps">← Campagne</button></div>
   <h2 style="font-size:36px;margin:6px 0">Campagna completata ✓</h2><p>Con le tue scelte hai ottenuto queste carte potenziate: le trovi nel creatore di mazzi accanto alle normali, con la <b style="color:#e0332b">★ rossa</b>.</p>
   <div class="pool">${rw.map(id=>cardHTML(DEF[id])).join('')}</div>
   <p class="meta">Carte potenziate di questa campagna sbloccate: ${all.filter(x=>campPU.includes(x)).length}/${all.length} · finali scoperti: ${st.ends.length}/2. Rigiocala e scegli strade diverse per ottenere le altre.</p>
-  <div class="row"><button class="btn pri" data-act="menu">Menu principale</button><button class="btn" data-act="campreset" data-camp="${C.id}">Rigioca la campagna</button></div></section>`;scrollTo(0,0)}
+  <div class="row"><button class="btn pri" data-act="menu">Menu principale</button><button class="btn" data-act="campreset" data-camp="${C.id}">Rigioca la campagna</button></div>${campJumpHTML(C,st)}</section>`;scrollTo(0,0)}
 function campFight(id){const C=CAMPS.find(c=>c.id===id);const st=campSt(id),B=C.nodes[st.node];if(!B||B.k!=='b')return campView(id);
   let my=deckOf(C.deck).slice();for(const pu of campPU){const b=DEF[pu]&&DEF[pu].base;const k=my.indexOf(b);if(k>=0)my[k]=pu}
   const ai=Array.isArray(B.deck)?B.deck.slice():DECKS.find(d=>d.id===B.deck).c.slice();
-  view='game';newGame(my,ai);S.camp={id,node:st.node};S.aiSel=B.ai;S.ai=B.ai;S.deckId=C.deck;S.bf=battleBg();applyBg(C.deck,S.bf);S.aiName=B.e;
+  const cai=campAi(B.ai,st.diff);view='game';newGame(my,ai);S.camp={id,node:st.node};S.aiSel=cai;S.ai=cai;S.deckId=C.deck;S.bf=battleBg();applyBg(C.deck,S.bf);S.aiName=B.e;
   if(B.heim){const hb=LOCS.find(l=>l.id==='heimburg');if(hb&&!S.locs.some(L=>L.def===hb))S.locs[2]={def:hb,revealed:false,cards:[[],[]]}}
-  S.msg=`${B.n}: affronti ${B.e} · computer ${diffN(B.ai)}`;render()}
+  S.msg=`${B.n}: affronti ${B.e} · computer ${diffN(cai)}`;render()}
 function campWin(){if(!S||!S.camp||!S.over||S.camp.done)return;S.camp.done=1;if(S.over.res!==0)return;const C=CAMPS.find(c=>c.id===S.camp.id);const st=campSt(S.camp.id);if(st.node!==S.camp.node)return;const N=C.nodes[st.node];st.path.push(st.node);st.node=N.next;campSet(C.id,st)}
+
+/* ---------- PROGRESSI: missioni, gradi, trofei e statistiche dei mazzi ---------- */
+let PRG=store.get('prog',null)||{};
+function progDef(){PRG.deck=PRG.deck||{};PRG.cnt=PRG.cnt||{};PRG.tro=PRG.tro||{};PRG.mis=PRG.mis||{}}progDef();
+function progSave(){store.set('prog',PRG);if(ME&&NET&&NET.savePrefs){clearTimeout(progSave.t);progSave.t=setTimeout(()=>{if(ME)NET.savePrefs(ME.uid,{prog:PRG}).catch(()=>{})},1500)}}
+function progMerge(o){if(!o||typeof o!=='object')return;progDef();const mx=(a,b)=>Math.max(+a||0,+b||0);
+  for(const [k,v] of Object.entries(o.cnt||{}))PRG.cnt[k]=mx(PRG.cnt[k],v);
+  for(const [k,v] of Object.entries(o.deck||{})){const c=PRG.deck[k]||{g:0,w:0,mvp:{}};if((v.g||0)>(c.g||0))PRG.deck[k]=v;else PRG.deck[k]=c}
+  for(const [k,v] of Object.entries(o.tro||{}))if(!PRG.tro[k])PRG.tro[k]=v;
+  const m=o.mis||{};for(const s of ['d','w']){const key=s==='d'?'day':'week';if(m[key]&&m[key]===PRG.mis[key]&&Array.isArray(m[s])&&Array.isArray(PRG.mis[s])){PRG.mis[s]=PRG.mis[s].map(x=>{const y=m[s].find(z=>z.id===x.id);return y?{...x,p:Math.max(x.p,y.p),c:x.c||y.c,dk:[...new Set([...(x.dk||[]),...(y.dk||[])])]}:x})}else if(m[key]&&m[key]!==PRG.mis[key]&&m[key]>(PRG.mis[key]||'')){PRG.mis[key]=m[key];PRG.mis[s]=m[s]}}
+  store.set('prog',PRG)}
+const RANKS=[[0,'Recluta'],[3,'Soldato'],[10,'Caporale'],[20,'Sergente'],[35,'Sergente maggiore'],[55,'Tenente'],[80,'Capitano'],[110,'Maggiore'],[150,'Colonnello'],[200,'Generale'],[300,'Doomtrooper']];
+const totWins=()=>Math.max(PRG.cnt.wins||0,(record.v||0)+(ME&&ME.wins||0));
+function rankOf(w=totWins()){let i=0;for(let k=0;k<RANKS.length;k++)if(w>=RANKS[k][0])i=k;const nx=RANKS[i+1];return {i,n:RANKS[i][1],w,next:nx?nx[1]:null,need:nx?nx[0]:null,from:RANKS[i][0]}}
+const rankBadge=i=>`<span class="rkb" title="Grado">🎖 ${escH((RANKS[i]||RANKS[0])[1])}</span>`;
+const FACM=['bau','cap','imp','mis','cyb','fra','leg'];
+const MIS_D=[{id:'w1',t:'Vinci 1 partita',n:1,k:'win',r:2},{id:'w2',t:'Vinci 2 partite',n:2,k:'win',r:3},{id:'g3',t:'Gioca 3 partite',n:3,k:'game',r:2},
+ {id:'sw',t:'Conquista tutte e 3 le fortificazioni in una partita',n:1,k:'sweep',r:4},{id:'hd',t:'Vinci una partita contro il computer Difficile',n:1,k:'hard',r:4},
+ {id:'cp',t:'Vinci una battaglia di una campagna',n:1,k:'camp',r:3},{id:'ol',t:'Gioca una partita online',n:1,k:'olgame',r:3,on:1},
+ {id:'fw',t:'Vinci una partita con un mazzo {F}',n:1,k:'fwin',r:3,fac:1},{id:'fc',t:'Metti in campo 8 carte {F}',n:8,k:'fcard',r:2,fac:1}];
+const MIS_W=[{id:'W10',t:'Vinci 10 partite',n:10,k:'win',r:8},{id:'G15',t:'Gioca 15 partite',n:15,k:'game',r:6},{id:'D3',t:'Vinci con 3 mazzi diversi',n:3,k:'decks',r:8},
+ {id:'SW3',t:'Conquista tutte e 3 le fortificazioni in 3 partite',n:3,k:'sweep',r:8},{id:'HD5',t:'Vinci 5 partite contro il computer Difficile',n:5,k:'hard',r:10},
+ {id:'CP5',t:'Vinci 5 battaglie delle campagne',n:5,k:'camp',r:8},{id:'OL3',t:'Vinci 3 partite online',n:3,k:'olwin',r:10,on:1},{id:'FC40',t:'Metti in campo 40 carte {F}',n:40,k:'fcard',r:6,fac:1}];
+const misDef=id=>MIS_D.find(m=>m.id===id)||MIS_W.find(m=>m.id===id);
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dayK=()=>ymd(new Date());
+const weekK=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return ymd(d)};
+function hashS(x){let h=2166136261;for(const c of String(x)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function misPick(pool,seed,n){let h=hashS(seed);const rn=()=>{h=Math.imul(h^h>>>15,2246822507)>>>0;h=Math.imul(h^h>>>13,3266489909)>>>0;return ((h^=h>>>16)>>>0)/4294967296};
+  const l=pool.filter(m=>!m.on||ME).slice();const out=[];while(out.length<n&&l.length){const m=l.splice(Math.floor(rn()*l.length),1)[0];out.push({id:m.id,f:m.fac?FACM[Math.floor(rn()*FACM.length)]:'',p:0,c:0,dk:[]})}return out}
+function misRoll(){progDef();let ch=false;const d=dayK(),w=weekK();if(PRG.mis.day!==d){PRG.mis.day=d;PRG.mis.d=misPick(MIS_D,'d'+d,3);ch=true}if(PRG.mis.week!==w){PRG.mis.week=w;PRG.mis.w=misPick(MIS_W,'w'+w,3);ch=true}if(ch)progSave()}
+const misTxt=m=>{const D=misDef(m.id);return D?D.t.replace('{F}',m.f&&FAC[m.f]?FAC[m.f].n:''):''};
+const misReady=()=>{misRoll();return [...(PRG.mis.d||[]),...(PRG.mis.w||[])].filter(m=>{const D=misDef(m.id);return D&&!m.c&&m.p>=D.n}).length};
+function deckFac(ids){const n={};for(const id of ids||[]){const f=DEF[id]&&DEF[id].f;if(f&&FACM.includes(f))n[f]=(n[f]||0)+1}return Object.entries(n).sort((a,b)=>b[1]-a[1])[0]?.[0]||''}
+function progGame(res,retreat){if(SIM||!S||S.fast||(S.online&&S.online.spec)||S.progDone)return;S.progDone=1;progDef();misRoll();
+  const win=res===0,mine=inPlay(0),C=PRG.cnt,on=!!S.online,camp=!!S.camp,hard=!on&&S.ai==='difficile',sweep=win&&wins(0)===3,did=S.deckId||'';
+  const fc={};for(const c of mine){const f=c.def.f;fc[f]=(fc[f]||0)+1}
+  C.games=(C.games||0)+1;if(win){C.wins=Math.max((C.wins||0)+1,totWins());C.cur=(C.cur||0)+1;C.best=Math.max(C.best||0,C.cur)}else if(res===1)C.cur=0;
+  if(sweep)C.sweeps=(C.sweeps||0)+1;if(win&&hard)C.hard=(C.hard||0)+1;if(win&&on)C.olwins=(C.olwins||0)+1;if(win&&camp)C.camp=(C.camp||0)+1;
+  if(did&&!camp){const ds=PRG.deck[did]||(PRG.deck[did]={g:0,w:0,mvp:{}});ds.g++;if(win){ds.w++;const b=mine.slice().sort((a,b)=>stV(b)-stV(a))[0];if(b){const k=b.def.base||b.def.id;if(DEF[k]){ds.mvp=ds.mvp||{};ds.mvp[k]=(ds.mvp[k]||0)+1}}}}
+  const dkF=deckFac((deckObj(did)||{}).c||mine.map(c=>c.def.id));const done=[];
+  for(const m of [...(PRG.mis.d||[]),...(PRG.mis.w||[])]){const D=misDef(m.id);if(!D||m.c||m.p>=D.n)continue;let inc=0;
+    switch(D.k){case 'win':inc=win?1:0;break;case 'game':inc=1;break;case 'sweep':inc=sweep?1:0;break;case 'hard':inc=win&&hard?1:0;break;case 'camp':inc=win&&camp?1:0;break;
+      case 'olgame':inc=on?1:0;break;case 'olwin':inc=on&&win?1:0;break;case 'fwin':inc=win&&dkF===m.f?1:0;break;case 'fcard':inc=fc[m.f]||0;break;
+      case 'decks':if(win&&did){m.dk=m.dk||[];if(!m.dk.includes(did))m.dk.push(did);inc=m.dk.length-m.p}break}
+    if(inc>0){m.p=Math.min(D.n,m.p+inc);if(m.p>=D.n)done.push(misTxt(m))}}
+  progSave();setTimeout(()=>{if(done.length)toast(`🎯 Missione completata: ${done.join(' · ')}. Riscuoti il Potere in Missioni.`,4500);troCheck(done.length?4800:0)},1200)}
+const TRO=[['first','Prima vittoria','Vinci la tua prima partita.',()=>totWins()>=1],['w25','Veterano','Vinci 25 partite.',()=>totWins()>=25],['w100','Leggenda di Luna','Vinci 100 partite.',()=>totWins()>=100],
+ ['g50','Instancabile','Gioca 50 partite.',()=>(PRG.cnt.games||0)>=50],['sweep','Tre su tre','Conquista tutte e 3 le fortificazioni in una partita.',()=>(PRG.cnt.sweeps||0)>=1],
+ ['hard','Più furbo della macchina','Vinci contro il computer Difficile.',()=>(PRG.cnt.hard||0)>=1],['hard10','Nessuna pietà','Vinci 10 partite contro il computer Difficile.',()=>(PRG.cnt.hard||0)>=10],
+ ['ol1','Primo sangue online','Vinci una partita online.',()=>(PRG.cnt.olwins||0)>=1||(ME&&ME.wins>0)],['str5','Inarrestabile','Vinci 5 partite di fila.',()=>(PRG.cnt.best||0)>=5],
+ ['decks','Maestro delle corporazioni','Vinci con tutti gli 11 mazzi base.',()=>DECKS.every(d=>(PRG.deck[d.id]||{}).w>0)],['mydeck','Stratega','Vinci con un mazzo creato da te.',()=>Object.entries(PRG.deck).some(([k,v])=>k.startsWith('m:')&&v.w>0)],
+ ['camp1','Missione compiuta','Completa una campagna.',()=>CAMPS.some(c=>!c.soon&&campSt(c.id).ends.length>0)],['campall','La Saga delle Sette Schegge','Completa tutte le campagne.',()=>CAMPS.filter(c=>!c.soon).every(c=>campSt(c.id).ends.length>0)],
+ ['ends','Ogni strada','Scopri tutti i finali delle campagne.',()=>CAMPS.filter(c=>!c.soon).every(c=>campSt(c.id).ends.length>=2)],['pu10','Arsenale potenziato','Sblocca 10 carte ★.',()=>campPU.length>=10],
+ ['mis20','Sempre in servizio','Completa 20 missioni.',()=>(PRG.cnt.mis||0)>=20],['rank','Sergente','Raggiungi il grado di Sergente.',()=>rankOf().i>=3],['rank2','Doomtrooper','Raggiungi il grado più alto.',()=>rankOf().i>=RANKS.length-1]];
+function troCheck(delay=0){progDef();const nw=[];for(const [id,n,,ok] of TRO){if(!PRG.tro[id]){let v=false;try{v=ok()}catch(e){}if(v){PRG.tro[id]=Date.now();nw.push(n)}}}const rk=rankOf().i;const up=rk>(PRG.cnt.rk||0);if(up)PRG.cnt.rk=rk;
+  if(nw.length||up){progSave();setTimeout(()=>{if(up)toast(`🎖 Promosso: ora sei ${RANKS[rk][1]}!`,3500);if(nw.length)setTimeout(()=>toast(`🏆 Trofeo sbloccato: ${nw.join(' · ')}`,4000),up?3600:0)},delay);if(up&&ME)beat(true)}}
+function misClaim(id,s){misRoll();const m=(PRG.mis[s]||[]).find(x=>x.id===id),D=misDef(id);if(!m||!D||m.c||m.p<D.n)return;m.c=1;PRG.cnt.mis=(PRG.cnt.mis||0)+1;cubes+=D.r;store.set('cubi',cubes);progSave();premiUpd();toast(`+${D.r} Potere`,2200);troCheck(2400);misView(true)}
+function deckStat(id){const d=PRG.deck&&PRG.deck[id];if(!d||!d.g)return '';const mv=Object.entries(d.mvp||{}).sort((a,b)=>b[1]-a[1])[0];
+  return `<span class="dst">${d.g} partit${d.g===1?'a':'e'} · ${Math.round(d.w/d.g*100)}% vinte${mv&&DEF[mv[0]]?` · MVP ${escH(DEF[mv[0]].n)}`:''}</span>`}
+let mvTab='m';
+function misView(keep){view='missioni';S=null;applyBg(pick);imodal('');misRoll();troCheck();if(!keep)scrollTo(0,0);const tab=mvTab;
+  const left=(k)=>{const now=new Date(),e=new Date(now);if(k==='d'){e.setHours(24,0,0,0)}else{e.setHours(0,0,0,0);e.setDate(e.getDate()-((e.getDay()+6)%7)+7)}const h=Math.max(0,Math.round((e-now)/3600000));return h>=48?`${Math.round(h/24)} giorni`:h>=1?`${h} or${h===1?'a':'e'}`:'meno di un’ora'};
+  const misRow=(m,s)=>{const D=misDef(m.id);if(!D)return '';const pc=Math.min(100,Math.round(m.p/D.n*100)),ok=m.p>=D.n;return `<div class="misr ${m.c?'got':ok?'ok':''}"><div class="mtx"><b>${escH(misTxt(m))}</b><div class="mbar" role="progressbar" aria-valuemin="0" aria-valuemax="${D.n}" aria-valuenow="${m.p}"><i style="width:${pc}%"></i></div><small>${m.p}/${D.n} · ricompensa ${D.r} Potere</small></div>${m.c?'<span class="mdone">✓ Riscossa</span>':ok?`<button class="btn pri" data-act="misclaim" data-id="${m.id}" data-s="${s}">Riscuoti +${D.r}</button>`:''}</div>`};
+  const R=rankOf();const rp=R.need?Math.round((R.w-R.from)/(R.need-R.from)*100):100;
+  const tabs=`<div class="mvtabs" role="tablist">${[['m','🎯 Missioni'],['g','🎖 Grado'],['t','🏆 Trofei']].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" class="btn ${tab===k?'brass':''}" data-act="mvtab" data-t="${k}">${l}${k==='m'&&misReady()?` (${misReady()})`:k==='t'?` (${Object.keys(PRG.tro).length}/${TRO.length})`:''}</button>`).join('')}</div>`;
+  let body='';
+  if(tab==='m')body=`<h3>Missioni di oggi <small class="meta">· nuove tra ${left('d')}</small></h3>${(PRG.mis.d||[]).map(m=>misRow(m,'d')).join('')}<h3>Missioni della settimana <small class="meta">· nuove tra ${left('w')}</small></h3>${(PRG.mis.w||[]).map(m=>misRow(m,'w')).join('')}<p class="meta">Le missioni valgono per tutte le partite: offline, online e campagne. Il Potere riscosso conta per i Premi.</p>`;
+  else if(tab==='g')body=`<div class="rkbig"><span>🎖</span><div><b>${escH(R.n)}</b><small>${R.w} vittori${R.w===1?'a':'e'}${R.next?` · prossimo grado: ${escH(R.next)} a ${R.need} vittorie`:' · grado massimo raggiunto'}</small><div class="mbar"><i style="width:${rp}%"></i></div></div></div><ol class="rklist">${RANKS.map(([w,n],i)=>`<li class="${i<=R.i?'on':''}"><b>${escH(n)}</b><span>${w} vittori${w===1?'a':'e'}</span></li>`).join('')}</ol><p class="meta">Il grado sale con le vittorie, offline e online. I tuoi amici lo vedono accanto al tuo nome.</p>`;
+  else body=`<div class="trog">${TRO.map(([id,n,d])=>{const t=PRG.tro[id];return `<div class="tro ${t?'on':''}"><span>${t?'🏆':'🔒'}</span><b>${escH(n)}</b><small>${escH(d)}</small>${t?`<em>${new Date(t).toLocaleDateString('it-IT')}</em>`:''}</div>`}).join('')}</div>`;
+  $('#app').innerHTML=`<section class="prof" style="max-width:900px"><div class="row" style="justify-content:space-between"><h2 style="font-size:34px;margin:0">Missioni e trofei</h2><button class="btn pri" data-act="menu">← Menu</button></div>${tabs}${body}</section>`}
 
 
 /* ---------- AUDIO: musica di sottofondo e effetti, generati dal browser (nessun file esterno) ---------- */
@@ -2839,6 +2932,7 @@ function tuScenesFull(){const base=tuScenesBase();const fin=base.pop();const d=x
   h:()=>`<div style="display:grid;gap:14px;justify-items:center">${tuMockBtn('Termina lo scontro','',.4)}${tuMockBtn('Conferma: termina lo scontro','pri',1.6)}<div class="tu-stamp a-slam" style="${d(2.8)};font-size:44px">FINE</div></div>`},
  {t:'Guardare le partite',p:'Nella lobby online trovi le partite in corso: puoi entrare come spettatore e guardarle senza toccare niente. Per uscire premi Esci.',dur:9000,
   h:()=>`<div style="display:grid;gap:14px;justify-items:center"><div class="tu-dk a-pop" style="${d(.4)}"><b>Mario vs Luca</b><span class="meta">turno 4 · in corso</span></div>${tuMockBtn('👁 Guarda','brass',1.4)}</div>`},
+ {t:'Missioni, grado e trofei',p:'Nel menu tocca “🎯 Missioni”: ogni giorno ricevi 3 missioni nuove e ogni settimana altre 3. Completale giocando e premi “Riscuoti” per avere Potere. Con le vittorie sali di grado, da Recluta fino a Doomtrooper, e sblocchi i trofei. Sotto ogni mazzo vedi partite giocate, percentuale di vittorie e la carta MVP.',v:d=>`<div style="display:grid;gap:10px;justify-items:center"><div class="tu-dk a-pop" style="${d(.3)}"><b>🎯 Vinci 2 partite</b><span class="meta">2/2 · ricompensa 3 Potere</span></div>${tuMockBtn('Riscuoti +3','pri',1)}<span class="rkb a-pop" style="${d(1.6)}">🎖 Sergente</span></div>`},
  {t:'Gli amici',p:'In Amici scrivi il nome giocatore di un amico e premi “➕ Invia richiesta” (ogni nome è unico), oppure nella stanza di una partita online premi “➕ Aggiungi agli amici” accanto all’avversario: lui riceve la richiesta appena apre l’app e può confermarla o annullarla. A fine partita online, “↻ Rivincita” vi riporta nella stanza a scegliere i mazzi. Se conferma, diventate amici tutti e due.',dur:11000,
   h:()=>`<div style="display:grid;gap:14px;justify-items:center">${tuMockBtn('➕ Aggiungi agli amici','',.4)}<div class="tu-dk a-pop" style="${d(1.6)};text-align:center"><b>👥 Richiesta di amicizia</b><span class="meta">Mario vuole aggiungerti ai suoi amici.</span><div class="tu-row" style="gap:8px;margin-top:6px">${tuMockBtn('Conferma','brass',2.6)}${tuMockBtn('Annulla','',2.8)}</div></div></div>`},
  {t:'La lista amici',p:'Il pulsante “👥 Amici” nel menu mostra quanti amici sono online, per esempio (2/7). Dentro vedi chi è nell’app (🟢) e chi no (🔴). Tocca un amico: puoi sfidarlo con “⚔ Combatti!” se è online, oppure eliminarlo.',dur:12000,
@@ -2851,7 +2945,7 @@ function tuScenesFull(){const base=tuScenesBase();const fin=base.pop();const d=x
   h:()=>`<div style="display:grid;gap:14px;justify-items:center"><div class="tu-row a-in"><span class="cube"></span><b style="font-size:26px">45 Potere</b></div><div class="tu-row" style="gap:8px">${[5,11,16,22,28,35].map((n,i)=>`<div class="tu-dk a-pop" style="${d(.8+i*.3)};min-width:70px;text-align:center;${i<3?'border-color:#5aa0e6':i===3?'border-color:#e0b04a':''}"><b style="font-size:24px">${n}</b><span class="meta">${i<3?'✓':'🔒'}</span></div>`).join('')}</div></div>`},
  {t:'Effetti speciali delle carte',p:'Alcune carte attaccano e distruggono un nemico più debole, altre si spostano da sole il turno dopo, copiano l’effetto di un’altra carta, si moltiplicano, chiamano in campo pedine più piccole, eliminano carte dal mazzo avversario o annullano l’effetto di una fortificazione. Leggi bene il testo delle carte!',dur:14000,
   h:()=>`<div class="tu-row" style="gap:8px;max-width:680px">${['⚔ Attacco','➜ Manovra','⧉ Copia','✚ Si moltiplica','👥 Chiama pedine','🗑 Svuota il mazzo nemico','⛔ Annulla la fortificazione'].map((x,i)=>`<span class="tu-tag a-pop" style="${d(.4+i*.4)};font-size:15px;padding:6px 12px">${x}</span>`).join('')}</div>`},
- {t:'Campagne',p:'Nelle Campagne giochi una storia contro il computer: capitoli che si scrivono piano piano, con la voce narrante se vuoi, alternati a battaglie sempre più difficili. Se perdi puoi riprovare.',dur:12000,
+ {t:'Campagne',p:'Nelle Campagne giochi una storia contro il computer: capitoli che si scrivono piano piano, con la voce narrante se vuoi, alternati a battaglie sempre più difficili. Se perdi puoi riprovare. Puoi scegliere la difficoltà (Facile, Normale, Difficile) e, con “📜 Torna a un capitolo già giocato”, ripartire da un bivio per scoprire l’altro finale.',dur:12000,
   h:()=>`<div style="display:grid;gap:14px;justify-items:center"><div class="tu-row" style="gap:6px">${['📜','⚔','📜','⚔','📜','⚔','📜','☠','🏆'].map((x,i)=>`<span class="tu-dk a-pop" style="${d(.4+i*.3)};min-width:42px;text-align:center;font-size:22px">${x}</span>`).join('')}</div><div class="ctext a-in" style="${d(3.2)};min-height:0;max-width:520px;font-size:16px">Venere. Da sei giorni la pioggia non smette di cadere…<span class="caret">▌</span></div></div>`},
  {t:'Le carte potenziate',p:'Completando una campagna vinci una o due carte potenziate della sua corporazione, con la stella rossa ★: ognuna ha il suo potenziamento, più potere o un effetto più forte. Nel creatore di mazzi le trovi accanto alle carte normali.',dur:11000,
   h:()=>`<div class="tu-row">${w.slice(0,1).map(x=>`<div class="a-in">${cardHTML(x)}</div>`).join('')}<b class="tu-big a-pop" style="${d(1.2)};font-size:44px">→</b><div class="a-pop" style="${d(1.8)};position:relative">${cardHTML(Object.assign({},w[0],{pu:1,p:w[0].p+2}))}</div></div>`},
