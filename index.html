@@ -613,7 +613,7 @@ body .gm .front{gap:20px}
 
 <script>
 {
-const VER={n:'2.36'};
+const VER={n:'2.37'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -721,7 +721,7 @@ const D=[
 {id:'razide',n:'Razide',f:'leg',st:[9,2,7,7],c:4,p:6,t:'Furia: continuo, +3 se qui c’è una carta nemica più forte di lui. Seguace di Algeroth.',aura:self(s=>foes(s).some(y=>y.def.p+y.mod>s.def.p+s.mod),3)},
 {id:'billy',n:'Billy',f:'leg',st:[4,4,4,5],c:3,p:3,needFoe:1,t:'Eretico: alla rivelazione, −2 a una carta nemica casuale qui.',rev:c=>{const t=rnd(foes(c));if(t)hurt(c,t,2)}},
 {id:'blessedleg',n:'Blessed Legionnaire',f:'leg',st:[2,2,1,3],c:1,p:3,needFoe:1,rev:slay(2),t:'Alla rivelazione: distruggi una carta nemica qui con potere 2 o meno.'},
-{id:'cairath',n:'Cairath',f:'leg',st:[8,2,6,6],c:4,p:6,needFoe:1,rev:slay(4),t:'Alla rivelazione: distruggi una carta nemica qui con potere 4 o meno. Fine del turno: +1.',eot:c=>boost(c,1)},
+{id:'cairath',n:'Cairath',f:'leg',st:[8,2,6,6],c:4,p:6,needFoe:1,rev:slay(3),t:'Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno. Fine del turno: +1.',eot:c=>boost(c,1)},
 {id:'callisto',n:'Callistonian Intruder',f:'leg',st:[4,4,6,6],c:4,p:6,regen:1,t:'Rigenerazione: quando viene distrutta, torna nella tua mano. Infiltrato: fine del turno, +2 se qui non ci sono carte nemiche.',eot:c=>{if(!foes(c).length)boost(c,2)}},
 {id:'centurion',n:'Centurion',f:'leg',st:[4,4,4,5],c:3,p:3,t:'Alla rivelazione: chiama qui 1 Legionario Non Morto (potere 1). Continuo: le tue altre carte Legione Oscura qui hanno +1.',rev:c=>summon(c,'tok-leg',1),aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'leg')?1:0},
 {id:'child',n:'Child of Ilian',f:'leg',st:[1,3,2,2],c:1,p:2,t:'Vuoto: alla rivelazione, elimina le prime 2 carte dal mazzo avversario. Seguace di Ilian.',rev:c=>mill(1-c.owner,2)},
@@ -732,9 +732,9 @@ const D=[
 {id:'legsemai',n:'Legionnaire of Semai',f:'leg',st:[1,2,3,2],c:1,p:2,t:'Rancore: continuo, +2 se una tua carta è già stata distrutta. Seguace di Semai.',aura:self(s=>S.grave[s.owner].length>0,2)},
 {id:'nepalg',n:'Nepharite of Algeroth',f:'leg',st:[11,5,6,8],c:5,p:6,imArt:1,t:'Immune all’Arte. Continuo: le tue altre carte Legione Oscura qui hanno +2. Signore della morte: +1 ogni volta che una carta viene distrutta (massimo +4).',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'leg')?2:0,onDeath:(w,t)=>{if(w!==t&&(w.dk||0)<4){w.dk=(w.dk||0)+1;boost(w,1)}}},
 {id:'nepdem',n:'Nepharite of Demnogonis',f:'leg',st:[4,5,2,5],c:3,p:5,imArt:1,regen:1,needFoe:1,t:'Immune all’Arte. Rigenerazione. Alla rivelazione: −1 a tutte le carte nemiche qui.',rev:c=>foes(c).slice().forEach(t=>hurt(c,t,1))},
-{id:'nepili',n:'Nepharite of Ilian',f:'leg',st:[8,5,4,7],c:3,p:5,imArt:1,needFoe:1,rev:slay(4),t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 4 o meno.'},
-{id:'nepmua',n:'Nepharite of Muawijhe',f:'leg',st:[6,8,3,7],c:3,p:5,imArt:1,needFoe:1,t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno; se ci riesci, aggiungi uno Screaming Legionnaire alla tua mano.',rev:c=>{if(slay(3)(c))give(c.owner,'screaming')}},
-{id:'nepsem',n:'Nepharite of Semai',f:'leg',st:[5,4,5,6],c:3,p:5,imArt:1,needFoe:1,t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno; se ci riesci, aggiungi uno Screaming Legionnaire alla tua mano.',rev:c=>{if(slay(3)(c))give(c.owner,'screaming')}},
+{id:'nepili',n:'Nepharite of Ilian',f:'leg',st:[8,5,4,7],c:3,p:5,imArt:1,needFoe:1,rev:slay(3),t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno.'},
+{id:'nepmua',n:'Nepharite of Muawijhe',f:'leg',st:[6,8,3,7],c:3,p:4,imArt:1,needFoe:1,t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno; se ci riesci, aggiungi uno Screaming Legionnaire alla tua mano.',rev:c=>{if(slay(3)(c))give(c.owner,'screaming')}},
+{id:'nepsem',n:'Nepharite of Semai',f:'leg',st:[5,4,5,6],c:3,p:4,imArt:1,needFoe:1,t:'Immune all’Arte. Alla rivelazione: distruggi una carta nemica qui con potere 3 o meno; se ci riesci, aggiungi uno Screaming Legionnaire alla tua mano.',rev:c=>{if(slay(3)(c))give(c.owner,'screaming')}},
 {id:'pretorian',n:'Pretorian Stalker',f:'leg',st:[12,3,8,7],c:4,p:5,imAll:1,t:'Predatore invisibile: le carte nemiche non possono colpirlo con le loro abilità. Seguace di Algeroth.'},
 {id:'screaming',n:'Screaming Legionnaire',f:'leg',st:[3,2,1,3],c:1,p:3,t:'Vento di Follia: alla rivelazione, −1 a tutte le altre carte qui, anche alle tue.',rev:c=>{mates(c).forEach(t=>hurt(c,t,1));foes(c).slice().forEach(t=>hurt(c,t,1))}},
 {id:'templar',n:'Templar',f:'leg',st:[4,7,5,6],c:4,p:6,needFoe:1,t:'Alla rivelazione: −2 alla carta nemica più forte qui (−4 se è della Fratellanza). Seguace di Ilian.',rev:c=>{const t=best(foes(c));if(t)hurt(c,t,isF(t,'fra')?4:2)}},
@@ -838,21 +838,21 @@ telepathic-message|art|fra|2|debA:1
 teleportation|art|fra|2|buffHere:1
 true-path|art|fra|2|draw:2
 animate-dead|ds|leg|2|raise
-blindness|ds|leg|1|deb:2
+blindness|ds|leg|1|deb:1
 confuse|ds|leg|1|p:1,deb:1
 control-mind|ds|leg|2|move
 dark-fire|ds|leg|1|p:1,fs:2
 decay|ds|leg|2|strip
 deform|ds|leg|1|debA:1
 dimensional-hole|ds|leg|2|kill:3
-dimensional-warp|ds|leg|2|kill:3
+dimensional-warp|ds|leg|2|kill:2
 disrupt-power|ds|leg|1|imDS,imArt
 distort|ds|leg|2|strip,deb:1
 flow-of-acid|ds|leg|3|debEvery:1
 hand-of-death|ds|leg|1|p:2
 illusion|ds|leg|1|imAll
 indigestion|ds|leg|1|debA:1
-infection|ds|leg|2|kill:3
+infection|ds|leg|2|kill:2
 insane-dance|ds|leg|1|deb:2
 invoke-frenzy|ds|leg|1|cleanse,p:2
 invoke-pain|ds|leg|2|deb:3
@@ -867,7 +867,7 @@ shroud|ds|leg|2|shieldHere
 sleep|ds|leg|2|deb:3
 terror|ds|leg|1|debA:1
 time-death|ds|leg|1|fs:3
-time-rot|ds|leg|1|deb:2
+time-rot|ds|leg|1|deb:1
 true-gate|ds|leg|2|buffHere:1
 wind-of-insanity|ds|leg|3|debEvery:1
 ambush|sp|gen|1|fs:3
@@ -1062,7 +1062,7 @@ const GOLW=[
 {id:'fury-elite-guard',n:'Fury Elite Guard',f:'fra',st:[5,6,7,7],c:4,p:5,t:'Continuo: le tue altre carte della Fratellanza qui hanno +1.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'fra')?1:0},
 {id:'shinobi',n:'Shinobi',f:'mis',st:[5,9,8,8],c:5,p:6,t:'Continuo: i tuoi Hatamoto hanno +4.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='hatamoto'?4:0},
 {id:'coral-beach',n:'Coral Beach',f:'cyb',st:[7,8,7,8],c:5,p:6,imDS:1,t:IDS+' Continuo: i tuoi Chasseur hanno +3.',aura:(s,x)=>x.owner===s.owner&&x.def.id==='chasseur'?3:0},
-{id:'saladin',n:'Saladin',f:'leg',st:[12,8,10,11],c:6,p:10,imArt:1,t:'Immune all’Arte. Continuo: le tue altre carte Legione Oscura qui hanno +2.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'leg')?2:0},
+{id:'saladin',n:'Saladin',f:'leg',st:[12,8,10,11],c:6,p:9,imArt:1,t:'Immune all’Arte. Continuo: le tue altre carte Legione Oscura qui hanno +2.',aura:(s,x)=>x!==s&&x.owner===s.owner&&x.loc===s.loc&&isF(x,'leg')?2:0},
 {id:'inquisitor-simon',n:'Inquisitor Simon',f:'fra',st:[5,10,8,9],c:5,p:7,needFoe:1,t:'Alla rivelazione: −3 alla carta Legione Oscura nemica più forte qui.',rev:c=>{const t=best(foes(c).filter(x=>isF(x,'leg')));if(t)hurt(c,t,3)}},
 {id:'desert-scorpion',n:'Desert Scorpion',f:'cap',st:[3,6,4,5],c:2,p:3,t:'Imboscata nel deserto: continuo, +2 se qui non ci sono carte nemiche.',aura:self(s=>!foes(s).length,2)},
 {id:'sergeant-carter',n:'Sergeant Carter',f:'cap',st:[2,6,8,7],c:4,p:4,t:'Alla rivelazione: chiama qui 2 Fanti Capitol (potere 1). Continuo: le tue Infantry hanno +4.',rev:c=>summon(c,'tok-cap',2),aura:(s,x)=>x.owner===s.owner&&x.def.id==='infantry'?4:0},
@@ -1081,7 +1081,7 @@ changeling-power|ds|leg|1|custom
 yahoo|mi|gen|2|kill:2,mission:1
 honor-the-emperor|mi|mis|2|mission:2|mis
 symmetry-failure|sp|fra|1|foe,custom
-impale|sp|leg|2|kill:3|leg
+impale|sp|leg|3|kill:3|leg
 festering-wounds|sp|gen|2|debEvery:1
 combat-fatigue|sp|gen|2|debA:2
 leashed|sp|gen|1|foe,p:-3
@@ -3080,7 +3080,8 @@ const NEWS=[
  ['2026-12-20','Nuova intro con caricamento e immagini più leggere su smartphone e tablet.'],
  ['2026-12-20','Qualità delle carte, da Comune a Doomtrooper, con crediti, punti battaglia e livello collezione.'],
  ['2026-12-20','Undici nuove fortificazioni, come il Bunker sotterraneo, il Campo minato e il Portale oscuro.'],
- ['2026-12-20','Ogni 7 giorni un riepilogo delle novità, e tutorial aggiornato.']
+ ['2026-12-20','Ogni 7 giorni un riepilogo delle novità, e tutorial aggiornato.'],
+ ['2026-12-20','Legione Oscura più equilibrata: alcuni Nefariti e doni della Simmetria Oscura sono meno forti.']
 ];
 function newsCheck(){try{if(store.get('newsOff',0))return;const WEEK=7*864e5,now=Date.now();let last=store.get('newsT',0);if(!last){last=now-WEEK;store.set('newsT',last)}if(now-last<WEEK)return;
   const items=NEWS.filter(([d])=>new Date(d+'T23:59:59').getTime()>last);store.set('newsT',now);if(!items.length)return;
