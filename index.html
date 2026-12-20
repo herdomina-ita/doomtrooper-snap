@@ -546,7 +546,7 @@ body .gm .front{gap:20px}
 
 <script>
 {
-const VER={n:'2.30'};
+const VER={n:'2.31'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -1087,7 +1087,8 @@ function matchGol(n){n=norm(n);if(!n)return null;const g=D.filter(d=>d.set==='go
 function matchCard(fname){const n=norm(fname.replace(/\.[^.]+$/,''));if(!n)return null;const all=allCards();return all.find(d=>norm(d.n)===n||norm(d.id)===n)||all.slice().sort((a,b)=>norm(b.n).length-norm(a.n).length).find(d=>n.includes(norm(d.n)))||null}
 const allCards=()=>D.concat(LOCS.map(L=>DEF[L.id]));
 function keepOrig(file){const ext=(file.name.match(/\.(jpe?g|png|webp)$/i)||[])[1],ty=file.type&&/^image\/(jpeg|png|webp)$/.test(file.type)?file.type:ext?'image/'+ext.toLowerCase().replace('jpg','jpeg'):'';return file.size<6e6&&ty?new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const b=new Uint8Array(fr.result);let bin='';for(let i=0;i<b.length;i+=32768)bin+=String.fromCharCode.apply(null,b.subarray(i,i+32768));r(`data:${ty};base64,`+btoa(bin))};fr.onerror=()=>r(null);fr.readAsArrayBuffer(file)}):shrink(file,2560)}
-const MOBQ=(()=>{try{return matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=1100}catch(e){return false}})();const IMGW=MOBQ?480:800,IMGQ=MOBQ?.8:.92;
+const DEVT=(()=>{try{if(!matchMedia('(pointer:coarse)').matches||matchMedia('(any-pointer:fine)').matches&&!/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent))return 'pc';return Math.min(screen.width,screen.height)<600?'phone':'tablet'}catch(e){return 'pc'}})();
+const MOBQ=DEVT!=='pc';const IMGW=DEVT==='phone'?480:DEVT==='tablet'?640:800,IMGQ=DEVT==='phone'?.8:DEVT==='tablet'?.85:.92;document.documentElement.dataset.dev=DEVT;
 function shrink(file,mx=IMGW,q=IMGQ){return new Promise(r=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const k=Math.min(1,mx/im.width);const cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);{const g=cv.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(im,0,0,cv.width,cv.height);}URL.revokeObjectURL(u);try{r(cv.toDataURL('image/jpeg',q))}catch(e){r(null)}};im.onerror=()=>{URL.revokeObjectURL(u);r(null)};im.src=u})}
 let BG={},BFS={},lastBf=null;const okUrl=u=>typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u);
 function battleBg(){const ks=Object.keys(BFS).filter(k=>okUrl(BFS[k]));if(!ks.length)return null;let k=ks[Math.floor(Math.random()*ks.length)];if(ks.length>1&&k===lastBf)k=ks[(ks.indexOf(k)+1)%ks.length];lastBf=k;return BFS[k]}
