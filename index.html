@@ -499,12 +499,12 @@ body .gm .front{gap:20px}
  84%{transform:perspective(700px) translateY(4px) rotateX(-4deg) scale(.9);filter:none}
  93%{transform:translateY(-2px) scale(1.05)}100%{transform:none;filter:none}}
 .tbanner{position:fixed;left:0;right:0;top:42%;z-index:60;pointer-events:none;display:flex;justify-content:center;transform:translateY(-50%)}
-.tbb{width:100%;padding:14px 0 12px;text-align:center;background:linear-gradient(90deg,#0000,#0b0d14e6 18%,#0b0d14f2 50%,#0b0d14e6 82%,#0000);border-top:2px solid #c8a24a;border-bottom:2px solid #c8a24a;box-shadow:0 0 40px #000c;animation:tbband 1.85s ease both}
-.tbb span{display:block;font:700 clamp(34px,7vw,78px)/1 var(--ftitle);text-transform:uppercase;letter-spacing:.08em;background:linear-gradient(180deg,#fff4cf,#e9c25a 45%,#9a6a1c 60%,#f3d27a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #000);animation:tbtxt 1.85s cubic-bezier(.2,.7,.2,1) both}
-.tbb small{display:block;margin-top:4px;font:600 15px 'Barlow Condensed',sans-serif;letter-spacing:.35em;text-transform:uppercase;color:#e9dcc0;animation:tbtxt 1.85s cubic-bezier(.2,.7,.2,1) .05s both}
+.tbb{width:100%;padding:14px 0 12px;text-align:center;background:linear-gradient(90deg,#0000,#0b0d14e6 18%,#0b0d14f2 50%,#0b0d14e6 82%,#0000);border-top:2px solid #c8a24a;border-bottom:2px solid #c8a24a;box-shadow:0 0 40px #000c;animation:tbband 2.9s ease both}
+.tbb span{display:block;font:700 clamp(34px,7vw,78px)/1 var(--ftitle);text-transform:uppercase;letter-spacing:.08em;background:linear-gradient(180deg,#fff4cf,#e9c25a 45%,#9a6a1c 60%,#f3d27a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #000);animation:tbtxt 2.9s cubic-bezier(.2,.7,.2,1) both}
+.tbb small{display:block;margin-top:4px;font:600 15px 'Barlow Condensed',sans-serif;letter-spacing:.35em;text-transform:uppercase;color:#e9dcc0;animation:tbtxt 2.9s cubic-bezier(.2,.7,.2,1) .05s both}
 .tbanner.last .tbb{border-color:#d8321e}.tbanner.last .tbb span{background:linear-gradient(180deg,#ffd0c4,#e0442c 50%,#7a0e05);-webkit-background-clip:text;background-clip:text}
 @keyframes tbband{0%{transform:scaleY(0);opacity:0}12%{transform:scaleY(1);opacity:1}82%{opacity:1}100%{opacity:0;transform:scaleY(.6)}}
-@keyframes tbtxt{0%{transform:translateX(-60vw);opacity:0}20%{transform:translateX(-12px);opacity:1}30%,70%{transform:translateX(0)}100%{transform:translateX(60vw);opacity:0}}
+@keyframes tbtxt{0%{transform:translateX(-60vw);opacity:0}22%{transform:translateX(-12px);opacity:1}32%,74%{transform:translateX(0)}100%{transform:translateX(60vw);opacity:0}}
 .tilt3d{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--ts,1));transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;position:relative;will-change:transform}
 .tilt3d.live{--ts:1.03;transition:transform .08s linear}
 .tilt3d:not(.live){animation:tidle 7s ease-in-out infinite}
@@ -519,7 +519,7 @@ body .gm .front{gap:20px}
 
 <script>
 {
-const VER={n:'2.27'};
+const VER={n:'2.28'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -1254,7 +1254,7 @@ function newGame(myDeck,aiDeck,opt){
  document.addEventListener('pointermove',e=>{if(RM.matches)return;const el=e.target.closest&&e.target.closest('.tilt3d');document.querySelectorAll('.tilt3d.live').forEach(x=>{if(x!==el)rel(x)});if(el)tf(el,e.clientX,e.clientY)},{passive:true});
  document.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')document.querySelectorAll('.tilt3d.live').forEach(rel)});
  document.addEventListener('pointercancel',()=>document.querySelectorAll('.tilt3d.live').forEach(rel))}
-function turnBanner(n){if(!S||S.fast||RM.matches||view!=='game')return;document.querySelectorAll('.tbanner').forEach(e=>e.remove());const b=document.createElement('div');b.className='tbanner'+(n===6?' last':'');b.setAttribute('aria-hidden','true');b.innerHTML=`<div class="tbb"><span>${n===6?'Ultimo turno':'Turno '+n}</span><small>${n===6?'la posta raddoppia':n+' di 6'}</small></div>`;document.body.appendChild(b);setTimeout(()=>b.remove(),1900)}
+function turnBanner(n){if(!S||S.fast||RM.matches||view!=='game')return;document.querySelectorAll('.tbanner').forEach(e=>e.remove());const b=document.createElement('div');b.className='tbanner'+(n===6?' last':'');b.setAttribute('aria-hidden','true');b.innerHTML=`<div class="tbb"><span>${n===6?'Ultimo turno':'Turno '+n}</span><small>${n===6?'la posta raddoppia':n+' di 6'}</small></div>`;document.body.appendChild(b);setTimeout(()=>b.remove(),3000)}
 function nextTurn(){
   S.turn++;if(S.online)S.online.turnT=Date.now();S.staged=[];S.sel=null;S.en=[0,1].map(o=>Math.max(0,S.turn+S.eb[o]));S.eb=[0,0];
   if(S.turn<=3){const L=S.locs[S.turn-1];L.revealed=true;sfx('reveal');S.msg=`Rivelata: ${L.def.n}`;if(L.def.onReveal)L.def.onReveal()}
