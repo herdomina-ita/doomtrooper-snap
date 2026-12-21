@@ -621,7 +621,7 @@ body .gm .front{gap:20px}
 
 <script>
 {
-const VER={n:'2.38'};
+const VER={n:'2.39'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -1229,7 +1229,7 @@ const DECKS=[
 
 /* ---------- storage ---------- */
 const store={get(k,d){try{const v=localStorage.getItem('dtsnap.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('dtsnap.'+k,JSON.stringify(v))}catch(e){}}};
-let cubes=store.get('cubi',0),mine=store.get('mazzi',null),hidden=store.get('nascosti',[]),editKey='',got=store.get('ricevuti',{}),record=store.get('record',{v:0,s:0});
+let cubes=Math.max(0,+store.get('cubi',0)||0),mine=store.get('mazzi',null),hidden=store.get('nascosti',[]),editKey='',got=store.get('ricevuti',{}),record=store.get('record',{v:0,s:0});
 let pick=store.get('scelta','vm');
 
 /* ---------- motore ---------- */
@@ -1508,12 +1508,13 @@ function finish(forced,retreat){setTimeout(()=>{if(S&&S.over&&!S.fast&&!S.sndDon
   else{const a=wins(0),b=wins(1);if(a!==b)res=a>b?0:1;else{const ta=S.locs.reduce((s,L,i)=>s+locPow(i,0),0),tb=S.locs.reduce((s,L,i)=>s+locPow(i,1),0);res=ta>tb?0:tb>ta?1:-1}}
   const bonus=[0,0];if(!retreat){for(const m of S.mis){const t=allIn().find(x=>x.uid===m.uid);const li=t?t.loc:m.li;if(locWin(li)===m.o)bonus[m.o]+=m.n+(t&&stV(t)>=7?1:0)}if(res===0)bonus[0]+=S.cube[0];if(res===1)bonus[1]+=S.cube[1]}
   S.bonus=bonus;
-  const gain=(res===0?S.stake:res===1?-S.stake:0)+bonus[0]-bonus[1];
-  if(S.online){if(NET&&ME){const myRet=!!retreat&&res===1;NET.stats(ME.uid,res,gain,myRet).catch(()=>{});ME.cubes+=gain;setTimeout(premiUpd,300);if(res===0)ME.wins++;if(res===1&&!myRet)ME.losses++;if(myRet)ME.retreats=(ME.retreats||0)+1;if(res===-1)ME.ties=(ME.ties||0)+1;setTimeout(lbPush,800);if(S.online.role==='host')NET.update(S.online.gid,{status:'done'}).catch(()=>{})}if(S.online.unsub)S.online.unsub();rmWatch()}
-  else{cubes+=gain;store.set('cubi',cubes);setTimeout(premiUpd,300);
+  // il totale del Potere non scende mai sotto 0: si perde al massimo quello che si ha
+  const raw=(res===0?S.stake:res===1?-S.stake:0)+bonus[0]-bonus[1],have=Math.max(0,(S.online?ME&&ME.cubes:cubes)||0),gain=Math.max(raw,-have),floor0=gain!==raw;
+  if(S.online){if(NET&&ME){const myRet=!!retreat&&res===1;NET.stats(ME.uid,res,gain,myRet).catch(()=>{});ME.cubes=have+gain;setTimeout(premiUpd,300);if(res===0)ME.wins++;if(res===1&&!myRet)ME.losses++;if(myRet)ME.retreats=(ME.retreats||0)+1;if(res===-1)ME.ties=(ME.ties||0)+1;setTimeout(lbPush,800);if(S.online.role==='host')NET.update(S.online.gid,{status:'done'}).catch(()=>{})}if(S.online.unsub)S.online.unsub();rmWatch()}
+  else{cubes=have+gain;store.set('cubi',cubes);setTimeout(premiUpd,300);
   if(res===0)record.v++;else if(res===1&&retreat)record.r=(record.r||0)+1;else if(res===1)record.s++;else record.p=(record.p||0)+1;store.set('record',record)}
   try{progGame(res,retreat)}catch(e){}
-  S.over={res,gain,retreat};render();
+  S.over={res,gain,retreat,floor0};render();
 }
 function retreat(){if(S.over)return;S.busy=false;S.waiting=false;if(S.online){NET.update(S.online.gid,{retreat:S.online.role}).catch(()=>{});}finish(1,true)}
 
@@ -1588,7 +1589,7 @@ function zoomHTML(){
 }
 function overHTML(){const o=S.over;if(o.spec){const H=S.online.hostName,G=S.online.opp;const t=o.gone?'Partita chiusa':o.res===0?`Vince ${escH(H)}`:o.res===1?`Vince ${escH(G)}`:'Pareggio';const why=o.gone?'I giocatori hanno chiuso la partita.':o.retreat?`${escH(o.res===0?G:H)} si è ritirato.`:`Fortificazioni vinte: ${escH(H)} ${wins(0)}, ${escH(G)} ${wins(1)}.`;
   return `<div class="over"><div><h2>${t}</h2><p>${why}</p><div class="row" style="justify-content:center"><button class="btn pri" data-act="specexit">Esci</button><button class="btn" data-act="look">Guarda il tavolo</button></div></div></div>`}const t=o.res===0?'Vittoria':o.res===1?'Sconfitta':'Pareggio';const why=o.retreat?(o.res===0?'L’avversario si è ritirato.':'Ti sei ritirato.'):`Fortificazioni vinte: tu ${wins(0)}, avversario ${wins(1)}.`+(!S.online&&S.aiSel==='misto'&&S.ai?` Il computer era a livello ${diffN(S.ai)}.`:'');
-return `<div class="over"><div><h2>${t}</h2><p>${why}</p>${S.online&&!S.online.spec?`<p id="rmst" class="meta">${escH(rmStatus())}</p>`:''}${S.qNew&&S.qNew.length?`<div class="qnew"><b>▲ Carte pronte a salire di grado</b><div class="qnewl">${S.qNew.map(k=>`<button class="btn brass" data-act="qinfo" data-id="${k}">${escH(DEF[k].n)}</button>`).join('')}</div></div>`:''}${S.bonus&&(S.bonus[0]||S.bonus[1])?`<p>Missioni e bonus: tu +${S.bonus[0]}, avversario +${S.bonus[1]}</p>`:''}<p class="cubes"><span class="cube"></span> ${o.gain>=0?'+':''}${o.gain} Potere · totale ${S.online&&ME?ME.cubes+' online':cubes}</p><div class="row" style="justify-content:center">${S.camp?(o.res===0?'<button class="btn pri" data-act="campcont">Continua la storia ▸</button>':'<button class="btn pri" data-act="campfight">Riprova la battaglia</button><button class="btn" data-act="camps">Campagne</button>'):S.online?(S.online.spec?'<button class="btn pri" data-act="online">Torna alla lobby</button>':`<button class="btn pri" data-act="olrematch">↻ Rivincita: torna nella stanza</button><button class="btn" data-act="online">Lobby</button>`):'<button class="btn pri" data-act="again">↻ Rivincita</button><button class="btn" data-act="offline">Cambia mazzi</button>'}<button class="btn" data-act="menu">Menu</button><button class="btn" data-act="look">Guarda il tavolo</button></div></div></div>`}
+return `<div class="over"><div><h2>${t}</h2><p>${why}</p>${S.online&&!S.online.spec?`<p id="rmst" class="meta">${escH(rmStatus())}</p>`:''}${S.qNew&&S.qNew.length?`<div class="qnew"><b>▲ Carte pronte a salire di grado</b><div class="qnewl">${S.qNew.map(k=>`<button class="btn brass" data-act="qinfo" data-id="${k}">${escH(DEF[k].n)}</button>`).join('')}</div></div>`:''}${S.bonus&&(S.bonus[0]||S.bonus[1])?`<p>Missioni e bonus: tu +${S.bonus[0]}, avversario +${S.bonus[1]}</p>`:''}<p class="cubes"><span class="cube"></span> ${o.gain>=0?'+':''}${o.gain} Potere · totale ${S.online&&ME?ME.cubes+' online':cubes}</p>${o.floor0?'<p class="meta">Il Potere non può scendere sotto 0.</p>':''}<div class="row" style="justify-content:center">${S.camp?(o.res===0?'<button class="btn pri" data-act="campcont">Continua la storia ▸</button>':'<button class="btn pri" data-act="campfight">Riprova la battaglia</button><button class="btn" data-act="camps">Campagne</button>'):S.online?(S.online.spec?'<button class="btn pri" data-act="online">Torna alla lobby</button>':`<button class="btn pri" data-act="olrematch">↻ Rivincita: torna nella stanza</button><button class="btn" data-act="online">Lobby</button>`):'<button class="btn pri" data-act="again">↻ Rivincita</button><button class="btn" data-act="offline">Cambia mazzi</button>'}<button class="btn" data-act="menu">Menu</button><button class="btn" data-act="look">Guarda il tavolo</button></div></div></div>`}
 
 /* ---------- menu e deck builder ---------- */
 let view='menu',bf='all',bk='all';
@@ -1629,7 +1630,7 @@ function menu(){if(ME&&typeof FRPT!=='undefined'&&friends().length&&Date.now()-F
   <li>Vince chi ha più potere in 2 fortificazioni su 3. Se in una fortificazione il potere è pari, la vince chi ha più Valore totale lì (segnata con ★). Se anche le fortificazioni vinte sono pari, conta il potere totale.</li>
   <li>Fortificazioni da <b>mischia</b>: +1 ogni 4 punti di Combattimento. Fortificazioni da <b>scontro a fuoco</b>: +1 ogni 4 punti di Tiro. Le armi aumentano Combattimento o Tiro.</li>
   <li><b>Armatura</b>: ogni malus nemico è ridotto di 1 ogni 6 punti di Armatura; con 9 o più un effetto nemico che distrugge infligge solo −2.</li>
-  <li>Snap raddoppia il Potere in palio; all’ultimo turno raddoppiano comunque. Ritirarsi costa la posta attuale.</li>
+  <li>Snap raddoppia il Potere in palio; all’ultimo turno raddoppiano comunque. Ritirarsi costa la posta attuale. Il tuo Potere totale non scende mai sotto 0.</li>
   <li>Immune alla Simmetria Oscura: le abilità della Legione non la colpiscono. Immune all’Arte: quelle della Fratellanza non la colpiscono.</li>
   <li>Le tre fortificazioni della partita sono estratte a caso tra le 15 del set base: ognuna ha il suo effetto.</li>
   <li>Equipaggiamenti, Arte, Simmetria Oscura, speciali e missioni si giocano su un guerriero già schierato: tocca la carta in mano, poi il guerriero illuminato. Le missioni danno Potere extra se a fine partita vinci quella fortificazione.</li>
@@ -2150,7 +2151,7 @@ async function netInit(){
     await loadScript(b+'firebase-app-compat.js');await loadScript(b+'firebase-auth-compat.js');await loadScript(b+'firebase-firestore-compat.js');
     const fb=window.firebase;fb.initializeApp(FBCFG);const auth=fb.auth(),db=fb.firestore(),FV=fb.firestore.FieldValue;
     NET={
-      onUser(cb){return auth.onAuthStateChanged(async u=>{if(!u)return cb(null);try{const rm=await db.collection('removed').doc(u.uid).get();if(rm.exists){try{await db.collection('removed').doc(u.uid).delete()}catch(e){}try{await db.collection('users').doc(u.uid).delete()}catch(e){}let gone=false;try{await u.delete();gone=true}catch(e){}if(!gone)try{await auth.signOut()}catch(e){}OL.msg=gone?'Il tuo account è stato eliminato dall’amministratore: puoi registrarti di nuovo con la stessa email.':'Il tuo account è stato rimosso dall’amministratore. Per registrarti di nuovo con la stessa email, chiedigli di eliminarlo anche da Firebase.';OL.removed=true;return cb(null)}}catch(e){}let p={};try{const d=await db.collection('users').doc(u.uid).get();p=d.exists?d.data():{}}catch(e){}cb({uid:u.uid,premiMax:p.premiMax||0,email:u.email||'',avatar:typeof p.avatar==='string'&&p.avatar.startsWith('data:image/')?p.avatar:'',retreats:p.retreats||0,ties:p.ties||0,camps2:p.camps2||null,friends:Array.isArray(p.friends)?p.friends.filter(x=>x&&x.uid):[],campPU:Array.isArray(p.campPU)?p.campPU:null,camps:p.camps||null,name:p.name||u.displayName||(u.email||'').split('@')[0],cubes:p.cubes||0,wins:p.wins||0,losses:p.losses||0,zipUrl:p.zipUrl||'',bfUrl:p.bfUrl||'',expUrls:p.expUrls||null,deck:p.deck||null,decks:p.decks||null,hidden:p.hidden||null,got:p.got||null})})},
+      onUser(cb){return auth.onAuthStateChanged(async u=>{if(!u)return cb(null);try{const rm=await db.collection('removed').doc(u.uid).get();if(rm.exists){try{await db.collection('removed').doc(u.uid).delete()}catch(e){}try{await db.collection('users').doc(u.uid).delete()}catch(e){}let gone=false;try{await u.delete();gone=true}catch(e){}if(!gone)try{await auth.signOut()}catch(e){}OL.msg=gone?'Il tuo account è stato eliminato dall’amministratore: puoi registrarti di nuovo con la stessa email.':'Il tuo account è stato rimosso dall’amministratore. Per registrarti di nuovo con la stessa email, chiedigli di eliminarlo anche da Firebase.';OL.removed=true;return cb(null)}}catch(e){}let p={};try{const d=await db.collection('users').doc(u.uid).get();p=d.exists?d.data():{}}catch(e){}if((p.cubes||0)<0){p.cubes=0;db.collection('users').doc(u.uid).set({cubes:0},{merge:true}).catch(()=>{})}cb({uid:u.uid,premiMax:p.premiMax||0,email:u.email||'',avatar:typeof p.avatar==='string'&&p.avatar.startsWith('data:image/')?p.avatar:'',retreats:p.retreats||0,ties:p.ties||0,camps2:p.camps2||null,friends:Array.isArray(p.friends)?p.friends.filter(x=>x&&x.uid):[],campPU:Array.isArray(p.campPU)?p.campPU:null,camps:p.camps||null,name:p.name||u.displayName||(u.email||'').split('@')[0],cubes:p.cubes||0,wins:p.wins||0,losses:p.losses||0,zipUrl:p.zipUrl||'',bfUrl:p.bfUrl||'',expUrls:p.expUrls||null,deck:p.deck||null,decks:p.decks||null,hidden:p.hidden||null,got:p.got||null})})},
       savePrefs:(uid,data)=>db.collection('users').doc(uid).set(data,{mergeFields:Object.keys(data)}),
       async register(email,pw,name){const c=await auth.createUserWithEmailAndPassword(email,pw);await c.user.updateProfile({displayName:name});await db.collection('users').doc(c.user.uid).set({name,cubes:0,wins:0,losses:0,created:Date.now()},{merge:true});return c.user},
       login:(e,p)=>auth.signInWithEmailAndPassword(e,p),logout:()=>auth.signOut(),reset:e=>auth.sendPasswordResetEmail(e),
@@ -3090,7 +3091,8 @@ const NEWS=[
  ['2026-12-20','Qualità delle carte, da Comune a Doomtrooper, con crediti, punti battaglia e livello collezione.'],
  ['2026-12-20','Undici nuove fortificazioni, come il Bunker sotterraneo, il Campo minato e il Portale oscuro.'],
  ['2026-12-20','Ogni 7 giorni un riepilogo delle novità, e tutorial aggiornato.'],
- ['2026-12-20','Legione Oscura più equilibrata: alcuni Nefariti e doni della Simmetria Oscura sono meno forti.']
+ ['2026-12-20','Legione Oscura più equilibrata: alcuni Nefariti e doni della Simmetria Oscura sono meno forti.'],
+ ['2026-12-22','Il Potere totale non può più scendere sotto lo zero.']
 ];
 function newsCheck(){try{if(store.get('newsOff',0))return;const WEEK=7*864e5,now=Date.now();let last=store.get('newsT',0);if(!last){last=now-WEEK;store.set('newsT',last)}if(now-last<WEEK)return;
   const items=NEWS.filter(([d])=>new Date(d+'T23:59:59').getTime()>last);store.set('newsT',now);if(!items.length)return;
