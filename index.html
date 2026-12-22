@@ -670,7 +670,7 @@ body .gm .front{gap:20px}
 
 <script>
 {
-const VER={n:'2.41'};
+const VER={n:'2.42'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -1570,7 +1570,7 @@ function retreat(){if(S.over)return;S.busy=false;S.waiting=false;if(S.online){NE
 /* ---------- rendering ---------- */
 const chip=f=>`<span class="chip" style="background:${FAC[f].c}">${FAC[f].n}</span>`;
 function cardHTML(d,{cls='',act='',cur=null,extra='',q=null}={}){const pc=cur==null?d.p:cur,a=artUrl(d.id),qq=d.loc?0:(q==null?qOf(d.id):q);return `<button class="card ${cls} ${a?'hasart':''} ${d.sup?'supc':''}${qCls(qq)}" style="--fc:${FAC[d.f].c}" ${act} ${extra}>${a?`<span class="art" style="background-image:url(${a})"></span>`:''}${d.loc?'':`<span class="c">${d.c}</span>`}${d.pu?'<span class="pustar" title="Carta potenziata">★</span>':''}<span class="e">${emb(d.f)}</span><span class="nm">${d.n}</span><span class="fx">${d.t}</span>${d.sup?`<span class="kd">${KIND[d.k]}</span>`:`<span class="p">${pc}</span>`}${qExtra(qq,d.f)}${!d.loc&&qq<5&&qCan(d.id)?'<span class="qcan"></span><span class="qcanb" title="Puoi migliorarne la qualità">▲</span>':''}</button>`}
-function miniHTML(c,wait){if(wait&&S&&S.busy)return `<div class="mini cback" aria-label="Carta coperta"><span class="cbk"></span></div>`;const p=wait?c.def.p:pow(c),cls=p>c.def.p?'up':p<c.def.p?'dn':'';const a=artUrl(c.def.id),mq=c.owner===1?((S&&S.oppQ&&S.oppQ[qBase(c.def.id)])||0):qOf(c.def.id);return `<div class="mini ${wait?'wait':''} ${a?'hasart':''}${qCls(mq)} ${S&&S.enterUid===c.uid?'enter':flash.has(c.uid)?'pop':''} ${S.insp===c.uid?'sel':''} ${S._tg&&S._tg.has(c.uid)?'can':''}" style="--fc:${FAC[c.def.f].c}${a?`;background-image:url(${a})`:''}" data-insp="${c.uid}" tabindex="0" role="button" aria-label="${c.def.n}, potere ${p}">${S&&S.enterUid===c.uid?'<span class="cbk eback"></span>':''}${c.def.pu?'<span class="pustar">★</span>':''}${emb(c.def.f)}<span class="n">${c.def.n}</span><span class="p ${cls}">${p}</span>${qExtra(mq,c.def.f,1)}${(c.att&&c.att.length)||S.staged.some(q=>q.tgt===c.uid)?`<span class="at">⚙${(c.att||[]).length}${S.staged.some(q=>q.tgt===c.uid)?'+':''}</span>`:''}</div>`}
+function miniHTML(c,wait){if(wait&&S&&S.busy)return `<div class="mini cback" aria-label="Carta coperta"><span class="cbk"></span></div>`;const p=wait?c.def.p:pow(c),cls=p>c.def.p?'up':p<c.def.p?'dn':'';const a=artUrl(c.def.id),mq=c.owner===1?qOpp(c.def.id):qOf(c.def.id);return `<div class="mini ${wait?'wait':''} ${a?'hasart':''}${qCls(mq)} ${S&&S.enterUid===c.uid?'enter':flash.has(c.uid)?'pop':''} ${S.insp===c.uid?'sel':''} ${S._tg&&S._tg.has(c.uid)?'can':''}" style="--fc:${FAC[c.def.f].c}${a?`;background-image:url(${a})`:''}" data-insp="${c.uid}" tabindex="0" role="button" aria-label="${c.def.n}, potere ${p}">${S&&S.enterUid===c.uid?'<span class="cbk eback"></span>':''}${c.def.pu?'<span class="pustar">★</span>':''}${emb(c.def.f)}<span class="n">${c.def.n}</span><span class="p ${cls}">${p}</span>${qExtra(mq,c.def.f,1)}${(c.att&&c.att.length)||S.staged.some(q=>q.tgt===c.uid)?`<span class="at">⚙${(c.att||[]).length}${S.staged.some(q=>q.tgt===c.uid)?'+':''}</span>`:''}</div>`}
 function slots(i,o){const L=S.locs[i];const list=L.cards[o].map(c=>miniHTML(c,false));if(o===0)S.staged.filter(p=>p.li===i&&!p.c.def.sup).forEach(p=>list.push(miniHTML(p.c,true)));if(o===1&&S.revQ)S.revQ.filter(x=>x.o===1&&x.li===i&&list.length<4).forEach(()=>list.push('<div class="mini cback" aria-label="Carta coperta dell’avversario"><span class="cbk"></span></div>'));const cap=capOf(L);while(list.length<4)list.push(list.length<cap?'<div class="mini empty"></div>':'<div class="mini empty" style="opacity:.25"></div>');const arr=o===1?[list[2],list[3],list[0],list[1]]:list;return `<div class="slots ${o?'opp':'me'}">${arr.join('')}</div>`}
 function findCard(uid){for(const L of S.locs)for(const s of L.cards)for(const c of s)if(c.uid===uid)return c;for(const c of S.hands[0])if(c.uid===uid)return c;for(const p of S.staged)if(p.c.uid===uid)return p.c;return null}
 function detailHTML(){
@@ -1627,7 +1627,7 @@ function zoomHTML(){
   const inHand=c&&S.hands[0].includes(c)&&!S.staged.some(q=>q.c===c);const staged=c&&S.staged.find(q=>q.c===c);
   if(inHand&&!S.busy){const en=S.en[0]-spent(S.staged);btns=d.c<=en?`<button class="btn pri" data-act="zplay">Gioca questa carta</button>`:`<span class="meta">Energia insufficiente (${en} disponibile)</span>`}
   if(staged&&!S.busy)btns=`<button class="btn" data-act="zunst">Annulla questa mossa</button>`;
-  const zq=d.loc?0:c&&c.owner===1?((S.oppQ&&S.oppQ[qBase(d.id)])||0):qOf(d.id);
+  const zq=d.loc?0:c&&c.owner===1?qOpp(d.id):qOf(d.id);
   return `<div class="zoom" data-act="zclose"><div class="zc${zq?' z'+zq:''}" style="--fc:${FAC[d.f].c}" data-zc="1"><button class="zx" data-act="zclose" aria-label="Chiudi">✕</button>
    <div class="zart tilt3d${qCls(zq)}" ${a?`style="background-image:url(${a})"`:''}>${a?'':emb(d.f)}${qExtra(zq,d.f)}</div>
    ${d.loc?'':`<span class="zc-c">${d.c}</span>`}${p!=null?`<span class="zc-p ${p>d.p?'up':p<d.p?'dn':''}">${p}</span>`:''}
@@ -2058,7 +2058,7 @@ $('#app').addEventListener('click',e=>{
     case 'ollogout':(async()=>{try{await Promise.race([syRun(),sleep(2500)])}catch(e){}if(SY.unsub){try{SY.unsub()}catch(e){}SY.unsub=null}SY.ready=false;NET.logout();ME=null;sySwitch('');got={};hidden=[];store.set('ricevuti',got);store.set('nascosti',hidden);if(!deckObj(pick)){pick=firstOk();store.set('scelta',pick)}OL.offline=false;OL.mode='login';OL.msg='';loginView()})();return;
     case 'syncnow':if(ME)syNow();return;
     case 'olcreate':olCreate();return;
-    case 'rready':{const R=OL.room;if(!R)return;const me=R.role;(async()=>{const up={[me+'Ready']:!R.g[me+'Ready']};{const qm={};for(const id of (R.g[me+'Deck']||[])){const q=qOf(id);if(q)qm[qBase(id)]=q}up[me+'Q']=qm}if(ME){const av=await avSmall(ME.avatar);if(av!==(R.g[me+'Av']||''))up[me+'Av']=av}NET.update(R.id,up).catch(e=>{OL.msg=errIt(e)})})();return}
+    case 'rready':{const R=OL.room;if(!R)return;const me=R.role;(async()=>{const up={[me+'Ready']:!R.g[me+'Ready']};{const qm={};for(const id of (R.g[me+'Deck']||[])){const q=qOf(id);if(q)qm[id]=q}up[me+'Q']=qm}if(ME){const av=await avSmall(ME.avatar);if(av!==(R.g[me+'Av']||''))up[me+'Av']=av}NET.update(R.id,up).catch(e=>{OL.msg=errIt(e)})})();return}
     case 'rshare':{const R=OL.room;if(!R||!zipUrl)return;if(!R.shareArm){R.shareArm=true;roomView();setTimeout(()=>{if(OL.room&&OL.room.shareArm){OL.room.shareArm=false;roomView()}},5000);return}R.shareArm=false;NET.update(R.id,{['share_'+R.role]:zipUrl,['sharebf_'+R.role]:bfUrl||null,['sharexp_'+R.role]:Object.keys(expUrls).length?expUrls:null}).catch(e=>toast(errIt(e),5000));return}
     case 'roffok':{const R=OL.room;if(!R)return;const op=R.role==='host'?'guest':'host';const u=R.g['share_'+op];R.offerDone=true;roomView();if(u)importUrl(u,true).then(()=>{if(ME&&NET.savePrefs)NET.savePrefs(ME.uid,{zipUrl:u}).catch(()=>{});if(view==='room')roomView()});return}
     case 'rreshare':{const R=OL.room;if(!R||!zipUrl)return;NET.update(R.id,{['share_'+R.role]:zipUrl.split('#')[0]+'#'+Date.now(),['sharebf_'+R.role]:bfUrl||null,['sharexp_'+R.role]:Object.keys(expUrls).length?expUrls:null}).then(()=>toast('Link inviato di nuovo.',3000)).catch(e=>toast(errIt(e),5000));return}
@@ -2265,7 +2265,7 @@ async function netInit(){
   NET.onUser(async u=>{SY.ready=false;if(SY.unsub){try{SY.unsub()}catch(e){}SY.unsub=null}ME=u;OL.authReady=true;if(u)sySwitch(u.uid);if(u)setTimeout(()=>unameEnsure(u),1800);giftWire(u);friendsWire(u);if(u)setTimeout(()=>mediaPull(u),1200);setTimeout(imgStartup,2500);if(u&&NET.playerSet)NET.playerSet(u.uid,{name:u.name||'',t:Date.now(),seen:Date.now()}).catch(()=>{});if(u){store.set('olseen',1);setTimeout(lbPush,2000);if(u.premiMax>premiMax){premiMax=u.premiMax;store.set('premimax',premiMax)}if(u.campPU){for(const x of u.campPU)if(DEF[x]&&!campPU.includes(x))campPU.push(x);campPU=campPU.filter(x=>DEF[x]);store.set('campPU',campPU)}if(u.camps2)campIn(u.camps2);setTimeout(premiUpd,2500);
     if(Array.isArray(u.hidden)){hidden=u.hidden.filter(id=>DECKS.some(d=>d.id===id));store.set('nascosti',hidden)}else if(hidden.length&&u.loaded!==false)NET.savePrefs(u.uid,{hidden}).catch(()=>{})
     if(u.got&&typeof u.got==='object')gotIn(u.got);
-    if(u.loaded!==false){SY.ready=true;syAbsorb(u)}else SY.err='connessione non riuscita';
+    if(u.loaded!==false){SY.ready=true;syAbsorb(u);ownGift()}else SY.err='connessione non riuscita';
     if(NET.watchMe)SY.unsub=NET.watchMe(u.uid,x=>{SY.ready=true;syLive(x)},e=>{SY.err=errIt(e)});
     if(!deckObj(pick)){pick=firstOk();store.set('scelta',pick)}if(view==='menu'||view==='login')menu();await imgReady;if(u.expUrls&&typeof u.expUrls==='object'){for(const [k] of EXPS){if(typeof u.expUrls[k]==='string')expUrls[k]=u.expUrls[k]}store.set('expurls',expUrls)}else if(u.loaded!==false&&Object.keys(expUrls).length&&NET.savePrefs)NET.savePrefs(u.uid,{expUrls}).catch(()=>{});let ch=Promise.resolve();if(!autoSynced&&u.zipUrl&&Object.keys(IMG).length===0){autoSynced=true;ch=importUrl(u.zipUrl,true)}else if(u.loaded!==false&&!u.zipUrl&&zipUrl&&NET.savePrefs){NET.savePrefs(u.uid,{zipUrl}).catch(()=>{})}if(u.bfUrl&&!Object.keys(BFS).length)ch.then(()=>importUrl(u.bfUrl,true,'campi')).catch(()=>{});else if(u.loaded!==false&&!u.bfUrl&&bfUrl&&NET.savePrefs)NET.savePrefs(u.uid,{bfUrl}).catch(()=>{})}if(view==='online')onlineView();else if(view==='login'){if(u)menu();else loginView()}});
   return NET}
@@ -3084,9 +3084,12 @@ const QBANNER=['','Grandezza massima!','Cornice in rilievo!','Illustrazione anim
 const QCOST=[[5,25],[10,50],[20,100],[30,200],[50,400]];
 const qBase=id=>(DEF[id]&&DEF[id].base)||id;
 function qInit(){PRG.q=PRG.q||{};PRG.bp=PRG.bp||{};PRG.cr=PRG.cr||0;PRG.sel=PRG.sel||{}}qInit();
-const qOf=id=>(PRG.q&&PRG.q[qBase(id)])||0;
+const qOf=id=>PRG.q?Math.max(+PRG.q[id]||0,+PRG.q[qBase(id)]||0):0;
+/* regalo personale del proprietario: solo il suo Max Steiner ★ è già al grado Doomtrooper */
+function ownGift(){if(isOwner()&&PRG.q&&PRG.q['max-pu']!==5){PRG.q['max-pu']=5;progSave();if(view==='menu')syView()}}
+const qOpp=id=>S&&S.oppQ?Math.max(+S.oppQ[id]||0,+S.oppQ[qBase(id)]||0):0;
 const bpOf=id=>(PRG.bp&&PRG.bp[qBase(id)])||0;
-const collLv=()=>Object.values(PRG.q||{}).reduce((a,b)=>a+(+b||0),0);
+const collLv=()=>Object.entries(PRG.q||{}).reduce((a,[k,b])=>a+(DEF[k]&&DEF[k].base?0:+b||0),0);
 const qCls=q=>q?` q${q}`:'';
 const qExtra=(q,f,m)=>!q?'':(q===4?'<span class="qfoil"></span>':'')+(q>=5?'<span class="qfl"></span>':'')+(!m&&(q===3||q>=5)?'<span class="qpt"></span>':'')+(!m&&(q===2||q>=4)?'<span class="qgl"></span>':'')+'<span class="qin"></span><span class="qframe"></span>'+(q>=5?`<span class="qsig">${emb(f)}</span>`:'');
 const qCan=id=>{const q=qOf(id);if(q>=5)return false;const [b,c]=QCOST[q];return bpOf(id)>=b&&PRG.cr>=c};
@@ -3106,7 +3109,7 @@ function qShow(k,q0,q1,newRw){const d=DEF[k];imodal('');const ov=document.create
   setTimeout(()=>{const b=ov.querySelector('.qb2');b.innerHTML=`Qualità aumentata<br><b>${QN[q1]}!</b>`;b.classList.add('in')},2300);
   let gone=false;const close=()=>{if(gone)return;gone=true;ov.classList.add('out');setTimeout(()=>{ov.remove();if(newRw.length)toast('🎁 Premio della collezione: '+newRw.map(t=>t[1]==='title'?'titolo «'+t[2]+'»':t[3]).join(' · '),4500);if(view==='missioni')misView(true);else if(view==='deck')deckView();else cardInfo(k)},400)};
   setTimeout(()=>ov.addEventListener('click',close),1600)}
-function qBoxHTML(d){if(d.loc)return '';const k=qBase(d.id),q=qOf(k);const pips=QN.map((_,i)=>`<i class="${i<=q?'on':''}"${i<=q?` style="background:${QCOL[i]};border-color:${QCOL[i]}"`:''}></i>`).join('');
+function qBoxHTML(d){if(d.loc)return '';const k=qBase(d.id),q=qOf(d.id);const pips=QN.map((_,i)=>`<i class="${i<=q?'on':''}"${i<=q?` style="background:${QCOL[i]};border-color:${QCOL[i]}"`:''}></i>`).join('');
   if(q>=5)return `<div class="qbox"><div class="qrow"><b>Qualità: <span style="color:${QCOL[q]}">${QN[q]}</span></b><span class="qpips">${pips}</span></div><span class="meta">Qualità massima raggiunta.</span></div>`;
   const [b,c]=QCOST[q],bp=bpOf(k),ok=bp>=b&&PRG.cr>=c;
   return `<div class="qbox"><div class="qrow"><b>Qualità: <span style="color:${QCOL[q]}">${QN[q]}</span></b><span class="qpips">${pips}</span></div>
@@ -3186,7 +3189,7 @@ const syMine=(D,u)=>{const k=u.sk&&u.sk[SY.dev];return k?D.tries.find(t=>t.tok==
 function syAbsorb(u){if(!ME)return;if((u.sn||0)<SY.sn)return;SY.sn=u.sn||0;const D=syGet(ME.uid),C=syCloud(u),t=syMine(D,u),B=t?t.L:D.base,cur=syCur(),R=syMerge(B,cur,C);
   D.tries=t?[]:D.tries.map(x=>({tok:x.tok,L:syMerge(D.base,x.L,C)}));
   if(C.off||C.prog)D.base=jc(syFull(C));store.set('sy.'+ME.uid,D);
-  if(stab(R)!==stab(cur)){sySet(R);setTimeout(premiUpd,300);if(!deckObj(pick)){pick=firstOk();store.set('scelta',pick)}syView()}
+  if(stab(R)!==stab(cur)){sySet(R);ownGift();setTimeout(premiUpd,300);if(!deckObj(pick)){pick=firstOk();store.set('scelta',pick)}syView()}
   syPush(800)}
 function syView(){const m=document.getElementById('imodal');if(document.querySelector('.splash')||(m&&m.classList.contains('on')))return;const y=scrollY;if(view==='menu')menu();else if(view==='missioni')misView(true);else return;scrollTo(0,y)}
 function syPush(ms){if(!ME||!NET||!NET.syncTx)return;clearTimeout(SY.t);SY.t=setTimeout(syRun,ms==null?1200:ms)}
