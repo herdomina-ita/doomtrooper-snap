@@ -625,19 +625,9 @@ body .gm .front{gap:20px}
 .qbox .btn[disabled]{opacity:.5}
 .qup{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--qc,#1fae6e) 34%,#000c),#000e 70%);opacity:0;transition:opacity .35s}
 .qup.on{opacity:1}.qup.out{opacity:0}
-.qup.flash::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,#fff 0,#ffffffcc 25%,#fff0 70%);animation:qflash .7s ease-out both;pointer-events:none}
-@keyframes qflash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
 .qup-card .card{width:min(60vw,260px)!important;height:min(84vw,364px)!important;pointer-events:none;font-size:15px}
 .qup-card .card.hasart:not(.q1,.q2,.q3,.q4,.q5){padding-top:58%}.qup-card .card .art{height:55%}.qup-card .card.hasart:is(.q1,.q2,.q3,.q4,.q5) .art{height:100%}
 .qup-card .card .nm{font-size:22px}.qup-card .card .fx{font-size:14px;-webkit-line-clamp:4}
-.qup-card.shake{animation:qshake .9s ease-in both}
-@keyframes qshake{0%{transform:none}20%{transform:translate(-2px,1px) rotate(-1deg)}40%{transform:translate(3px,-2px) rotate(1.5deg) scale(1.02)}60%{transform:translate(-4px,2px) rotate(-2deg) scale(1.04)}80%{transform:translate(5px,-1px) rotate(2deg) scale(1.06);filter:brightness(1.6)}100%{transform:scale(1.08);filter:brightness(2.2)}}
-.qup-card.pop{animation:qpop .8s cubic-bezier(.2,.8,.2,1.2) both}
-@keyframes qpop{0%{transform:scale(1.25);filter:brightness(2.5)}100%{transform:none;filter:none}}
-.qup-ban{position:absolute;left:50%;transform:translateX(-50%) skewX(-8deg) scale(.6);opacity:0;padding:10px 28px;font:700 clamp(22px,5vw,36px)/1.1 var(--ftitle);text-transform:uppercase;letter-spacing:.04em;color:#fff;text-align:center;background:linear-gradient(90deg,color-mix(in srgb,var(--qc) 35%,#000),color-mix(in srgb,var(--qc) 72%,#000),color-mix(in srgb,var(--qc) 35%,#000));border:2px solid var(--qc);box-shadow:0 8px 24px #000c;transition:all .5s cubic-bezier(.2,.8,.2,1.2);white-space:nowrap}
-.qup-ban b{font-size:1.25em;color:#fff}
-.qb1{top:14%}.qb2{bottom:10%}
-.qup-ban.in{opacity:1;transform:translateX(-50%) skewX(-8deg) scale(1)}
 .qup-hint{position:absolute;bottom:3%;left:0;right:0;text-align:center;color:#fffb;font-size:14px;letter-spacing:.2em;text-transform:uppercase;margin:0}
 .qready{display:flex;flex-wrap:wrap;gap:8px}.qready>div{cursor:pointer}
 .qready .card.mini2{width:96px!important;height:132px!important;pointer-events:none}
@@ -672,9 +662,9 @@ body .gm .front{gap:20px}
 .qgal{position:fixed;inset:0;z-index:310;outline:0;background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--qc,#888) 26%,#070605),#070605 72%);opacity:0;transition:opacity .2s;overflow:hidden}
 .qgal.on{opacity:1}
 .qg-t{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}.qg-t::-webkit-scrollbar{display:none}
-.qg-s{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:56px 0 130px;box-sizing:border-box}
+.qg-s{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:56px 0 180px;box-sizing:border-box}
 .qg-s:not(.on) *,.qg-s:not(.on) .qg-c::before{animation-play-state:paused!important}
-.qg-c{--gw:min(80vw,400px,calc((100dvh - 210px)*.7))}
+.qg-c{--gw:min(80vw,400px,calc((100dvh - 260px)*.7))}
 .qg-c .card{scroll-snap-align:none!important;width:var(--gw)!important;height:calc(var(--gw)/.7)!important;pointer-events:none;border-radius:16px;--qw:9px!important;padding:0 18px 18px!important;transform:none!important}
 .qg-c .card:not(.q1,.q2,.q3,.q4,.q5){border-width:6px}
 .qg-c .card.hasart:not(.q1,.q2,.q3,.q4,.q5){padding-top:calc(var(--gw)*.86)!important}.qg-c .card.hasart:not(.q1,.q2,.q3,.q4,.q5) .art{height:calc(var(--gw)*.8)}
@@ -690,11 +680,59 @@ body .gm .front{gap:20px}
 .qg-x{position:absolute;right:12px;top:max(12px,env(safe-area-inset-top));z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid #fff5;background:#000a;color:#fff;font-size:20px;cursor:pointer}
 .qg-a{position:absolute;top:calc(50% - 60px);z-index:2;width:48px;height:64px;border:0;border-radius:10px;background:#0007;color:#fff;font-size:38px;line-height:1;cursor:pointer}.qg-a.l{left:12px}.qg-a.r{right:12px}
 @media (pointer:coarse){.qg-a{display:none}}
+.qup{z-index:320;overflow:hidden}
+.qup .qup-card{transition:transform .35s cubic-bezier(.3,1.4,.5,1);transform:scale(.94);margin-top:-12vh}
+.qup.p1 .qup-card{transform:scale(.84)}
+.qup.p2 .qup-card{animation:qfxsh .4s linear both}
+@keyframes qfxsh{0%{transform:scale(.84);filter:brightness(1.2)}25%{transform:scale(.87) translate(-4px,2px) rotate(-1deg)}50%{transform:scale(.9) translate(5px,-3px) rotate(1.4deg);filter:brightness(2)}75%{transform:scale(.93) translate(-5px,3px) rotate(-1.6deg)}100%{transform:scale(.98);filter:brightness(4)}}
+.qup.p3 .qup-card{transform:none;animation:qfxin .7s cubic-bezier(.2,.8,.2,1.3) both}
+@keyframes qfxin{0%{transform:scale(1.22)}100%{transform:none}}
+.qup.fx5.p3{animation:qfxqk .9s linear}
+@keyframes qfxqk{0%,100%{transform:none}10%{transform:translate(-9px,6px)}22%{transform:translate(8px,-8px)}36%{transform:translate(-7px,-4px)}52%{transform:translate(6px,5px)}70%{transform:translate(-3px,2px)}}
+.qtint{position:absolute;inset:0;border-radius:9px;z-index:8;opacity:0;pointer-events:none;background:#fff}
+.qup.p3 .qtint{animation:qtint 1.15s ease-out both}
+@keyframes qtint{0%{opacity:1;background:#fff}35%{opacity:.85;background:color-mix(in srgb,var(--qc) 45%,#fff)}65%{opacity:.55;background:var(--qc)}100%{opacity:0;background:var(--qc)}}
+.qcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.qrays{position:absolute;left:50%;top:44%;width:170vmax;height:170vmax;margin:-85vmax;opacity:0;pointer-events:none;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--qc) 60%,#0000) 0 7deg,#0000 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 6%,#0000 48%);mask:radial-gradient(circle,#000 6%,#0000 48%)}
+.fx4 .qrays{background:repeating-conic-gradient(from 0deg,#ff4fa088 0 8deg,#0000 8deg 16deg,#ffc40088 16deg 24deg,#0000 24deg 32deg,#2dffb088 32deg 40deg,#0000 40deg 48deg,#36d6ff88 48deg 56deg,#0000 56deg 64deg,#b06bff88 64deg 72deg,#0000 72deg 80deg)}
+.fx5 .qrays{background:repeating-conic-gradient(from 0deg,#ffd36baa 0 6deg,#0000 6deg 15deg,#ff3a00aa 15deg 21deg,#0000 21deg 30deg)}
+.qup.p3 .qrays{animation:qrays 26s linear infinite;opacity:.32;transition:opacity 1s}.qup.p3:is(.fx4,.fx5) .qrays{opacity:.6}
+@keyframes qrays{to{transform:rotate(360deg)}}
+.qband{position:absolute;left:-12%;width:124%;top:44%;height:clamp(76px,13vh,118px);margin-top:calc(clamp(76px,13vh,118px)*-.5);z-index:4;display:grid;place-items:center;overflow:hidden;pointer-events:none;transform:rotate(-9deg) translateX(-115%);background:linear-gradient(90deg,color-mix(in srgb,var(--qc) 30%,#000e),color-mix(in srgb,var(--qc) 62%,#000) 50%,color-mix(in srgb,var(--qc) 30%,#000e));border-block:3px solid var(--qc);box-shadow:0 0 30px color-mix(in srgb,var(--qc) 70%,#0000)}
+.fx4 .qband{background:linear-gradient(90deg,#7a1d50,#80600a,#10664a,#155a80,#4b2480);border-image:linear-gradient(90deg,#ff4fa0,#ffc400,#2dffb0,#36d6ff,#b06bff) 1}
+.fx5 .qband{background:linear-gradient(90deg,#2a0500,#8a1c00 30%,#c98a1e 50%,#8a1c00 70%,#2a0500);border-color:#ffd36b}
+.qup :is(.qcan,.qcanb){display:none}
+.qband b{font:700 clamp(18px,5.6vw,46px)/1 var(--ftitle);text-transform:uppercase;color:#fff;text-shadow:0 3px 0 #0008;white-space:nowrap;letter-spacing:.02em}
+.qband::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,#fff0 40%,#fff6 50%,#fff0 60%);transform:translateX(-100%)}
+.qup.p1 .qband{transform:rotate(-9deg);transition:transform .28s cubic-bezier(.1,.8,.2,1)}
+.qup.p1 .qband b{animation:qbt .55s cubic-bezier(.1,.8,.2,1) both}.qup.p1 .qband::after{animation:qbs 1s .5s ease-in-out both}
+@keyframes qbt{0%{transform:translateX(70%) scale(2.6);opacity:.2}100%{transform:none;opacity:1}}
+@keyframes qbs{to{transform:translateX(100%)}}
+.qwhite{position:absolute;inset:0;z-index:7;background:#fff;opacity:0;pointer-events:none}
+.qup.p2 .qwhite{opacity:1;transition:opacity .36s ease-in}
+.qup.p3 .qwhite{animation:qwh .55s ease-out both}.fx5 .qwhite,.fx3 .qwhite{background:color-mix(in srgb,var(--qc) 18%,#fff)}
+@keyframes qwh{0%{opacity:1}100%{opacity:0}}
+.qtop{position:absolute;left:0;right:0;top:max(5vh,env(safe-area-inset-top));z-index:5;text-align:center;font:700 clamp(19px,5vw,28px)/1.1 var(--ftitle);text-transform:uppercase;color:color-mix(in srgb,var(--qc) 35%,#fff);text-shadow:0 2px 8px #000;opacity:0;transform:translateY(8px);transition:.4s}
+.qup.p4 .qtop{opacity:1;transform:none}
+.qplate{position:absolute;left:50%;bottom:17%;z-index:5;min-width:min(74vw,340px);padding:12px 40px 14px;text-align:center;color:#fff;transform:translateX(-50%) scale(.3);opacity:0;background:var(--qc);clip-path:polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%)}
+.qplate::before{content:'';position:absolute;inset:3px;z-index:-1;background:linear-gradient(155deg,color-mix(in srgb,var(--qc) 52%,#000),color-mix(in srgb,var(--qc) 18%,#000) 70%);clip-path:inherit}
+.qplate::after{content:'';position:absolute;inset:0;background:#fff;opacity:0}
+.fx4 .qplate{background:linear-gradient(90deg,#ff4fa0,#ffc400,#2dffb0,#36d6ff,#b06bff)}.fx5 .qplate{background:linear-gradient(90deg,#c98a1e,#fff4cf,#ff7a1a,#ffd36b,#8a1c00)}
+.qplate small,.qplate b{display:block;font-family:var(--ftitle);text-transform:uppercase;position:relative}.qplate small{font-size:14px;letter-spacing:.06em}.qplate b{font-size:clamp(25px,7vw,38px);line-height:1.1;white-space:nowrap}
+.qup.pl .qplate{opacity:1;transform:translateX(-50%);transition:transform .32s cubic-bezier(.2,1.5,.4,1),opacity .1s;isolation:isolate}.qup.pl .qplate::after{animation:qwh .6s ease-out both}
+.qlev{position:absolute;left:50%;bottom:8.5%;z-index:5;transform:translate(-50%,14px);opacity:0;transition:.45s;display:flex;align-items:center;gap:10px;font-size:14px;color:#dfffe9;white-space:nowrap}
+.qup.p4 .qlev{opacity:1;transform:translateX(-50%)}
+.qlev i{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 18px/1 var(--ftitle);color:#eaffef;background:radial-gradient(circle at 35% 30%,#4fd085,#0f6b36 70%);box-shadow:0 0 0 2px #9ff5c8,0 0 16px #35e07aaa}
+.qlev em{display:block;width:170px;height:8px;margin-top:4px;border-radius:5px;background:#fff2;overflow:hidden}.qlev u{display:block;height:100%;background:linear-gradient(90deg,#35b46a,#b9ffd2);transition:width .9s .25s ease-out}
+.qup .qup-hint{z-index:5;opacity:0;transition:opacity .4s}.qup.p4 .qup-hint{opacity:1}
+.qup.calm *{animation:none!important;transition:none!important}.qup.calm :is(.qplate){opacity:1;transform:translateX(-50%)}.qup.calm :is(.qwhite,.qband,.qcv){display:none}
+@media (max-height:640px){.qup .qup-card{margin-top:-20vh;zoom:.72}.qplate{bottom:15%;padding-block:6px 8px}}
+.qg-r{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--qc);background:#0008;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 </style>
 
 <script>
 {
-const VER={n:'2.43'};
+const VER={n:'2.44'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -3124,27 +3162,62 @@ const myTitle=()=>{const t=PRG.sel&&PRG.sel.title;return t&&trackGot().some(x=>x
 function backApply(){const b=PRG.sel&&PRG.sel.back;const ok=b&&trackGot().some(x=>x[1]==='back'&&x[2]===b);const r=document.documentElement;r.dataset.cbk=ok?b:'';r.classList.toggle('hascbk',!!CBK&&!ok)}
 function qEarn(mine,win){qInit();const seen=new Set();let ready=[];for(const c of mine){const k=qBase(c.def.id);if(seen.has(k)||!DEF[k])continue;seen.add(k);const was=qCan(k);PRG.bp[k]=(PRG.bp[k]||0)+(win?2:1);if(!was&&qCan(k))ready.push(k)}PRG.cr+=win?10:5;return ready}
 function qUpgrade(id){const k=qBase(id),q=qOf(k);if(q>=5||!qCan(k))return;const [b,c]=QCOST[q];PRG.bp[k]-=b;PRG.cr-=c;PRG.q[k]=q+1;const before=trackGot().length;progSave();sfx('reveal');qShow(k,q,q+1,trackGot().slice(before))}
-function qShow(k,q0,q1,newRw){const d=DEF[k];imodal('');const ov=document.createElement('div');ov.className='qup';ov.style.setProperty('--qc',QCOL[q1]);ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Qualità aumentata');
-  ov.innerHTML=`<div class="qup-card">${cardHTML(d,{q:q0})}</div><div class="qup-ban qb1"></div><div class="qup-ban qb2"></div><p class="qup-hint">Tocca per continuare</p>`;document.body.appendChild(ov);
-  const box=ov.querySelector('.qup-card');requestAnimationFrame(()=>ov.classList.add('on'));
-  setTimeout(()=>{box.classList.add('shake')},250);
-  setTimeout(()=>{ov.classList.add('flash');box.innerHTML=cardHTML(d,{q:q1});box.classList.remove('shake');box.classList.add('pop');sfx('play')},1150);
-  setTimeout(()=>{const b=ov.querySelector('.qb1');b.textContent=QBANNER[q1];b.classList.add('in')},1500);
-  setTimeout(()=>{const b=ov.querySelector('.qb2');b.innerHTML=`Qualità aumentata<br><b>${QN[q1]}!</b>`;b.classList.add('in')},2300);
-  let gone=false;const close=()=>{if(gone)return;gone=true;ov.classList.add('out');setTimeout(()=>{ov.remove();if(newRw.length)toast('🎁 Premio della collezione: '+newRw.map(t=>t[1]==='title'?'titolo «'+t[2]+'»':t[3]).join(' · '),4500);if(view==='missioni')misView(true);else if(view==='deck')deckView();else cardInfo(k)},400)};
-  setTimeout(()=>ov.addEventListener('click',close),1600)}
+/* effetti del miglioramento: ogni grado ha la sua esplosione */
+const QFX=[null,
+ {c:['#eafff1','#7df0a8','#35b46a','#1b6a3d'],sh:46,st:6,em:26,ring:1},
+ {c:['#f2faff','#8fd0ff','#3c9bff','#d5dde6'],sh:30,st:26,em:20,ring:2},
+ {c:['#f6e6ff','#d08bff','#a13cff','#5a14a0'],sh:18,st:8,em:46,ring:1,bolt:7},
+ {c:['#ff4fa0','#ffc400','#2dffb0','#36d6ff','#b06bff','#fff'],sh:58,st:18,em:40,ring:3},
+ {c:['#fff4cf','#ffd36b','#ff8a1a','#ff3a00','#8a1400'],sh:40,st:22,em:110,ring:3,fire:1,bolt:3}];
+function qFx(cv,q){const F=QFX[q],x=cv.getContext('2d'),k=Math.min(devicePixelRatio||1,MOBQ?1.5:2);let W,H,P=[],raf=0,last=0,charge=0,bolts=0,dead=false;
+  const size=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*k;cv.height=H*k};size();
+  const R=(a,b)=>a+Math.random()*(b-a),col=()=>F.c[Math.random()*F.c.length|0],low=MOBQ?.65:1,cy=()=>H*.44;
+  const step=t=>{if(dead)return;const dt=Math.min(.04,(t-(last||t))/1000);last=t;x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);
+    if(charge>0){charge-=dt;for(let i=0;i<(MOBQ?1:2);i++)P.push({t:'e',x:R(0,W),y:H+10,vx:R(-20,20),vy:R(-520,-180),g:0,r:R(1.5,5.5),l:R(.8,1.7),m:1.7,c:col()})}
+    x.globalCompositeOperation='lighter';
+    for(const p of P){p.l-=dt;p.vy+=p.g*dt;p.vx*=1-.6*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const a=Math.max(0,Math.min(1,p.l/p.m*1.6));x.globalAlpha=a;x.fillStyle=x.strokeStyle=p.c;
+      if(p.t==='e'){if(p.w)p.x+=Math.sin(t/160+p.w)*40*dt;x.beginPath();x.arc(p.x,p.y,p.r*(p.f?a:1),0,7);x.fill()}
+      else if(p.t==='l'){const n=Math.hypot(p.vx,p.vy)||1;x.lineWidth=p.r;x.lineCap='round';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.vx/n*p.n*a,p.y-p.vy/n*p.n*a);x.stroke()}
+      else if(p.t==='r'){p.r+=p.v*dt;x.lineWidth=Math.max(.5,14*a);x.globalAlpha=a*.7;x.beginPath();x.ellipse(p.x,p.y,p.r,p.r*.92,0,0,7);x.stroke()}}
+    x.globalCompositeOperation='source-over';
+    for(const p of P)if(p.t==='s'){p.a+=p.w*dt;const a=Math.max(0,Math.min(1,p.l/p.m*1.8));x.save();x.globalAlpha=a;x.translate(p.x,p.y);x.rotate(p.a);x.scale(1,.35+.65*Math.abs(Math.cos(p.a*1.7)));x.fillStyle=p.c;x.beginPath();p.p.forEach(([u,v],i)=>i?x.lineTo(u,v):x.moveTo(u,v));x.closePath();x.fill();x.lineWidth=.8;x.strokeStyle='#ffffffcc';x.stroke();x.restore()}
+    if(bolts>0){bolts-=dt;x.globalCompositeOperation='lighter';if(Math.random()<.75)for(let b=0;b<3;b++){let a=R(0,6.28),u=W/2+Math.cos(a)*W*.12,v=cy()+Math.sin(a)*H*.1;x.beginPath();x.moveTo(u,v);for(let i=0;i<9;i++){a+=R(-.55,.55);u+=Math.cos(a)*W*.09;v+=Math.sin(a)*W*.09;x.lineTo(u,v)}x.globalAlpha=.35;x.strokeStyle=F.c[2];x.lineWidth=9;x.stroke();x.globalAlpha=1;x.strokeStyle='#fff';x.lineWidth=2;x.stroke()}x.globalCompositeOperation='source-over'}
+    x.globalAlpha=1;P=P.filter(p=>p.l>0&&p.y<H+80&&p.y>-140);raf=P.length||charge>0||bolts>0?requestAnimationFrame(step):0;if(!raf)last=0};
+  const run=()=>{if(!raf&&!dead)raf=requestAnimationFrame(step)};
+  return {charge(s){charge=s;run()},stop(){dead=true;cancelAnimationFrame(raf)},
+    boom(){charge=0;const X=W/2,Y=cy(),B=Math.min(W,H);
+      for(let i=0;i<F.sh*low;i++){const a=R(0,6.28),v=R(.5,2.1)*B,z=R(5,26);P.push({t:'s',x:X+Math.cos(a)*B*.22,y:Y+Math.sin(a)*B*.32,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,g:620,l:R(.9,1.9),m:1.9,a:a,w:R(-7,7),c:col(),p:[[R(-1,0)*z,R(-1,0)*z],[z,R(-.4,.4)*z],[R(-.6,.3)*z,z]]})}
+      for(let i=0;i<F.st*low;i++){const a=R(0,6.28),v=R(1.2,3.4)*B;P.push({t:'l',x:X+Math.cos(a)*40,y:Y+Math.sin(a)*40,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:0,r:R(1.5,6),n:R(60,240),l:R(.35,.9),m:.9,c:Math.random()<.4?'#fff':col()})}
+      for(let i=0;i<F.em*low;i++){const a=R(0,6.28),v=R(.1,1.2)*B;P.push({t:'e',x:X,y:Y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(F.fire?B*.25:0),g:F.fire?-170:60,r:R(1.5,F.fire?7:4.5),f:1,w:F.fire||F.bolt?R(1,6):0,l:R(1,F.fire?3:2.1),m:2.4,c:col()})}
+      for(let i=0;i<F.ring;i++)P.push({t:'r',x:X,y:Y,vx:0,vy:0,g:0,r:10,v:B*(1.7-i*.45),l:.8+i*.25,m:1,c:F.c[(i+1)%F.c.length]});
+      bolts=F.bolt?F.bolt*.2:0;run()}}}
+function qShow(k,q0,q1,newRw,re){const d=DEF[k];if(!re)imodal('');const RD=matchMedia('(prefers-reduced-motion:reduce)').matches;const ov=document.createElement('div');ov.className='qup fx'+q1+(RD?' calm':'');ov.style.setProperty('--qc',QCOL[q1]);ov.setAttribute('role','dialog');ov.setAttribute('aria-label',re?'Animazione del grado '+QN[q1]:'Qualità aumentata');
+  const lv=collLv(),nx=TRACK.find(t=>lv<t[0]),pr=[...TRACK].reverse().find(t=>lv>=t[0]),a0=pr?pr[0]:0,pc=nx?Math.round((lv-a0)/(nx[0]-a0)*100):100,p0=nx?Math.max(0,Math.round((lv-1-a0)/(nx[0]-a0)*100)):100;
+  ov.innerHTML=`<i class="qrays"></i><div class="qup-card">${cardHTML(d,{q:q0})}<i class="qtint"></i></div><canvas class="qcv" aria-hidden="true"></canvas><div class="qband"><b>${QBANNER[q1]}</b></div><i class="qwhite"></i><div class="qtop">${QBANNER[q1]}</div><div class="qplate"><small>Qualità aumentata</small><b>${QN[q1]}!</b></div>${re?'':`<div class="qlev"><i>+1</i><span>Livello collezione <b>${lv}</b><em><u style="width:${p0}%"></u></em></span></div>`}<p class="qup-hint">Tocca per continuare</p>`;document.body.appendChild(ov);
+  const box=ov.querySelector('.qup-card'),fx=RD?null:qFx(ov.querySelector('.qcv'),q1),T=[];let done=false;const at=(ms,f)=>T.push(setTimeout(f,ms));
+  const swap=()=>{box.querySelector('.card').outerHTML=cardHTML(d,{q:q1})},end=()=>{if(done)return;done=true;ov.classList.add('p4');const u=ov.querySelector('.qlev u');if(u)u.style.width=pc+'%'};
+  requestAnimationFrame(()=>ov.classList.add('on'));
+  if(RD){swap();ov.classList.add('p3');end()}
+  else{at(120,()=>{ov.classList.add('p1');fx.charge(1.75);sfx('move')});at(1450,()=>ov.classList.add('p2'));
+    at(1850,()=>{swap();ov.classList.remove('p1','p2');ov.classList.add('p3');fx.boom();sfx(q1>=5?'kill':q1===4?'summon':q1===3?'snap':'play')});
+    if(q1>=5)at(2250,()=>{fx.boom();sfx('snap')});at(2700,()=>{ov.classList.add('pl');sfx(q1>=4?'win':'buff')});at(3250,end)}
+  let gone=false;const close=()=>{if(gone)return;gone=true;T.forEach(clearTimeout);if(fx)fx.stop();ov.classList.add('out');document.removeEventListener('keydown',key,true);setTimeout(()=>{ov.remove();if(re)return;if(newRw.length)toast('🎁 Premio della collezione: '+newRw.map(t=>t[1]==='title'?'titolo «'+t[2]+'»':t[3]).join(' · '),4500);if(view==='missioni')misView(true);else if(view==='deck')deckView();else cardInfo(k)},400)};
+  /* primo tocco: salta alla fine; secondo: chiude */
+  const tap=()=>{if(done)return close();if(!ov.classList.contains('p3')){T.forEach(clearTimeout);swap();ov.classList.remove('p1','p2');ov.classList.add('p3');fx.boom()}ov.classList.add('pl');end()};
+  const key=e=>{if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();tap()}};document.addEventListener('keydown',key,true);ov._close=close;
+  setTimeout(()=>ov.addEventListener('click',tap),300)}
 /* carta a tutto schermo: si scorre tra i gradi già sbloccati */
 function qGallery(id){const d=DEF[id];if(!d||document.querySelector('.qgal'))return;const top=d.loc?0:qOf(id),n=top+1,from=document.activeElement;const ov=document.createElement('div');ov.className='qgal';ov.tabIndex=-1;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label',d.n+': gradi sbloccati');
   ov.innerHTML=`<button class="qg-x" aria-label="Chiudi">✕</button><div class="qg-t">${Array.from({length:n},(_,q)=>`<div class="qg-s" data-q="${q}"><div class="qg-c cbig tilt3d">${cardHTML(d,{q})}</div></div>`).join('')}</div>
-   <div class="qg-b"><b class="qg-n" aria-live="polite"></b>${n>1?`<div class="qg-d">${Array.from({length:n},(_,q)=>`<button data-go="${q}" style="--k:${QCOL[q]}" aria-label="${QN[q]}"></button>`).join('')}</div><span>Scorri a sinistra o a destra · ${n} gradi sbloccati su ${QN.length}</span>`:d.loc?'':'<span>Migliora la carta per sbloccare gli altri gradi</span>'}</div>${n>1?'<button class="qg-a l" aria-label="Grado precedente">‹</button><button class="qg-a r" aria-label="Grado successivo">›</button>':''}`;
+   <div class="qg-b"><b class="qg-n" aria-live="polite"></b>${n>1?`<div class="qg-d">${Array.from({length:n},(_,q)=>`<button data-go="${q}" style="--k:${QCOL[q]}" aria-label="${QN[q]}"></button>`).join('')}</div><span>Scorri a sinistra o a destra · ${n} gradi sbloccati su ${QN.length}</span><button class="qg-r">▶ Rivedi l’animazione</button>`:d.loc?'':'<span>Migliora la carta per sbloccare gli altri gradi</span>'}</div>${n>1?'<button class="qg-a l" aria-label="Grado precedente">‹</button><button class="qg-a r" aria-label="Grado successivo">›</button>':''}`;
   document.body.appendChild(ov);const t=ov.querySelector('.qg-t'),sl=[...ov.querySelectorAll('.qg-s')];let cur=-1;
-  const set=i=>{if(i===cur)return;cur=i;sl.forEach((x,k)=>x.classList.toggle('on',k===i));const nm=ov.querySelector('.qg-n');nm.textContent=d.loc?d.n:QN[i];nm.style.color=QCOL[i];ov.style.setProperty('--qc',QCOL[i]);ov.querySelectorAll('[data-go]').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-current',k===i)});const l=ov.querySelector('.qg-a.l'),g=ov.querySelector('.qg-a.r');if(l){l.style.visibility=i?'visible':'hidden';g.style.visibility=i<n-1?'visible':'hidden'}};
+  const set=i=>{if(i===cur)return;cur=i;sl.forEach((x,k)=>x.classList.toggle('on',k===i));const nm=ov.querySelector('.qg-n');nm.textContent=d.loc?d.n:QN[i];nm.style.color=QCOL[i];{const b=ov.querySelector('.qg-r');if(b)b.style.visibility=i?'visible':'hidden'}ov.style.setProperty('--qc',QCOL[i]);ov.querySelectorAll('[data-go]').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-current',k===i)});const l=ov.querySelector('.qg-a.l'),g=ov.querySelector('.qg-a.r');if(l){l.style.visibility=i?'visible':'hidden';g.style.visibility=i<n-1?'visible':'hidden'}};
   const go=(i,j)=>{i=Math.max(0,Math.min(n-1,i));t.scrollTo({left:i*t.clientWidth,behavior:j||matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(j)set(i)};
   t.addEventListener('scroll',()=>set(Math.max(0,Math.min(n-1,Math.round(t.scrollLeft/t.clientWidth)))),{passive:true});
-  const rs=()=>go(cur,1),key=e=>{if(e.key==='Escape'){e.stopPropagation();e.preventDefault();close()}else if(e.key==='ArrowLeft')go(cur-1);else if(e.key==='ArrowRight')go(cur+1)};
+  const rs=()=>go(cur,1),key=e=>{if(document.querySelector('.qup'))return;if(e.key==='Escape'){e.stopPropagation();e.preventDefault();close()}else if(e.key==='ArrowLeft')go(cur-1);else if(e.key==='ArrowRight')go(cur+1)};
   const close=()=>{removeEventListener('resize',rs);document.removeEventListener('keydown',key,true);ov.classList.remove('on');setTimeout(()=>ov.remove(),220);if(from&&from.focus)from.focus({preventScroll:true})};
   addEventListener('resize',rs);document.addEventListener('keydown',key,true);
-  ov.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)return go(+b.dataset.go);if(e.target.closest('.qg-a.l'))return go(cur-1);if(e.target.closest('.qg-a.r'))return go(cur+1);if(e.target.closest('.qg-x')||!e.target.closest('.qg-c,.qg-b'))close()});
+  ov.addEventListener('click',e=>{if(e.target.closest('.qg-r'))return qShow(id,cur-1,cur,[],1);const b=e.target.closest('[data-go]');if(b)return go(+b.dataset.go);if(e.target.closest('.qg-a.l'))return go(cur-1);if(e.target.closest('.qg-a.r'))return go(cur+1);if(e.target.closest('.qg-x')||!e.target.closest('.qg-c,.qg-b'))close()});
   if(!(history.state&&history.state.dt))history.pushState({dt:1},'');
   go(top,1);requestAnimationFrame(()=>ov.classList.add('on'));ov.focus({preventScroll:true})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-qgal]');if(b)qGallery(b.dataset.qgal)});
@@ -3185,7 +3258,8 @@ const NEWS=[
  ['2026-12-22','Progressi uguali su telefono e PC: Potere, vittorie, missioni, grado delle carte e mazzi si sincronizzano con l’account.'],
  ['2026-12-22','Gradi delle carte tutti nuovi: verde, metallo blu, viola animata, olografica e oro in fiamme.'],
  ['2026-12-22','Max Steiner ★ più equilibrato: il bonus alle altre carte Bauhaus passa da +2 a +1.'],
- ['2026-12-22','Tocca una carta nella sua scheda per vederla a tutto schermo e scorrere i gradi che hai sbloccato.']
+ ['2026-12-22','Tocca una carta nella sua scheda per vederla a tutto schermo e scorrere i gradi che hai sbloccato.'],
+ ['2026-12-22','Migliorare una carta è uno spettacolo: ogni grado ha la sua esplosione, e puoi rivederla quando vuoi.']
 ];
 function newsCheck(){try{if(store.get('newsOff',0))return;const WEEK=7*864e5,now=Date.now();let last=store.get('newsT',0);if(!last){last=now-WEEK;store.set('newsT',last)}if(now-last<WEEK)return;
   const items=NEWS.filter(([d])=>new Date(d+'T23:59:59').getTime()>last);store.set('newsT',now);if(!items.length)return;
@@ -3608,7 +3682,7 @@ function splash(){
 /* tasto Indietro del telefono: torna al menu invece di chiudere l'app */
 const goMenu=()=>{const b=document.createElement('button');b.dataset.act='menu';b.hidden=true;$('#app').appendChild(b);b.click();b.remove()};
 document.addEventListener('click',()=>setTimeout(()=>{if(view!=='menu'&&view!=='login'&&!(history.state&&history.state.dt))history.pushState({dt:1},'')},0),true);
-window.addEventListener('popstate',()=>{{const g=document.querySelector('.qgal');if(g){g.querySelector('.qg-x').click();if(view!=='menu')history.pushState({dt:1},'');return}}if(document.getElementById('tut')){tuClose();if(view!=='menu')history.pushState({dt:1},'');return}
+window.addEventListener('popstate',()=>{{const u=document.querySelector('.qup');if(u&&u._close){u._close();if(view!=='menu')history.pushState({dt:1},'');return}const g=document.querySelector('.qgal');if(g){g.querySelector('.qg-x').click();if(view!=='menu')history.pushState({dt:1},'');return}}if(document.getElementById('tut')){tuClose();if(view!=='menu')history.pushState({dt:1},'');return}
   if(view==='menu'||view==='login')return;
   if(view==='room'||(view==='game'&&S&&!S.over&&!(S.online&&S.online.spec))){history.pushState({dt:1},'');toast(view==='room'?'Per uscire usa “Esci dalla stanza”.':'Per lasciare la partita usa “Ritirati”.',3000);return}
   if(view==='game'&&S&&S.online&&S.online.spec){specStop();if(S.online.unsub)S.online.unsub();S=null;onlineView();return}
