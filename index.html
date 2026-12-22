@@ -621,7 +621,7 @@ body .gm .front{gap:20px}
 
 <script>
 {
-const VER={n:'2.39'};
+const VER={n:'2.40'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -1354,7 +1354,7 @@ const mineList=()=>Object.keys(mine).map(k=>deckObj('m:'+k)).filter(Boolean);
 const allDecks=()=>[...DECKS.map(d=>deckObj(d.id)).filter(Boolean),...mineList(),...gotList()];
 const firstOk=()=>(allDecks().find(d=>d.ok)||{id:''}).id;
 function savePref(o){if(ME&&NET&&NET.savePrefs)NET.savePrefs(ME.uid,o).catch(()=>{})}
-function saveMine(){store.set('mazzi',mine);if(ME)store.set('mazzoOwner',ME.uid);savePref({decks:mine})}
+function saveMine(){store.set('mazzi',mine);if(ME&&NET&&!NET.syncTx)savePref({decks:mine});syPush(600)}
 function saveHidden(){store.set('nascosti',hidden);savePref({hidden})}
 function saveGot(){store.set('ricevuti',got);savePref({got})}
 function validDeck(c){return Array.isArray(c)&&c.length===12&&c.every(id=>DEF[id]&&!DEF[id].loc)}
@@ -1512,7 +1512,7 @@ function finish(forced,retreat){setTimeout(()=>{if(S&&S.over&&!S.fast&&!S.sndDon
   const raw=(res===0?S.stake:res===1?-S.stake:0)+bonus[0]-bonus[1],have=Math.max(0,(S.online?ME&&ME.cubes:cubes)||0),gain=Math.max(raw,-have),floor0=gain!==raw;
   if(S.online){if(NET&&ME){const myRet=!!retreat&&res===1;NET.stats(ME.uid,res,gain,myRet).catch(()=>{});ME.cubes=have+gain;setTimeout(premiUpd,300);if(res===0)ME.wins++;if(res===1&&!myRet)ME.losses++;if(myRet)ME.retreats=(ME.retreats||0)+1;if(res===-1)ME.ties=(ME.ties||0)+1;setTimeout(lbPush,800);if(S.online.role==='host')NET.update(S.online.gid,{status:'done'}).catch(()=>{})}if(S.online.unsub)S.online.unsub();rmWatch()}
   else{cubes=have+gain;store.set('cubi',cubes);setTimeout(premiUpd,300);
-  if(res===0)record.v++;else if(res===1&&retreat)record.r=(record.r||0)+1;else if(res===1)record.s++;else record.p=(record.p||0)+1;store.set('record',record)}
+  if(res===0)record.v++;else if(res===1&&retreat)record.r=(record.r||0)+1;else if(res===1)record.s++;else record.p=(record.p||0)+1;store.set('record',record);syPush()}
   try{progGame(res,retreat)}catch(e){}
   S.over={res,gain,retreat,floor0};render();
 }
@@ -1825,7 +1825,7 @@ async function mediaPull(u){if(!u||!NET||!NET.mediaAll)return;let l=[];try{l=awa
   for(const k of Object.keys(BG))if(k.startsWith('m:')&&!mt['bg:'+k]&&BG[k])await mediaPush('bg:'+k,BG[k]);
   store.set('mediat',Object.assign(store.get('mediat',{}),mt));if(n){toast(`${n} immagin${n===1?'e':'i'} del tuo account caricat${n===1?'a':'e'} su questo dispositivo.`,3500);if(view==='menu')menu();else if(view==='build')builder()}}
 const unameKey=n=>cleanN(n).toLowerCase().replace(/[\/.#$\[\]]/g,'_').replace(/\s+/g,' ').trim();
-async function unameEnsure(u){if(!u||!NET||!NET.unameClaim||!u.name)return;const k=unameKey(u.name);if(!k||u.uname===k)return;try{await NET.unameClaim(k,u.name,u.uid,u.uname);u.uname=k;NET.savePrefs(u.uid,{uname:k}).catch(()=>{})}catch(e){if(String(e&&e.message).includes('uname-taken'))setTimeout(()=>unamePrompt(`Il nome “${u.name}” è già usato da un altro giocatore. Ogni giocatore deve avere un nome unico: scegline uno nuovo.`),1500)}}
+async function unameEnsure(u){if(!u||u.loaded===false||!NET||!NET.unameClaim||!u.name)return;const k=unameKey(u.name);if(!k||u.uname===k)return;try{await NET.unameClaim(k,u.name,u.uid,u.uname);u.uname=k;NET.savePrefs(u.uid,{uname:k}).catch(()=>{})}catch(e){if(String(e&&e.message).includes('uname-taken'))setTimeout(()=>unamePrompt(`Il nome “${u.name}” è già usato da un altro giocatore. Ogni giocatore deve avere un nome unico: scegline uno nuovo.`),1500)}}
 async function unameSet(v){const k=unameKey(v);if(!k||!ME)return 'Scrivi un nome.';if(k===ME.uname&&v===ME.name)return '';try{await NET.unameClaim(k,v,ME.uid,ME.uname)}catch(e){return String(e&&e.message).includes('uname-taken')?`Il nome “${v}” è già usato da un altro giocatore: scegline un altro.`:errIt(e)}ME.name=v;ME.uname=k;await NET.savePrefs(ME.uid,{name:v,uname:k}).catch(()=>{});if(NET.playerSet)NET.playerSet(ME.uid,{name:v}).catch(()=>{});if(NET.presSet)NET.presSet(ME.uid,{name:v}).catch(()=>{});lbPush();return ''}
 function unamePrompt(msg){const m=imodal(`<h3>Scegli il tuo nome giocatore</h3><p>${escH(msg)}</p><form id="unamef" class="row"><input id="unamein" maxlength="20" placeholder="Nuovo nome" aria-label="Nuovo nome" style="min-height:44px;font-size:16px;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:#0006;color:var(--ink);flex:1"><button class="btn pri" type="submit">Salva</button></form><p id="unamemsg" class="olmsg" aria-live="polite"></p>`);const f=document.getElementById('unamef');if(!f)return;f.onsubmit=async e=>{e.preventDefault();const v=cleanN(document.getElementById('unamein').value).slice(0,20);const r=await unameSet(v);if(r){document.getElementById('unamemsg').textContent=r;return}imodal('');toast(`Ora il tuo nome è “${v}”.`,3000);if(view==='menu')menu();else if(view==='profile')profileView();else if(view==='online')onlineView()}}
 async function friendByName(v){const out=document.getElementById('frmsg');const say=x=>{if(out)out.textContent=x};v=cleanN(v).slice(0,20);if(!v||!ME)return;say('Ricerca…');let d=null;try{d=await NET.unameGet(unameKey(v))}catch(e){}
@@ -2005,7 +2005,8 @@ $('#app').addEventListener('click',e=>{
     case 'offline':OL.offline=true;OL.msg='';menu();return;
     case 'tologin':OL.msg='';OL.mode='login';if(OL.netFail||!NET)boot();else loginView();return;
     case 'olreset':{const em=($('#oemail')||{}).value;if(!em){OL.msg='Scrivi la tua email, poi premi di nuovo “Password dimenticata?”.';authView();return}NET.reset(em).then(()=>{OL.msg='Ti abbiamo mandato un’email per reimpostare la password.';authView()}).catch(e=>{OL.msg=errIt(e);authView()});return}
-    case 'ollogout':NET.logout();ME=null;mine={};got={};hidden=[];store.set('mazzi',mine);store.set('ricevuti',got);store.set('nascosti',hidden);store.set('mazzoOwner','');if(!deckObj(pick)){pick=firstOk();store.set('scelta',pick)}OL.offline=false;OL.mode='login';OL.msg='';loginView();return;
+    case 'ollogout':(async()=>{try{await Promise.race([syRun(),sleep(2500)])}catch(e){}if(SY.unsub){try{SY.unsub()}catch(e){}SY.unsub=null}SY.ready=false;NET.logout();ME=null;sySwitch('');got={};hidden=[];store.set('ricevuti',got);store.set('nascosti',hidden);if(!deckObj(pick)){pick=firstOk();store.set('scelta',pick)}OL.offline=false;OL.mode='login';OL.msg='';loginView()})();return;
+    case 'syncnow':if(ME)syNow();return;
     case 'olcreate':olCreate();return;
     case 'rready':{const R=OL.room;if(!R)return;const me=R.role;(async()=>{const up={[me+'Ready']:!R.g[me+'Ready']};{const qm={};for(const id of (R.g[me+'Deck']||[])){const q=qOf(id);if(q)qm[qBase(id)]=q}up[me+'Q']=qm}if(ME){const av=await avSmall(ME.avatar);if(av!==(R.g[me+'Av']||''))up[me+'Av']=av}NET.update(R.id,up).catch(e=>{OL.msg=errIt(e)})})();return}
     case 'rshare':{const R=OL.room;if(!R||!zipUrl)return;if(!R.shareArm){R.shareArm=true;roomView();setTimeout(()=>{if(OL.room&&OL.room.shareArm){OL.room.shareArm=false;roomView()}},5000);return}R.shareArm=false;NET.update(R.id,{['share_'+R.role]:zipUrl,['sharebf_'+R.role]:bfUrl||null,['sharexp_'+R.role]:Object.keys(expUrls).length?expUrls:null}).catch(e=>toast(errIt(e),5000));return}
@@ -2150,9 +2151,14 @@ async function netInit(){
   else{const b='https://cdn.jsdelivr.net/npm/firebase@10.14.1/';
     await loadScript(b+'firebase-app-compat.js');await loadScript(b+'firebase-auth-compat.js');await loadScript(b+'firebase-firestore-compat.js');
     const fb=window.firebase;fb.initializeApp(FBCFG);const auth=fb.auth(),db=fb.firestore(),FV=fb.firestore.FieldValue;
+    const uObj=(u,p,ok)=>({uid:u.uid,premiMax:p.premiMax||0,email:u.email||'',avatar:typeof p.avatar==='string'&&p.avatar.startsWith('data:image/')?p.avatar:'',retreats:p.retreats||0,ties:p.ties||0,camps2:p.camps2||null,friends:Array.isArray(p.friends)?p.friends.filter(x=>x&&x.uid):[],campPU:Array.isArray(p.campPU)?p.campPU:null,camps:p.camps||null,name:p.name||u.displayName||(u.email||'').split('@')[0],cubes:Math.max(0,p.cubes||0),wins:p.wins||0,losses:p.losses||0,zipUrl:p.zipUrl||'',bfUrl:p.bfUrl||'',expUrls:p.expUrls||null,deck:p.deck||null,decks:p.decks||null,hidden:p.hidden||null,got:p.got||null,prog:p.prog||null,prog2:p.prog2||null,off:p.off||null,sk:p.sk||null,sn:p.sn||0,uname:p.uname||'',loaded:!!ok});
     NET={
-      onUser(cb){return auth.onAuthStateChanged(async u=>{if(!u)return cb(null);try{const rm=await db.collection('removed').doc(u.uid).get();if(rm.exists){try{await db.collection('removed').doc(u.uid).delete()}catch(e){}try{await db.collection('users').doc(u.uid).delete()}catch(e){}let gone=false;try{await u.delete();gone=true}catch(e){}if(!gone)try{await auth.signOut()}catch(e){}OL.msg=gone?'Il tuo account è stato eliminato dall’amministratore: puoi registrarti di nuovo con la stessa email.':'Il tuo account è stato rimosso dall’amministratore. Per registrarti di nuovo con la stessa email, chiedigli di eliminarlo anche da Firebase.';OL.removed=true;return cb(null)}}catch(e){}let p={};try{const d=await db.collection('users').doc(u.uid).get();p=d.exists?d.data():{}}catch(e){}if((p.cubes||0)<0){p.cubes=0;db.collection('users').doc(u.uid).set({cubes:0},{merge:true}).catch(()=>{})}cb({uid:u.uid,premiMax:p.premiMax||0,email:u.email||'',avatar:typeof p.avatar==='string'&&p.avatar.startsWith('data:image/')?p.avatar:'',retreats:p.retreats||0,ties:p.ties||0,camps2:p.camps2||null,friends:Array.isArray(p.friends)?p.friends.filter(x=>x&&x.uid):[],campPU:Array.isArray(p.campPU)?p.campPU:null,camps:p.camps||null,name:p.name||u.displayName||(u.email||'').split('@')[0],cubes:p.cubes||0,wins:p.wins||0,losses:p.losses||0,zipUrl:p.zipUrl||'',bfUrl:p.bfUrl||'',expUrls:p.expUrls||null,deck:p.deck||null,decks:p.decks||null,hidden:p.hidden||null,got:p.got||null})})},
-      savePrefs:(uid,data)=>db.collection('users').doc(uid).set(data,{mergeFields:Object.keys(data)}),
+      onUser(cb){return auth.onAuthStateChanged(async u=>{if(!u)return cb(null);try{const rm=await db.collection('removed').doc(u.uid).get();if(rm.exists){try{await db.collection('removed').doc(u.uid).delete()}catch(e){}try{await db.collection('users').doc(u.uid).delete()}catch(e){}let gone=false;try{await u.delete();gone=true}catch(e){}if(!gone)try{await auth.signOut()}catch(e){}OL.msg=gone?'Il tuo account è stato eliminato dall’amministratore: puoi registrarti di nuovo con la stessa email.':'Il tuo account è stato rimosso dall’amministratore. Per registrarti di nuovo con la stessa email, chiedigli di eliminarlo anche da Firebase.';OL.removed=true;return cb(null)}}catch(e){}let p={},ok=false;for(let i=0;i<3&&!ok;i++){try{const d=await db.collection('users').doc(u.uid).get();p=d.exists?d.data():{};ok=true}catch(e){if(i<2)await sleep(900)}}if((p.cubes||0)<0){p.cubes=0;db.collection('users').doc(u.uid).set({cubes:0},{merge:true}).catch(()=>{})}cb(uObj(u,p,ok))})},
+      pull:async uid=>{const d=await db.collection('users').doc(uid).get({source:'server'});return uObj(auth.currentUser,d.exists?d.data():{},true)},
+      watchMe:(uid,cb,er)=>db.collection('users').doc(uid).onSnapshot(d=>{if(d.exists&&auth.currentUser&&auth.currentUser.uid===uid)cb(uObj(auth.currentUser,d.data(),true))},e=>er&&er(e)),
+      syncTx:(uid,fn)=>db.runTransaction(async t=>{const ref=db.collection('users').doc(uid),d=await t.get(ref),p=d.exists?d.data():{},o=jc(fn(p));t.set(ref,o,{mergeFields:Object.keys(o)});return {...p,...o}}),
+      campPut:(uid,id,st,pu)=>db.collection('users').doc(uid).set({camps2:{[id]:st},...(pu&&pu.length?{campPU:FV.arrayUnion(...pu)}:{})},{mergeFields:['camps2.'+id,...(pu&&pu.length?['campPU']:[])]}),
+      savePrefs:async(uid,data)=>db.collection('users').doc(uid).set(jc(data),{mergeFields:Object.keys(data)}),
       async register(email,pw,name){const c=await auth.createUserWithEmailAndPassword(email,pw);await c.user.updateProfile({displayName:name});await db.collection('users').doc(c.user.uid).set({name,cubes:0,wins:0,losses:0,created:Date.now()},{merge:true});return c.user},
       login:(e,p)=>auth.signInWithEmailAndPassword(e,p),logout:()=>auth.signOut(),reset:e=>auth.sendPasswordResetEmail(e),
       async create(g){const r=await db.collection('games').add(g);return r.id},
@@ -2206,16 +2212,12 @@ async function netInit(){
       pchatSend:(gid,m)=>db.collection('games').doc(gid).collection('pchat').add(m),
       pchatListen:(gid,cb,err)=>db.collection('games').doc(gid).collection('pchat').orderBy('t').limitToLast(80).onSnapshot(q=>cb(q.docs.map(d=>({id:d.id,...d.data()}))),e=>err&&err(e))
     }}
-  NET.onUser(async u=>{ME=u;OL.authReady=true;if(u)setTimeout(()=>unameEnsure(u),1800);giftWire(u);friendsWire(u);if(u)setTimeout(()=>mediaPull(u),1200);setTimeout(imgStartup,2500);if(u&&NET.playerSet)NET.playerSet(u.uid,{name:u.name||'',t:Date.now(),seen:Date.now()}).catch(()=>{});if(u){store.set('olseen',1);setTimeout(lbPush,2000);if(u.premiMax>premiMax){premiMax=u.premiMax;store.set('premimax',premiMax)}if(u.campPU){for(const x of u.campPU)if(DEF[x]&&!campPU.includes(x))campPU.push(x);campPU=campPU.filter(x=>DEF[x]);store.set('campPU',campPU)}if(u.prog){try{progMerge(u.prog)}catch(e){}}if(u.camps2)for(const [k,v] of Object.entries(u.camps2)){const cur=store.get('camp2.'+k,null);if(v&&(!cur||(v.ends||[]).length>(cur.ends||[]).length||(v.path||[]).length>(cur.path||[]).length))store.set('camp2.'+k,v)}setTimeout(premiUpd,2500);
-    const own=store.get('mazzoOwner',''),other=own&&own!==u.uid;
-    if(u.decks&&typeof u.decks==='object'){mine={};for(const [k,v] of Object.entries(u.decks))if(v&&Array.isArray(v.c))mine[k]={n:cleanN(v.n)||'Mazzo',c:v.c.filter(id=>DEF[id]&&!DEF[id].loc).slice(0,12)};store.set('mazzi',mine);store.set('mazzoOwner',u.uid)}
-    else if(Array.isArray(u.deck)&&u.deck.length){mine={[newKey()]:{n:'Il mio mazzo',c:u.deck.filter(id=>DEF[id])}};saveMine()}
-    else if(!other){store.set('mazzoOwner',u.uid);if(Object.keys(mine).length)NET.savePrefs(u.uid,{decks:mine}).catch(()=>{})}
-    else{mine={};store.set('mazzi',mine);store.set('mazzoOwner',u.uid)}
-    if(Array.isArray(u.hidden)){hidden=u.hidden.filter(id=>DECKS.some(d=>d.id===id));store.set('nascosti',hidden)}else if(other){hidden=[];store.set('nascosti',hidden)}else if(hidden.length)NET.savePrefs(u.uid,{hidden}).catch(()=>{})
-    if(u.got&&typeof u.got==='object'){got={};for(const [k,v] of Object.entries(u.got))if(v&&validDeck(v.c))got[k]={n:cleanN(v.n),c:v.c.slice()};store.set('ricevuti',got)}
-    else if(own&&own!==u.uid){got={};store.set('ricevuti',got)}
-    if(!deckObj(pick)){pick=firstOk();store.set('scelta',pick)}if(view==='menu'||view==='login')menu();await imgReady;if(u.expUrls&&typeof u.expUrls==='object'){for(const [k] of EXPS){if(typeof u.expUrls[k]==='string')expUrls[k]=u.expUrls[k]}store.set('expurls',expUrls)}else if(Object.keys(expUrls).length&&NET.savePrefs)NET.savePrefs(u.uid,{expUrls}).catch(()=>{});let ch=Promise.resolve();if(!autoSynced&&u.zipUrl&&Object.keys(IMG).length===0){autoSynced=true;ch=importUrl(u.zipUrl,true)}else if(u&&!u.zipUrl&&zipUrl&&NET.savePrefs){NET.savePrefs(u.uid,{zipUrl}).catch(()=>{})}if(u.bfUrl&&!Object.keys(BFS).length)ch.then(()=>importUrl(u.bfUrl,true,'campi')).catch(()=>{});else if(!u.bfUrl&&bfUrl&&NET.savePrefs)NET.savePrefs(u.uid,{bfUrl}).catch(()=>{})}if(view==='online')onlineView();else if(view==='login'){if(u)menu();else loginView()}});
+  NET.onUser(async u=>{SY.ready=false;if(SY.unsub){try{SY.unsub()}catch(e){}SY.unsub=null}ME=u;OL.authReady=true;if(u)sySwitch(u.uid);if(u)setTimeout(()=>unameEnsure(u),1800);giftWire(u);friendsWire(u);if(u)setTimeout(()=>mediaPull(u),1200);setTimeout(imgStartup,2500);if(u&&NET.playerSet)NET.playerSet(u.uid,{name:u.name||'',t:Date.now(),seen:Date.now()}).catch(()=>{});if(u){store.set('olseen',1);setTimeout(lbPush,2000);if(u.premiMax>premiMax){premiMax=u.premiMax;store.set('premimax',premiMax)}if(u.campPU){for(const x of u.campPU)if(DEF[x]&&!campPU.includes(x))campPU.push(x);campPU=campPU.filter(x=>DEF[x]);store.set('campPU',campPU)}if(u.camps2)campIn(u.camps2);setTimeout(premiUpd,2500);
+    if(Array.isArray(u.hidden)){hidden=u.hidden.filter(id=>DECKS.some(d=>d.id===id));store.set('nascosti',hidden)}else if(hidden.length&&u.loaded!==false)NET.savePrefs(u.uid,{hidden}).catch(()=>{})
+    if(u.got&&typeof u.got==='object')gotIn(u.got);
+    if(u.loaded!==false){SY.ready=true;syAbsorb(u)}else SY.err='connessione non riuscita';
+    if(NET.watchMe)SY.unsub=NET.watchMe(u.uid,x=>{SY.ready=true;syLive(x)},e=>{SY.err=errIt(e)});
+    if(!deckObj(pick)){pick=firstOk();store.set('scelta',pick)}if(view==='menu'||view==='login')menu();await imgReady;if(u.expUrls&&typeof u.expUrls==='object'){for(const [k] of EXPS){if(typeof u.expUrls[k]==='string')expUrls[k]=u.expUrls[k]}store.set('expurls',expUrls)}else if(u.loaded!==false&&Object.keys(expUrls).length&&NET.savePrefs)NET.savePrefs(u.uid,{expUrls}).catch(()=>{});let ch=Promise.resolve();if(!autoSynced&&u.zipUrl&&Object.keys(IMG).length===0){autoSynced=true;ch=importUrl(u.zipUrl,true)}else if(u.loaded!==false&&!u.zipUrl&&zipUrl&&NET.savePrefs){NET.savePrefs(u.uid,{zipUrl}).catch(()=>{})}if(u.bfUrl&&!Object.keys(BFS).length)ch.then(()=>importUrl(u.bfUrl,true,'campi')).catch(()=>{});else if(u.loaded!==false&&!u.bfUrl&&bfUrl&&NET.savePrefs)NET.savePrefs(u.uid,{bfUrl}).catch(()=>{})}if(view==='online')onlineView();else if(view==='login'){if(u)menu();else loginView()}});
   return NET}
 const errIt=e=>{const c=(e&&e.code)||'';return c.includes('email-already')?'Questa email è già registrata: usa Accedi.':c.includes('invalid-email')?'Email non valida.':c.includes('weak-password')?'La password deve avere almeno 6 caratteri.':c.includes('wrong-password')||c.includes('invalid-credential')||c.includes('user-not-found')?'Email o password non corrette.':c.includes('unauthorized-domain')?'Dominio non autorizzato in Firebase (aggiungi herdomina-ita.github.io).':c.includes('permission')?'Permesso negato: controlla le regole di Firestore.':c.includes('too-many')?'Troppi tentativi, riprova tra poco.':'Errore: '+((e&&e.message)||'connessione non riuscita')};
 const deckName=id=>(deckObj(id)||{n:'Mazzo'}).n;
@@ -2911,7 +2913,7 @@ Laura rimane a vegliarlo. Sa che un giorno qualcuno cercherà di aprirlo di nuov
  },rewards:{h1:'valkyrie-pu',t1:'mortificator-pu',eA:'dominic-pu',eB:'laura-pu'}}
 ];
 const campSt=id=>{const C=CAMPS.find(c=>c.id===id);const st=store.get('camp2.'+id,null);return st&&C&&C.nodes[st.node]?st:{node:C?C.start:'p',path:[],done:false,ends:(st&&st.ends)||[]}};
-const campSet=(id,st)=>{store.set('camp2.'+id,st);campSave()};
+const campSet=(id,st)=>{st.t=Date.now();store.set('camp2.'+id,st);campSave(id)};
 const campStep=id=>campSt(id).path.length;
 const CDIFF=[['f','Facile'],['n','Normale'],['d','Difficile']];
 function campAi(ai,d){const L=['facile','medio','difficile'];let i=L.indexOf(ai);if(i<0)i=1;i+=d==='f'?-1:d==='d'?1:0;return L[Math.max(0,Math.min(2,i))]}
@@ -2919,7 +2921,7 @@ function campDiffHTML(id,st){return `<div class="cdiff"><span class="meta">Diffi
 function campLbl(N){return !N?'':N.k==='b'?(N.boss?'☠ ':'⚔ ')+N.n:N.k==='q'?'⑂ '+N.t:N.k==='e'?'✦ '+N.t:N.t}
 function campJumpHTML(C,st){const full=st.done?st.path:st.path;if(!full.length)return '';return `<details class="cjump"><summary>📜 Torna a un capitolo già giocato</summary><p class="meta" style="margin:6px 0">Riparti da qui senza ricominciare tutto: le carte ★ già vinte restano tue. Dai bivi ⑂ puoi scegliere l’altra strada.</p><ol>${full.map((n,i)=>C.nodes[n]&&C.nodes[n].k!=='e'?`<li>${escH(campLbl(C.nodes[n]))}<button class="btn" data-act="campjump" data-camp="${C.id}" data-i="${i}">Riparti da qui</button></li>`:'').join('')}</ol></details>`}
 function campJump(id,i){const C=CAMPS.find(c=>c.id===id);const st=campSt(id);const n=st.path[i];if(!C||!n||!C.nodes[n])return;st.node=n;st.path=st.path.slice(0,i);st.done=false;st.last=null;campSet(id,st);campView(id)}
-function campSave(){store.set('campPU',campPU);if(ME&&NET&&NET.savePrefs)NET.savePrefs(ME.uid,{campPU,camps2:Object.fromEntries(CAMPS.filter(c=>!c.soon).map(c=>[c.id,campSt(c.id)]))}).catch(()=>{})}
+function campSave(id){store.set('campPU',campPU);if(!ME||!NET)return;if(id&&NET.campPut)NET.campPut(ME.uid,id,jc(campSt(id)),campPU).catch(()=>{});else savePref({campPU,camps2:jc(Object.fromEntries(CAMPS.filter(c=>!c.soon).map(c=>[c.id,campSt(c.id)])))})}
 function campRewardsOf(C,path){return Object.entries(C.rewards).filter(([n])=>path.includes(n)).map(([,r])=>r)}
 function campsView(){view='camps';S=null;applyBg(pick);imodal('');campTW&&clearInterval(campTW);if(TTS)speechSynthesis.cancel();
   $('#app').innerHTML=`<section class="prof" style="max-width:1100px"><div class="row" style="justify-content:space-between"><h2 style="font-size:34px;margin:0">⚔ Campagne</h2><button class="btn pri" data-act="menu">← Menu principale</button></div>
@@ -2961,14 +2963,7 @@ function campWin(){if(!S||!S.camp||!S.over||S.camp.done)return;S.camp.done=1;if(
 /* ---------- PROGRESSI: missioni, gradi, trofei e statistiche dei mazzi ---------- */
 let PRG=store.get('prog',null)||{};
 function progDef(){PRG.deck=PRG.deck||{};PRG.cnt=PRG.cnt||{};PRG.tro=PRG.tro||{};PRG.mis=PRG.mis||{}}progDef();
-function progSave(){store.set('prog',PRG);if(ME&&NET&&NET.savePrefs){clearTimeout(progSave.t);progSave.t=setTimeout(()=>{if(ME)NET.savePrefs(ME.uid,{prog:PRG}).catch(()=>{})},1500)}}
-function progMerge(o){if(!o||typeof o!=='object')return;progDef();const mx=(a,b)=>Math.max(+a||0,+b||0);
-  for(const [k,v] of Object.entries(o.cnt||{}))PRG.cnt[k]=mx(PRG.cnt[k],v);
-  for(const [k,v] of Object.entries(o.deck||{})){const c=PRG.deck[k]||{g:0,w:0,mvp:{}};if((v.g||0)>(c.g||0))PRG.deck[k]=v;else PRG.deck[k]=c}
-  for(const [k,v] of Object.entries(o.tro||{}))if(!PRG.tro[k])PRG.tro[k]=v;
-  if(o.q)for(const [k,v] of Object.entries(o.q))PRG.q=PRG.q||{},PRG.q[k]=Math.max(PRG.q[k]||0,+v||0);if(o.bp)for(const [k,v] of Object.entries(o.bp))PRG.bp=PRG.bp||{},PRG.bp[k]=Math.max(PRG.bp[k]||0,+v||0);if(o.cr!=null)PRG.cr=Math.max(PRG.cr||0,+o.cr||0);if(o.sel&&!(PRG.sel&&(PRG.sel.title||PRG.sel.back)))PRG.sel=o.sel;
-  const m=o.mis||{};for(const s of ['d','w']){const key=s==='d'?'day':'week';if(m[key]&&m[key]===PRG.mis[key]&&Array.isArray(m[s])&&Array.isArray(PRG.mis[s])){PRG.mis[s]=PRG.mis[s].map(x=>{const y=m[s].find(z=>z.id===x.id);return y?{...x,p:Math.max(x.p,y.p),c:x.c||y.c,dk:[...new Set([...(x.dk||[]),...(y.dk||[])])]}:x})}else if(m[key]&&m[key]!==PRG.mis[key]&&m[key]>(PRG.mis[key]||'')){PRG.mis[key]=m[key];PRG.mis[s]=m[s]}}
-  store.set('prog',PRG)}
+function progSave(){store.set('prog',PRG);syPush()}
 const RANKS=[[0,'Recluta'],[3,'Soldato'],[10,'Caporale'],[20,'Sergente'],[35,'Sergente maggiore'],[55,'Tenente'],[80,'Capitano'],[110,'Maggiore'],[150,'Colonnello'],[200,'Generale'],[300,'Doomtrooper']];
 const totWins=()=>Math.max(PRG.cnt.wins||0,(record.v||0)+(ME&&ME.wins||0));
 function rankOf(w=totWins()){let i=0;for(let k=0;k<RANKS.length;k++)if(w>=RANKS[k][0])i=k;const nx=RANKS[i+1];return {i,n:RANKS[i][1],w,next:nx?nx[1]:null,need:nx?nx[0]:null,from:RANKS[i][0]}}
@@ -3092,13 +3087,83 @@ const NEWS=[
  ['2026-12-20','Undici nuove fortificazioni, come il Bunker sotterraneo, il Campo minato e il Portale oscuro.'],
  ['2026-12-20','Ogni 7 giorni un riepilogo delle novità, e tutorial aggiornato.'],
  ['2026-12-20','Legione Oscura più equilibrata: alcuni Nefariti e doni della Simmetria Oscura sono meno forti.'],
- ['2026-12-22','Il Potere totale non può più scendere sotto lo zero.']
+ ['2026-12-22','Il Potere totale non può più scendere sotto lo zero.'],
+ ['2026-12-22','Progressi uguali su telefono e PC: Potere, vittorie, missioni, grado delle carte e mazzi si sincronizzano con l’account.']
 ];
 function newsCheck(){try{if(store.get('newsOff',0))return;const WEEK=7*864e5,now=Date.now();let last=store.get('newsT',0);if(!last){last=now-WEEK;store.set('newsT',last)}if(now-last<WEEK)return;
   const items=NEWS.filter(([d])=>new Date(d+'T23:59:59').getTime()>last);store.set('newsT',now);if(!items.length)return;
   setTimeout(()=>{if(document.querySelector('.splash')||document.getElementById('imodal')?.classList.contains('on')){setTimeout(newsShow,6000);return}newsShow()},6500);
   function newsShow(){const m=imodal(`<h3>📰 Novità della settimana</h3><ul class="newsl">${items.map(([,t])=>`<li>${escH(t)}</li>`).join('')}</ul><label class="newsoff"><input type="checkbox" id="newsoff"> Non mostrare più</label><div class="row"><button class="btn pri" data-im="no">Ho capito</button></div>`);if(m)m._h=()=>{const c=document.getElementById('newsoff');if(c&&c.checked)store.set('newsOff',1);imodal('')}}}catch(e){}}
 newsCheck();
+
+/* ---------- SINCRONIZZAZIONE ACCOUNT: Potere, vittorie, missioni, qualità e mazzi uguali su tutti i dispositivi ----------
+   Ogni dispositivo ricorda l'ultima versione condivisa (base) e manda all'account solo le differenze: così due dispositivi non si cancellano a vicenda. */
+const jc=o=>o==null?o:JSON.parse(JSON.stringify(o));
+const stab=o=>Array.isArray(o)?'['+o.map(stab).join(',')+']':o&&typeof o==='object'?'{'+Object.keys(o).filter(k=>o[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+stab(o[k])).join(',')+'}':JSON.stringify(o===undefined?null:o);
+const SY={ready:false,busy:false,q:null,sn:0,t:0,err:'',at:0,unsub:null,dev:store.get('dev','')};
+if(!SY.dev){SY.dev='d'+Math.random().toString(36).slice(2,10);store.set('dev',SY.dev)}
+const OFFK=['c','v','s','r','p'];
+const syCur=()=>jc({off:{c:cubes||0,v:record.v||0,s:record.s||0,r:record.r||0,p:record.p||0},prog:PRG,decks:mine||{}});
+function sySet(x){cubes=x.off.c;store.set('cubi',cubes);record={v:x.off.v,s:x.off.s,r:x.off.r,p:x.off.p};store.set('record',record);PRG=x.prog||{};progDef();qInit();store.set('prog',PRG);
+  const keep=view==='build'&&editKey&&mine&&mine[editKey]&&!x.decks[editKey]?mine[editKey]:null;mine=x.decks;if(keep)mine[editKey]=keep;store.set('mazzi',mine)}
+const syBlank=()=>({off:{c:0,v:0,s:0,r:0,p:0},prog:{deck:{},cnt:{},tro:{},mis:{},q:{},bp:{},cr:0,sel:{}},decks:{}});
+function syDecks(o){const r={};for(const [k,v] of Object.entries(o||{}))if(v&&Array.isArray(v.c))r[k]={n:cleanN(v.n)||'Mazzo',c:v.c.filter(id=>DEF[id]&&!DEF[id].loc).slice(0,12)};return r}
+function syProg(b,l,c){if(!c)return jc(l);if(!l)return jc(c);
+  const n=(B,L,C)=>b?Math.max(0,(+C||0)+(+L||0)-(+B||0)):Math.max(+L||0,+C||0),ks=(...o)=>[...new Set(o.flatMap(x=>Object.keys(x||{})))];
+  const nm=(B,L,C)=>{const r={};for(const k of ks(L,C))r[k]=n((B||{})[k],(L||{})[k],(C||{})[k]);return r},B=b||{},r={...jc(c),cnt:nm(B.cnt,l.cnt,c.cnt),bp:nm(B.bp,l.bp,c.bp),cr:n(B.cr,l.cr,c.cr),q:{},tro:{...(l.tro||{}),...(c.tro||{})},deck:{},mis:{}};
+  for(const k of ks(l.q,c.q))r.q[k]=Math.max((l.q||{})[k]||0,(c.q||{})[k]||0);
+  for(const k of ks(l.deck,c.deck)){const x=(B.deck||{})[k]||{},y=(l.deck||{})[k]||{},z=(c.deck||{})[k]||{};r.deck[k]={...y,...z,g:n(x.g,y.g,z.g),w:n(x.w,y.w,z.w),mvp:nm(x.mvp,y.mvp,z.mvp)}}
+  const has=s=>s&&(s.title||s.back);r.sel=jc(b?(stab(l.sel)!==stab(b.sel)?l.sel:c.sel):(has(c.sel)?c.sel:l.sel))||{};
+  const lm=l.mis||{},cm=c.mis||{};for(const [s,key] of [['d','day'],['w','week']]){const a=lm[key]||'',z=cm[key]||'';if(!a&&!z)continue;
+    if(a===z&&Array.isArray(cm[s])){r.mis[key]=z;r.mis[s]=cm[s].map(y=>{const x=(lm[s]||[]).find(q=>q.id===y.id);return jc(x?{...x,...y,p:Math.max(x.p||0,y.p||0),c:x.c||y.c||0,...(x.dk||y.dk?{dk:[...new Set([...(y.dk||[]),...(x.dk||[])])]}:{})}:y)})}
+    else{const w=a>z?lm:cm;r.mis[key]=w[key];r.mis[s]=jc(w[s])||[]}}
+  return r}
+function syMerge(b,l,c){const r={};
+  if(!c.off)r.off=jc(l.off);else{r.off={};for(const k of OFFK)r.off[k]=Math.max(0,(+c.off[k]||0)+(l.off[k]||0)-(b?b.off[k]||0:0))}
+  r.prog=syProg(b&&b.prog,l.prog,c.prog);if(!c.prog&&c.oldProg)r.prog=syProg(null,r.prog,c.oldProg);
+  if(!c.decks)r.decks=jc(l.decks);else{r.decks={};const B=b?b.decks:null;for(const k of new Set([...Object.keys(c.decks),...Object.keys(l.decks)])){const x=B&&B[k],y=l.decks[k],z=c.decks[k];
+    if(!B){r.decks[k]=jc(z||y);continue}
+    const ch=stab(x)!==stab(y),v=ch?(y||null):z;if(v)r.decks[k]=jc(v)}}
+  return r}
+const syCloud=u=>({off:u.off||null,prog:u.prog2||null,oldProg:u.prog||null,decks:u.decks?syDecks(u.decks):Array.isArray(u.deck)&&u.deck.length?syDecks({old:{n:'Il mio mazzo',c:u.deck}}):null});
+const syFull=(c,m)=>({off:c.off||{c:0,v:0,s:0,r:0,p:0},prog:c.prog||null,decks:c.decks||{}});
+const syGet=uid=>store.get('sy.'+uid,null)||{base:null,tries:[]};
+const syMine=(D,u)=>{const k=u.sk&&u.sk[SY.dev];return k?D.tries.find(t=>t.tok===k):null};
+/* prende la versione dell'account e ci rimette sopra solo quello che manca ancora da mandare */
+function syAbsorb(u){if(!ME)return;if((u.sn||0)<SY.sn)return;SY.sn=u.sn||0;const D=syGet(ME.uid),C=syCloud(u),t=syMine(D,u),B=t?t.L:D.base,cur=syCur(),R=syMerge(B,cur,C);
+  D.tries=t?[]:D.tries.map(x=>({tok:x.tok,L:syMerge(D.base,x.L,C)}));
+  if(C.off||C.prog)D.base=jc(syFull(C));store.set('sy.'+ME.uid,D);
+  if(stab(R)!==stab(cur)){sySet(R);setTimeout(premiUpd,300);if(!deckObj(pick)){pick=firstOk();store.set('scelta',pick)}syView()}
+  syPush(800)}
+function syView(){const m=document.getElementById('imodal');if(document.querySelector('.splash')||(m&&m.classList.contains('on')))return;const y=scrollY;if(view==='menu')menu();else if(view==='missioni')misView(true);else return;scrollTo(0,y)}
+function syPush(ms){if(!ME||!NET||!NET.syncTx)return;clearTimeout(SY.t);SY.t=setTimeout(syRun,ms==null?1200:ms)}
+async function syRun(){if(!ME||!NET||!NET.syncTx||!SY.ready)return false;if(SY.busy){syPush(1500);return false}
+  const uid=ME.uid,cur=syCur(),D=syGet(uid);if(D.base&&stab(D.base)===stab(cur)){SY.err='';SY.at=SY.at||Date.now();return true}
+  const tok=Date.now().toString(36)+Math.random().toString(36).slice(2,6),known=D.tries.slice();D.tries=known.concat([{tok,L:cur}]).slice(-6);store.set('sy.'+uid,D);SY.busy=true;let R=null;
+  try{R=await NET.syncTx(uid,p=>{const t=syMine({tries:known},p),m=syMerge(t?t.L:D.base,cur,syCloud(p));return {off:m.off,prog2:m.prog,decks:m.decks,sk:{...(p.sk||{}),[SY.dev]:tok},sn:(p.sn||0)+1}});SY.err='';SY.at=Date.now()}catch(e){SY.err=errIt(e);SY.q=SY.q||null}
+  SY.busy=false;if(!ME||ME.uid!==uid){SY.q=null;return false}
+  const q=SY.q;SY.q=null;if(q&&(!R||(q.sn||0)>=(R.sn||0)))syAbsorb(q);else if(R)syAbsorb(R);
+  if(!R)syPush(30000);return !!R}
+/* cambio di account sullo stesso dispositivo: ogni account tiene le sue cose */
+function sySwitch(uid){const own=store.get('mazzoOwner','');SY.sn=0;SY.q=null;if(own===uid)return;const cur=syCur();
+  if(own){store.set('acc.'+own,cur);sySet(uid&&store.get('acc.'+uid,null)||syBlank())}
+  else if(uid){const s=store.get('acc.'+uid,null);if(s)sySet(syMerge(syBlank(),cur,s))}
+  store.set('mazzoOwner',uid||'')}
+function campIn(o){for(const [k,v] of Object.entries(o||{})){if(!v)continue;const cur=store.get('camp2.'+k,null),n=a=>(a&&a.length)||0;
+  const nw=!cur?true:(v.t||cur.t)?(v.t||0)>(cur.t||0):n(v.ends)>n(cur.ends)||n(v.path)>n(cur.path);
+  if(nw)store.set('camp2.'+k,{...v,ends:[...new Set([...(v.ends||[]),...((cur&&cur.ends)||[])])]});else if(cur&&(cur.t||0)>(v.t||0)&&ME&&NET.campPut)NET.campPut(ME.uid,k,jc(cur),campPU).catch(()=>{})}}
+function syLive(u){if(!ME||!u||u.uid!==ME.uid)return;for(const k of ['cubes','wins','losses','retreats','ties','name','avatar','friends'])ME[k]=u[k];
+  if(u.premiMax>premiMax){premiMax=u.premiMax;store.set('premimax',premiMax)}
+  if(u.campPU){for(const x of u.campPU)if(DEF[x]&&!campPU.includes(x))campPU.push(x);store.set('campPU',campPU)}
+  if(u.camps2)campIn(u.camps2);
+  if(Array.isArray(u.hidden)){hidden=u.hidden.filter(id=>DECKS.some(d=>d.id===id));store.set('nascosti',hidden)}
+  if(u.got&&typeof u.got==='object')gotIn(u.got);
+  if(SY.busy)SY.q=u;else syAbsorb(u)}
+function gotIn(o){got={};for(const [k,v] of Object.entries(o))if(v&&validDeck(v.c))got[k]={n:cleanN(v.n),c:v.c.slice()};store.set('ricevuti',got)}
+const syTxt=()=>SY.err?`⚠ Non sincronizzato: ${SY.err}`:SY.at?`✓ Sincronizzato alle ${new Date(SY.at).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}`:'Sincronizzazione in corso…';
+async function syNow(){toast('Sincronizzazione in corso…',1500);try{if(NET.pull){const u=await NET.pull(ME.uid);SY.ready=true;syLive(u)}clearTimeout(SY.t);const ok=await syRun();if(ok)SY.at=Date.now();toast(ok?'✓ Tutto sincronizzato con il tuo account.':SY.err||'Riprovo tra poco.',3500)}catch(e){SY.err=errIt(e);toast('⚠ '+SY.err,6000)}if(view==='profile'){const y=scrollY;profileView();scrollTo(0,y)}}
+addEventListener('online',()=>syPush(500));
+document.addEventListener('visibilitychange',()=>{if(ME&&SY.ready){clearTimeout(SY.t);syPush(document.hidden?0:300)}});
 
 /* ---------- AUDIO: musica di sottofondo e effetti, generati dal browser (nessun file esterno) ---------- */
 const AU={ctx:null,mus:null,music:store.get('aumusic',1),sfx:store.get('ausfx',1),vol:store.get('auvol',.6),last:{}};
@@ -3294,7 +3359,8 @@ function profileView(){if(!ME)return loginView();view='profile';S=null;
     <div class="row"><button class="btn pri" type="submit">Salva il nome</button></div></form>
   <div class="card2"><h3 style="margin:0 0 4px;font-size:26px">🏆 Albo d’oro</h3><p class="meta" style="color:var(--mut);margin:0 0 12px">Partite online: ${tot} giocate${tot?`, ${pc}% vinte`:''} · Potere ${ME.cubes||0}</p>
     <div class="albo"><div class="w"><b>${w}</b><span>Vinte</span></div><div class="l"><b>${l}</b><span>Perse</span></div><div class="r"><b>${rt}</b><span>Ritirate</span></div><div class="t"><b>${t}</b><span>Pareggi</span></div></div>
-    <p class="meta" style="color:var(--mut);margin:14px 0 0;font-size:14px">Contro il computer, su questo dispositivo: ${ai.v||0} vinte, ${ai.s||0} perse, ${ai.r||0} ritirate${ai.p?`, ${ai.p} pareggi`:''}.</p></div>
+    <p class="meta" style="color:var(--mut);margin:14px 0 0;font-size:14px">Contro il computer, su tutti i tuoi dispositivi: ${ai.v||0} vinte, ${ai.s||0} perse, ${ai.r||0} ritirate${ai.p?`, ${ai.p} pareggi`:''}.</p></div>
+  <div class="card2"><h3 style="margin:0 0 4px;font-size:22px">☁ I tuoi progressi</h3><p class="meta" style="margin:0 0 10px">${escH(syTxt())}. Potere, vittorie, missioni, grado delle carte, mazzi e campagne sono uguali su tutti i dispositivi dove entri con questo account.</p><button class="btn brass" data-act="syncnow">⟳ Sincronizza ora</button></div>
   ${premiHTML()}
   ${zipUrl?`<div class="card2"><label style="display:flex;gap:10px;align-items:center;cursor:pointer"><input type="checkbox" id="autoshp" ${store.get('autoshare',false)?'checked':''}> <span><b>Invia le mie immagini senza chiedere</b><br><span class="meta">Quando un amico preme “Richiedi immagini” (nella stanza o nella lobby), gliele invii subito, anche se in quel momento non sei nell’app: la sua richiesta viene evasa appena apri l’app.</span></span></label>
     <h3 style="margin:14px 0 6px;font-size:20px">Parola d’ordine delle immagini</h3><p class="meta" style="margin:0 0 8px">Dalla ai tuoi amici, oppure manda loro il <b>link d’invito</b>: chi lo apre si trova la parola d’ordine già inserita e le immagini partono da sole, anche se tu non apri l’app.</p><div class="row"><input id="pwown" value="${escH(store.get('imgpw',''))}" placeholder="Es. legione2026" autocomplete="off" style="min-height:40px;font-size:16px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:#0006;color:var(--ink);width:200px"><button class="btn brass" data-act="pwsave" style="min-height:40px">Salva</button>${store.get('imgpw','')?'<button class="btn brass" data-act="invlink" style="min-height:40px">Copia link d’invito</button><button class="btn" data-act="pwbump" style="min-height:40px">Invia aggiornamento a tutti</button>':''}</div><p class="meta" style="margin:6px 0 0">Hai sostituito il RAR su Dropbox lasciando lo stesso link? Premi “Invia aggiornamento a tutti”: chi ha già messo la parola d’ordine lo scarica in automatico alla prossima apertura, senza riscriverla.</p>
