@@ -321,6 +321,7 @@ body .gm .loc.locart{justify-content:space-between}
  body .gm .slots{min-height:0;gap:6px;grid-template-columns:repeat(2,var(--mw));justify-content:center}
  body .gm .mini{aspect-ratio:5/7;border-radius:8px;border-width:3px;box-shadow:0 6px 14px #000a}
  body .gm .mini.empty{opacity:.35}
+ body .gm .mini .qsig{top:3px!important;bottom:auto!important}
  body .gm .mini.hasart{background-position:center top}
  body .gm .mini .n{top:auto;bottom:2px;left:3px;right:3px;max-height:none;font-size:11px;text-align:center;background:linear-gradient(transparent,#000c);padding-top:8px}
  body .gm .mini .p{top:-2px;right:-2px;bottom:auto;min-width:28px;height:28px;display:grid;place-items:center;font-size:17px;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:linear-gradient(#f5a623,#c46a0b);color:#fff;text-shadow:0 1px 0 #0008}
@@ -543,36 +544,85 @@ body .gm .front{gap:20px}
 @media (max-width:600px){.splash2 .s2-copy{bottom:46px}.splash2 .s2-logo{bottom:18%}}
 @media (prefers-reduced-motion:reduce){.splash2.on .s2-pic{animation:none}.splash2 .s2-spin{animation-duration:3s}}
 /* ---------- qualità delle carte ---------- */
-.card{--fm:var(--fc)}
-.card.hasart:is(.q1,.q2,.q3,.q4,.q5){padding-top:0;justify-content:flex-end}
+/* gradi: ogni grado ha colore, materiale e movimento suoi. La Comune resta com'è */
+.q1{--qk:#35b46a;--qm:linear-gradient(150deg,#c9ffdc,#2f9a5b 24%,#14522f 52%,#4fd085 76%,#1b6a3d)}
+.q2{--qk:#3c9bff;--qm:linear-gradient(135deg,#e8f6ff,#2c78c9 22%,#0d2f5c 46%,#7cc3ff 60%,#123f78 80%,#d9f0ff)}
+.q3{--qk:#a13cff;--qm:linear-gradient(160deg,#f3d9ff,#8a2be2 30%,#3a0a66 55%,#d27bff 78%,#5a14a0)}
+.q4{--qk:#ff9d3a;--qm:linear-gradient(120deg,#fff3c4,#ff9d00 18%,#ff4fa0 36%,#8c6bff 54%,#36d6ff 72%,#b8ff6a 88%,#fff3c4)}
+.q5{--qk:#ff4a1a;--qm:conic-gradient(from var(--qang),#fff4cf,#c98a1e,#5a0f00,#ff7a1a,#fff4cf,#7a4a0a,#ffd36b,#5a0f00,#fff4cf)}
+.card:is(.q1,.q2,.q3,.q4,.q5){border:0;--qw:6px;padding:0 11px 10px}
+.mini:is(.q1,.q2,.q3,.q4,.q5){border:0;--qw:4px}
+.card:where(.q2){box-shadow:0 4px 10px #000a,0 0 10px #2c8bff88}
+.card:where(.q3){box-shadow:0 4px 10px #000a,0 0 16px 1px #a13cffb0}
+.card:where(.q4){box-shadow:0 4px 10px #000a,-4px -3px 14px #ff9d00a0,5px 0 14px #36d6ff90,0 5px 14px #ff4fa0a0}
+.card:where(.q5){box-shadow:0 4px 10px #000a,0 0 8px 1px #ffb300,0 0 22px 4px #ff3a00c0}
+.mini:where(.q2){box-shadow:0 0 6px #2c8bff99}.mini:where(.q3){box-shadow:0 0 9px 1px #a13cffc0}
+.mini:where(.q4){box-shadow:-3px -2px 8px #ff9d00a0,3px 0 8px #36d6ff90,0 3px 8px #ff4fa0a0}.mini:where(.q5){box-shadow:0 0 4px #ffb300,0 0 12px 2px #ff3a00c8}
 .card.hasart:is(.q1,.q2,.q3,.q4,.q5) .art{height:100%;border-bottom:0}
-.card.hasart:is(.q1,.q2,.q3,.q4,.q5) .art::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0000 38%,#000a 62%,#000e 100%)}
-.card.hasart:is(.q1,.q2,.q3,.q4,.q5) .nm,.card.hasart:is(.q1,.q2,.q3,.q4,.q5) .fx{position:relative;text-shadow:0 1px 2px #000,0 0 6px #000}
-.card.hasart:is(.q1,.q2,.q3,.q4,.q5) .nm{margin-top:auto}
-.qframe{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;box-shadow:inset 0 0 0 2px #120d05,inset 0 0 0 5px var(--fc),inset 0 0 0 6px #ffffffb0,inset 0 0 0 7px #0008,inset 0 0 16px #000c;background:linear-gradient(135deg,#fff6 0,#fff0 18%) top left/100% 100% no-repeat}
-.card.q2 .nm,.card.q3 .nm,.card.q4 .nm{text-shadow:0 1px 0 #000,0 -1px 0 #fff4}
-.card.q3 .art{animation:qpan 9s ease-in-out infinite alternate}
-.card.q3 .qframe,.card.q4 .qframe,.mini.q3 .qframe,.mini.q4 .qframe{animation:qglow 2.6s ease-in-out infinite}
-@keyframes qpan{0%{background-position:30% 40%;background-size:118%}100%{background-position:70% 55%;background-size:130%}}
-@keyframes qglow{50%{box-shadow:inset 0 0 0 2px #120d05,inset 0 0 0 5px var(--fc),inset 0 0 0 6px #fff,inset 0 0 0 7px #0008,inset 0 0 22px var(--fc)}}
-.qfoil{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;background:linear-gradient(115deg,#0000 20%,#ff3fa955 32%,#3ff2ff55 44%,#fff45555 56%,#9b6bff55 68%,#0000 80%),radial-gradient(circle at 20% 30%,#fff 0 1px,#0000 2px),radial-gradient(circle at 75% 60%,#fff 0 1px,#0000 2px),radial-gradient(circle at 45% 85%,#fff 0 1px,#0000 2px);background-size:300% 300%,100% 100%,100% 100%,100% 100%;mix-blend-mode:color-dodge;opacity:.75;animation:qfoil 5s linear infinite}
-@keyframes qfoil{0%{background-position:0% 0%,0 0,0 0,0 0}100%{background-position:300% 300%,0 0,0 0,0 0}}
+.card.hasart:is(.q1,.q2,.q3,.q4,.q5)::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0000 42%,#000a 66%,#000e 100%);pointer-events:none}
+.card.hasart.q5::before{background:linear-gradient(180deg,#0000 36%,#5a0a00a8 66%,#160200f2 100%)}
+.card.hasart:is(.q1,.q2,.q3,.q4,.q5) :is(.nm,.fx){position:relative;z-index:5;text-shadow:0 1px 2px #000,0 0 6px #000}
+.card:is(.q1,.q2,.q3,.q4,.q5) .nm{margin-top:auto}
+.card:is(.q1,.q2,.q3,.q4,.q5) :is(.c,.p,.kd,.pustar){z-index:7}
+@media (max-width:600px){.card:is(.q1,.q2,.q3,.q4,.q5):not(.supc) .nm{margin-bottom:24px;font-size:13px}.card:is(.q1,.q2,.q3,.q4,.q5) .kd{font-size:9px;padding:1px 3px;right:7px;bottom:7px}.card.supc:is(.q1,.q2,.q3,.q4,.q5) .nm{margin-bottom:16px}.qup-card .card .nm{font-size:22px!important;margin-bottom:6px!important;padding-right:34px}}
+.card:is(.q1,.q2,.q3,.q4,.q5) .c{left:2px;top:2px}.card:is(.q1,.q2,.q3,.q4,.q5) .p{right:2px;bottom:2px}
+.mini:is(.q1,.q2,.q3,.q4,.q5) :is(.n,.p,.at,.pustar){z-index:6}
+/* cornice di metallo, con un filo interno del colore della fazione */
+.qframe{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;padding:var(--qw);background:var(--qm);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.qin{position:absolute;inset:var(--qw);border-radius:5px;pointer-events:none;z-index:4;box-shadow:inset 0 0 0 1px #000c,inset 0 0 0 2px var(--fc),inset 0 2px 8px #000b}
+.mini .qin{border-radius:3px;box-shadow:inset 0 0 0 1px #000a}
+.q5>.qframe{animation:qrot 3.2s linear infinite}
 @property --qang{syntax:'<angle>';inherits:false;initial-value:0deg}
-.qgold{position:absolute;inset:0;border-radius:inherit;padding:5px;pointer-events:none;z-index:4;background:conic-gradient(from var(--qang),#fff4cf,#e9c25a,#9a6a1c,#ffd36b,#fff4cf,#9a6a1c,#e9c25a,#fff4cf);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:qrot 4s linear infinite}
 @keyframes qrot{to{--qang:360deg}}
-.qsig{position:absolute;left:4px;bottom:4px;width:22px;height:22px;border-radius:50%;z-index:5;display:grid;place-items:center;padding:3px;background:radial-gradient(circle at 35% 30%,#fff4cf,#d6a43c 55%,#7a5214);box-shadow:0 0 0 1px #3a2408,0 2px 4px #000a;color:#3a2408}
-.qsig svg{width:100%;height:100%}
-.card.q5 .nm{background:linear-gradient(180deg,#fff4cf,#e9c25a 50%,#b58224);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:var(--ftitle);filter:drop-shadow(0 1px 1px #000) drop-shadow(0 0 4px #000)}
-.mini .qframe{box-shadow:inset 0 0 0 1px #120d05,inset 0 0 0 3px var(--fc),inset 0 0 0 4px #ffffffb0,inset 0 0 8px #000a}
-.mini .qsig{width:14px;height:14px;padding:2px;left:2px;bottom:2px}
-.mini .qgold{padding:3px}
+/* riflesso che attraversa la carta */
+.qgl{position:absolute;inset:-20%;z-index:5;pointer-events:none;background:linear-gradient(105deg,#fff0 43%,#ffffff8c 50%,#fff0 57%);transform:translateX(-90%);animation:qgl 4.5s ease-in-out infinite}
+@keyframes qgl{0%,55%{transform:translateX(-90%)}85%,100%{transform:translateX(90%)}}
+.card:is(.q3,.q5) .art,.zart.q3,.zart.q5{animation:qpan 8s ease-in-out infinite alternate}
+.zart.q3,.zart.q5{animation:none}
+@keyframes qpan{from{transform:scale(1.04) translate(-1.5%,1%)}to{transform:scale(1.18) translate(3%,-3%)}}
+/* olografica: i colori seguono l'inclinazione */
+.qfoil{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;mix-blend-mode:color-dodge;opacity:.34;background:repeating-linear-gradient(115deg,#ff2d7a 0,#ffc400 26px,#2dffb0 52px,#2d9bff 78px,#b02dff 104px,#ff2d7a 130px);background-size:260% 260%;background-position:var(--mx,30%) var(--my,30%);animation:qfoil 7s linear infinite}
+@keyframes qfoil{to{background-position:260% 130%}}
+.tilt3d.live .qfoil{animation:none;opacity:.46}
+.mini .qfoil{opacity:.3;animation:none}
+/* scintille e braci */
+.qpt{position:absolute;left:0;right:0;top:0;height:200%;z-index:3;pointer-events:none;background:radial-gradient(circle at 12% 8%,var(--p1) 0 1.4px,#0000 2.2px),radial-gradient(circle at 34% 30%,var(--p2) 0 1px,#0000 1.8px),radial-gradient(circle at 58% 14%,var(--p1) 0 1.7px,#0000 2.6px),radial-gradient(circle at 82% 40%,var(--p2) 0 1.4px,#0000 2.2px),radial-gradient(circle at 22% 62%,var(--p2) 0 1.7px,#0000 2.6px),radial-gradient(circle at 70% 70%,var(--p1) 0 1.2px,#0000 2px),radial-gradient(circle at 46% 88%,var(--p1) 0 1.5px,#0000 2.3px),radial-gradient(circle at 92% 84%,var(--p2) 0 1px,#0000 1.8px);background-size:100% 50%;animation:qpt 6s linear infinite;--p1:#e2b0ff;--p2:#fff}
+.q5>.qpt{--p1:#ff7a1a;--p2:#ffd36b;animation-duration:4s}
+@keyframes qpt{to{transform:translateY(-50%)}}
+/* fiamme */
+.qfl{position:absolute;left:-10%;right:-10%;bottom:-12px;height:44%;z-index:2;pointer-events:none;mix-blend-mode:screen;filter:blur(6px);transform-origin:bottom;background:radial-gradient(22% 80% at 14% 100%,#ff7a00,#0000),radial-gradient(24% 100% at 38% 100%,#ff3a00,#0000),radial-gradient(21% 78% at 64% 100%,#ffb300,#0000),radial-gradient(24% 94% at 88% 100%,#ff4a00,#0000);animation:qfl .9s ease-in-out infinite alternate}
+@keyframes qfl{from{transform:scaleY(.8) translateX(-1.5%)}to{transform:scaleY(1.15) translateX(2%)}}
+.mini .qfl{animation:none;height:50%;filter:blur(3px);bottom:-4px}
+.qsig{position:absolute;right:9px;top:9px;width:22px;height:22px;border-radius:50%;z-index:6;display:grid;place-items:center;padding:3px;background:radial-gradient(circle at 35% 30%,#fff4cf,#d6a43c 55%,#7a5214);box-shadow:0 0 0 1px #3a2408,0 2px 4px #000a;color:#3a2408}
+.qsig svg,.mini.hasart .qsig svg,.zc .zart .qsig svg{display:block;width:100%;height:100%}
+.mini .qsig{width:15px;height:15px;padding:2px;left:3px;right:auto;top:auto;bottom:3px}
+.mini .at~.qsig,.mini:has(.at) .qsig{bottom:16px}
+.zart>.qframe,.zart>.qin{display:none}.zart .qsig{right:auto;left:12px;top:auto;bottom:12px;width:30px;height:30px}
+.card.q5 .nm{background:linear-gradient(180deg,#fff6d8,#ffc94a 55%,#d08a1e);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none!important;font-family:var(--ftitle);filter:drop-shadow(0 1px 1px #000) drop-shadow(0 0 3px #000)}
+/* carta in primo piano: alone vivo attorno */
+:is(.cbig,.qup-card):has(.card:is(.q3,.q4,.q5)){position:relative}
+.cbig:has(.card:is(.q3,.q4,.q5))::before,.qup-card:has(.card:is(.q3,.q4,.q5))::before{content:'';position:absolute;inset:-10px;border-radius:20px;z-index:-1;filter:blur(12px);background:#a13cff;animation:qau 2.4s ease-in-out infinite}
+:is(.cbig,.qup-card):has(.card.q4)::before{background:linear-gradient(120deg,#ff9d00,#ff4fa0,#36d6ff,#ffd84a)}
+:is(.cbig,.qup-card):has(.card.q5)::before{background:conic-gradient(from var(--qang),#ff2a00,#ffb300,#7a0000,#ff5a00,#ffe08a,#7a0000,#ff2a00);animation:qrot 3s linear infinite}
+@keyframes qau{50%{opacity:.45;transform:scale(.97)}}
+.cinfo .cbig{width:max-content;max-width:100%;justify-self:center}
+.zc:has(.zart:is(.q1,.q2,.q3,.q4,.q5)){border-color:var(--zq)}
+.zc.z1{--zq:#35b46a}.zc.z2{--zq:#3c9bff;box-shadow:0 20px 60px #000,0 0 24px #2c8bff88}.zc.z3{--zq:#a13cff;box-shadow:0 20px 60px #000,0 0 34px #a13cffb0}.zc.z4{--zq:#ffb648;box-shadow:0 20px 60px #000,-12px -6px 34px #ff9d0090,12px 0 34px #36d6ff80,0 12px 34px #ff4fa090}.zc.z5{--zq:#ffb300;box-shadow:0 20px 60px #000,0 0 14px 2px #ffb300,0 0 46px 8px #ff3a00c0}
+.zart{overflow:hidden;--qw:6px}
+/* liste lunghe e telefoni: gli effetti pesanti solo sulla carta in primo piano e in mano */
+.pool .card :is(.qpt,.qfl,.qgl),.pool .card .art,.pool .card .qfoil,.pool .card .qframe{animation-play-state:paused}
+:root:not([data-dev=pc]) .mini .qframe,:root:not([data-dev=pc]) .card .qframe,:root:not([data-dev=pc]) .card .qfoil{animation:none}
+:root:not([data-dev=pc]) :is(.cbig,.qup-card,.hand) .card .qframe{animation:qrot 3.2s linear infinite}
+:root:not([data-dev=pc]) .pool .card :is(.qpt,.qfl,.qgl){display:none}
+@media (max-width:600px){.card:is(.q1,.q2,.q3,.q4,.q5){--qw:5px;padding:0 9px 9px}.card:not(.cbig *,.qup-card *) .qsig{width:18px;height:18px;right:7px;top:7px}}
+@media (prefers-reduced-motion:reduce){.card .art,.qframe,.qfoil,.qpt,.qfl,.qgl,.cbig::before,.qup-card::before{animation:none!important}.qgl{display:none}}
 .mini{position:relative}
 .qbox{margin-top:10px;padding:10px 12px;border:1px solid #b8862f;border-radius:10px;background:#2a1d0866;display:grid;gap:6px}
 .qrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .qpips{display:flex;gap:4px}.qpips i{width:10px;height:10px;border-radius:50%;background:#ffffff22;border:1px solid #b8862f}.qpips i.on{background:#e8c36a}
 .qcost{display:flex;gap:12px;flex-wrap:wrap;font-weight:700;font-size:14px;color:#d9a3a3}.qcost .ok{color:#6fe09a}
 .qbox .btn[disabled]{opacity:.5}
-.qup{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:radial-gradient(ellipse at center,#1a2a1ccc,#000e 70%);opacity:0;transition:opacity .35s}
+.qup{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--qc,#1fae6e) 34%,#000c),#000e 70%);opacity:0;transition:opacity .35s}
 .qup.on{opacity:1}.qup.out{opacity:0}
 .qup.flash::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,#fff 0,#ffffffcc 25%,#fff0 70%);animation:qflash .7s ease-out both;pointer-events:none}
 @keyframes qflash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
@@ -583,8 +633,8 @@ body .gm .front{gap:20px}
 @keyframes qshake{0%{transform:none}20%{transform:translate(-2px,1px) rotate(-1deg)}40%{transform:translate(3px,-2px) rotate(1.5deg) scale(1.02)}60%{transform:translate(-4px,2px) rotate(-2deg) scale(1.04)}80%{transform:translate(5px,-1px) rotate(2deg) scale(1.06);filter:brightness(1.6)}100%{transform:scale(1.08);filter:brightness(2.2)}}
 .qup-card.pop{animation:qpop .8s cubic-bezier(.2,.8,.2,1.2) both}
 @keyframes qpop{0%{transform:scale(1.25);filter:brightness(2.5)}100%{transform:none;filter:none}}
-.qup-ban{position:absolute;left:50%;transform:translateX(-50%) skewX(-8deg) scale(.6);opacity:0;padding:10px 28px;font:700 clamp(22px,5vw,36px)/1.1 var(--ftitle);text-transform:uppercase;letter-spacing:.04em;color:#fff;text-align:center;background:linear-gradient(90deg,#0f5a3a,#1fae6e,#0f5a3a);border:2px solid #9ff5c8;box-shadow:0 8px 24px #000c;transition:all .5s cubic-bezier(.2,.8,.2,1.2);white-space:nowrap}
-.qup-ban b{font-size:1.25em;color:#eaffef}
+.qup-ban{position:absolute;left:50%;transform:translateX(-50%) skewX(-8deg) scale(.6);opacity:0;padding:10px 28px;font:700 clamp(22px,5vw,36px)/1.1 var(--ftitle);text-transform:uppercase;letter-spacing:.04em;color:#fff;text-align:center;background:linear-gradient(90deg,color-mix(in srgb,var(--qc) 35%,#000),color-mix(in srgb,var(--qc) 72%,#000),color-mix(in srgb,var(--qc) 35%,#000));border:2px solid var(--qc);box-shadow:0 8px 24px #000c;transition:all .5s cubic-bezier(.2,.8,.2,1.2);white-space:nowrap}
+.qup-ban b{font-size:1.25em;color:#fff}
 .qb1{top:14%}.qb2{bottom:10%}
 .qup-ban.in{opacity:1;transform:translateX(-50%) skewX(-8deg) scale(1)}
 .qup-hint{position:absolute;bottom:3%;left:0;right:0;text-align:center;color:#fffb;font-size:14px;letter-spacing:.2em;text-transform:uppercase;margin:0}
@@ -602,7 +652,6 @@ body .gm .front{gap:20px}
 :root[data-cbk="leg"] .cbk,.cbk[data-k="leg"]{background:radial-gradient(circle,#b66bff 0 13%,#14051f 13.5% 19%,#0000 19.5%),repeating-linear-gradient(60deg,#2a0d3a 0 6px,#1a0626 6px 12px)!important}
 :root[data-cbk="oro"] .cbk,.cbk[data-k="oro"]{background:radial-gradient(circle,#7a1a10 0 13%,#3a2408 13.5% 19%,#0000 19.5%),linear-gradient(135deg,#fff4cf,#e9c25a 30%,#9a6a1c 55%,#ffd36b 75%,#b58224)!important}
 .ttl{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;color:#cfe9ff;border:1px solid #5fb3ff88;background:#0d2a4a88}
-@media (prefers-reduced-motion:reduce){.card.q3 .art,.qframe,.qfoil,.qgold{animation:none!important}}
 .qcan{position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;z-index:6;background:conic-gradient(from var(--qang),#fff0 0deg,#fff0 250deg,#ffffff88 300deg,#fff 340deg,#ffffff88 352deg,#fff0 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:qrot 2.2s linear infinite;filter:drop-shadow(0 0 4px #fff)}
 .qcanb{position:absolute;top:30px;right:-1px;z-index:7;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;line-height:1;color:#0b3a1f;background:radial-gradient(circle at 35% 30%,#eaffef,#6fe09a 60%,#1f8a4c);box-shadow:0 0 0 1px #0b3a1f,0 0 8px #6fe09acc;animation:qcanb 1.6s ease-in-out infinite}
 @keyframes qcanb{50%{transform:translateY(-2px) scale(1.08)}}
@@ -621,7 +670,7 @@ body .gm .front{gap:20px}
 
 <script>
 {
-const VER={n:'2.40'};
+const VER={n:'2.41'};
 const ORB=`<svg class="orbbolts" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" class="ring"/><polyline points="80.9,47.8 84.3,40.7 90.0,50.6 92.4,36.4 98.9,47.5" style="animation-delay:0.00s"/><polyline points="73.1,70.7 81.4,66.5 79.7,76.8 89.6,70.3 87.6,81.4" style="animation-delay:0.17s"/><polyline points="55.3,80.5 63.9,82.7 58.5,89.1 49.5,94.5 68.3,95.5" style="animation-delay:0.34s"/><polyline points="30.6,74.2 25.9,76.1 18.0,74.1 20.7,83.5 21.7,90.0" style="animation-delay:0.51s"/><polyline points="19.6,44.1 14.6,52.2 13.0,34.7 5.6,46.8 1.0,50.4" style="animation-delay:0.68s"/><polyline points="25.0,31.7 19.3,32.2 22.4,21.0 10.0,30.5 11.8,19.3" style="animation-delay:0.85s"/><polyline points="51.7,19.0 49.4,14.5 53.3,10.1 41.6,6.3 40.7,1.9" style="animation-delay:1.02s"/><polyline points="69.2,25.7 74.7,24.5 73.5,17.6 73.8,12.4 82.2,13.0" style="animation-delay:1.19s"/></svg>`;
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
@@ -1521,7 +1570,7 @@ function retreat(){if(S.over)return;S.busy=false;S.waiting=false;if(S.online){NE
 /* ---------- rendering ---------- */
 const chip=f=>`<span class="chip" style="background:${FAC[f].c}">${FAC[f].n}</span>`;
 function cardHTML(d,{cls='',act='',cur=null,extra='',q=null}={}){const pc=cur==null?d.p:cur,a=artUrl(d.id),qq=d.loc?0:(q==null?qOf(d.id):q);return `<button class="card ${cls} ${a?'hasart':''} ${d.sup?'supc':''}${qCls(qq)}" style="--fc:${FAC[d.f].c}" ${act} ${extra}>${a?`<span class="art" style="background-image:url(${a})"></span>`:''}${d.loc?'':`<span class="c">${d.c}</span>`}${d.pu?'<span class="pustar" title="Carta potenziata">★</span>':''}<span class="e">${emb(d.f)}</span><span class="nm">${d.n}</span><span class="fx">${d.t}</span>${d.sup?`<span class="kd">${KIND[d.k]}</span>`:`<span class="p">${pc}</span>`}${qExtra(qq,d.f)}${!d.loc&&qq<5&&qCan(d.id)?'<span class="qcan"></span><span class="qcanb" title="Puoi migliorarne la qualità">▲</span>':''}</button>`}
-function miniHTML(c,wait){if(wait&&S&&S.busy)return `<div class="mini cback" aria-label="Carta coperta"><span class="cbk"></span></div>`;const p=wait?c.def.p:pow(c),cls=p>c.def.p?'up':p<c.def.p?'dn':'';const a=artUrl(c.def.id),mq=c.owner===1?((S&&S.oppQ&&S.oppQ[qBase(c.def.id)])||0):qOf(c.def.id);return `<div class="mini ${wait?'wait':''} ${a?'hasart':''}${qCls(mq)} ${S&&S.enterUid===c.uid?'enter':flash.has(c.uid)?'pop':''} ${S.insp===c.uid?'sel':''} ${S._tg&&S._tg.has(c.uid)?'can':''}" style="--fc:${FAC[c.def.f].c}${a?`;background-image:url(${a})`:''}" data-insp="${c.uid}" tabindex="0" role="button" aria-label="${c.def.n}, potere ${p}">${S&&S.enterUid===c.uid?'<span class="cbk eback"></span>':''}${c.def.pu?'<span class="pustar">★</span>':''}${emb(c.def.f)}<span class="n">${c.def.n}</span><span class="p ${cls}">${p}</span>${qExtra(mq,c.def.f)}${(c.att&&c.att.length)||S.staged.some(q=>q.tgt===c.uid)?`<span class="at">⚙${(c.att||[]).length}${S.staged.some(q=>q.tgt===c.uid)?'+':''}</span>`:''}</div>`}
+function miniHTML(c,wait){if(wait&&S&&S.busy)return `<div class="mini cback" aria-label="Carta coperta"><span class="cbk"></span></div>`;const p=wait?c.def.p:pow(c),cls=p>c.def.p?'up':p<c.def.p?'dn':'';const a=artUrl(c.def.id),mq=c.owner===1?((S&&S.oppQ&&S.oppQ[qBase(c.def.id)])||0):qOf(c.def.id);return `<div class="mini ${wait?'wait':''} ${a?'hasart':''}${qCls(mq)} ${S&&S.enterUid===c.uid?'enter':flash.has(c.uid)?'pop':''} ${S.insp===c.uid?'sel':''} ${S._tg&&S._tg.has(c.uid)?'can':''}" style="--fc:${FAC[c.def.f].c}${a?`;background-image:url(${a})`:''}" data-insp="${c.uid}" tabindex="0" role="button" aria-label="${c.def.n}, potere ${p}">${S&&S.enterUid===c.uid?'<span class="cbk eback"></span>':''}${c.def.pu?'<span class="pustar">★</span>':''}${emb(c.def.f)}<span class="n">${c.def.n}</span><span class="p ${cls}">${p}</span>${qExtra(mq,c.def.f,1)}${(c.att&&c.att.length)||S.staged.some(q=>q.tgt===c.uid)?`<span class="at">⚙${(c.att||[]).length}${S.staged.some(q=>q.tgt===c.uid)?'+':''}</span>`:''}</div>`}
 function slots(i,o){const L=S.locs[i];const list=L.cards[o].map(c=>miniHTML(c,false));if(o===0)S.staged.filter(p=>p.li===i&&!p.c.def.sup).forEach(p=>list.push(miniHTML(p.c,true)));if(o===1&&S.revQ)S.revQ.filter(x=>x.o===1&&x.li===i&&list.length<4).forEach(()=>list.push('<div class="mini cback" aria-label="Carta coperta dell’avversario"><span class="cbk"></span></div>'));const cap=capOf(L);while(list.length<4)list.push(list.length<cap?'<div class="mini empty"></div>':'<div class="mini empty" style="opacity:.25"></div>');const arr=o===1?[list[2],list[3],list[0],list[1]]:list;return `<div class="slots ${o?'opp':'me'}">${arr.join('')}</div>`}
 function findCard(uid){for(const L of S.locs)for(const s of L.cards)for(const c of s)if(c.uid===uid)return c;for(const c of S.hands[0])if(c.uid===uid)return c;for(const p of S.staged)if(p.c.uid===uid)return p.c;return null}
 function detailHTML(){
@@ -1578,8 +1627,9 @@ function zoomHTML(){
   const inHand=c&&S.hands[0].includes(c)&&!S.staged.some(q=>q.c===c);const staged=c&&S.staged.find(q=>q.c===c);
   if(inHand&&!S.busy){const en=S.en[0]-spent(S.staged);btns=d.c<=en?`<button class="btn pri" data-act="zplay">Gioca questa carta</button>`:`<span class="meta">Energia insufficiente (${en} disponibile)</span>`}
   if(staged&&!S.busy)btns=`<button class="btn" data-act="zunst">Annulla questa mossa</button>`;
-  return `<div class="zoom" data-act="zclose"><div class="zc" style="--fc:${FAC[d.f].c}" data-zc="1"><button class="zx" data-act="zclose" aria-label="Chiudi">✕</button>
-   <div class="zart tilt3d" ${a?`style="background-image:url(${a})"`:''}>${a?'':emb(d.f)}</div>
+  const zq=d.loc?0:c&&c.owner===1?((S.oppQ&&S.oppQ[qBase(d.id)])||0):qOf(d.id);
+  return `<div class="zoom" data-act="zclose"><div class="zc${zq?' z'+zq:''}" style="--fc:${FAC[d.f].c}" data-zc="1"><button class="zx" data-act="zclose" aria-label="Chiudi">✕</button>
+   <div class="zart tilt3d${qCls(zq)}" ${a?`style="background-image:url(${a})"`:''}>${a?'':emb(d.f)}${qExtra(zq,d.f)}</div>
    ${d.loc?'':`<span class="zc-c">${d.c}</span>`}${p!=null?`<span class="zc-p ${p>d.p?'up':p<d.p?'dn':''}">${p}</span>`:''}
    <div class="zb"><h3>${d.n}</h3><span class="meta">${d.sup?KIND[d.k]+' · ':''}${FAC[d.f].n}${d.loc?'':` · costo ${d.c}`}${p!=null?` · potere ${p}${p!==d.p?` (base ${d.p})`:''}`:''}${c&&c.owner===1?' · avversario':''}${staged?' · in attesa di rivelazione':''}</span>
    <p>${d.t}${extra?' '+extra:''}</p>
@@ -2378,7 +2428,7 @@ function onGame(g){
 
 /* ---------- CAMPAGNE (a bivi) ---------- */
 const PU_DEFS={
- max:b=>({p:b.p+2,t:IDS+' ★ Continuo: le tue altre carte Bauhaus hanno +2 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x!==s&&x.owner===s.owner&&isF(x,'bau')?2:0}),
+ max:b=>({p:b.p+2,t:IDS+' ★ Continuo: le tue altre carte Bauhaus hanno +1 e sono Immuni alla Simmetria Oscura.',aura:(s,x)=>x!==s&&x.owner===s.owner&&isF(x,'bau')?1:0}),
  valerie:b=>({t:'★ Continuo: le tue Etoiles Mortant hanno +3. Alla rivelazione: −3 alla carta Legione Oscura nemica più forte qui e −2 alla carta nemica più forte in ogni altra fortificazione.',rev:c=>{const t=best(foes(c).filter(x=>isF(x,'leg')));if(t)hurt(c,t,3);for(let i=0;i<3;i++){if(i===c.loc)continue;const e=best(S.locs[i].cards[1-c.owner]);if(e)hurt(c,e,2)}}}),
  etoiles:b=>({p:b.p+1,imDS:1,t:IDS+' ★ Continuo: +4 se qui c’è una carta Legione Oscura nemica.',aura:self(legHere,4)}),
  dragoon:b=>({t:'★ Carica: alla rivelazione, +3 se qui non ci sono ancora carte nemiche; altrimenti −1 a tutte le carte nemiche qui.',rev:c=>{const f=foes(c);if(!f.length)boost(c,3);else f.slice().forEach(t=>hurt(c,t,1))}}),
@@ -3028,6 +3078,7 @@ function misView(keep){view='missioni';S=null;applyBg(pick);imodal('');misRoll()
   $('#app').innerHTML=`<section class="prof" style="max-width:900px"><div class="row" style="justify-content:space-between"><h2 style="font-size:34px;margin:0">Missioni e collezione</h2><button class="btn pri" data-act="menu">← Menu</button></div>${tabs}${body}</section>`}
 
 /* ---------- QUALITÀ DELLE CARTE e LIVELLO COLLEZIONE (solo estetica) ---------- */
+const QCOL=['#b9b3a8','#5fd38a','#5fb4ff','#c98bff','#ffb648','#ff6a3c'];
 const QN=['Comune','Non comune','Rara','Epica','Leggendaria','Doomtrooper'];
 const QBANNER=['','Grandezza massima!','Cornice in rilievo!','Illustrazione animata!','Effetto olografico!','Sigillo Doomtrooper!'];
 const QCOST=[[5,25],[10,50],[20,100],[30,200],[50,400]];
@@ -3037,7 +3088,7 @@ const qOf=id=>(PRG.q&&PRG.q[qBase(id)])||0;
 const bpOf=id=>(PRG.bp&&PRG.bp[qBase(id)])||0;
 const collLv=()=>Object.values(PRG.q||{}).reduce((a,b)=>a+(+b||0),0);
 const qCls=q=>q?` q${q}`:'';
-const qExtra=(q,f)=>(q>=2?'<span class="qframe"></span>':'')+(q>=4?'<span class="qfoil"></span>':'')+(q>=5?`<span class="qgold"></span><span class="qsig">${emb(f)}</span>`:'');
+const qExtra=(q,f,m)=>!q?'':(q===4?'<span class="qfoil"></span>':'')+(q>=5?'<span class="qfl"></span>':'')+(!m&&(q===3||q>=5)?'<span class="qpt"></span>':'')+(!m&&(q===2||q>=4)?'<span class="qgl"></span>':'')+'<span class="qin"></span><span class="qframe"></span>'+(q>=5?`<span class="qsig">${emb(f)}</span>`:'');
 const qCan=id=>{const q=qOf(id);if(q>=5)return false;const [b,c]=QCOST[q];return bpOf(id)>=b&&PRG.cr>=c};
 const qReadyList=()=>[...new Set(Object.keys(PRG.bp||{}))].filter(k=>DEF[k]&&!locked(k)&&qCan(k));
 const TRACK=[[2,'title','Recluta della Cattedrale'],[4,'back','bau','Dorso Bauhaus'],[6,'title','Veterano di Venere'],[9,'back','cap','Dorso Capitol'],[12,'title','Eroe di Marte'],[16,'back','imp','Dorso Imperial'],[20,'title','Cavaliere della Fratellanza'],[25,'back','mis','Dorso Mishima'],[31,'title','Signore della Guerra'],[38,'back','cyb','Dorso Cybertronic'],[46,'title','Cacciatore di Nefariti'],[55,'back','leg','Dorso della Legione'],[65,'title','Leggenda di Luna'],[80,'back','oro','Dorso d’oro'],[100,'title','Doomtrooper Eterno']];
@@ -3046,7 +3097,7 @@ const myTitle=()=>{const t=PRG.sel&&PRG.sel.title;return t&&trackGot().some(x=>x
 function backApply(){const b=PRG.sel&&PRG.sel.back;const ok=b&&trackGot().some(x=>x[1]==='back'&&x[2]===b);const r=document.documentElement;r.dataset.cbk=ok?b:'';r.classList.toggle('hascbk',!!CBK&&!ok)}
 function qEarn(mine,win){qInit();const seen=new Set();let ready=[];for(const c of mine){const k=qBase(c.def.id);if(seen.has(k)||!DEF[k])continue;seen.add(k);const was=qCan(k);PRG.bp[k]=(PRG.bp[k]||0)+(win?2:1);if(!was&&qCan(k))ready.push(k)}PRG.cr+=win?10:5;return ready}
 function qUpgrade(id){const k=qBase(id),q=qOf(k);if(q>=5||!qCan(k))return;const [b,c]=QCOST[q];PRG.bp[k]-=b;PRG.cr-=c;PRG.q[k]=q+1;const before=trackGot().length;progSave();sfx('reveal');qShow(k,q,q+1,trackGot().slice(before))}
-function qShow(k,q0,q1,newRw){const d=DEF[k];imodal('');const ov=document.createElement('div');ov.className='qup';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Qualità aumentata');
+function qShow(k,q0,q1,newRw){const d=DEF[k];imodal('');const ov=document.createElement('div');ov.className='qup';ov.style.setProperty('--qc',QCOL[q1]);ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Qualità aumentata');
   ov.innerHTML=`<div class="qup-card">${cardHTML(d,{q:q0})}</div><div class="qup-ban qb1"></div><div class="qup-ban qb2"></div><p class="qup-hint">Tocca per continuare</p>`;document.body.appendChild(ov);
   const box=ov.querySelector('.qup-card');requestAnimationFrame(()=>ov.classList.add('on'));
   setTimeout(()=>{box.classList.add('shake')},250);
@@ -3055,11 +3106,11 @@ function qShow(k,q0,q1,newRw){const d=DEF[k];imodal('');const ov=document.create
   setTimeout(()=>{const b=ov.querySelector('.qb2');b.innerHTML=`Qualità aumentata<br><b>${QN[q1]}!</b>`;b.classList.add('in')},2300);
   let gone=false;const close=()=>{if(gone)return;gone=true;ov.classList.add('out');setTimeout(()=>{ov.remove();if(newRw.length)toast('🎁 Premio della collezione: '+newRw.map(t=>t[1]==='title'?'titolo «'+t[2]+'»':t[3]).join(' · '),4500);if(view==='missioni')misView(true);else if(view==='deck')deckView();else cardInfo(k)},400)};
   setTimeout(()=>ov.addEventListener('click',close),1600)}
-function qBoxHTML(d){if(d.loc)return '';const k=qBase(d.id),q=qOf(k);const pips=QN.map((_,i)=>`<i class="${i<=q?'on':''}"></i>`).join('');
-  if(q>=5)return `<div class="qbox"><div class="qrow"><b>Qualità: ${QN[q]}</b><span class="qpips">${pips}</span></div><span class="meta">Qualità massima raggiunta.</span></div>`;
+function qBoxHTML(d){if(d.loc)return '';const k=qBase(d.id),q=qOf(k);const pips=QN.map((_,i)=>`<i class="${i<=q?'on':''}"${i<=q?` style="background:${QCOL[i]};border-color:${QCOL[i]}"`:''}></i>`).join('');
+  if(q>=5)return `<div class="qbox"><div class="qrow"><b>Qualità: <span style="color:${QCOL[q]}">${QN[q]}</span></b><span class="qpips">${pips}</span></div><span class="meta">Qualità massima raggiunta.</span></div>`;
   const [b,c]=QCOST[q],bp=bpOf(k),ok=bp>=b&&PRG.cr>=c;
-  return `<div class="qbox"><div class="qrow"><b>Qualità: ${QN[q]}</b><span class="qpips">${pips}</span></div>
-   <span class="meta">Migliora a <b style="color:#e8c36a">${QN[q+1].toUpperCase()}</b> · solo estetica, il potere non cambia</span>
+  return `<div class="qbox"><div class="qrow"><b>Qualità: <span style="color:${QCOL[q]}">${QN[q]}</span></b><span class="qpips">${pips}</span></div>
+   <span class="meta">Migliora a <b style="color:${QCOL[q+1]}">${QN[q+1].toUpperCase()}</b> · solo estetica, il potere non cambia</span>
    <div class="qcost"><span class="${bp>=b?'ok':''}">⚔ Punti battaglia ${Math.min(bp,b)}/${b}</span><span class="${PRG.cr>=c?'ok':''}">◈ Crediti ${Math.min(PRG.cr,c)}/${c}</span></div>
    <button class="btn ${ok?'pri':''}" data-im="qup" ${ok?'':'disabled'}>Migliora a ${QN[q+1]}</button>
    ${ok?'':`<small class="meta">I punti battaglia si guadagnano giocando questa carta (+1, +2 se vinci). I crediti arrivano a ogni partita (+5, +10 se vinci) e da ogni missione (+10).</small>`}</div>`}
@@ -3088,7 +3139,9 @@ const NEWS=[
  ['2026-12-20','Ogni 7 giorni un riepilogo delle novità, e tutorial aggiornato.'],
  ['2026-12-20','Legione Oscura più equilibrata: alcuni Nefariti e doni della Simmetria Oscura sono meno forti.'],
  ['2026-12-22','Il Potere totale non può più scendere sotto lo zero.'],
- ['2026-12-22','Progressi uguali su telefono e PC: Potere, vittorie, missioni, grado delle carte e mazzi si sincronizzano con l’account.']
+ ['2026-12-22','Progressi uguali su telefono e PC: Potere, vittorie, missioni, grado delle carte e mazzi si sincronizzano con l’account.'],
+ ['2026-12-22','Gradi delle carte tutti nuovi: verde, metallo blu, viola animata, olografica e oro in fiamme.'],
+ ['2026-12-22','Max Steiner ★ più equilibrato: il bonus alle altre carte Bauhaus passa da +2 a +1.']
 ];
 function newsCheck(){try{if(store.get('newsOff',0))return;const WEEK=7*864e5,now=Date.now();let last=store.get('newsT',0);if(!last){last=now-WEEK;store.set('newsT',last)}if(now-last<WEEK)return;
   const items=NEWS.filter(([d])=>new Date(d+'T23:59:59').getTime()>last);store.set('newsT',now);if(!items.length)return;
